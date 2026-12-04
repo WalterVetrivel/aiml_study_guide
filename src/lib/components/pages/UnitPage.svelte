@@ -29,12 +29,12 @@
 	<DisclaimerNote />
 
 	<section class="overview" aria-labelledby="overview">
-		<h2 id="overview">What this unit covers</h2>
+		<h2 id="overview">Overview</h2>
 		<p>{unit.overview}</p>
 	</section>
 
 	<section aria-labelledby="map">
-		<h2 id="map">How the topics connect</h2>
+		<h2 id="map">Topic map</h2>
 		<p class="hint">
 			Arrows point from a topic to the topics that build on it. Solid boxes are ready to read.
 		</p>
@@ -119,10 +119,6 @@
 	section {
 		display: grid;
 		gap: var(--space-3);
-	}
-
-	.overview p {
-		max-width: var(--measure);
 	}
 
 	.hint {

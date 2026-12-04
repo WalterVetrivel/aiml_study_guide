@@ -41,6 +41,9 @@ Every algorithm has an interactive `Figure` with a step-through or chart, and a 
 
 ## Language
 
+- Use the terminology of the textbooks and the unit notes. Do not invent new names for ideas they already name, for example write "frontier", "goal test" and "transition model" as the textbook does.
+- Headings are short, plain labels for what the section holds, such as "Uninformed search strategies" or "Properties of BFS". Do not write headings as questions or as sentences that lead into the next section, such as "Why this matters" or "Putting it all together".
+
 - Short sentences, one idea per paragraph, simple words. Most readers speak English as a second language.
 - Keep the full technical depth. A topic may feed several 16-mark answers.
 - Bold the keywords an examiner looks for.

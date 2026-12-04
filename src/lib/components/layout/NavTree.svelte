@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { ChevronDown, ChevronRight } from '@lucide/svelte';
+	import { ChevronDown, ChevronRight, House } from '@lucide/svelte';
+	import { extraLinks } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { href } from '#lib/paths';
 
@@ -24,7 +25,9 @@
 {#if rail}
 	<ul class="rail">
 		<li>
-			<a href={href('/')} title="Home" aria-label="Home" onclick={onnavigate}>H</a>
+			<a href={href('/')} title="Home" aria-label="Home" onclick={onnavigate}>
+				<House size={20} aria-hidden="true" />
+			</a>
 		</li>
 		{#each units as unit (unit.id)}
 			<li class={unit.accent}>
@@ -39,6 +42,19 @@
 				</a>
 			</li>
 		{/each}
+		{#each extraLinks as link, i (link.path)}
+			<li class="extra" class:first={i === 0}>
+				<a
+					href={href(link.path)}
+					title={link.label}
+					aria-label={link.label}
+					aria-current={path === href(link.path) ? 'true' : undefined}
+					onclick={onnavigate}
+				>
+					<link.icon size={20} aria-hidden="true" />
+				</a>
+			</li>
+		{/each}
 	</ul>
 {:else}
 	<ul class="tree">
@@ -49,6 +65,7 @@
 				aria-current={path === href('/') ? 'page' : undefined}
 				onclick={onnavigate}
 			>
+				<House size={20} aria-hidden="true" />
 				Home
 			</a>
 		</li>
@@ -102,10 +119,19 @@
 			</li>
 		{/each}
 		<li class="divider" aria-hidden="true"></li>
-		<li><a class="plain" href={href('/syllabus')} onclick={onnavigate}>Syllabus map</a></li>
-		<li><a class="plain" href={href('/glossary')} onclick={onnavigate}>Glossary</a></li>
-		<li><a class="plain" href={href('/datasets')} onclick={onnavigate}>Datasets</a></li>
-		<li><a class="plain" href={href('/about')} onclick={onnavigate}>About this guide</a></li>
+		{#each extraLinks as link (link.path)}
+			<li>
+				<a
+					class="plain"
+					href={href(link.path)}
+					aria-current={path === href(link.path) ? 'page' : undefined}
+					onclick={onnavigate}
+				>
+					<link.icon size={20} aria-hidden="true" />
+					{link.label}
+				</a>
+			</li>
+		{/each}
 	</ul>
 {/if}
 
@@ -233,9 +259,14 @@
 		font-weight: 900;
 	}
 
-	.rail li:first-child a {
+	.rail li:first-child a,
+	.rail .extra a {
 		background: var(--surface);
 		color: var(--ink);
+	}
+
+	.rail .extra.first {
+		margin-top: var(--space-3);
 	}
 
 	.rail a[aria-current='true'] {

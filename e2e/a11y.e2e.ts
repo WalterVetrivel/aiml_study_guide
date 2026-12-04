@@ -7,7 +7,8 @@ const pages = [
 	'/unit-4',
 	'/syllabus',
 	'/glossary',
-	'/datasets',
+	'/labs',
+	'/questions',
 	'/about',
 	'/styleguide'
 ];

@@ -17,7 +17,7 @@ summary: Every building block a topic page can use, in one place. Topic writers 
 	import { quiz } from './quiz';
 </script>
 
-## Writing and keywords
+## Keywords and terms
 
 Topic pages use short sentences and common words. Keywords an examiner looks for are in *bold*. Technical terms link to the glossary: hover over or tap <Term id="heuristic">heuristic</Term>, <Term id="frontier">frontier</Term> or <Term id="admissible">admissible heuristic</Term> to see what they mean.
 
@@ -73,7 +73,7 @@ f(n) = g(n) + h(n)
 
 Inline maths uses a dollar, a code span and a dollar, like $`h(n) \le h^*(n)`$.
 
-## Details on demand
+## Expandable panels and info buttons
 
 <Expandable title="Why is A* optimal? (proof)">
 
@@ -87,7 +87,7 @@ Suppose a suboptimal goal G2 is on the frontier, and n is an unexpanded node on 
 
 <CodeBlock code={'def bfs(graph, start):\n    frontier = [start]\n    explored = set()\n    return frontier, explored'} output={'(["A"], set())'} />
 
-## Figures and step-through
+## Step-through figures
 
 <StepperDemo />
 

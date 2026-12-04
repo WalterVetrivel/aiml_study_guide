@@ -626,7 +626,8 @@ export const pages: Record<string, string> = {
 	'/about': 'About',
 	'/syllabus': 'Syllabus map',
 	'/glossary': 'Glossary',
-	'/datasets': 'Datasets',
+	'/labs': 'Labs',
+	'/questions': 'Question bank',
 	'/styleguide': 'Style guide'
 };
 

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { href } from '#lib/paths';
 	import { SITE_NAME } from '#lib/data/nav';
+	import { extraLinks } from './extraLinks';
+	import { CodeXml } from '@lucide/svelte';
 </script>
 
 <footer class="footer">
@@ -10,12 +12,14 @@
 			class notes, which are the final word for your exams. This is not an official course resource.
 		</p>
 		<ul>
-			<li><a href={href('/about')}>About this guide</a></li>
-			<li><a href={href('/syllabus')}>Syllabus map</a></li>
-			<li><a href={href('/glossary')}>Glossary</a></li>
+			{#each extraLinks as link (link.path)}
+				<li>
+					<a href={href(link.path)}><link.icon size={16} aria-hidden="true" />{link.label}</a>
+				</li>
+			{/each}
 			<li>
 				<a href="https://github.com/WalterVetrivel/aiml_study_guide" rel="noopener noreferrer">
-					Source on GitHub
+					<CodeXml size={16} aria-hidden="true" />Source on GitHub
 				</a>
 			</li>
 		</ul>
@@ -35,6 +39,8 @@
 		margin: 0 auto;
 		display: grid;
 		gap: var(--space-4);
+		justify-items: center;
+		text-align: center;
 	}
 
 	.disclaimer {
@@ -51,7 +57,14 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		justify-content: center;
 		font-weight: 600;
+	}
+
+	ul a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
 	}
 
 	.small {

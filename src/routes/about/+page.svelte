@@ -16,7 +16,7 @@
 		interactive diagrams, key points and quizzes.
 	</p>
 
-	<h2 id="disclaimer">Please read: how to use this guide</h2>
+	<h2 id="disclaimer">Disclaimer</h2>
 	<p>
 		This guide helps you study. It is <strong>not an official course resource</strong>. It can
 		contain mistakes, and it cannot replace your prescribed textbooks and class notes. Always check
@@ -35,7 +35,7 @@
 		numbers, so you can find the same material in other editions.
 	</p>
 
-	<h2 id="errors">Found a mistake?</h2>
+	<h2 id="errors">Reporting mistakes</h2>
 	<p>
 		Please tell your teacher, or open an issue on the
 		<a href="https://github.com/WalterVetrivel/aiml_study_guide/issues" rel="noopener noreferrer">
