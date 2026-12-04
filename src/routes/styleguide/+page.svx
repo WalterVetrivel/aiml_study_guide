@@ -1,0 +1,114 @@
+---
+title: Style guide
+summary: Every building block a topic page can use, in one place. Topic writers copy from here.
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import CodeBlock from '#lib/components/content/CodeBlock.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import InfoDemo from './InfoDemo.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import StepperDemo from './StepperDemo.svelte';
+	import ChartsDemo from './ChartsDemo.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Keywords and terms
+
+Topic pages use short sentences and common words. Keywords an examiner looks for are in *bold*. Technical terms link to the glossary: hover over or tap <Term id="heuristic">heuristic</Term>, <Term id="frontier">frontier</Term> or <Term id="admissible">admissible heuristic</Term> to see what they mean.
+
+In Markdown on this site, write *bold* with single asterisks and _italic_ with underscores.
+
+## Callout boxes
+
+<Callout type="definition" title="Heuristic function">
+
+A *heuristic function* h(n) estimates the cost of the cheapest path from the state at node n to a goal state.
+
+</Callout>
+
+<Callout type="example">
+
+On a road map, the straight-line distance from a city to the destination is a heuristic. It is easy to compute and never longer than the real road distance.
+
+</Callout>
+
+<Callout type="draw">
+
+Draw the search tree with the start node at the top. Write g, h and f beside each node.
+
+</Callout>
+
+<Callout type="remember">
+
+A* is *optimal* when its heuristic is *admissible* (tree search) or *consistent* (graph search).
+
+</Callout>
+
+<Callout type="in-short">
+
+Informed search uses extra knowledge, a heuristic, to choose which node to expand next.
+
+</Callout>
+
+<Callout type="going-further">
+
+Pattern databases store exact costs for sub-problems and give very strong heuristics. This is beyond the syllabus.
+
+</Callout>
+
+## Formulas
+
+<Formula label="A* evaluation function" reading="f of n equals g of n plus h of n: the cost so far plus the estimated cost still to go.">
+
+```math
+f(n) = g(n) + h(n)
+```
+
+</Formula>
+
+Inline maths uses a dollar, a code span and a dollar, like $`h(n) \le h^*(n)`$.
+
+## Expandable panels and info buttons
+
+<Expandable title="Why is A* optimal? (proof)">
+
+Suppose a suboptimal goal G2 is on the frontier, and n is an unexpanded node on an optimal path to the optimal goal G. Because h is admissible, f(n) is at most the optimal cost C*, while f(G2) is greater than C*. So A* expands n before G2.
+
+</Expandable>
+
+<InfoDemo />
+
+## Code
+
+<CodeBlock code={'def bfs(graph, start):\n    frontier = [start]\n    explored = set()\n    return frontier, explored'} output={'(["A"], set())'} />
+
+## Step-through figures
+
+<StepperDemo />
+
+## Charts
+
+<ChartsDemo />
+
+## Tables
+
+| Property | BFS | DFS |
+| --- | --- | --- |
+| Frontier | Queue (FIFO) | Stack (LIFO) |
+| Complete | Yes, if the branching factor is finite | No, in infinite spaces |
+| Optimal | Yes, when all step costs are equal | No |
+
+<KeyPoints>
+
+- Topic pages end with *key points* for quick revision.
+- Keywords are in *bold*, and terms show their meaning on hover or tap.
+- Every algorithm has an interactive figure with a table alternative.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

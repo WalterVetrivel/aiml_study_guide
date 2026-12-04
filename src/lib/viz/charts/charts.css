@@ -1,0 +1,130 @@
+/* Shared chart styles. Colour always comes with a marker shape or line pattern. */
+.chart {
+	display: block;
+	width: 100%;
+	height: auto;
+	font-family: var(--font-sans);
+	font-size: 12px;
+	overflow: visible;
+}
+
+.chart text {
+	fill: var(--ink);
+}
+
+.chart .axis-line {
+	stroke: var(--ink);
+	stroke-width: 2;
+}
+
+.chart .tick-line {
+	stroke: var(--ink);
+	stroke-width: 1.5;
+}
+
+.chart .grid-line {
+	stroke: var(--chart-grid);
+	stroke-width: 1;
+	stroke-dasharray: 2 4;
+}
+
+.chart .axis-label {
+	font-weight: 700;
+	font-size: 13px;
+}
+
+.chart .mark {
+	stroke: var(--ink);
+	stroke-width: 1.5;
+}
+
+.chart .selected {
+	stroke-width: 3;
+}
+
+.chart .series-1 {
+	fill: var(--series-1);
+}
+.chart .series-2 {
+	fill: var(--series-2);
+}
+.chart .series-3 {
+	fill: var(--series-3);
+}
+.chart .series-4 {
+	fill: var(--series-4);
+}
+.chart .series-5 {
+	fill: var(--series-5);
+}
+
+.chart .line {
+	fill: none;
+	stroke-width: 3;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.chart .line.series-1 {
+	stroke: var(--ink);
+}
+.chart .line.series-2 {
+	stroke: var(--ink);
+	stroke-dasharray: 8 5;
+}
+.chart .line.series-3 {
+	stroke: var(--ink);
+	stroke-dasharray: 2 4;
+}
+.chart .line-under {
+	fill: none;
+	stroke-width: 7;
+	stroke-linejoin: round;
+}
+.chart .line-under.series-1 {
+	stroke: var(--series-1);
+}
+.chart .line-under.series-2 {
+	stroke: var(--series-2);
+}
+.chart .line-under.series-3 {
+	stroke: var(--series-3);
+}
+
+.chart .reference {
+	stroke: var(--ink-muted);
+	stroke-width: 1.5;
+	stroke-dasharray: 6 4;
+	fill: none;
+}
+
+.chart .seq {
+	fill: var(--seq-high);
+}
+
+.chart .region {
+	stroke: none;
+}
+
+.chart .contour {
+	fill: var(--seq-high);
+	stroke: var(--ink);
+	stroke-width: 1;
+}
+
+.chart .bar {
+	stroke: var(--ink);
+	stroke-width: 2;
+}
+
+.chart .value-label {
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.chart .halo {
+	paint-order: stroke;
+	stroke: var(--surface);
+	stroke-width: 4px;
+	stroke-linejoin: round;
+}

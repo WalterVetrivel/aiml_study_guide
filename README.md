@@ -1,0 +1,62 @@
+# Foundations of AI and ML: study guide
+
+A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in plain English, with full technical depth, interactive diagrams, key points and a short quiz on every topic.
+
+This guide helps students study. It does not replace the prescribed textbooks and class notes, which are the final word for exams.
+
+## Built with
+
+- [SvelteKit](https://svelte.dev/docs/kit) and Svelte 5, prerendered to static HTML with `@sveltejs/adapter-static`
+- [mdsvex](https://github.com/pngwn/MDsveX) for topic pages written in Markdown (`.svx`)
+- [temml](https://temml.org) to turn maths into MathML at build time
+- d3-scale, d3-shape and d3-contour for chart maths; the charts themselves are plain SVG components
+- Lucide icons and the Prompt font, both self-hosted
+- Hosted on GitHub Pages, deployed by GitHub Actions
+
+There are no third-party scripts, fonts or analytics. The site ships a strict Content Security Policy with Trusted Types.
+
+## Run it locally
+
+You need Node.js 22 or later.
+
+```sh
+npm install
+npm run dev        # start the dev server at http://localhost:5173
+npm run build      # build the static site into build/
+npm run preview    # serve the built site at http://localhost:4173
+```
+
+## Checks
+
+```sh
+npm run lint           # Prettier and ESLint
+npm run check          # svelte-check (types)
+npm run check:content  # no course codes anywhere; every <Term> is in the glossary
+npm run test:unit      # Vitest
+npm run test:e2e       # Playwright + axe accessibility tests (light and dark), and no sideways scroll at 320 px
+npm run verify         # everything above except the e2e tests, then a build
+```
+
+Pull requests run all of these in the **Checks** workflow.
+
+## Deploying
+
+Every push to `main` runs the **Deploy to GitHub Pages** workflow. One-time setup: in the repository go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+
+## Project layout
+
+```
+src/
+  lib/
+    components/   layout, content (callouts, terms, key points), quiz, ui, unit pages
+    data/         nav.ts (units, topics, order), syllabus.ts, glossary.ts
+    design/       tokens.css, base.css, code.css
+    templates/    Topic.svelte, the layout every topic page uses
+    viz/          core (stepper, figure, sliders) and charts
+  routes/         one folder per page; topic pages are .svx files
+static/           favicon, theme-init.js (applies the saved theme before first paint)
+scripts/          check-content.mjs
+e2e/              Playwright tests
+```
+
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component.

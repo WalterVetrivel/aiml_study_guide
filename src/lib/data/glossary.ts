@@ -1,0 +1,152 @@
+/**
+ * Glossary terms. Every definition tooltip and the Glossary page read from here.
+ * A term marked in content with <Term id="..."> must exist in this list;
+ * scripts/check-glossary.ts fails the build otherwise.
+ */
+export interface GlossaryTerm {
+	id: string;
+	term: string;
+	/** One plain sentence */
+	definition: string;
+	/** A tiny example */
+	example?: string;
+	/** Where the term is first taught: a path, optionally with #anchor */
+	taught?: string;
+}
+
+export const glossary: GlossaryTerm[] = [
+	{
+		id: 'agent',
+		term: 'Agent',
+		definition: 'Anything that senses its environment and acts on it.',
+		example: 'A robot vacuum senses dirt and moves to clean it.',
+		taught: '/unit-1/intelligent-agents'
+	},
+	{
+		id: 'state-space',
+		term: 'State space',
+		definition:
+			'The set of all states a problem can be in, joined by the actions that move between them.',
+		example: 'Every arrangement of tiles in the 8-puzzle.',
+		taught: '/unit-1/problem-solving-agents'
+	},
+	{
+		id: 'frontier',
+		term: 'Frontier',
+		definition: 'The set of nodes that a search has generated but not yet expanded.',
+		example: 'In BFS the frontier is a first-in, first-out queue.',
+		taught: '/unit-1/uninformed-search'
+	},
+	{
+		id: 'heuristic',
+		term: 'Heuristic',
+		definition: 'An estimate of the cost from a state to the nearest goal.',
+		example: 'Straight-line distance to the destination city.',
+		taught: '/unit-1/informed-search'
+	},
+	{
+		id: 'admissible',
+		term: 'Admissible heuristic',
+		definition: 'A heuristic that never overestimates the true cost to reach the goal.',
+		example: 'Straight-line distance is admissible because roads are never shorter.',
+		taught: '/unit-1/informed-search'
+	},
+	{
+		id: 'minimax',
+		term: 'Minimax',
+		definition:
+			'A game search that picks the move with the best result, assuming the opponent also plays their best.',
+		taught: '/unit-1/adversarial-search'
+	},
+	{
+		id: 'csp',
+		term: 'Constraint satisfaction problem',
+		definition:
+			'A problem defined by variables, the values each can take, and constraints on which combinations are allowed.',
+		example: 'Colouring a map so that no two neighbours share a colour.',
+		taught: '/unit-1/constraint-satisfaction'
+	},
+	{
+		id: 'entailment',
+		term: 'Entailment',
+		definition:
+			'A sentence entails another when the second is true in every world where the first is true.',
+		taught: '/unit-2/propositional-logic'
+	},
+	{
+		id: 'conditional-probability',
+		term: 'Conditional probability',
+		definition: 'The probability of an event given that another event is known to have happened.',
+		example: 'P(rain | cloudy) is the chance of rain when it is cloudy.',
+		taught: '/unit-2/probability-bayes-rule'
+	},
+	{
+		id: 'bayesian-network',
+		term: 'Bayesian network',
+		definition:
+			'A directed graph whose nodes are random variables and whose edges show direct influence, with a probability table at each node.',
+		taught: '/unit-2/bayesian-networks'
+	},
+	{
+		id: 'feature',
+		term: 'Feature',
+		definition: 'A measurable property of an example that a model uses as input.',
+		example: 'Age, BMI and glucose level of a patient.',
+		taught: '/unit-3/what-is-machine-learning'
+	},
+	{
+		id: 'label',
+		term: 'Label',
+		definition: 'The correct output for an example, which a supervised model learns to predict.',
+		example: 'Diabetic or not diabetic.',
+		taught: '/unit-3/types-of-machine-learning'
+	},
+	{
+		id: 'learning-rate',
+		term: 'Learning rate',
+		definition: 'The size of each step that gradient descent takes downhill.',
+		example: 'A learning rate of 0.1 moves the weights one tenth of the gradient each step.',
+		taught: '/unit-3/gradient-descent'
+	},
+	{
+		id: 'overfitting',
+		term: 'Overfitting',
+		definition: 'When a model learns the noise in its training data and does badly on new data.',
+		taught: '/unit-4/overfitting-cross-validation'
+	},
+	{
+		id: 'cross-validation',
+		term: 'Cross-validation',
+		definition:
+			'Testing a model several times, each time holding out a different part of the data for testing.',
+		taught: '/unit-4/overfitting-cross-validation'
+	},
+	{
+		id: 'decision-boundary',
+		term: 'Decision boundary',
+		definition:
+			'The line or surface where a classifier changes its prediction from one class to another.',
+		taught: '/unit-4/logistic-regression'
+	},
+	{
+		id: 'entropy',
+		term: 'Entropy',
+		definition:
+			'A measure of how mixed the classes in a set are; zero when all examples share one class.',
+		taught: '/unit-4/decision-trees'
+	},
+	{
+		id: 'ensemble',
+		term: 'Ensemble',
+		definition: 'A group of models whose predictions are combined into one prediction.',
+		taught: '/unit-5/ensemble-learning'
+	},
+	{
+		id: 'centroid',
+		term: 'Centroid',
+		definition: 'The mean position of all points in a cluster.',
+		taught: '/unit-5/k-means'
+	}
+];
+
+export const glossaryById = new Map(glossary.map((g) => [g.id, g]));

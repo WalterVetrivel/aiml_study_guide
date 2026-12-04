@@ -1,0 +1,46 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const pages = [
+	'/',
+	'/unit-1',
+	'/unit-4',
+	'/syllabus',
+	'/glossary',
+	'/labs',
+	'/questions',
+	'/about',
+	'/styleguide'
+];
+
+for (const theme of ['light', 'dark'] as const) {
+	for (const path of pages) {
+		test(`${path} has no WCAG A/AA issues (${theme})`, async ({ page }) => {
+			await page.emulateMedia({ colorScheme: theme });
+			const errors: string[] = [];
+			page.on('pageerror', (e) => errors.push(e.message));
+			page.on('console', (m) => {
+				if (m.type() === 'error') errors.push(m.text());
+			});
+			await page.goto(path);
+			const results = await new AxeBuilder({ page })
+				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+				.analyze();
+			expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+			expect(errors).toEqual([]);
+		});
+	}
+}
+
+test('phone layout has no sideways scroll', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 700 });
+	for (const path of pages) {
+		// Floating tooltips are kept on screen by script, so wait for the page to hydrate
+		await page.goto(path, { waitUntil: 'networkidle' });
+		await page.evaluate(() => document.fonts.ready);
+		const overflow = await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+		);
+		expect(overflow, path).toBeLessThanOrEqual(0);
+	}
+});

@@ -1,0 +1,149 @@
+/*
+ * Design tokens. Every colour, size, border, shadow and duration on the site
+ * comes from here. Components must not hard-code these values.
+ */
+
+:root {
+	/* Surfaces and ink (light theme) */
+	--paper: #fffdf5;
+	--surface: #ffffff;
+	--surface-muted: #f2efe6;
+	--ink: #111111;
+	--ink-muted: #3d3d3d;
+
+	/* Unit colours: always used with --on-block text */
+	--unit-1: #ffd23f;
+	--unit-2: #ff5da2;
+	--unit-3: #3dd6f5;
+	--unit-4: #a3e635;
+	--unit-5: #ff8a3d;
+	--highlight: #b79cff;
+	--on-block: #111111;
+
+	/* Tints for callouts */
+	--tint-example: #ddf7fd;
+	--tint-remember: #fff4c7;
+	--tint-going-further: var(--surface-muted);
+
+	/* Feedback */
+	--correct: #0f7b3f;
+	--incorrect: #c81e1e;
+
+	/* The colour of the current section; pages override it */
+	--accent: var(--unit-1);
+	/* Hard shadows use ink in light mode and the section colour in dark mode */
+	--shadow-colour: var(--ink);
+
+	/* Borders and shadows */
+	--border-thick: 3px;
+	--border-thin: 2px;
+	--border: var(--border-thick) solid var(--ink);
+	--border-small: var(--border-thin) solid var(--ink);
+	--shadow-card: 6px 6px 0 0 var(--shadow-colour);
+	--shadow-button: 4px 4px 0 0 var(--shadow-colour);
+	--shadow-overlay: 8px 8px 0 0 var(--shadow-colour);
+	--shadow-none: 0 0 0 0 var(--shadow-colour);
+
+	/* Spacing (4 px base) */
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 24px;
+	--space-6: 32px;
+	--space-7: 48px;
+	--space-8: 64px;
+
+	/* Layout */
+	--measure: 72ch;
+	--sidebar-width: 264px;
+	--sidebar-rail: 64px;
+	--rightnav-width: 232px;
+	--topbar-height: 64px;
+
+	/* Type */
+	--font-sans: 'Prompt', system-ui, sans-serif;
+	--font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+	--text-small: 0.875rem;
+	--text-body: 1rem;
+	--text-sub: 1.25rem;
+	--text-section: 1.5rem;
+	--text-page: 2rem;
+	--text-display: 2.5rem;
+	--leading-body: 1.6;
+	--leading-tight: 1.2;
+
+	/* Motion */
+	--dur-press: 120ms;
+	--dur-hover: 160ms;
+	--dur-tip: 120ms;
+	--dur-step: 240ms;
+	--ease: cubic-bezier(0.2, 0, 0, 1);
+
+	/* Charts */
+	--chart-grid: #8a877e;
+	--series-1: var(--unit-3);
+	--series-2: var(--unit-2);
+	--series-3: var(--unit-1);
+	--series-4: var(--unit-4);
+	--series-5: var(--unit-5);
+	--seq-low: #fffdf5;
+	--seq-high: #3dd6f5;
+
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	--paper: #0b0b0b;
+	--surface: #161616;
+	--surface-muted: #222222;
+	--ink: #f5f3ea;
+	--ink-muted: #c9c6bc;
+
+	--unit-1: #ffd23f;
+	--unit-2: #f0609e;
+	--unit-3: #3cc8e4;
+	--unit-4: #9ad63a;
+	--unit-5: #f28640;
+	--highlight: #a891f0;
+
+	--tint-example: #0f2e35;
+	--tint-remember: #352d0c;
+
+	--correct: #4ade80;
+	--incorrect: #f87171;
+
+	--shadow-colour: var(--accent);
+	--chart-grid: #77746c;
+	--seq-low: #161616;
+	--seq-high: #3cc8e4;
+
+	color-scheme: dark;
+}
+
+:root[data-motion='reduce'] {
+	--dur-press: 0ms;
+	--dur-hover: 0ms;
+	--dur-tip: 0ms;
+	--dur-step: 0ms;
+}
+
+/* Section colour helpers: set on any wrapper to recolour accents inside it */
+.accent-unit-1 {
+	--accent: var(--unit-1);
+}
+.accent-unit-2 {
+	--accent: var(--unit-2);
+}
+.accent-unit-3 {
+	--accent: var(--unit-3);
+}
+.accent-unit-4 {
+	--accent: var(--unit-4);
+}
+.accent-unit-5 {
+	--accent: var(--unit-5);
+}
+.accent-highlight {
+	--accent: var(--highlight);
+}
