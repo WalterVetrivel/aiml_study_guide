@@ -1,6 +1,6 @@
 /** Collects the headings of the current article for the "On this page" navs. */
 
-export type TocGroup = 'learn' | 'revise' | 'practise';
+export type TocGroup = 'learn' | 'revise' | 'practise' | 'explore';
 
 export interface TocItem {
 	id: string;

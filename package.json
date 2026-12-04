@@ -19,7 +19,8 @@
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test",
 		"check:content": "node scripts/check-content.mjs",
-		"verify": "npm run lint && npm run check && npm run check:content && npm run test:unit -- --run && npm run build"
+		"verify": "npm run lint && npm run check && npm run check:content && npm run test:unit -- --run && npm run build",
+		"datasets": "node scripts/generate-datasets.mjs"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",

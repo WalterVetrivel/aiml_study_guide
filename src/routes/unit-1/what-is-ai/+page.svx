@@ -1,0 +1,327 @@
+---
+id: t01
+reading:
+  - title: Computing Machinery and Intelligence
+    source: A. M. Turing, Mind (1950)
+    note: The paper that asks “Can machines think?” and proposes the imitation game, now called the Turing test.
+    url: https://courses.cs.umbc.edu/471/papers/turing.shtml
+  - title: What is Artificial Intelligence?
+    source: John McCarthy, Stanford University
+    note: Short questions and answers by the person who named the field.
+    url: https://www-formal.stanford.edu/jmc/whatisai/whatisai.html
+videos:
+  - title: What Is Artificial Intelligence? Crash Course AI 1
+    source: Crash Course
+    note: A 12-minute introduction to what AI is and where it is used.
+    url: https://thecrashcourse.com/courses/what-is-artificial-intelligence-crash-course-ai-1/
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import FourApproachesFigure from './FourApproachesFigure.svelte';
+	import HistoryFigure from './HistoryFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Definitions of AI
+
+There is no single agreed definition of <Term id="artificial-intelligence">artificial intelligence</Term>. The textbook groups eight definitions along two dimensions.
+
+- *Thought or behaviour.* Some definitions are about **thinking** and reasoning. Others are about **acting**, that is, what the system does.
+- *Human or rational.* Some definitions measure success against **human** performance. Others measure it against an ideal standard of **rationality**: doing the right thing, given what the system knows.
+
+This gives four approaches: *thinking humanly*, *thinking rationally*, *acting humanly* and *acting rationally*. A human-centred approach is partly an empirical science, based on observing people. A rationalist approach combines mathematics and engineering.
+
+<FourApproachesFigure />
+
+<Callout type="definition" title="Artificial intelligence">
+
+A working definition used in the unit notes: AI is the *simulation of human intelligence processes by machines*, especially computer systems. These processes include **learning** (getting information and rules for using it), **reasoning** (using rules to reach conclusions) and **self-correction**.
+
+</Callout>
+
+<Callout type="example">
+
+Everyday example: a phone that unlocks when it sees your face perceives (camera), reasons (is this the owner?) and acts (unlock or stay locked).
+
+</Callout>
+
+## Acting humanly: the Turing test approach
+
+Alan Turing proposed the <Term id="turing-test">Turing test</Term> in 1950. He wanted an *operational definition* of intelligence: a test you can actually carry out.
+
+- A **human interrogator** types questions to two hidden players, a person and a computer.
+- The computer **passes** if the interrogator cannot tell which written answers come from the computer.
+
+To pass, the computer needs four capabilities.
+
+| Capability | What it is for |
+| --- | --- |
+| *Natural language processing* | To communicate in a human language |
+| *Knowledge representation* | To store what it knows or hears |
+| *Automated reasoning* | To use stored knowledge to answer questions and draw new conclusions |
+| *Machine learning* | To adapt to new situations and to detect and extrapolate patterns |
+
+The standard test avoids physical contact, because a body is not needed for intelligence. The <Term id="total-turing-test">total Turing test</Term> adds a **video signal**, so the interrogator can test perception, and lets the interrogator **pass objects** through a hatch. It needs two more capabilities.
+
+| Extra capability | What it is for |
+| --- | --- |
+| *Computer vision* | To perceive objects |
+| *Robotics* | To manipulate objects and move about |
+
+These **six disciplines** make up most of AI.
+
+Researchers spend little effort on passing the test. Studying the *principles* of intelligence matters more than copying people. The textbook compares this with flight: aeroplanes succeeded when engineers stopped imitating birds and studied aerodynamics.
+
+<Callout type="draw">
+
+Draw three boxes: the interrogator on one side and a wall with a person and a computer behind it. Label the written questions and answers passing through the wall.
+
+</Callout>
+
+<Callout type="in-short">
+
+Acting humanly means behaving so like a person that a judge cannot tell the difference. The Turing test needs NLP, knowledge representation, automated reasoning and machine learning; the total Turing test adds computer vision and robotics.
+
+</Callout>
+
+## Thinking humanly: the cognitive modelling approach
+
+To say a program *thinks like a human*, we must first know how humans think. There are three ways to study the mind.
+
+1. **Introspection**: trying to catch our own thoughts as they happen.
+2. **Psychological experiments**: observing a person in action.
+3. **Brain imaging**: observing the brain in action.
+
+With a precise theory of the mind, we can write it as a program. If the program's input and output behaviour matches human behaviour, some of its mechanisms may also work in humans.
+
+*Example.* Newell and Simon built the **General Problem Solver (GPS)**. They did not only check that it solved problems. They compared the *trace of its reasoning steps* with the steps of people solving the same problems.
+
+<Term id="cognitive-science">Cognitive science</Term> brings together computer models from AI and experiments from psychology to build precise, testable theories of the human mind. Today AI and cognitive science are kept separate: a program that performs well is not automatically a good model of people. The two fields still help each other, most of all in computer vision.
+
+<Callout type="in-short">
+
+Thinking humanly means modelling how people think, using introspection, experiments and brain imaging. GPS is the classic example. Cognitive science is the field that tests these models.
+
+</Callout>
+
+## Thinking rationally: the laws of thought approach
+
+The Greek philosopher **Aristotle** tried to write down the rules of "right thinking". His **syllogisms** are patterns of argument that always give a correct conclusion from correct premises.
+
+<Callout type="example">
+
+Socrates is a man. All men are mortal. Therefore, Socrates is mortal.
+
+</Callout>
+
+These *laws of thought* were meant to govern the mind, and their study started the field of **logic**. In the 19th century, logicians created a precise notation for statements about all kinds of objects and their relations. By 1965, programs could in principle solve any solvable problem written in logical notation. The **logicist tradition** in AI hopes to build intelligent systems on such programs.
+
+There are **two main obstacles**.
+
+1. It is hard to take **informal knowledge** and state it in formal logic, especially when the knowledge is less than 100% certain.
+2. Solving a problem **in principle** is very different from solving it **in practice**. A few hundred facts can use up any computer's resources unless it is guided on which reasoning steps to try first.
+
+<Callout type="in-short">
+
+Thinking rationally means reasoning by correct logical rules, from Aristotle's syllogisms to modern logic programs. It struggles with uncertain knowledge and with the cost of reasoning.
+
+</Callout>
+
+## Acting rationally: the rational agent approach
+
+An <Term id="agent">agent</Term> is something that acts (from the Latin _agere_, to do). Computer agents are expected to do more than ordinary programs. They
+
+- operate **autonomously**,
+- **perceive** their environment,
+- **persist** over a long time,
+- **adapt** to change, and
+- create and pursue **goals**.
+
+<Callout type="definition" title="Rational agent">
+
+A *rational agent* acts so as to achieve the **best outcome** or, when there is uncertainty, the **best expected outcome**.
+
+</Callout>
+
+Correct inference, as in the laws of thought approach, is sometimes part of acting rationally. But it is not all of it.
+
+- Sometimes there is no provably correct action, yet something must still be done.
+- Some rational actions involve no inference at all. *Example:* pulling your hand back from a hot stove is a **reflex**, and it works better than a slow, careful decision.
+
+All the skills needed for the Turing test also help an agent act rationally.
+
+The rational agent approach has **two advantages**.
+
+1. It is **more general** than the laws of thought approach, because correct inference is only one way to achieve rationality.
+2. It is **better suited to scientific development** than human-based approaches. Rationality is mathematically well defined, so we can design agents that provably achieve it. Human behaviour, in contrast, is adapted to one environment and hard to define.
+
+This is the approach the textbook, and this course, follows. Perfect rationality, always doing the right thing, is not feasible in complex environments because the computation is too costly. Acting well when there is not enough time to compute everything is called **limited rationality**.
+
+<Callout type="in-short">
+
+Acting rationally means doing the right thing: the action with the best expected outcome. It is more general than logical reasoning and easier to study scientifically than human behaviour.
+
+</Callout>
+
+## Comparison of the four approaches
+
+| | Humanly | Rationally |
+| --- | --- | --- |
+| *Thinking* | Cognitive modelling: does it think like a person? Method: theories of the mind tested against human traces (GPS) | Laws of thought: does it reason correctly? Method: logic and inference (syllogisms) |
+| *Acting* | Turing test: does it behave like a person? Method: imitation judged by an interrogator | Rational agent: does it do the right thing? Method: choose actions with the best expected outcome |
+
+<Callout type="remember">
+
+The *rows* are thought versus behaviour. The *columns* are human versus ideal (rational) performance. The textbook uses the bottom-right square: acting rationally.
+
+</Callout>
+
+## Foundations of AI
+
+AI took ideas from many older disciplines. The textbook organises them by the questions each one asked.
+
+| Discipline | Questions | Main contributions to AI |
+| --- | --- | --- |
+| *Philosophy* | Can formal rules give valid conclusions? How does the mind arise from a physical brain? Where does knowledge come from? How does knowledge lead to action? | Logic and reasoning (Aristotle), the mind as a physical system, learning from experience (empiricism, induction), and reasoning from goals to actions |
+| *Mathematics* | What are the formal rules for valid conclusions? What can be computed? How do we reason with uncertain information? | Formal logic (Boole, Frege), limits of computation (Gödel, Turing), tractability and NP-completeness, probability and Bayes' rule |
+| *Economics* | How should we decide to maximise payoff? What if others do not cooperate? What if the payoff is far in the future? | Utility, decision theory, game theory, operations research and Markov decision processes, satisficing (Simon) |
+| *Neuroscience* | How do brains process information? | The brain as a network of neurons, and brain-imaging methods |
+| *Psychology* | How do humans and animals think and act? | Behaviourism, then cognitive psychology: the brain as an information-processing device |
+| *Computer engineering* | How can we build an efficient computer? | The programmable computers, hardware and software tools that AI runs on |
+| *Control theory and cybernetics* | How can machines operate under their own control? | Self-regulating feedback systems and the idea of maximising an objective function over time (Wiener) |
+| *Linguistics* | How does language relate to thought? | Formal grammars (Chomsky), computational linguistics and natural language processing |
+
+<Expandable title="More detail on each discipline">
+
+- *Philosophy.* Descartes separated mind and matter (dualism). Materialism holds that the brain's physical operation is the mind. Empiricists such as Locke said knowledge comes from the senses, and Hume described **induction**: general rules from repeated experience. Aristotle also showed how goals lead to actions, an idea used in planning.
+- *Mathematics.* Boole built propositional logic, and Frege extended it to first-order logic. Gödel's incompleteness theorem and Turing's work showed that some functions cannot be computed. **Intractable** problems take time that grows exponentially with size. Cardano, Pascal and Bayes developed probability, the basis of reasoning under uncertainty.
+- *Economics.* Utility measures how much an outcome is preferred. **Decision theory** joins probability and utility. **Game theory** (von Neumann and Morgenstern) covers decisions with other agents. Bellman formalised sequential decisions as Markov decision processes. Simon showed that real decision makers often **satisfice**: they choose a good-enough option.
+- *Neuroscience.* Broca linked a brain area to speech. Golgi and Cajal studied individual neurons. EEG and fMRI now measure brain activity.
+- *Psychology.* Behaviourism studied only stimuli and responses. Cognitive psychology treats the brain as an information processor. Craik described the three steps of a knowledge-based agent: translate the stimulus into an internal representation, reason with it, and translate the result back into action.
+- *Computer engineering.* Early machines include the Z-3, the ABC, Colossus and ENIAC. Babbage designed the Analytical Engine, and Ada Lovelace wrote programs for it.
+- *Control theory.* Ctesibius built a self-regulating water clock in ancient times. Wiener founded cybernetics. Control theory designs systems that maximise an objective function over time.
+- *Linguistics.* Chomsky's _Syntactic Structures_ showed that grammar can be formalised. Understanding language needs knowledge of the subject, not only of sentence structure.
+
+</Expandable>
+
+<Callout type="in-short">
+
+AI grew out of philosophy, mathematics, economics, neuroscience, psychology, computer engineering, control theory and linguistics. Each gave AI key ideas such as logic, computation, probability, utility, neurons and grammar.
+
+</Callout>
+
+## History of AI
+
+<HistoryFigure />
+
+The history of AI is a cycle of **excitement and setbacks**. Big promises brought funding; when results fell short, funding was cut. The low periods are called **AI winters**.
+
+| Period | What happened |
+| --- | --- |
+| *1943 to 1955: gestation* | McCulloch and Pitts model artificial neurons. Hebb's learning rule. Turing's 1950 paper proposes the Turing test. |
+| *1956: birth of AI* | McCarthy's Dartmouth workshop. The name "artificial intelligence" is adopted. |
+| *1952 to 1969: early enthusiasm* | Logic Theorist, General Problem Solver, Samuel's checkers player, Lisp, microworlds, perceptrons. |
+| *1966 to 1973: a dose of reality* | Machine translation fails. Methods do not scale (combinatorial explosion). Limits of perceptrons. Funding cuts. |
+| *1969 to 1979: knowledge-based systems* | <Term id="expert-system">Expert systems</Term> such as DENDRAL and MYCIN use deep domain knowledge. |
+| *1980 onwards: AI becomes an industry* | Commercial expert systems such as R1. Then an AI winter when promises are not met. |
+| *1986 onwards: return of neural networks* | Back-propagation is reinvented. |
+| *1987 onwards: scientific method* | Rigorous experiments, hidden Markov models, Bayesian networks. Deep Blue beats Kasparov (1997). |
+| *1995 onwards: intelligent agents* | Focus on complete agents, including agents on the internet. |
+| *2001 onwards: very large data sets* | More data beats cleverer algorithms. Deep learning, Watson (2011), AlphaGo (2016), generative AI (2022). |
+
+<Callout type="remember">
+
+Three dates to know: *1950* Turing's paper and the Turing test, *1956* the Dartmouth workshop names the field, *1997* Deep Blue beats the world chess champion.
+
+</Callout>
+
+## Types of AI by capability
+
+This grouping asks **how broad** the AI's intelligence is.
+
+| Type | What it can do | Status | Example |
+| --- | --- | --- | --- |
+| <Term id="narrow-ai">Artificial narrow intelligence (ANI)</Term>, also called *weak* or *narrow AI* | One specific task, or a small set of tasks | Exists: all AI today | Voice assistants, spam filters, chess engines, chatbots |
+| <Term id="agi">Artificial general intelligence (AGI)</Term>, also called *strong* or *general AI* | Any intellectual task a human can do, with human-like reasoning, learning and adapting | Theoretical | None yet |
+| <Term id="asi">Artificial superintelligence (ASI)</Term> | Exceeds human intelligence, reasoning and creativity in every area; may be self-aware | Theoretical | None |
+
+<Callout type="example">
+
+A chess engine beats every human at chess but cannot hold a conversation or drive a car. It is narrow AI, however strong it is at its one task.
+
+</Callout>
+
+## Types of AI by functionality
+
+This grouping asks **how the AI works**: whether it uses memory, and whether it understands minds.
+
+| Type | Description | Status | Example |
+| --- | --- | --- | --- |
+| *Reactive machines* | React to the current input using fixed rules. They store no memory and cannot learn from new data. | Exists | IBM's Deep Blue |
+| *Limited memory* | Use recent data or past experience to improve decisions. The memory is short-term. | Exists: most modern AI | Self-driving cars watching nearby traffic; a chatbot within one session |
+| *Theory of mind* | Would understand that others have beliefs, emotions and intentions, and respond like a person | Does not exist yet | None |
+| *Self-aware* | Would have its own consciousness and sense of self | Does not exist | None |
+
+<Callout type="in-short">
+
+By capability, AI is narrow (exists), general (theoretical) or super (theoretical). By functionality, it is reactive, limited memory, theory of mind or self-aware; only the first two exist.
+
+</Callout>
+
+## Key terms
+
+AI is the widest field. The terms below are parts of it.
+
+- <Term id="machine-learning">Machine learning (ML)</Term>: systems that **learn from data** to find patterns and make predictions, instead of being given every rule. *Example:* showing a program thousands of bird photos until it can recognise birds itself.
+- <Term id="deep-learning">Deep learning (DL)</Term>: a part of ML that uses **neural networks with many layers**. It is very good at images and speech.
+- <Term id="nlp">Natural language processing (NLP)</Term>: lets computers **understand, interpret and generate human language**. It powers voice assistants, translation and chatbots.
+- <Term id="computer-vision">Computer vision</Term>: lets computers **see and interpret images and video**. It is used in face recognition and self-driving cars.
+
+<Callout type="remember">
+
+Deep learning is inside machine learning, and machine learning is inside AI. NLP and computer vision are application areas that today rely heavily on ML and DL.
+
+</Callout>
+
+## Applications of AI
+
+| Area | Examples |
+| --- | --- |
+| *Routing and navigation* | Map apps that find the fastest route; logistics planning for transport |
+| *Self-driving cars* | Robotic vehicles that drive on roads using cameras, radar and laser range finders |
+| *Natural language processing* | Chatbots and large language models, machine translation, speech recognition |
+| *Software development* | Coding assistants that suggest and explain code |
+| *Automation* | AI agents that book tickets, debug code or handle routine tasks |
+| *Robotics* | Factory robots, household robot vacuums, robots for dangerous places |
+| *Healthcare and medicine* | Diagnosis support (expert systems), drug research, robot-assisted surgery |
+| *Game playing* | Chess and Go programs, characters in video games |
+| *Recommender systems* | Suggestions on shopping, video and social media sites |
+| *Cybersecurity* | Spam filters that learn, heuristic virus detection |
+| *Planning and scheduling* | Spacecraft that plan their own operations; timetables |
+
+<Callout type="example">
+
+The textbook's examples of the state of the art include a robot car winning a desert driving race, NASA's Remote Agent planning a spacecraft's operations, Deep Blue at chess, learning spam filters, and military logistics planning that saved more than it cost.
+
+</Callout>
+
+<KeyPoints>
+
+- AI definitions fall into *four approaches*: thinking humanly, thinking rationally, acting humanly and acting rationally.
+- The *Turing test* (acting humanly) needs NLP, knowledge representation, automated reasoning and machine learning. The *total Turing test* adds computer vision and robotics.
+- *Cognitive modelling* (thinking humanly) tests theories of the mind against people, using introspection, experiments and brain imaging; GPS is the classic example.
+- The *laws of thought* (thinking rationally) build on logic from Aristotle's syllogisms; the obstacles are uncertain knowledge and the cost of reasoning.
+- A *rational agent* acts for the best expected outcome. This approach is more general than logic and easier to study scientifically; the textbook follows it.
+- AI's *foundations* are philosophy, mathematics, economics, neuroscience, psychology, computer engineering, control theory and linguistics.
+- Key dates: *1950* Turing test, *1956* Dartmouth workshop, *1997* Deep Blue, *2016* AlphaGo. Progress came in waves with *AI winters* between.
+- *By capability*: ANI (all AI today), AGI and ASI (theoretical). *By functionality*: reactive, limited memory, theory of mind, self-aware.
+- Deep learning is part of machine learning, which is part of AI.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

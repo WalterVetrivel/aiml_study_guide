@@ -107,7 +107,7 @@
 
 	@container (min-width: 720px) {
 		.grid.has-controls {
-			grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+			grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
 		}
 		.grid.has-controls .controls {
 			border-top: 0;
@@ -121,6 +121,8 @@
 	}
 
 	.controls {
+		min-width: 0;
+		grid-template-columns: minmax(0, 1fr);
 		padding: var(--space-4);
 		border-top: var(--border);
 		background: var(--surface-muted);

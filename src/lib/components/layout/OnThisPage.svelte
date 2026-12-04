@@ -1,5 +1,13 @@
 <script lang="ts">
-	import { Lightbulb, ListChecks, BookOpen, GraduationCap } from '@lucide/svelte';
+	import {
+		Lightbulb,
+		ListChecks,
+		BookOpen,
+		GraduationCap,
+		Compass,
+		BookMarked,
+		Video
+	} from '@lucide/svelte';
 	import { toc, type TocGroup } from './toc.svelte';
 
 	interface Props {
@@ -11,11 +19,20 @@
 	const groups: { key: TocGroup; label: string; icon: typeof BookOpen }[] = [
 		{ key: 'learn', label: 'Learn', icon: BookOpen },
 		{ key: 'revise', label: 'Revise', icon: Lightbulb },
-		{ key: 'practise', label: 'Practise', icon: GraduationCap }
+		{ key: 'practise', label: 'Practise', icon: GraduationCap },
+		{ key: 'explore', label: 'Explore further', icon: Compass }
 	];
 
 	const iconFor = (id: string) =>
-		id === 'key-points' ? Lightbulb : id === 'quiz' ? ListChecks : null;
+		id === 'key-points'
+			? Lightbulb
+			: id === 'quiz'
+				? ListChecks
+				: id === 'further-reading'
+					? BookMarked
+					: id === 'related-videos'
+						? Video
+						: null;
 </script>
 
 <nav class="otp" aria-label="On this page">
@@ -85,6 +102,10 @@
 
 	.practise .group-label {
 		background: var(--highlight);
+	}
+
+	.explore .group-label {
+		background: var(--unit-4);
 	}
 
 	ul {

@@ -16,6 +16,103 @@ export interface GlossaryTerm {
 
 export const glossary: GlossaryTerm[] = [
 	{
+		id: 'artificial-intelligence',
+		term: 'Artificial intelligence (AI)',
+		definition:
+			'The study and design of machines that think or act intelligently, usually as agents that perceive and act to reach goals.',
+		example: 'A route planner that finds the fastest way home.',
+		taught: '/unit-1/what-is-ai'
+	},
+	{
+		id: 'turing-test',
+		term: 'Turing test',
+		definition:
+			'A test of intelligent behaviour: a machine passes if a human interrogator asking written questions cannot tell it from a person.',
+		example: 'A chat program that judges keep mistaking for a human.',
+		taught: '/unit-1/what-is-ai#acting-humanly-the-turing-test-approach'
+	},
+	{
+		id: 'total-turing-test',
+		term: 'Total Turing test',
+		definition:
+			'A harder Turing test that adds a video signal and passing physical objects, so the machine also needs computer vision and robotics.',
+		taught: '/unit-1/what-is-ai#acting-humanly-the-turing-test-approach'
+	},
+	{
+		id: 'cognitive-science',
+		term: 'Cognitive science',
+		definition:
+			'The field that joins computer models from AI with experiments from psychology to build testable theories of the human mind.',
+		taught: '/unit-1/what-is-ai#thinking-humanly-the-cognitive-modelling-approach'
+	},
+	{
+		id: 'rational-agent',
+		term: 'Rational agent',
+		definition:
+			'An agent that acts to achieve the best outcome or, when there is uncertainty, the best expected outcome.',
+		example:
+			'A thermostat that switches heating on only when it will keep the room near the set temperature.',
+		taught: '/unit-1/what-is-ai#acting-rationally-the-rational-agent-approach'
+	},
+	{
+		id: 'machine-learning',
+		term: 'Machine learning (ML)',
+		definition:
+			'A branch of AI in which systems improve at a task by learning patterns from data instead of being programmed with every rule.',
+		example: 'A spam filter that learns from emails marked as spam.',
+		taught: '/unit-1/what-is-ai#key-terms'
+	},
+	{
+		id: 'deep-learning',
+		term: 'Deep learning (DL)',
+		definition: 'Machine learning with neural networks that have many layers.',
+		example: 'Image recognition and speech recognition systems.',
+		taught: '/unit-1/what-is-ai#key-terms'
+	},
+	{
+		id: 'nlp',
+		term: 'Natural language processing (NLP)',
+		definition: 'The part of AI that lets computers understand and produce human language.',
+		example: 'Translation tools and chatbots.',
+		taught: '/unit-1/what-is-ai#key-terms'
+	},
+	{
+		id: 'computer-vision',
+		term: 'Computer vision',
+		definition: 'The part of AI that lets computers perceive and interpret images and video.',
+		example: 'Face unlock on a phone.',
+		taught: '/unit-1/what-is-ai#key-terms'
+	},
+	{
+		id: 'expert-system',
+		term: 'Expert system',
+		definition:
+			'A program that uses a large base of expert knowledge, often as if-then rules, to solve problems in a narrow domain.',
+		example: 'MYCIN, which diagnosed blood infections.',
+		taught: '/unit-1/what-is-ai#history-of-ai'
+	},
+	{
+		id: 'narrow-ai',
+		term: 'Artificial narrow intelligence (ANI)',
+		definition:
+			'AI built for one specific task or a small set of tasks. All AI in use today is narrow AI.',
+		example: 'A chess engine, an email filter or a voice assistant.',
+		taught: '/unit-1/what-is-ai#types-of-ai-by-capability'
+	},
+	{
+		id: 'agi',
+		term: 'Artificial general intelligence (AGI)',
+		definition:
+			'Theoretical AI that could learn and perform any intellectual task a human can, with human-like reasoning.',
+		taught: '/unit-1/what-is-ai#types-of-ai-by-capability'
+	},
+	{
+		id: 'asi',
+		term: 'Artificial superintelligence (ASI)',
+		definition: 'Theoretical AI that would exceed human intelligence in every area.',
+		taught: '/unit-1/what-is-ai#types-of-ai-by-capability'
+	},
+	{
 		id: 'agent',
 		term: 'Agent',
 		definition: 'Anything that senses its environment and acts on it.',
