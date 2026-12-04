@@ -1,0 +1,46 @@
+/* Code blocks rendered at build time from Markdown fences */
+pre.twinkleplop,
+pre.code {
+	margin: 0;
+	padding: var(--space-4);
+	overflow-x: auto;
+	background: var(--surface-muted);
+	border: var(--border);
+	line-height: 1.5;
+	tab-size: 4;
+}
+
+pre.twinkleplop .l {
+	display: block;
+}
+
+.tok.keyword {
+	font-weight: 700;
+	color: #8a1c5c;
+}
+.tok.function {
+	color: #1f5f99;
+}
+.tok.string {
+	color: #2f6b12;
+}
+.tok.number {
+	color: #9a3d00;
+}
+.tok.comment {
+	color: var(--ink-muted);
+	font-style: italic;
+}
+
+:root[data-theme='dark'] .tok.keyword {
+	color: #ff8cc6;
+}
+:root[data-theme='dark'] .tok.function {
+	color: #7cc7ff;
+}
+:root[data-theme='dark'] .tok.string {
+	color: #b5e68a;
+}
+:root[data-theme='dark'] .tok.number {
+	color: #ffb27a;
+}

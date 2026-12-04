@@ -1,0 +1,115 @@
+<script lang="ts">
+	/**
+	 * Template for every topic page written in Markdown (.svx).
+	 * Frontmatter: id (topic id from nav.ts), and optionally title and summary
+	 * for pages that are not topics, such as the style guide.
+	 */
+	import type { Snippet } from 'svelte';
+	import { onDestroy } from 'svelte';
+	import { topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
+	import TextbookRefs from '#lib/components/content/TextbookRefs.svelte';
+	import DisclaimerNote from '#lib/components/content/DisclaimerNote.svelte';
+	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
+	import PrevNext from '#lib/components/layout/PrevNext.svelte';
+	import { toc } from '#lib/components/layout/toc.svelte';
+
+	interface Props {
+		id?: string;
+		title?: string;
+		summary?: string;
+		refs?: TextbookRef[];
+		children: Snippet;
+	}
+
+	let { id, title, summary, refs, children }: Props = $props();
+
+	const topic = $derived(id ? topicById(id) : undefined);
+	const unit = $derived(topic ? unitByNumber(topic.unit) : undefined);
+	const pageTitle = $derived(topic?.title ?? title ?? '');
+	const pageSummary = $derived(topic?.summary ?? summary ?? '');
+	const pageRefs = $derived(topic?.refs ?? refs ?? []);
+
+	let article: HTMLElement | undefined = $state();
+
+	$effect(() => {
+		if (article) toc.scan(article);
+	});
+
+	onDestroy(() => toc.clear());
+</script>
+
+<svelte:head>
+	<title>{pageTitle} | {SITE_NAME}</title>
+	{#if pageSummary}<meta name="description" content={pageSummary} />{/if}
+</svelte:head>
+
+<div class="topic {unit?.accent ?? ''}">
+	<header class="header">
+		{#if unit}<p class="tag filled">Unit {unit.number}: {unit.title}</p>{/if}
+		<h1>{pageTitle}</h1>
+		{#if pageSummary}<p class="summary">{pageSummary}</p>{/if}
+		<TextbookRefs refs={pageRefs} />
+	</header>
+
+	<div class="layout">
+		<div class="main-col">
+			<DisclaimerNote />
+			<article class="prose" bind:this={article}>
+				{@render children()}
+			</article>
+			{#if topic}<PrevNext id={topic.id} />{/if}
+		</div>
+		<aside class="rightnav">
+			<OnThisPage />
+		</aside>
+	</div>
+</div>
+
+<style>
+	.header {
+		display: grid;
+		gap: var(--space-3);
+		justify-items: start;
+		padding: var(--space-5);
+		margin-bottom: var(--space-5);
+		border: var(--border);
+		background: var(--surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	.summary {
+		font-size: var(--text-sub);
+		max-width: var(--measure);
+	}
+
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--rightnav-width);
+		gap: var(--space-7);
+		align-items: start;
+	}
+
+	.main-col {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5);
+		min-width: 0;
+	}
+
+	.rightnav {
+		position: sticky;
+		top: calc(var(--topbar-height) + var(--space-4));
+		max-height: calc(100dvh - var(--topbar-height) - var(--space-6));
+		overflow-y: auto;
+		padding: var(--space-1);
+	}
+
+	@media (max-width: 1199px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.rightnav {
+			display: none;
+		}
+	}
+</style>

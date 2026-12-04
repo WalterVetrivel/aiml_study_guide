@@ -1,0 +1,34 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Format and lint
+        run: npm run lint
+      - name: Type check
+        run: npm run check
+      - name: Content check (no course codes, glossary terms exist)
+        run: npm run check:content
+      - name: Unit tests
+        run: npm run test:unit -- --run
+      - name: Build
+        run: npm run build
+      - name: Install browser for accessibility tests
+        run: npx playwright install --with-deps chromium
+      - name: Accessibility and layout tests
+        run: npm run test:e2e
