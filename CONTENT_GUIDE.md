@@ -17,6 +17,30 @@ id: t04
 
 The `id` links the page to its entry in `nav.ts`. The title, summary, unit and textbook references come from there. Add `title`, `summary` or `refs` to the frontmatter only to override them.
 
+### Optional Further reading and Related videos
+
+Some topics have good outside material. List it in the frontmatter, and the template adds a **Further reading** and a **Related videos** section after the quiz, grouped under "Explore further" in the On this page menu. Leave either list out when there is nothing worth adding; the section then does not appear.
+
+```yaml
+---
+id: t01
+reading:
+  - title: Computing Machinery and Intelligence
+    source: A. M. Turing, Mind (1950)
+    note: The paper that proposed the imitation game.
+    url: https://academic.oup.com/mind/article/LIX/236/433/986238
+videos:
+  - title: What is artificial intelligence?
+    source: Channel or course name
+    url: https://www.youtube.com/watch?v=...
+---
+```
+
+- Links must use `https://`. Others are dropped.
+- Links open in a new tab with `rel="noopener noreferrer"`.
+- Prefer stable sources: textbook sites, university courses, original papers and official channels. Check each link works before adding it.
+- The pages are links only. Do not embed videos, because the Content Security Policy blocks third-party frames.
+
 ## mdsvex syntax (it is not standard Markdown)
 
 | You want      | Write                                   | Not                                |
@@ -35,7 +59,8 @@ Svelte blocks such as `{#snippet}` do not work inside Markdown. Put that markup 
 1. Sections with `##` headings, in teaching order. Each idea gets a definition, an everyday example and a topic example.
 2. An **In short** callout at the end of long sections.
 3. `<KeyPoints>` near the end.
-4. `<Quiz>` last.
+4. `<Quiz>` last in the Markdown.
+5. Further reading and Related videos, if any, come from the frontmatter and appear after the quiz.
 
 Every algorithm has an interactive `Figure` with a step-through or chart, and a table alternative.
 

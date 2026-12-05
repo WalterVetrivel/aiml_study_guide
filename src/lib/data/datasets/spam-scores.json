@@ -1,0 +1,167 @@
+{
+	"name": "spam-scores",
+	"description": "Spam filter scores for 40 emails with the true label (1 = spam). For confusion matrices, precision, recall and ROC.",
+	"columns": ["actual", "score"],
+	"items": [
+		{
+			"actual": 0,
+			"score": 0.43
+		},
+		{
+			"actual": 1,
+			"score": 0.58
+		},
+		{
+			"actual": 0,
+			"score": 0.58
+		},
+		{
+			"actual": 1,
+			"score": 0.62
+		},
+		{
+			"actual": 0,
+			"score": 0.62
+		},
+		{
+			"actual": 1,
+			"score": 0.91
+		},
+		{
+			"actual": 0,
+			"score": 0.07
+		},
+		{
+			"actual": 1,
+			"score": 0.79
+		},
+		{
+			"actual": 0,
+			"score": 0.09
+		},
+		{
+			"actual": 1,
+			"score": 0.73
+		},
+		{
+			"actual": 0,
+			"score": 0.26
+		},
+		{
+			"actual": 1,
+			"score": 0.69
+		},
+		{
+			"actual": 0,
+			"score": 0.1
+		},
+		{
+			"actual": 1,
+			"score": 0.71
+		},
+		{
+			"actual": 0,
+			"score": 0.66
+		},
+		{
+			"actual": 1,
+			"score": 0.74
+		},
+		{
+			"actual": 0,
+			"score": 0.26
+		},
+		{
+			"actual": 1,
+			"score": 0.53
+		},
+		{
+			"actual": 0,
+			"score": 0.22
+		},
+		{
+			"actual": 1,
+			"score": 0.58
+		},
+		{
+			"actual": 0,
+			"score": 0.35
+		},
+		{
+			"actual": 1,
+			"score": 0.53
+		},
+		{
+			"actual": 0,
+			"score": 0.39
+		},
+		{
+			"actual": 1,
+			"score": 0.76
+		},
+		{
+			"actual": 0,
+			"score": 0.24
+		},
+		{
+			"actual": 1,
+			"score": 0.54
+		},
+		{
+			"actual": 0,
+			"score": 0.36
+		},
+		{
+			"actual": 1,
+			"score": 0.86
+		},
+		{
+			"actual": 0,
+			"score": 0.04
+		},
+		{
+			"actual": 1,
+			"score": 0.47
+		},
+		{
+			"actual": 0,
+			"score": 0.33
+		},
+		{
+			"actual": 1,
+			"score": 0.48
+		},
+		{
+			"actual": 0,
+			"score": 0.29
+		},
+		{
+			"actual": 1,
+			"score": 0.45
+		},
+		{
+			"actual": 0,
+			"score": 0.26
+		},
+		{
+			"actual": 1,
+			"score": 0.35
+		},
+		{
+			"actual": 0,
+			"score": 0.28
+		},
+		{
+			"actual": 1,
+			"score": 0.69
+		},
+		{
+			"actual": 0,
+			"score": 0.07
+		},
+		{
+			"actual": 1,
+			"score": 0.51
+		}
+	]
+}

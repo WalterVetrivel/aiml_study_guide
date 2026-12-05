@@ -649,6 +649,12 @@ export function topicById(id: string): Topic | undefined {
 	return topics.find((topic) => topic.id === id);
 }
 
+/** Topics whose pages are published. Change a topic's status here when its page is finished. */
+const published: Record<string, Status> = {
+	t01: 'ready'
+};
+for (const topic of topics) topic.status = published[topic.id] ?? topic.status;
+
 /** Published topics in reading order: unit order, then topic order */
 export function readyTopics(): Topic[] {
 	return topics.filter((topic) => topic.status === 'ready');

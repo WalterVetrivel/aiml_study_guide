@@ -10,7 +10,9 @@ const pages = [
 	'/labs',
 	'/questions',
 	'/about',
-	'/styleguide'
+	'/styleguide',
+	'/styleguide/engines',
+	'/unit-1/what-is-ai'
 ];
 
 for (const theme of ['light', 'dark'] as const) {
