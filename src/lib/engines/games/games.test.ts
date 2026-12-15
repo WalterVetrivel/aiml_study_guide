@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alphaBeta, minimax, textbookTwoPly, threePly } from './gameTree';
+import { alphaBeta, minimax, notesThreePly, textbookTwoPly, threePly } from './gameTree';
 import { solve } from './tictactoe';
 
 describe('textbook two-ply game', () => {
@@ -48,5 +48,13 @@ describe('tic-tac-toe', () => {
 
 	it('X takes an immediate win', () => {
 		expect(solve('XX.OO....').move).toBe(2);
+	});
+});
+
+describe('the three-ply example from the unit notes', () => {
+	it('has value 3 and prunes the right child of E and the whole of G', () => {
+		const r = alphaBeta(notesThreePly);
+		expect(r.value).toBe(3);
+		expect(r.pruned).toEqual(['L4', 'G', 'L7', 'L8']);
 	});
 });

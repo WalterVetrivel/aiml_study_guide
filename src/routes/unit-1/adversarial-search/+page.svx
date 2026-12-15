@@ -1,0 +1,260 @@
+---
+id: t06
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
+	import TicTacToeFigure from './TicTacToeFigure.svelte';
+	import { minimax, alphaBeta } from './pseudocode';
+	import { quiz } from './quiz';
+</script>
+
+## Games and adversarial search
+
+In **competitive** multi-agent environments, the agents' goals are in conflict. Planning ahead then has to take into account what the **other agent** will do. This gives rise to <Term id="adversarial-search">adversarial search</Term> problems, often known as **games**.
+
+<Callout type="definition" title="Adversarial search">
+
+Search in a competitive environment where an **opponent** tries to make you lose. The agent must find a good move **whatever the opponent replies**.
+
+</Callout>
+
+AI mostly studies a special kind of game: **deterministic, turn-taking, two-player, zero-sum games of perfect information**, such as chess.
+
+- *Deterministic*: no dice or chance.
+- *Turn-taking*: the players move one after the other.
+- *Perfect information*: the environment is **fully observable**; both players see the whole board.
+- *Zero-sum*: the utilities at the end are always **equal and opposite**. If one player wins (+1), the other loses (−1).
+
+| | Deterministic | Chance |
+| --- | --- | --- |
+| *Perfect information* | Chess, checkers, go, othello, tic-tac-toe | Backgammon, monopoly |
+| *Imperfect information* | Battleships, blind tic-tac-toe | Bridge, poker, scrabble |
+
+Games are hard to solve. Chess has an average branching factor of about **35**, and games often go to 50 moves by each player, so the search tree has about **35¹⁰⁰ or 10¹⁵⁴ nodes**. Games, like the real world, require the ability to make **some** decision even when the optimal decision cannot be computed.
+
+## Formal definition of a game
+
+We call the two players **MAX** and **MIN**. MAX moves first, and then they take turns until the game is over. A game can be defined as a search problem with six elements.
+
+| Element | Meaning |
+| --- | --- |
+| *S₀* | The **initial state**: how the game is set up at the start |
+| *PLAYER(s)* | Which player has the move in state s |
+| *ACTIONS(s)* | The set of **legal moves** in state s |
+| *RESULT(s, a)* | The **transition model**: the state that results from a move |
+| *TERMINAL-TEST(s)* | True when the game is **over**. States where the game has ended are **terminal states**. |
+| *UTILITY(s, p)* | The **utility function** (objective or payoff function): the final numeric value of terminal state s for player p. In chess: +1 (win), 0 (draw) or −1 (loss); some texts use 1, ½ and 0. |
+
+A **zero-sum game** is better called **constant-sum**: the total payoff to all players is the same in every instance of the game. In chess it is 0 + 1, 1 + 0 or ½ + ½.
+
+### Game trees
+
+The initial state, ACTIONS and RESULT define the **game tree**: a tree whose nodes are game states and whose edges are moves.
+
+- In tic-tac-toe, MAX places an X and MIN places an O until a row is filled or the board is full.
+- Each **terminal** node is labelled with its utility **from MAX's point of view**: high values are good for MAX and bad for MIN.
+- Tic-tac-toe's tree has fewer than **9! = 362,880** terminal nodes. Chess has over **10⁴⁰** nodes, so the tree is a theoretical construct only.
+- One move by one player is called a **ply**. A two-ply tree has one MAX move and one MIN reply.
+
+<Callout type="example">
+
+Everyday example: before moving a piece in chess, you think "if I move here, my opponent will probably reply there, and then I can ...". That chain of moves and replies is a path in the game tree.
+
+</Callout>
+
+## Optimal decisions: the minimax algorithm
+
+In a normal search problem, the optimal solution is a sequence of actions to a goal. In a game, MIN also has a say. MAX must find a **contingent strategy**: a move now, then a move for **every possible reply** by MIN, and so on.
+
+<Callout type="definition" title="Minimax value">
+
+The <Term id="minimax">minimax</Term> value of a node, MINIMAX(n), is the **utility for MAX of being in that state, assuming both players play optimally** from there to the end of the game.
+
+</Callout>
+
+<Formula label="Minimax value" reading="If s is terminal, its utility. If MAX moves at s, the largest minimax value of its successors. If MIN moves, the smallest.">
+
+```math
+\text{MINIMAX}(s) = \begin{cases} \text{UTILITY}(s) & \text{if TERMINAL-TEST}(s) \\ \max_{a} \text{MINIMAX}(\text{RESULT}(s, a)) & \text{if PLAYER}(s) = \text{MAX} \\ \min_{a} \text{MINIMAX}(\text{RESULT}(s, a)) & \text{if PLAYER}(s) = \text{MIN} \end{cases}
+```
+
+</Formula>
+
+MAX prefers to move to a state of **maximum** value; MIN prefers a state of **minimum** value. The values are **backed up** from the leaves to the root.
+
+### Algorithm
+
+The minimax algorithm is a **recursive depth-first** computation. It goes all the way down to the leaves, then backs up the minimax values as the recursion unwinds.
+
+<Pseudocode title="Minimax" code={minimax} />
+
+### Worked example: the textbook two-ply game
+
+MAX (at the root A) has three moves, a1, a2 and a3. MIN then has three replies to each, leading to terminal states with these utilities:
+
+| MAX's move | MIN node | Utilities of MIN's replies | MIN picks | Backed-up value |
+| --- | --- | --- | --- | --- |
+| a1 | B | 3, 12, 8 | 3 | **3** |
+| a2 | C | 2, 4, 6 | 2 | **2** |
+| a3 | D | 14, 5, 2 | 2 | **2** |
+
+At the root, MAX picks the largest backed-up value: **MINIMAX(A) = max(3, 2, 2) = 3**. The **minimax decision** is **a1**: it guarantees MAX a utility of at least 3, whatever MIN does.
+
+<GameTreeFigure title="Minimax on the textbook game" algorithm="minimax" tree="textbook" />
+
+<Callout type="draw">
+
+Draw MAX nodes as upward triangles and MIN nodes as downward triangles, with the terminal utilities in squares at the bottom. Write each backed-up value inside its triangle, and draw an arrow on the move MAX should take.
+
+</Callout>
+
+### Properties of minimax
+
+| Criterion | Minimax |
+| --- | --- |
+| *Complete?* | **Yes**, if the tree is finite |
+| *Optimal?* | **Yes**, against an optimal opponent. Against a weaker opponent, MAX does at least as well, though another strategy might do better. |
+| *Time* | **O(b<sup>m</sup>)**, for maximum depth m and b legal moves at each point |
+| *Space* | **O(bm)** if all actions are generated at once, or **O(m)** if they are generated one at a time (it is depth-first) |
+
+For chess, b ≈ 35 and m ≈ 100, so exact minimax is completely infeasible. But minimax is the basis for the mathematical analysis of games and for practical algorithms.
+
+<Expandable title="Games with more than two players">
+
+With three or more players, a single value per node is replaced by a **vector of utilities**, one per player, such as (vA, vB, vC). At each node, the player to move picks the successor whose vector is best **for that player**. Multiplayer games often involve **alliances**, which can form and break as the game goes on.
+
+</Expandable>
+
+<Callout type="in-short">
+
+Minimax backs up utilities from the leaves: MAX nodes take the maximum, MIN nodes the minimum. It is optimal against an optimal opponent, but takes O(b<sup>m</sup>) time.
+
+</Callout>
+
+## Alpha-beta pruning
+
+The number of game states minimax examines is exponential in the depth of the tree. We cannot remove the exponent, but we can effectively **cut it in half**. The trick is that it is possible to compute the correct minimax decision **without looking at every node**. This is called <Term id="alpha-beta">alpha-beta pruning</Term>.
+
+<Callout type="definition" title="Alpha-beta pruning">
+
+Alpha-beta pruning returns **the same move as minimax**, but **prunes away branches** that cannot possibly influence the final decision.
+
+</Callout>
+
+### The idea, on the textbook game
+
+Suppose the two unevaluated replies to a2 have values x and y. Then:
+
+```math
+\begin{aligned} \text{MINIMAX}(A) &= \max(\min(3, 12, 8),\ \min(2, x, y),\ \min(14, 5, 2)) \\ &= \max(3,\ \min(2, x, y),\ 2) \\ &= \max(3,\ z,\ 2) \quad \text{where } z = \min(2, x, y) \le 2 \\ &= 3 \end{aligned}
+```
+
+The value of the root, and so the decision, **does not depend on x and y**. As soon as MIN's node C finds a reply worth 2, MAX knows C is worth **at most 2**, which is worse than the 3 it already has from B. So x and y never need to be looked at.
+
+### Alpha and beta
+
+Alpha-beta gets its name from two parameters that describe bounds on the backed-up values along the path.
+
+| Parameter | Meaning | Initial value | Updated at |
+| --- | --- | --- | --- |
+| *α (alpha)* | The value of the **best (highest-value)** choice found so far at any choice point along the path for **MAX** | −∞ | MAX nodes |
+| *β (beta)* | The value of the **best (lowest-value)** choice found so far at any choice point along the path for **MIN** | +∞ | MIN nodes |
+
+- α and β are **passed down** from a node to its children. Node values are **passed up** from children to parents.
+- **Pruning condition:** as soon as **α ≥ β** at a node, the remaining children of that node are pruned.
+  - At a MIN node, if its value v drops to **α or below**, MAX above already has something better, so MAX will never choose this node.
+  - At a MAX node, if v rises to **β or above**, MIN above already has something better, so MIN will never let play reach here.
+
+### Algorithm
+
+<Pseudocode title="Alpha-beta search" code={alphaBeta} note="The same as minimax, plus the two lines in each function that maintain α and β and return early." />
+
+### Worked example: the three-ply tree from the notes
+
+MAX is at the root A. MIN moves at B and C. MAX moves at D, E, F and G. The terminal values are D: 2, 3; E: 5, 9; F: 0, 1; G: 7, 5.
+
+1. **Start at A** with α = −∞ and β = +∞. These values pass down to B, and then to D.
+2. **At D** (MAX): compare 2, then 3. α at D becomes max(2, 3) = **3**, and the value of D is **3**.
+3. **Back at B** (MIN): β = min(+∞, 3) = **3**. Now at B, α = −∞ and β = 3. These values pass to B's next child, E.
+4. **At E** (MAX): the first child is 5, so α = max(−∞, 5) = **5**. Now α = 5 ≥ β = 3, so **E's right child (9) is pruned**. The value of E is 5.
+5. **Back at B**: β stays min(3, 5) = 3, so B's value is **3**. **Back at A** (MAX): α = max(−∞, 3) = **3**, β = +∞. These pass down to C, and then to F.
+6. **At F** (MAX): compare with 0: α = max(3, 0) = 3. Then with 1: α stays 3. The value of F is **1**.
+7. **Back at C** (MIN): β = min(+∞, 1) = **1**. Now at C, α = 3 and β = 1, so α ≥ β. **The whole subtree G is pruned.** The value of C is 1.
+8. **Back at A**: the value is max(3, 1) = **3**. The best move for MAX is towards **B**, with value **3**.
+
+Three of the eight terminal nodes (9, 7 and 5) were **never examined**. Choose "Alpha-beta pruning" and step through it below; pruned branches turn dashed.
+
+<GameTreeFigure title="Alpha-beta pruning step by step" algorithm="alphabeta" tree="notes" />
+
+<Callout type="remember">
+
+In an exam, write [α, β] next to every node as you visit it, update α only at MAX nodes and β only at MIN nodes, and mark each cut with a double line. The root value must be the same as plain minimax.
+
+</Callout>
+
+### Move ordering
+
+The effectiveness of alpha-beta depends heavily on the **order in which the successors are examined**.
+
+- In the textbook game, D's replies are 14, 5, 2. Nothing at D can be pruned, because the reply that is worst for MAX (2) comes **last**. If 2 had been generated first, D's value would drop to 2 ≤ α = 3 at once, and its other two children would be pruned.
+- With **perfect ordering**, alpha-beta examines only **O(b<sup>m/2</sup>)** nodes, compared with minimax's O(b<sup>m</sup>). The effective branching factor becomes √b: for chess, about 6 instead of 35. Alpha-beta can then look **twice as far ahead** as minimax in the same time.
+- With **random ordering**, the total is roughly **O(b<sup>3m/4</sup>)**.
+
+Rules to find a good ordering:
+
+1. Try the **best moves first**, for example the best move found at the shallowest depth.
+2. Use **domain knowledge**. In chess, try captures first, then threats, then forward moves, then backward moves.
+3. Remember good moves: **killer moves** that caused cut-offs before are tried first.
+4. Keep a **transposition table**: a hash table of states already evaluated, because the same position is often reached by different move orders.
+
+Use "Move ordering" in the figure above to see how many nodes are pruned with the best and worst orders.
+
+### Advantages and limitations of alpha-beta pruning
+
+| Advantages | Limitations |
+| --- | --- |
+| **Faster**: skips branches that cannot change the decision | Its benefit **depends on move ordering**; a bad order prunes little |
+| **Deeper search** in the same time: up to twice the depth with perfect ordering | Finding a good order is itself hard |
+| **Same result** as minimax: the optimal move is not changed | Still **exponential**: deep trees in complex games remain too big |
+| Works well for two-player games such as chess, checkers and tic-tac-toe | Not directly suitable for games of **chance** or **imperfect information** |
+
+<TicTacToeFigure />
+
+<Callout type="in-short">
+
+Alpha-beta pruning keeps α (best for MAX so far) and β (best for MIN so far) and prunes a node's remaining children when α ≥ β. It returns the same decision as minimax; with perfect ordering it examines O(b<sup>m/2</sup>) nodes.
+
+</Callout>
+
+<Expandable title="Imperfect real-time decisions">
+
+Real game programs cannot search to the terminal states. Following Shannon's 1950 proposal, they:
+
+- replace the terminal test with a **cutoff test**, which decides when to stop searching, usually at a fixed depth or with iterative deepening until time runs out; and
+- replace the utility function with a heuristic **evaluation function** EVAL(s), which estimates the expected utility of the position. A typical evaluation function is a **weighted linear function** of features: EVAL(s) = w₁f₁(s) + w₂f₂(s) + ... + wₙfₙ(s), for example the material value of each piece (pawn 1, knight or bishop 3, rook 5, queen 9).
+
+A good cutoff only stops at **quiescent** positions, ones unlikely to swing wildly in value in the next few moves, to avoid the **horizon effect**.
+
+</Expandable>
+
+<KeyPoints>
+
+- *Adversarial search* handles competitive environments: the opponent's moves must be taken into account. The usual setting is deterministic, turn-taking, two-player, *zero-sum* games of perfect information.
+- A game is defined by S₀, PLAYER, ACTIONS, RESULT, TERMINAL-TEST and UTILITY. These define the *game tree*.
+- *Minimax* backs up utilities: MAX takes the maximum, MIN the minimum. It is optimal against an optimal opponent, with time O(b<sup>m</sup>) and space O(bm).
+- *Alpha-beta pruning* gives the same decision as minimax while skipping branches that cannot matter.
+- *α* = best value for MAX so far (starts at −∞); *β* = best value for MIN so far (starts at +∞). Prune when α ≥ β.
+- With perfect *move ordering*, alpha-beta examines O(b<sup>m/2</sup>) nodes and can search twice as deep; with random ordering, about O(b<sup>3m/4</sup>).
+- Real programs cut off the search and use an *evaluation function*.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

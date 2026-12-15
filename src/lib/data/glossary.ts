@@ -281,6 +281,22 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/informed-search#conditions-for-optimality-consistency'
 	},
 	{
+		id: 'adversarial-search',
+		term: 'Adversarial search',
+		definition:
+			'Search in a competitive environment, where an opponent’s moves must be taken into account; also called game search.',
+		example: 'Choosing a chess move by thinking about the replies.',
+		taught: '/unit-1/adversarial-search#games-and-adversarial-search'
+	},
+	{
+		id: 'alpha-beta',
+		term: 'Alpha-beta pruning',
+		definition:
+			'A way to compute the minimax decision while skipping branches that cannot affect it, using bounds α and β.',
+		example: 'Stops looking at a move once one reply already makes it worse than another option.',
+		taught: '/unit-1/adversarial-search#alpha-beta-pruning'
+	},
+	{
 		id: 'minimax',
 		term: 'Minimax',
 		definition:

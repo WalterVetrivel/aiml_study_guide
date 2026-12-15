@@ -16,6 +16,7 @@
 		minimax,
 		textbookTwoPly,
 		threePly,
+		notesThreePly,
 		treeFromLeaves,
 		type GameNode,
 		type GameStep,
@@ -25,7 +26,7 @@
 	interface Props {
 		title?: string;
 		algorithm?: 'minimax' | 'alphabeta';
-		tree?: 'textbook' | 'three-ply';
+		tree?: 'textbook' | 'three-ply' | 'notes';
 	}
 
 	let {
@@ -50,7 +51,11 @@
 			);
 			return treeName === 'textbook' ? treeFromLeaves(leaves, 3) : treeFromLeaves(leaves, 2);
 		}
-		return treeName === 'textbook' ? textbookTwoPly : threePly;
+		return treeName === 'textbook'
+			? textbookTwoPly
+			: treeName === 'notes'
+				? notesThreePly
+				: threePly;
 	});
 	const run = $derived(
 		algorithm === 'minimax'
@@ -130,7 +135,8 @@
 			bind:value={treeName}
 			options={[
 				{ value: 'textbook', label: 'Two-ply, branching 3' },
-				{ value: 'three-ply', label: 'Three-ply, branching 2' }
+				{ value: 'three-ply', label: 'Three-ply, branching 2' },
+				{ value: 'notes', label: 'Three-ply example from the notes' }
 			]}
 		/>
 		<Select
