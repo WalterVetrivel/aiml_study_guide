@@ -207,3 +207,31 @@ describe('directed graphs in the given order', () => {
 		expect(breadthFirst(graphProblem(slides, '3', '0')).outcome).toBe('failure');
 	});
 });
+
+describe('informed search on the small example graph', () => {
+	const small: GraphMap = {
+		nodes: { S: [0, 0], A: [0, 0], B: [0, 0], C: [0, 0], G: [0, 0] },
+		edges: [
+			['S', 'A', 1],
+			['S', 'B', 4],
+			['A', 'B', 2],
+			['A', 'C', 5],
+			['A', 'G', 12],
+			['B', 'C', 2],
+			['C', 'G', 3]
+		],
+		h: { S: 7, A: 6, B: 4, C: 2, G: 0 }
+	};
+
+	it('greedy best-first returns S, B, C, G with cost 9', () => {
+		const r = greedyBestFirst(graphProblem(small, 'S', 'G'));
+		expect(r.path).toEqual(['S', 'B', 'C', 'G']);
+		expect(r.cost).toBe(9);
+	});
+
+	it('A* returns the optimal S, A, B, C, G with cost 8', () => {
+		const r = aStar(graphProblem(small, 'S', 'G'));
+		expect(r.path).toEqual(['S', 'A', 'B', 'C', 'G']);
+		expect(r.cost).toBe(8);
+	});
+});

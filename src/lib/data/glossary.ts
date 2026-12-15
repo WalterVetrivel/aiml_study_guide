@@ -258,6 +258,29 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/informed-search'
 	},
 	{
+		id: 'greedy-best-first',
+		term: 'Greedy best-first search',
+		definition: 'Search that expands the node that seems closest to the goal, using f(n) = h(n).',
+		example: 'On Romania it finds a 450 km route when 418 km is possible.',
+		taught: '/unit-1/informed-search#greedy-best-first-search'
+	},
+	{
+		id: 'a-star',
+		term: 'A* search',
+		definition:
+			'Best-first search with f(n) = g(n) + h(n), the estimated cost of the cheapest solution through n.',
+		example: 'Finds the 418 km route from Arad to Bucharest.',
+		taught: '/unit-1/informed-search#a-search'
+	},
+	{
+		id: 'consistent',
+		term: 'Consistent heuristic',
+		definition:
+			'A heuristic where h(n) is at most the step cost to any successor plus that successor’s h; also called monotonic.',
+		example: 'Straight-line distance obeys the triangle inequality.',
+		taught: '/unit-1/informed-search#conditions-for-optimality-consistency'
+	},
+	{
 		id: 'minimax',
 		term: 'Minimax',
 		definition:

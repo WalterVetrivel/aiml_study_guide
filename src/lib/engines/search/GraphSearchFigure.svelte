@@ -93,8 +93,13 @@
 
 	const xs = $derived(Object.values(map.nodes).map((p) => p[0]));
 	const ys = $derived(Object.values(map.nodes).map((p) => p[1]));
+	// Short names (such as 0 or S) go inside larger nodes; city names go above
+	const inside = $derived(Object.keys(map.nodes).every((k) => k.length <= 2));
+	const r = $derived(inside ? 15 : 10);
+	// City names need room at the sides; short names sit inside the nodes
+	const padX = $derived(inside ? 30 : 70);
 	const vb = $derived(
-		`${Math.min(...xs) - 70} ${Math.min(...ys) - 30} ${Math.max(...xs) - Math.min(...xs) + 140} ${Math.max(...ys) - Math.min(...ys) + 60}`
+		`${Math.min(...xs) - padX} ${Math.min(...ys) - 30} ${Math.max(...xs) - Math.min(...xs) + padX * 2} ${Math.max(...ys) - Math.min(...ys) + 66}`
 	);
 
 	const treeNodes = $derived.by((): TreeViewNode[] => {
@@ -121,9 +126,6 @@
 		return nodes;
 	});
 
-	// Short names (such as 0 or S) go inside larger nodes; city names go above
-	const inside = $derived(Object.keys(map.nodes).every((k) => k.length <= 2));
-	const r = $derived(inside ? 15 : 10);
 	const lowerFirst = (t: string) =>
 		/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
 
@@ -145,7 +147,13 @@
 				nodeSize={20}
 			/>
 		{:else}
-			<svg class="map" viewBox={vb} role="img" aria-label={`Road map. ${s?.caption ?? ''}`}>
+			<svg
+				class="map"
+				class:big-text={inside}
+				viewBox={vb}
+				role="img"
+				aria-label={`Road map. ${s?.caption ?? ''}`}
+			>
 				{#if map.directed}
 					<defs>
 						<marker
@@ -340,6 +348,11 @@
 		font-weight: 600;
 	}
 
+	.map.big-text .cost {
+		font-size: 14px;
+		font-weight: 800;
+	}
+
 	.city circle,
 	.city rect {
 		fill: var(--surface);
@@ -399,7 +412,7 @@
 	}
 
 	.hval {
-		font-size: 10px;
+		font-size: 12px;
 		font-weight: 600;
 		fill: var(--ink-muted);
 	}
