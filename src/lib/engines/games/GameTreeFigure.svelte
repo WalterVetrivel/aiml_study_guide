@@ -136,7 +136,7 @@
 			options={[
 				{ value: 'textbook', label: 'Two-ply, branching 3' },
 				{ value: 'three-ply', label: 'Three-ply, branching 2' },
-				{ value: 'notes', label: 'Three-ply example from the notes' }
+				{ value: 'notes', label: 'Three-ply, from the notes' }
 			]}
 		/>
 		<Select

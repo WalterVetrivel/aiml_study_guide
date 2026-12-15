@@ -60,6 +60,7 @@
 								class:loss={values[i] < 0}
 							>
 								{fmtV(values[i])}
+								<small>{values[i] > 0 ? 'win' : values[i] < 0 ? 'loss' : 'draw'}</small>
 							</span>{/if}
 					</button>
 				{:else}
@@ -119,9 +120,17 @@
 	}
 
 	.val {
+		display: grid;
+		justify-items: center;
+		line-height: 1.1;
 		font-size: 0.95rem;
 		font-weight: 800;
 		color: var(--ink-muted);
+	}
+
+	.val small {
+		font-size: 0.7rem;
+		font-weight: 700;
 	}
 
 	.val.win {
