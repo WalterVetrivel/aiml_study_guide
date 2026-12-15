@@ -26,6 +26,10 @@
 		view?: 'map' | 'tree';
 		/** Draw step costs on the roads */
 		showCosts?: boolean;
+		/** Write each node's heuristic value under it: always, never, or only for informed searches */
+		showH?: 'always' | 'never' | 'informed';
+		/** Show the start-city picker */
+		pickStart?: boolean;
 	}
 
 	let {
@@ -36,8 +40,11 @@
 		algorithm: algorithmProp = 'astar',
 		choices,
 		view: viewProp = 'map',
-		showCosts = true
+		showCosts = true,
+		showH: showHProp = 'informed',
+		pickStart = true
 	}: Props = $props();
+	const uid = $props.id();
 
 	// Local copies so the controls can change them
 	// svelte-ignore state_referenced_locally
@@ -60,6 +67,7 @@
 			.map((c) => ({ value: c, label: c }))
 	);
 	const info = $derived(algorithmById(algorithm as AlgorithmId));
+	const showH = $derived(showHProp === 'always' || (showHProp === 'informed' && info.informed));
 	const result = $derived(info.run(graphProblem(map, start, goal), { limit, memory, goal }));
 	const stepper = new Stepper<SearchStep>([]);
 	$effect(() => {
@@ -113,12 +121,18 @@
 		return nodes;
 	});
 
+	// Short names (such as 0 or S) go inside larger nodes; city names go above
+	const inside = $derived(Object.keys(map.nodes).every((k) => k.length <= 2));
+	const r = $derived(inside ? 15 : 10);
+	const lowerFirst = (t: string) =>
+		/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+
 	const fmt = (n: number) => (Number.isFinite(n) ? String(Math.round(n * 100) / 100) : '∞');
 </script>
 
 <Figure
 	{title}
-	summary={`${info.name} from ${start} to ${goal}. The frontier is a ${info.frontier.toLowerCase()}. Step through to see which city is expanded, which are waiting on the frontier and which are explored.`}
+	summary={`${info.name} from ${start} to ${goal}. The frontier is a ${lowerFirst(info.frontier)}. Step through to see which node is expanded, which are waiting on the frontier and which are explored.`}
 	onkeydown={stepper.onkeydown}
 >
 	{#snippet visual()}
@@ -132,10 +146,36 @@
 			/>
 		{:else}
 			<svg class="map" viewBox={vb} role="img" aria-label={`Road map. ${s?.caption ?? ''}`}>
+				{#if map.directed}
+					<defs>
+						<marker
+							id={`${uid}-arrow`}
+							viewBox="0 0 10 10"
+							refX="10"
+							refY="5"
+							markerWidth="11"
+							markerHeight="11"
+							markerUnits="userSpaceOnUse"
+							orient="auto"
+						>
+							<path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
+						</marker>
+					</defs>
+				{/if}
 				{#each map.edges as [a, b, cost] (a + b)}
 					{@const p = map.nodes[a]}
 					{@const q = map.nodes[b]}
-					<line class="road" class:on-path={onPath(a, b)} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} />
+					{@const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1}
+					{@const trim = map.directed ? (r + 4) / len : 0}
+					<line
+						class="road"
+						class:on-path={onPath(a, b)}
+						x1={p[0]}
+						y1={p[1]}
+						x2={q[0] - (q[0] - p[0]) * trim}
+						y2={q[1] - (q[1] - p[1]) * trim}
+						marker-end={map.directed ? `url(#${uid}-arrow)` : undefined}
+					/>
 					{#if showCosts}
 						<text
 							class="cost halo"
@@ -157,12 +197,20 @@
 						transform={`translate(${x},${y})`}
 					>
 						{#if city === goal}
-							<rect x="-10" y="-10" width="20" height="20" />
+							<rect x={-r} y={-r} width={r * 2} height={r * 2} />
 						{:else}
-							<circle r="10" />
+							<circle {r} />
 						{/if}
-						{#if st === 'explored'}<path class="tick" d="M-4,0 l3,3 l6,-6" />{/if}
-						<text class="name halo" y="-16" text-anchor="middle">{city}</text>
+						{#if inside}
+							{#if st === 'explored'}<path class="tick" d="M12,-20 l3,3 l6,-6" />{/if}
+							<text class="name inside-label" dy="0.35em" text-anchor="middle">{city}</text>
+						{:else}
+							{#if st === 'explored'}<path class="tick" d="M-4,0 l3,3 l6,-6" />{/if}
+							<text class="name halo" y="-16" text-anchor="middle">{city}</text>
+						{/if}
+						{#if showH && map.h && map.h[city] !== undefined}
+							<text class="hval halo" y={r + 14} text-anchor="middle">h={map.h[city]}</text>
+						{/if}
 					</g>
 				{/each}
 			</svg>
@@ -177,12 +225,12 @@
 
 	{#snippet controls()}
 		<Select label="Algorithm" bind:value={algorithm} {options} />
-		<Select label="Start city" bind:value={start} options={cities} />
+		{#if pickStart}<Select label="Start" bind:value={start} options={cities} />{/if}
 		<Select
 			label="View"
 			bind:value={view}
 			options={[
-				{ value: 'map', label: 'Road map' },
+				{ value: 'map', label: 'Graph' },
 				{ value: 'tree', label: 'Search tree' }
 			]}
 		/>
@@ -279,6 +327,10 @@
 		stroke-width: 2;
 	}
 
+	.arrowhead {
+		fill: var(--ink);
+	}
+
 	.road.on-path {
 		stroke-width: 7;
 	}
@@ -319,6 +371,20 @@
 	.city.path rect {
 		fill: var(--unit-4);
 		stroke-width: 5;
+	}
+
+	.inside-label {
+		font-size: 14px;
+		fill: var(--ink);
+	}
+
+	.city.current .inside-label {
+		fill: var(--paper);
+	}
+
+	.city.frontier .inside-label,
+	.city.path .inside-label {
+		fill: var(--on-block);
 	}
 
 	.tick {

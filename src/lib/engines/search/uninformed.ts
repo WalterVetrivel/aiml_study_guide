@@ -168,7 +168,7 @@ export function bestFirst<S>(
 
 /**
  * Depth-first search: expand the deepest node first, using a LIFO stack.
- * Graph-search version: states already explored or on the frontier are skipped.
+ * Graph-search version: a state is expanded at most once, checked when it is popped.
  */
 export function depthFirst<S>(p: SearchProblem<S>): SearchResult {
 	const steps: SearchStep[] = [];
@@ -210,10 +210,9 @@ export function depthFirst<S>(p: SearchProblem<S>): SearchResult {
 		exploredSet.add(node.key);
 		explored.push(node.key);
 		expanded++;
-		const onFrontier = new Set(frontier.map((n) => n.key));
-		const children = childNodes(p, node).filter(
-			(c) => !exploredSet.has(c.key) && !onFrontier.has(c.key)
-		);
+		// Only explored states are skipped. A state already on the stack may be pushed
+		// again by a deeper node, as in recursive DFS; the copy popped second is skipped.
+		const children = childNodes(p, node).filter((c) => !exploredSet.has(c.key));
 		// Push in reverse so the first child is expanded next
 		for (const c of children.slice().reverse()) {
 			frontier.push(c);

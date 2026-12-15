@@ -198,6 +198,52 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/uninformed-search'
 	},
 	{
+		id: 'uninformed-search',
+		term: 'Uninformed search',
+		definition:
+			'Search that uses only the problem definition, with no estimate of how close a state is to the goal. Also called blind search.',
+		example: 'Breadth-first and depth-first search.',
+		taught: '/unit-1/uninformed-search#uninformed-search-strategies'
+	},
+	{
+		id: 'bfs',
+		term: 'Breadth-first search (BFS)',
+		definition: 'Search that expands the shallowest unexpanded node first, using a FIFO queue.',
+		example: 'Visits a tree level by level.',
+		taught: '/unit-1/uninformed-search#breadth-first-search'
+	},
+	{
+		id: 'ucs',
+		term: 'Uniform-cost search',
+		definition:
+			'Search that expands the node with the lowest path cost g(n) first, using a priority queue.',
+		example: 'Finds the shortest road route, not the one with fewest roads.',
+		taught: '/unit-1/uninformed-search#uniform-cost-search'
+	},
+	{
+		id: 'dfs',
+		term: 'Depth-first search (DFS)',
+		definition:
+			'Search that expands the deepest unexpanded node first, using a LIFO stack, and backtracks at dead ends.',
+		example: 'Follows one branch of a tree to the bottom before trying the next.',
+		taught: '/unit-1/uninformed-search#depth-first-search'
+	},
+	{
+		id: 'dls',
+		term: 'Depth-limited search',
+		definition: 'Depth-first search that does not expand nodes below a fixed depth limit l.',
+		example: 'With l = 2, nodes at depth 2 are treated as having no children.',
+		taught: '/unit-1/uninformed-search#depth-limited-search'
+	},
+	{
+		id: 'ids',
+		term: 'Iterative deepening search',
+		definition:
+			'Repeated depth-limited search with limits 0, 1, 2 and so on until a goal is found.',
+		example: 'Complete like BFS, with the small memory of DFS.',
+		taught: '/unit-1/uninformed-search#iterative-deepening-depth-first-search'
+	},
+	{
 		id: 'heuristic',
 		term: 'Heuristic',
 		definition: 'An estimate of the cost from a state to the nearest goal.',

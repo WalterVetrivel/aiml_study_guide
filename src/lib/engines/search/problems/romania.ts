@@ -82,11 +82,18 @@ export interface GraphMap {
 	nodes: Record<string, [number, number]>;
 	edges: [string, string, number][];
 	h?: Record<string, number>;
+	/** Edges go one way only, from the first node to the second */
+	directed?: boolean;
+	/** Keep successors in the order the edges are listed, instead of alphabetical order */
+	ordered?: boolean;
 }
 
 export const romania: GraphMap = { nodes: romaniaLayout, edges: romaniaRoads, h: sldBucharest };
 
-/** Turns an undirected weighted graph into a search problem. Neighbours are listed in alphabetical order. */
+/**
+ * Turns a weighted graph into a search problem. Edges go both ways unless the map
+ * is directed. Neighbours are in alphabetical order unless the map is ordered.
+ */
 export function graphProblem(
 	map: GraphMap,
 	start: string,
@@ -98,9 +105,9 @@ export function graphProblem(
 		if (!adj.has(a)) adj.set(a, []);
 		if (!adj.has(b)) adj.set(b, []);
 		adj.get(a)!.push({ to: b, cost: c });
-		adj.get(b)!.push({ to: a, cost: c });
+		if (!map.directed) adj.get(b)!.push({ to: a, cost: c });
 	}
-	for (const list of adj.values()) list.sort((x, y) => x.to.localeCompare(y.to));
+	if (!map.ordered) for (const list of adj.values()) list.sort((x, y) => x.to.localeCompare(y.to));
 	return {
 		initial: start,
 		isGoal: (s) => s === goal,

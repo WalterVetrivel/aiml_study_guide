@@ -653,7 +653,8 @@ export function topicById(id: string): Topic | undefined {
 const published: Record<string, Status> = {
 	t01: 'ready',
 	t02: 'ready',
-	t03: 'ready'
+	t03: 'ready',
+	t04: 'ready'
 };
 for (const topic of topics) topic.status = published[topic.id] ?? topic.status;
 
