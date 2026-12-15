@@ -1,3 +1,9 @@
+<script lang="ts" module>
+	// Markdown elements that a component replaces on every topic page
+	import Table from '#lib/components/content/Table.svelte';
+	export { Table as table };
+</script>
+
 <script lang="ts">
 	/**
 	 * Template for every topic page written in Markdown (.svx).

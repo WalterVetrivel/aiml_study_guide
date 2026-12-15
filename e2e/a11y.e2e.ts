@@ -12,7 +12,14 @@ const pages = [
 	'/about',
 	'/styleguide',
 	'/styleguide/engines',
-	'/unit-1/what-is-ai'
+	'/unit-1/what-is-ai',
+	'/unit-1/intelligent-agents',
+	'/unit-1/problem-solving-agents',
+	'/unit-1/uninformed-search',
+	'/unit-1/informed-search',
+	'/unit-1/adversarial-search',
+	'/unit-1/constraint-satisfaction',
+	'/unit-1/backtracking-search'
 ];
 
 for (const theme of ['light', 'dark'] as const) {
@@ -48,7 +55,8 @@ test('phone layout has no sideways scroll', async ({ page }) => {
 });
 
 test('search finds a topic section and opens it', async ({ page }) => {
-	await page.goto('/');
+	// The shortcut is added when the page hydrates
+	await page.goto('/', { waitUntil: 'networkidle' });
 	await page.keyboard.press('Control+k');
 	const box = page.getByRole('combobox', { name: 'Search' });
 	await expect(box).toBeFocused();

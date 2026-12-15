@@ -94,7 +94,7 @@
 				>
 					{#each [...board] as t, i (i)}
 						{#if t === '0'}
-							<span class="cell blank" aria-label="blank"></span>
+							<span class="cell blank"><span class="visually-hidden">blank</span></span>
 						{:else}
 							{@const misplaced = puzzleGoal[i] !== t}
 							<button

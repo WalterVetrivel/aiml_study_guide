@@ -65,7 +65,9 @@
 
 <figure class="pseudo" aria-labelledby={`${uid}-t`} data-toc-skip>
 	<figcaption id={`${uid}-t`}><span class="tag">Algorithm</span> {title}</figcaption>
-	<ol>
+	<!-- A wide algorithm scrolls sideways, so the list must be reachable by keyboard -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<ol tabindex="0" aria-label={`${title}, ${lines.length} lines`}>
 		{#each lines as line, i (i)}
 			<li>
 				<code class="line l{line.indent}">

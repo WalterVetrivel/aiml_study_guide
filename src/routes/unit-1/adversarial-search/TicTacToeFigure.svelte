@@ -47,13 +47,10 @@
 		<div class="board" role="group" aria-label="Tic-tac-toe board">
 			{#each [...board] as c, i (i)}
 				{#if c === '.'}
-					<button
-						type="button"
-						class="cell"
-						disabled={over}
-						aria-label={`Square ${i + 1}, empty${values[i] !== undefined ? `, value ${fmtV(values[i])}` : ''}`}
-						onclick={() => move(i)}
-					>
+					<button type="button" class="cell" disabled={over} onclick={() => move(i)}>
+						<span class="visually-hidden">
+							Square {i + 1}, empty{values[i] !== undefined ? ', value' : ''}
+						</span>
 						{#if values[i] !== undefined}<span
 								class="val"
 								class:win={values[i] > 0}
@@ -64,7 +61,7 @@
 							</span>{/if}
 					</button>
 				{:else}
-					<span class="cell mark" aria-label={`Square ${i + 1}, ${c}`}>{c}</span>
+					<span class="cell mark"><span class="visually-hidden">Square {i + 1},</span> {c}</span>
 				{/if}
 			{/each}
 		</div>
