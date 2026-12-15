@@ -1,0 +1,320 @@
+---
+id: t03
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import WaterJugFigure from '#lib/engines/search/WaterJugFigure.svelte';
+	import VacuumStateSpaceFigure from './VacuumStateSpaceFigure.svelte';
+	import { simpleProblemSolving, treeSearch, graphSearch, childNode } from './pseudocode';
+	import { quiz } from './quiz';
+</script>
+
+## Problem-solving agents
+
+<Callout type="definition" title="Problem-solving agent">
+
+A **problem-solving agent** is a **goal-based agent** that decides what to do by **finding sequences of actions** that lead to desirable states. It uses **atomic** representations: each state of the world is treated as a whole, with no internal structure visible to the algorithm.
+
+</Callout>
+
+<Callout type="example">
+
+Everyday example: you are on holiday in the city of Arad, in Romania, and have a non-refundable flight out of Bucharest tomorrow. Your **goal** is to be in Bucharest. Many actions (sightseeing, shopping) no longer matter. You look at a map to find a sequence of roads from Arad to Bucharest, then drive it.
+
+</Callout>
+
+An agent solves a problem in **four phases**.
+
+1. **Goal formulation.** Based on the current situation and its performance measure, the agent adopts a **goal**: a set of world states in which the goal is satisfied. Goals organise behaviour by limiting what the agent is trying to achieve.
+2. **Problem formulation.** The agent decides **what actions and states to consider**, given the goal. *Example:* driving from one major town to the next, rather than "move the left foot forward 1 cm".
+3. **Search.** The agent examines possible action sequences in its head and finds one that reaches the goal. A search algorithm takes a **problem** as input and returns a **solution**: an action sequence.
+4. **Execution.** The agent carries out the actions of the solution one at a time.
+
+While executing, the agent can ignore its percepts, because it already knows what will happen. Control theorists call this an **open-loop** system: the loop between agent and environment is broken. This only works if the environment is **fully observable, discrete, known and deterministic**.
+
+<Pseudocode title="Simple problem-solving agent" code={simpleProblemSolving} note="The agent formulates a goal and a problem, searches for an action sequence, then returns its actions one at a time." />
+
+<Callout type="in-short">
+
+A problem-solving agent formulates a goal, formulates a problem, searches for a solution and executes it. "Formulate, search, execute."
+
+</Callout>
+
+## Well-defined problems and solutions
+
+A **problem** can be defined formally by **five components**.
+
+| Component | Meaning | Romania example |
+| --- | --- | --- |
+| *Initial state* | The state the agent starts in | `In(Arad)` |
+| *Actions* | `ACTIONS(s)` returns the actions that can be executed in state s; each is **applicable** in s | From `In(Arad)`: `Go(Sibiu)`, `Go(Timisoara)`, `Go(Zerind)` |
+| *Transition model* | `RESULT(s, a)` returns the state that results from doing action a in state s. That state is a **successor** of s | `RESULT(In(Arad), Go(Zerind)) = In(Zerind)` |
+| *Goal test* | Decides whether a given state is a goal. The goal can be an explicit set of states or an abstract property | Is the state `In(Bucharest)`? |
+| *Path cost* | A function that gives a numeric cost to each path. It is usually the sum of the **step costs** `c(s, a, s')` | Total distance in kilometres |
+
+Together, the initial state, actions and transition model define the problem's <Term id="state-space">state space</Term>: the set of all states reachable from the initial state by any sequence of actions.
+
+- The state space forms a **directed graph**: the nodes are states and the links are actions.
+- A **path** in the state space is a sequence of states connected by a sequence of actions.
+- A **solution** is an action sequence that leads from the initial state to a goal state.
+- An **optimal solution** has the **lowest path cost** among all solutions.
+
+<Callout type="definition" title="Transition model">
+
+The <Term id="transition-model">transition model</Term> describes what each action does: `RESULT(s, a)` is the state reached by doing action a in state s.
+
+</Callout>
+
+### Abstraction
+
+The real world is very complex. A state such as `In(Arad)` leaves out the travelling companions, the radio programme, the weather and the scenery. Removing detail from a representation is called **abstraction**.
+
+- An abstraction is **valid** if every abstract solution can be expanded into a solution in the more detailed world.
+- It is **useful** if carrying out each action in the solution is easier than the original problem.
+- A good abstraction removes as much detail as possible while staying valid.
+
+<Callout type="in-short">
+
+A problem has an initial state, actions, a transition model, a goal test and a path cost. The first three define the state space. A solution is an action sequence to a goal; the optimal solution has the lowest path cost.
+
+</Callout>
+
+## Toy problems and real-world problems
+
+| | Toy problem | Real-world problem |
+| --- | --- | --- |
+| *Purpose* | Illustrates or tests problem-solving methods; used by researchers to **compare algorithms** | People actually **care about the solutions** |
+| *Description* | Concise and **exact** | **No single agreed description**, but a general formulation can be given |
+| *Examples* | Vacuum world, 8-puzzle, 8-queens, water jug, missionaries and cannibals | Route finding, touring and travelling salesperson problems, VLSI layout, robot navigation, assembly sequencing |
+
+## Toy problem: the vacuum world
+
+| Component | Formulation |
+| --- | --- |
+| *States* | The agent's location and the dirt locations. The agent is in one of 2 squares, each of which may or may not have dirt: **2 × 2² = 8 states**. With n squares there are n · 2ⁿ states. |
+| *Initial state* | Any state |
+| *Actions* | **Left**, **Right** and **Suck** (larger worlds may add Up and Down) |
+| *Transition model* | Actions have their expected effects, except that Left in the leftmost square, Right in the rightmost square and Suck in a clean square have **no effect** |
+| *Goal test* | All squares are clean |
+| *Path cost* | Each step costs 1, so the path cost is the number of steps |
+
+<VacuumStateSpaceFigure />
+
+<Callout type="example">
+
+Worked example: start in state 1 (agent in A, both squares dirty). The shortest solution is **Suck, Right, Suck**: state 1 → 5 → 6 → 8. Path cost 3.
+
+</Callout>
+
+## Toy problem: the 8-puzzle
+
+A 3 × 3 board holds eight numbered tiles and one blank space. A tile next to the blank can slide into it. The goal is to reach a given goal configuration.
+
+| Start state | | | → | Goal state | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 | 2 | 4 | | 1 | 2 | 3 |
+| 5 | blank | 6 | | 4 | 5 | 6 |
+| 8 | 3 | 1 | | 7 | 8 | blank |
+
+| Component | Formulation |
+| --- | --- |
+| *States* | The location of each of the eight tiles and the blank |
+| *Initial state* | Any state. Exactly half of all states can reach any given goal. |
+| *Actions* | Movements of the **blank**: **Left**, **Right**, **Up** or **Down**. Some are not possible when the blank is at an edge. |
+| *Transition model* | Swaps the blank with the tile in that direction |
+| *Goal test* | Does the state match the goal configuration? |
+| *Path cost* | Each step costs 1 |
+
+The 8-puzzle has **9!/2 = 181,440** reachable states and is easy to solve. The 15-puzzle (4 × 4) has about 1.3 trillion states, and the 24-puzzle about 10²⁵. These **sliding-block puzzles** are NP-complete in general, so they are standard test problems for search algorithms.
+
+## Toy problem: the 8-queens problem
+
+Place eight queens on a chessboard so that **no queen attacks another**. A queen attacks any piece in the same row, column or diagonal.
+
+There are two kinds of formulation.
+
+- An **incremental formulation** starts with an empty board and adds a queen at each step.
+- A **complete-state formulation** starts with all eight queens on the board and moves them around.
+
+| Component | First incremental formulation | Better incremental formulation |
+| --- | --- | --- |
+| *States* | Any arrangement of 0 to 8 queens on the board | Arrangements of n queens (0 ≤ n ≤ 8), one per column in the leftmost n columns, with no queen attacking another |
+| *Initial state* | No queens on the board | No queens on the board |
+| *Actions* | Add a queen to any empty square | Add a queen to any square in the leftmost empty column such that it is not attacked |
+| *Transition model* | Returns the board with the queen added | Returns the board with the queen added |
+| *Goal test* | 8 queens on the board, none attacked | 8 queens on the board, none attacked |
+| *Number of states* | 64 · 63 · ... · 57 ≈ **1.8 × 10¹⁴** | Just **2,057** |
+
+A good formulation can make a huge difference to the size of the state space.
+
+## Toy problem: the water jug problem
+
+You have two jugs with **no measuring marks**: a 3-litre jug and a 5-litre jug, and a tap. How can you get **exactly 4 litres** in the 5-litre jug?
+
+| Component | Formulation |
+| --- | --- |
+| *States* | A pair (x, y): x litres in the 3 L jug (0 to 3) and y litres in the 5 L jug (0 to 5). 4 × 6 = 24 states. |
+| *Initial state* | (0, 0): both jugs empty |
+| *Actions* | Fill a jug from the tap, empty a jug onto the ground, or pour one jug into the other until the first is empty or the second is full |
+| *Transition model* | See the rules below |
+| *Goal test* | y = 4 (some versions accept 4 litres in either jug) |
+| *Path cost* | Each action costs 1 |
+
+The actions written as production rules:
+
+| Rule | Condition | Result | Meaning |
+| --- | --- | --- | --- |
+| *1* | x < 3 | (3, y) | Fill the 3 L jug |
+| *2* | y < 5 | (x, 5) | Fill the 5 L jug |
+| *3* | x > 0 | (0, y) | Empty the 3 L jug |
+| *4* | y > 0 | (x, 0) | Empty the 5 L jug |
+| *5* | x > 0, y < 5 | (x − t, y + t), where t = min(x, 5 − y) | Pour the 3 L jug into the 5 L jug |
+| *6* | y > 0, x < 3 | (x + t, y − t), where t = min(y, 3 − x) | Pour the 5 L jug into the 3 L jug |
+
+### Worked example: a solution by hand
+
+| Step | Action | State (3 L, 5 L) |
+| --- | --- | --- |
+| 0 | Start | (0, 0) |
+| 1 | Fill the 3 L jug | (3, 0) |
+| 2 | Pour 3 L into 5 L | (0, 3) |
+| 3 | Fill the 3 L jug | (3, 3) |
+| 4 | Pour 3 L into 5 L until it is full | (1, 5) |
+| 5 | Empty the 5 L jug | (1, 0) |
+| 6 | Pour 3 L into 5 L | (0, 1) |
+| 7 | Fill the 3 L jug | (3, 1) |
+| 8 | Pour 3 L into 5 L | (0, 4) |
+
+This solution takes 8 actions. **Breadth-first search** finds a shorter one, with 6 actions, by starting with the 5 L jug: (0, 0) → (0, 5) → (3, 2) → (0, 2) → (2, 0) → (2, 5) → (3, 4). Step through both searches below.
+
+<WaterJugFigure />
+
+<Expandable title="Toy problem: missionaries and cannibals">
+
+Three missionaries and three cannibals are on one bank of a river, with a boat that holds one or two people. Get everyone across without ever leaving a group of missionaries outnumbered by cannibals on either bank.
+
+- *State:* (missionaries on the left bank, cannibals on the left bank, boat side), for example (3, 3, Left).
+- *Actions:* move 1 or 2 people across in the boat: MM, CC, MC, M or C.
+- *Goal test:* (0, 0, Right).
+- *Path cost:* the number of crossings. The shortest solution takes 11 crossings.
+
+</Expandable>
+
+## Real-world problems
+
+| Problem | Formulation in brief |
+| --- | --- |
+| *Route finding* | States are locations (and perhaps the current time); actions are travel between locations; path cost is distance, time or money. Used in map apps, network routing and airline travel planning. |
+| *Touring problems* | States include the current city **and the set of cities visited**. The goal is to visit every city at least once and return to the start. |
+| *Travelling salesperson problem (TSP)* | A touring problem where each city is visited **exactly once**, and the aim is the **shortest tour**. It is NP-hard. |
+| *VLSI layout* | Position millions of components and connections on a chip to minimise area, circuit delays and stray capacitance, and maximise manufacturing yield. Split into cell layout and channel routing. |
+| *Robot navigation* | Route finding in a **continuous** space with a multi-dimensional state, such as the angles of a robot's joints. |
+| *Automatic assembly sequencing* | Find an order in which to assemble the parts of an object, such as an electric motor. A wrong order means some part cannot be added later. |
+| *Protein design* | Find a sequence of amino acids that folds into a three-dimensional protein with the right properties. |
+
+<Callout type="in-short">
+
+Toy problems are exact and used to compare algorithms: vacuum world, 8-puzzle, 8-queens, water jug. Real-world problems such as route finding, TSP and VLSI layout have no single description, but matter in practice.
+
+</Callout>
+
+## Searching for solutions
+
+A solution is an action sequence, so search algorithms consider many possible action sequences. They form a <Term id="search-tree">search tree</Term>.
+
+- The **root** of the tree is the **initial state**.
+- The **branches** are actions, and the **nodes** are states in the state space.
+- **Expanding** a node applies each legal action to its state, which **generates** a new set of states: its **child nodes**.
+- A node with no children (yet) is a **leaf node**.
+- The set of all leaf nodes available for expansion is the <Term id="frontier">frontier</Term>, also called the **open list**.
+
+Search algorithms differ mainly in **which frontier node they expand next**: this is the **search strategy**.
+
+### Worked example: the start of the Romania search tree
+
+1. The root is Arad. Expanding it generates **Sibiu**, **Timisoara** and **Zerind**. The frontier is now these three nodes.
+2. Choose Sibiu and expand it. It generates **Arad**, **Fagaras**, **Oradea** and **Rimnicu Vilcea**.
+3. Arad appears again. The path Arad → Sibiu → Arad is a **loopy path**, a special case of a **redundant path**. Following it can never help, because step costs add up and are never negative.
+
+Loopy paths can make a finite state space give an **infinite** search tree. The fix is to remember where you have been.
+
+<Pseudocode title="Tree search" code={treeSearch} />
+
+<Pseudocode title="Graph search" code={graphSearch} note="The only change from tree search is the explored set, which stops the search from expanding the same state twice." />
+
+The **explored set** (also called the **closed list**) remembers every expanded node. Graph search discards any newly generated node whose state is already in the frontier or the explored set. The frontier then **separates** the explored region of the state space from the unexplored region: every path from the initial state to an unexplored state passes through the frontier.
+
+Step through a breadth-first search on the Romania map below, in the search tree view. Notice that each city appears in the tree only once.
+
+<GraphSearchFigure title="Growing a search tree on the Romania map" algorithm="bfs" choices={['bfs', 'dfs', 'ucs']} view="tree" />
+
+### Infrastructure for search algorithms
+
+Each node of the search tree is a data structure with four components.
+
+| Component | Meaning |
+| --- | --- |
+| `n.STATE` | The state in the state space that the node corresponds to |
+| `n.PARENT` | The node in the search tree that generated this node |
+| `n.ACTION` | The action applied to the parent to generate the node |
+| `n.PATH-COST` | The cost, written g(n), of the path from the initial state to the node, following the parent pointers |
+
+<Pseudocode title="Child node" code={childNode} />
+
+A **node** is a bookkeeping data structure in the search tree. A **state** is a configuration of the world. Two different nodes can contain the same state if that state is reached by two different paths.
+
+The frontier is stored in a **queue**. Three kinds are common.
+
+| Queue | Pops | Used by |
+| --- | --- | --- |
+| *FIFO queue* | The **oldest** element | Breadth-first search |
+| *LIFO queue (stack)* | The **newest** element | Depth-first search |
+| *Priority queue* | The element with the **highest priority** (lowest cost) | Uniform-cost, greedy best-first and A* search |
+
+## Measuring problem-solving performance
+
+Every search algorithm is judged in **four ways**.
+
+1. **Completeness:** is the algorithm guaranteed to find a solution when there is one?
+2. **Optimality:** does it find the optimal solution, the one with the lowest path cost?
+3. **Time complexity:** how long does it take to find a solution?
+4. **Space complexity:** how much memory does it need?
+
+In AI the state space is often given implicitly by the initial state, actions and transition model, and may be infinite. So complexity is measured with three quantities.
+
+| Symbol | Meaning |
+| --- | --- |
+| *b* | **Branching factor**: the maximum number of successors of any node |
+| *d* | **Depth** of the shallowest goal node: the number of steps from the root |
+| *m* | **Maximum length** of any path in the state space |
+
+Time is measured by the **number of nodes generated** during the search. Space is measured by the **maximum number of nodes stored in memory**. The **search cost** usually means time; the **total cost** adds the search cost to the path cost of the solution found.
+
+<Callout type="remember">
+
+Learn the four criteria (complete, optimal, time, space) and the three symbols (b, d, m) by heart. Every algorithm on the next two pages is compared with them.
+
+</Callout>
+
+<KeyPoints>
+
+- A *problem-solving agent* is a goal-based agent with atomic states. It works in four phases: goal formulation, problem formulation, search and execution.
+- A problem has five components: *initial state*, *actions*, *transition model*, *goal test* and *path cost*.
+- The initial state, actions and transition model define the *state space*, a directed graph. A *solution* is an action sequence to a goal; an *optimal solution* has the lowest path cost.
+- *Abstraction* removes detail; it should stay valid and make each action easier.
+- *Toy problems* (vacuum world, 8-puzzle, 8-queens, water jug) have exact descriptions; *real-world problems* (route finding, TSP, VLSI layout, robot navigation) do not.
+- Search builds a *search tree*. The *frontier* holds the leaf nodes waiting to be expanded; the *search strategy* decides which comes next.
+- *Graph search* adds an *explored set* to avoid redundant and loopy paths.
+- A node stores STATE, PARENT, ACTION and PATH-COST.
+- Algorithms are judged on *completeness*, *optimality*, *time* and *space*, using b, d and m.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

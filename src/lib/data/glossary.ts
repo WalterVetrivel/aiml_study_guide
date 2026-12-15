@@ -175,6 +175,22 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/problem-solving-agents'
 	},
 	{
+		id: 'transition-model',
+		term: 'Transition model',
+		definition:
+			'A description of what each action does: RESULT(s, a) is the state reached by doing a in s.',
+		example: 'RESULT(In(Arad), Go(Zerind)) = In(Zerind).',
+		taught: '/unit-1/problem-solving-agents#well-defined-problems-and-solutions'
+	},
+	{
+		id: 'search-tree',
+		term: 'Search tree',
+		definition:
+			'A tree of nodes built by search: the root is the initial state and each child is reached by one action.',
+		example: 'Arad at the root, with Sibiu, Timisoara and Zerind as its children.',
+		taught: '/unit-1/problem-solving-agents#searching-for-solutions'
+	},
+	{
 		id: 'frontier',
 		term: 'Frontier',
 		definition: 'The set of nodes that a search has generated but not yet expanded.',

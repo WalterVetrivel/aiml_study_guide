@@ -652,7 +652,8 @@ export function topicById(id: string): Topic | undefined {
 /** Topics whose pages are published. Change a topic's status here when its page is finished. */
 const published: Record<string, Status> = {
 	t01: 'ready',
-	t02: 'ready'
+	t02: 'ready',
+	t03: 'ready'
 };
 for (const topic of topics) topic.status = published[topic.id] ?? topic.status;
 
