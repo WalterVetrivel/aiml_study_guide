@@ -1,0 +1,432 @@
+<script lang="ts">
+	/**
+	 * Site search: a button in the top bar that opens a search dialog. Ctrl+K
+	 * (Cmd+K on a Mac) or "/" opens it from anywhere. It searches topics, the
+	 * sections inside them, glossary terms and the other pages. The index is a
+	 * small JSON file built with the site and fetched the first time it opens.
+	 */
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { BookA, CornerDownLeft, FileText, Hash, Search, X, BookOpen } from '@lucide/svelte';
+	import { href } from '#lib/paths';
+	import { rank } from '#lib/search/rank';
+	import type { SearchEntry, SearchKind } from '#lib/search/types';
+
+	let dialog: HTMLDialogElement | undefined = $state();
+	let input: HTMLInputElement | undefined = $state();
+	let open = $state(false);
+	let query = $state('');
+	let index = $state<SearchEntry[] | null>(null);
+	const results = $derived(index ? rank(index, query, 20) : []);
+	// Highlight the first result whenever the results change; arrow keys move it
+	let active = $derived.by(() => {
+		void results;
+		return 0;
+	});
+	let failed = $state(false);
+	let mac = $state(false);
+	const uid = $props.id();
+
+	const icons: Record<SearchKind, typeof Search> = {
+		topic: BookOpen,
+		section: Hash,
+		term: BookA,
+		page: FileText
+	};
+	const kindLabel: Record<SearchKind, string> = {
+		topic: 'Topic',
+		section: 'Section',
+		term: 'Glossary',
+		page: 'Page'
+	};
+
+	async function load() {
+		if (index || failed) return;
+		try {
+			const res = await fetch(href('/search.json'));
+			index = (await res.json()) as SearchEntry[];
+		} catch {
+			failed = true;
+		}
+	}
+
+	function show() {
+		open = true;
+		dialog?.showModal();
+		void load();
+		requestAnimationFrame(() => input?.select());
+	}
+
+	function hide() {
+		dialog?.close();
+	}
+
+	function choose(entry: SearchEntry | undefined) {
+		if (!entry) return;
+		hide();
+		void goto(href(entry.path));
+	}
+
+	function onWindowKey(e: KeyboardEvent) {
+		const target = e.target as HTMLElement | null;
+		const typing =
+			!!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+		if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+			e.preventDefault();
+			if (open) hide();
+			else show();
+		} else if (e.key === '/' && !typing && !open) {
+			e.preventDefault();
+			show();
+		}
+	}
+
+	function onInputKey(e: KeyboardEvent) {
+		if (e.key === 'ArrowDown') {
+			e.preventDefault();
+			active = Math.min(active + 1, results.length - 1);
+			scrollActive();
+		} else if (e.key === 'ArrowUp') {
+			e.preventDefault();
+			active = Math.max(active - 1, 0);
+			scrollActive();
+		} else if (e.key === 'Enter') {
+			e.preventDefault();
+			choose(results[active]);
+		}
+	}
+
+	function scrollActive() {
+		requestAnimationFrame(() =>
+			document.getElementById(`${uid}-r${active}`)?.scrollIntoView({ block: 'nearest' })
+		);
+	}
+
+	onMount(() => {
+		mac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+	});
+
+	const suggestions = ['A* search', 'BFS', 'Alpha-beta', 'Arc consistency', 'PEAS', 'Heuristic'];
+</script>
+
+<svelte:window onkeydown={onWindowKey} />
+
+<button type="button" class="trigger" onclick={show} aria-haspopup="dialog">
+	<Search size={18} aria-hidden="true" />
+	<span class="word">Search</span>
+	<kbd aria-hidden="true">{mac ? '⌘' : 'Ctrl'} K</kbd>
+	<span class="visually-hidden">(shortcut {mac ? 'Command' : 'Control'} K)</span>
+</button>
+
+<dialog
+	bind:this={dialog}
+	class="search"
+	aria-label="Search the guide"
+	onclose={() => (open = false)}
+	onclick={(e) => {
+		if (e.target === dialog) hide();
+	}}
+>
+	<div class="bar">
+		<Search size={20} aria-hidden="true" />
+		<input
+			bind:this={input}
+			bind:value={query}
+			type="search"
+			placeholder="Search topics, sections and terms"
+			autocomplete="off"
+			spellcheck="false"
+			role="combobox"
+			aria-expanded={results.length > 0}
+			aria-controls={`${uid}-list`}
+			aria-activedescendant={results.length ? `${uid}-r${active}` : undefined}
+			aria-label="Search"
+			onkeydown={onInputKey}
+		/>
+		<button type="button" class="btn quiet icon-only" aria-label="Close search" onclick={hide}>
+			<X size={20} aria-hidden="true" />
+		</button>
+	</div>
+
+	<div class="body">
+		{#if failed}
+			<p class="hint">Search could not load. Check your connection and try again.</p>
+		{:else if !query.trim()}
+			<p class="hint">Type a topic, an algorithm or a term. Try one of these:</p>
+			<div class="chips">
+				{#each suggestions as s (s)}
+					<button type="button" class="chip" onclick={() => (query = s)}>{s}</button>
+				{/each}
+			</div>
+		{:else if !index}
+			<p class="hint">Loading…</p>
+		{:else if !results.length}
+			<p class="hint">No matches for “{query}”. Try fewer or shorter words.</p>
+		{/if}
+
+		<ul id={`${uid}-list`} role="listbox" aria-label="Results" hidden={!results.length}>
+			{#each results as r, i (r.path + r.title)}
+				{@const Icon = icons[r.kind]}
+				<li
+					id={`${uid}-r${i}`}
+					role="option"
+					aria-selected={i === active}
+					class:active={i === active}
+				>
+					<a
+						href={href(r.path)}
+						tabindex="-1"
+						onclick={(e) => {
+							e.preventDefault();
+							choose(r);
+						}}
+						onmousemove={() => (active = i)}
+					>
+						<span class="icon {r.kind}"><Icon size={18} aria-hidden="true" /></span>
+						<span class="text">
+							<span class="title">{r.title}</span>
+							<span class="context">{kindLabel[r.kind]} · {r.context}</span>
+						</span>
+						{#if i === active}<CornerDownLeft size={16} aria-hidden="true" />{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</div>
+
+	<p class="foot" aria-hidden="true">
+		<span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+		<span><kbd>Enter</kbd> open</span>
+		<span><kbd>Esc</kbd> close</span>
+	</p>
+</dialog>
+
+<style>
+	.trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 40px;
+		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
+		border: var(--border);
+		background: var(--surface);
+		color: var(--ink);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+		transition:
+			transform var(--dur-press) var(--ease),
+			box-shadow var(--dur-press) var(--ease);
+	}
+
+	.trigger:hover {
+		box-shadow: var(--shadow-button);
+		transform: translate(-2px, -2px);
+	}
+
+	.trigger:active {
+		box-shadow: var(--shadow-none);
+		transform: none;
+	}
+
+	kbd {
+		white-space: nowrap;
+		padding: 0 var(--space-1);
+		border: var(--border-small);
+		background: var(--surface-muted);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.5;
+	}
+
+	.search {
+		width: min(640px, calc(100vw - 24px));
+		max-height: min(560px, calc(100dvh - 48px));
+		margin: 10vh auto auto;
+		padding: 0;
+		border: var(--border);
+		background: var(--surface);
+		color: var(--ink);
+		box-shadow: var(--shadow-overlay);
+	}
+
+	.search[open] {
+		display: flex;
+		flex-direction: column;
+		animation: modal-in var(--dur-tip) var(--ease);
+	}
+
+	.search::backdrop {
+		background: rgb(0 0 0 / 0.5);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+		border-bottom: var(--border);
+		background: var(--accent);
+		color: var(--on-block);
+	}
+
+	.bar input {
+		flex: 1;
+		min-width: 0;
+		min-height: 44px;
+		padding: 0 var(--space-3);
+		border: var(--border);
+		border-color: var(--on-block);
+		background: #fff;
+		color: #111;
+		font: inherit;
+		font-size: var(--text-sub);
+	}
+
+	.bar input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.bar .btn {
+		color: var(--on-block);
+	}
+
+	.body {
+		flex: 1;
+		overflow-y: auto;
+		padding: var(--space-3);
+	}
+
+	.hint {
+		margin: var(--space-2) var(--space-1);
+		color: var(--ink-muted);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin: var(--space-2) var(--space-1);
+	}
+
+	.chip {
+		padding: var(--space-1) var(--space-3);
+		border: var(--border-small);
+		background: var(--surface-muted);
+		color: var(--ink);
+		font: inherit;
+		font-size: var(--text-small);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.chip:hover {
+		background: var(--accent);
+		color: var(--on-block);
+	}
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	li a {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-2) var(--space-3);
+		border: var(--border-thin) solid transparent;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	li.active a {
+		border-color: var(--ink);
+		background: var(--surface-muted);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		flex: none;
+		border: var(--border-small);
+		color: var(--on-block);
+	}
+
+	.icon.topic {
+		background: var(--unit-1);
+	}
+	.icon.section {
+		background: var(--unit-3);
+	}
+	.icon.term {
+		background: var(--unit-2);
+	}
+	.icon.page {
+		background: var(--unit-4);
+	}
+
+	.text {
+		flex: 1;
+		min-width: 0;
+		display: grid;
+	}
+
+	.title {
+		font-weight: 700;
+	}
+
+	.context {
+		font-size: var(--text-small);
+		color: var(--ink-muted);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.foot {
+		display: flex;
+		gap: var(--space-4);
+		margin: 0;
+		padding: var(--space-2) var(--space-4);
+		border-top: var(--border);
+		font-size: var(--text-small);
+		color: var(--ink-muted);
+	}
+
+	.foot kbd {
+		margin-right: 2px;
+	}
+
+	@keyframes modal-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@media (max-width: 1199px) {
+		.trigger kbd {
+			display: none;
+		}
+	}
+
+	@media (max-width: 599px) {
+		.trigger {
+			padding: var(--space-1) var(--space-2);
+		}
+		.trigger .word {
+			display: none;
+		}
+		.foot {
+			display: none;
+		}
+		.search {
+			margin-top: var(--space-4);
+		}
+	}
+</style>

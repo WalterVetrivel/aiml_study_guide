@@ -46,3 +46,14 @@ test('phone layout has no sideways scroll', async ({ page }) => {
 		expect(overflow, path).toBeLessThanOrEqual(0);
 	}
 });
+
+test('search finds a topic section and opens it', async ({ page }) => {
+	await page.goto('/');
+	await page.keyboard.press('Control+k');
+	const box = page.getByRole('combobox', { name: 'Search' });
+	await expect(box).toBeFocused();
+	await box.fill('turing test approach');
+	await expect(page.getByRole('option').first()).toContainText('Turing test');
+	await page.keyboard.press('Enter');
+	await expect(page).toHaveURL(/what-is-ai#acting-humanly/);
+});

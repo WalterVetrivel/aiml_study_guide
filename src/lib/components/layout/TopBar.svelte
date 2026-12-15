@@ -4,10 +4,22 @@
 	import Switch from '#lib/components/ui/Switch.svelte';
 	import { settings } from '#lib/stores/settings.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
-	import { units, SITE_NAME } from '#lib/data/nav';
+	import { SITE_NAME } from '#lib/data/nav';
 	import { href } from '#lib/paths';
+	import SiteSearch from './SiteSearch.svelte';
 
-	const current = $derived(page.url.pathname);
+	/** Site-wide pages. Units and topics are in the sidebar and the search. */
+	const links = [
+		{ path: '/', label: 'Home' },
+		{ path: '/syllabus', label: 'Syllabus' },
+		{ path: '/glossary', label: 'Glossary' },
+		{ path: '/questions', label: 'Question bank' },
+		{ path: '/labs', label: 'Labs' },
+		{ path: '/about', label: 'About' }
+	];
+
+	// The route id has no base path, so this works the same before and after hydration
+	const isCurrent = (path: string) => page.route.id === path;
 </script>
 
 <header class="topbar">
@@ -39,22 +51,19 @@
 		</a>
 	</div>
 
-	<nav class="units" aria-label="Units">
+	<nav class="pages" aria-label="Site">
 		<ul>
-			{#each units as unit (unit.id)}
-				{@const active = current.includes(`/${unit.slug}`)}
-				<li class={unit.accent}>
-					<a
-						href={href(`/${unit.slug}`)}
-						aria-current={active ? 'page' : undefined}
-						title={unit.title}
-					>
-						Unit {unit.number}
+			{#each links as link (link.path)}
+				<li>
+					<a href={href(link.path)} aria-current={isCurrent(link.path) ? 'page' : undefined}>
+						{link.label}
 					</a>
 				</li>
 			{/each}
 		</ul>
 	</nav>
+
+	<SiteSearch />
 
 	<div class="settings">
 		<Switch
@@ -131,36 +140,38 @@
 		text-overflow: ellipsis;
 	}
 
-	.units {
+	.pages {
 		margin-left: auto;
 	}
 
-	.units ul {
+	.pages ul {
 		display: flex;
-		gap: var(--space-2);
+		gap: var(--space-1);
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	.units a {
+	.pages a {
 		display: block;
 		padding: var(--space-1) var(--space-3);
-		border: var(--border);
-		font-weight: 700;
+		border: var(--border-thin) solid transparent;
+		font-weight: 600;
+		white-space: nowrap;
 		text-decoration: none;
-		background: var(--surface);
-		transition: transform var(--dur-press) var(--ease);
+		transition: background-color var(--dur-hover) var(--ease);
 	}
 
-	.units a:hover,
-	.units a[aria-current='page'] {
+	.pages a:hover {
+		background: var(--surface-muted);
+		color: inherit;
+	}
+
+	.pages a[aria-current='page'] {
+		border-color: var(--ink);
 		background: var(--accent);
 		color: var(--on-block);
-	}
-
-	.units a[aria-current='page'] {
-		box-shadow: 3px 3px 0 0 var(--shadow-colour);
+		font-weight: 800;
 	}
 
 	.settings {
@@ -172,11 +183,11 @@
 		display: none;
 	}
 
-	@media (max-width: 1199px) {
-		.units {
+	@media (max-width: 1319px) {
+		.pages {
 			display: none;
 		}
-		.settings {
+		.topbar :global(.trigger) {
 			margin-left: auto;
 		}
 	}
