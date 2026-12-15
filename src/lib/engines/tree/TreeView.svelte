@@ -220,13 +220,16 @@
 		fill: var(--on-block);
 	}
 
-	.node.pruned {
-		opacity: 0.45;
-	}
-
+	/* Muted, but still opaque, so edges do not show through the node */
 	.node.pruned :global(circle),
 	.node.pruned :global(rect),
 	.node.pruned :global(path) {
+		fill: var(--surface);
+		stroke: var(--ink-muted);
 		stroke-dasharray: 4 3;
+	}
+
+	.node.pruned :global(text) {
+		fill: var(--ink-muted);
 	}
 </style>

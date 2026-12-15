@@ -8,31 +8,97 @@
 	import StepControls from '#lib/viz/core/StepControls.svelte';
 	import Select from '#lib/viz/core/Select.svelte';
 	import { Stepper } from '#lib/viz/core/stepper.svelte';
-	import { ac3, australia, australiaLayout, backtrackingSearch, queens, type CspStep } from './csp';
+	import {
+		ac3,
+		australia,
+		australiaLayout,
+		backtrackingSearch,
+		lessThanChain,
+		lessThanLayout,
+		queens,
+		timetable,
+		timetableLayout,
+		type CSP,
+		type CspStep
+	} from './csp';
+
+	type ProblemId = 'australia' | 'queens4' | 'queens8' | 'timetable' | 'chain';
 
 	interface Props {
 		title?: string;
-		problem?: 'australia' | 'queens4' | 'queens8';
+		problem?: ProblemId;
 		algorithm?: 'backtracking' | 'ac3';
+		/** Limit the problem picker to these problems */
+		choices?: ProblemId[];
+		/** Starting settings for backtracking search */
+		variableOrder?: 'static' | 'mrv' | 'mrv-degree';
+		valueOrder?: 'static' | 'lcv';
+		inference?: 'none' | 'forward-checking' | 'mac';
+		jumping?: 'chronological' | 'backjumping';
 	}
 
 	let {
 		title = 'Constraint satisfaction',
 		problem: problemProp = 'australia',
-		algorithm: algProp = 'backtracking'
+		algorithm: algProp = 'backtracking',
+		choices,
+		variableOrder: varProp = 'static',
+		valueOrder: valProp = 'static',
+		inference: infProp = 'none',
+		jumping: jumpProp = 'chronological'
 	}: Props = $props();
+
+	const problemOptions = [
+		{ value: 'australia', label: 'Map colouring (Australia)' },
+		{ value: 'timetable', label: 'Timetable scheduling' },
+		{ value: 'chain', label: 'X < Y < Z' },
+		{ value: 'queens4', label: '4-queens' },
+		{ value: 'queens8', label: '8-queens' }
+	].filter((o) => !choices || choices.includes(o.value as ProblemId));
+
+	/** Problems drawn as a constraint graph, other than the coloured map */
+	const graphProblems: Record<
+		string,
+		{
+			make: () => CSP;
+			layout: Record<string, [number, number]>;
+			summary: string;
+			values: string[];
+			unit?: string;
+		}
+	> = {
+		timetable: {
+			make: timetable,
+			layout: timetableLayout,
+			values: ['9', '10', '11'],
+			summary:
+				'Give each class a time slot (9, 10 or 11). Linked classes share a teacher or students, so they need different slots. The AI lecture must come before the OS lab, and the ML teacher is busy at 9. Each node lists the slots still in its domain.'
+		},
+		chain: {
+			make: lessThanChain,
+			layout: lessThanLayout,
+			values: ['1', '2', '3'],
+			summary:
+				'Three variables with domains 1, 2 and 3, and the constraints X < Y and Y < Z. Each node lists the values still in its domain.'
+		}
+	};
 
 	// svelte-ignore state_referenced_locally
 	let problem = $state<string>(problemProp);
 	// svelte-ignore state_referenced_locally
 	let algorithm = $state<string>(algProp);
-	let variableOrder = $state('static');
-	let valueOrder = $state('static');
-	let inference = $state('none');
-	let jumping = $state('chronological');
+	// svelte-ignore state_referenced_locally
+	let variableOrder = $state<string>(varProp);
+	// svelte-ignore state_referenced_locally
+	let valueOrder = $state<string>(valProp);
+	// svelte-ignore state_referenced_locally
+	let inference = $state<string>(infProp);
+	// svelte-ignore state_referenced_locally
+	let jumping = $state<string>(jumpProp);
 
+	const gp = $derived(graphProblems[problem]);
 	const csp = $derived(
-		problem === 'australia' ? australia() : queens(problem === 'queens4' ? 4 : 8)
+		problem === 'australia' ? australia() : gp ? gp.make() : queens(problem === 'queens4' ? 4 : 8)
 	);
 	const run = $derived(
 		algorithm === 'ac3'
@@ -53,7 +119,7 @@
 	const colourCode: Record<string, string> = { red: 'R', green: 'G', blue: 'B' };
 	const n = $derived(problem === 'queens4' ? 4 : 8);
 	const edges = $derived(
-		problem === 'australia'
+		problem === 'australia' || gp
 			? csp.variables.flatMap((a) =>
 					csp.neighbours[a].filter((b) => a < b).map((b) => [a, b] as [string, string])
 				)
@@ -67,14 +133,16 @@
 	{title}
 	summary={problem === 'australia'
 		? 'Colour each region of Australia red, green or blue so that no two neighbours share a colour. Each node lists the values still in its domain.'
-		: `Place ${n} queens so that none attacks another. Variable Qi is the row of the queen in column i. A cross marks a row removed from a column's domain.`}
+		: gp
+			? gp.summary
+			: `Place ${n} queens so that none attacks another. Variable Qi is the row of the queen in column i. A cross marks a row removed from a column's domain.`}
 	onkeydown={stepper.onkeydown}
 >
 	{#snippet visual()}
 		{#if problem === 'australia'}
 			<svg
 				class="graph"
-				viewBox="20 30 420 370"
+				viewBox="20 30 420 390"
 				role="img"
 				aria-label={`Constraint graph. ${s?.caption ?? ''}`}
 			>
@@ -110,6 +178,51 @@
 					</g>
 				{/each}
 			</svg>
+		{:else if gp}
+			<svg
+				class="graph"
+				viewBox="20 20 420 360"
+				role="img"
+				aria-label={`Constraint graph. ${s?.caption ?? ''}`}
+			>
+				{#each edges as [a, b] (a + b)}
+					{@const p = gp.layout[a]}
+					{@const q = gp.layout[b]}
+					<line class="edge" class:arc={onArc(a, b)} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} />
+				{/each}
+				{#each csp.variables as v (v)}
+					{@const [x, y] = gp.layout[v]}
+					{@const val = s?.assignment[v]}
+					{@const dom = s?.domains[v] ?? []}
+					<g
+						class="var"
+						class:assigned={val !== undefined}
+						class:current={s?.current === v}
+						class:empty={dom.length === 0}
+						transform={`translate(${x},${y})`}
+					>
+						<circle r="26" />
+						<text class="vname" dy={val !== undefined ? '-0.2em' : '0.35em'} text-anchor="middle">
+							{v}
+						</text>
+						{#if val !== undefined}<text class="vval" dy="1.1em" text-anchor="middle">
+								= {val}
+							</text>{/if}
+						<g transform="translate(0,42)">
+							{#each gp.values as c, i (c)}
+								<g
+									transform={`translate(${(i - (gp.values.length - 1) / 2) * 26},0)`}
+									class="chip plain"
+									class:gone={!dom.includes(c)}
+								>
+									<rect x="-12" y="-10" width="24" height="20" />
+									<text dy="0.35em" text-anchor="middle">{c}</text>
+								</g>
+							{/each}
+						</g>
+					</g>
+				{/each}
+			</svg>
 		{:else}
 			<div class="board n{n}" role="img" aria-label={`Board. ${s?.caption ?? ''}`}>
 				{#each Array.from({ length: n }, (_, r) => n - r) as row (row)}
@@ -130,15 +243,7 @@
 		{/if}
 	{/snippet}
 	{#snippet controls()}
-		<Select
-			label="Problem"
-			bind:value={problem}
-			options={[
-				{ value: 'australia', label: 'Map colouring (Australia)' },
-				{ value: 'queens4', label: '4-queens' },
-				{ value: 'queens8', label: '8-queens' }
-			]}
-		/>
+		<Select label="Problem" bind:value={problem} options={problemOptions} />
 		<Select
 			label="Algorithm"
 			bind:value={algorithm}
@@ -280,6 +385,28 @@
 	.var.green .vname,
 	.var.blue .vname {
 		fill: var(--on-block);
+	}
+
+	.var.assigned circle {
+		fill: var(--accent);
+	}
+
+	.var.assigned .vname,
+	.vval {
+		fill: var(--on-block);
+	}
+
+	.vval {
+		font-size: 12px;
+		font-weight: 800;
+	}
+
+	.chip.plain rect {
+		fill: var(--surface-muted);
+	}
+
+	.chip.plain text {
+		fill: var(--ink);
 	}
 
 	.chip rect {

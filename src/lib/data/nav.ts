@@ -656,7 +656,9 @@ const published: Record<string, Status> = {
 	t03: 'ready',
 	t04: 'ready',
 	t05: 'ready',
-	t06: 'ready'
+	t06: 'ready',
+	t07: 'ready',
+	t08: 'ready'
 };
 for (const topic of topics) topic.status = published[topic.id] ?? topic.status;
 

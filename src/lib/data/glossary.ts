@@ -312,6 +312,66 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/constraint-satisfaction'
 	},
 	{
+		id: 'constraint-graph',
+		term: 'Constraint graph',
+		definition:
+			'A graph whose nodes are the variables of a CSP, with an edge between any two variables that share a constraint.',
+		example: 'In the Australia map, SA is joined to WA, NT, Q, NSW and V.',
+		taught: '/unit-1/constraint-satisfaction#example-map-colouring'
+	},
+	{
+		id: 'constraint-propagation',
+		term: 'Constraint propagation',
+		definition:
+			'Using the constraints to reduce the legal values of one variable, which can in turn reduce the legal values of others.',
+		taught: '/unit-1/constraint-satisfaction#inference-in-csps-constraint-propagation'
+	},
+	{
+		id: 'arc-consistency',
+		term: 'Arc consistency',
+		definition:
+			'A variable is arc-consistent with another if every value in its domain has some supporting value in the other domain.',
+		example: 'For Y = X² on digits, arc consistency leaves X in {0, 1, 2, 3}.',
+		taught: '/unit-1/constraint-satisfaction#arc-consistency'
+	},
+	{
+		id: 'backtracking-search',
+		term: 'Backtracking search',
+		definition:
+			'Depth-first search for a CSP that assigns one variable at a time and backtracks when a variable has no legal value left.',
+		taught: '/unit-1/backtracking-search#searching-for-a-csp-solution'
+	},
+	{
+		id: 'mrv',
+		term: 'Minimum-remaining-values heuristic',
+		definition:
+			'Choose next the variable with the fewest legal values left. Also called most constrained variable or fail-first.',
+		example: 'After WA = red and NT = green, SA has only blue left, so it is chosen next.',
+		taught: '/unit-1/backtracking-search#minimum-remaining-values-heuristic'
+	},
+	{
+		id: 'lcv',
+		term: 'Least-constraining-value heuristic',
+		definition:
+			'Try first the value that rules out the fewest choices for the neighbouring variables.',
+		taught: '/unit-1/backtracking-search#least-constraining-value-heuristic'
+	},
+	{
+		id: 'forward-checking',
+		term: 'Forward checking',
+		definition:
+			'After assigning a variable, delete from each unassigned neighbour every value that is inconsistent with the new assignment.',
+		example: 'After WA = red, red is removed from NT and SA.',
+		taught: '/unit-1/backtracking-search#forward-checking'
+	},
+	{
+		id: 'backjumping',
+		term: 'Backjumping',
+		definition:
+			'On a failure, go back to the most recent variable in the conflict set instead of the most recent variable overall.',
+		taught: '/unit-1/backtracking-search#backjumping-and-conflict-sets'
+	},
+	{
 		id: 'entailment',
 		term: 'Entailment',
 		definition:
