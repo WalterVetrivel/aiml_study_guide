@@ -120,6 +120,53 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/intelligent-agents'
 	},
 	{
+		id: 'percept',
+		term: 'Percept',
+		definition:
+			'What an agent senses at one instant. The percept sequence is everything it has ever sensed.',
+		example: 'The vacuum agent perceives [A, Dirty].',
+		taught: '/unit-1/intelligent-agents#agents-and-environments'
+	},
+	{
+		id: 'agent-function',
+		term: 'Agent function',
+		definition: 'The mathematical mapping from every possible percept sequence to an action.',
+		example: 'Percept [A, Dirty] maps to Suck.',
+		taught: '/unit-1/intelligent-agents#agents-and-environments'
+	},
+	{
+		id: 'performance-measure',
+		term: 'Performance measure',
+		definition:
+			'A way to score a sequence of environment states, which defines what counts as success.',
+		example: 'One point for each clean square at each time step.',
+		taught: '/unit-1/intelligent-agents#good-behaviour-rationality'
+	},
+	{
+		id: 'task-environment',
+		term: 'Task environment',
+		definition:
+			'The problem an agent is built to solve: its performance measure, environment, actuators and sensors.',
+		example: 'Driving a taxi on city roads.',
+		taught: '/unit-1/intelligent-agents#specifying-the-task-environment-peas'
+	},
+	{
+		id: 'peas',
+		term: 'PEAS',
+		definition:
+			'A way to describe a task environment: Performance measure, Environment, Actuators and Sensors.',
+		example: 'Taxi: safe trip; roads; steering and brake; cameras and GPS.',
+		taught: '/unit-1/intelligent-agents#specifying-the-task-environment-peas'
+	},
+	{
+		id: 'utility-function',
+		term: 'Utility function',
+		definition:
+			'A function that gives each state a number for how desirable it is; the agent maximises its expected value.',
+		example: 'A route scored on time, safety and cost together.',
+		taught: '/unit-1/intelligent-agents#utility-based-agents'
+	},
+	{
 		id: 'state-space',
 		term: 'State space',
 		definition:
