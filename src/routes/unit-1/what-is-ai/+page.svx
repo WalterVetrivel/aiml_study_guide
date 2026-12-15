@@ -9,11 +9,6 @@ reading:
     source: John McCarthy, Stanford University
     note: Short questions and answers by the person who named the field.
     url: https://www-formal.stanford.edu/jmc/whatisai/whatisai.html
-videos:
-  - title: What Is Artificial Intelligence? Crash Course AI 1
-    source: Crash Course
-    note: A 12-minute introduction to what AI is and where it is used.
-    url: https://thecrashcourse.com/courses/what-is-artificial-intelligence-crash-course-ai-1/
 ---
 
 <script>

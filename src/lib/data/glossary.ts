@@ -120,6 +120,53 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/intelligent-agents'
 	},
 	{
+		id: 'percept',
+		term: 'Percept',
+		definition:
+			'What an agent senses at one instant. The percept sequence is everything it has ever sensed.',
+		example: 'The vacuum agent perceives [A, Dirty].',
+		taught: '/unit-1/intelligent-agents#agents-and-environments'
+	},
+	{
+		id: 'agent-function',
+		term: 'Agent function',
+		definition: 'The mathematical mapping from every possible percept sequence to an action.',
+		example: 'Percept [A, Dirty] maps to Suck.',
+		taught: '/unit-1/intelligent-agents#agents-and-environments'
+	},
+	{
+		id: 'performance-measure',
+		term: 'Performance measure',
+		definition:
+			'A way to score a sequence of environment states, which defines what counts as success.',
+		example: 'One point for each clean square at each time step.',
+		taught: '/unit-1/intelligent-agents#good-behaviour-rationality'
+	},
+	{
+		id: 'task-environment',
+		term: 'Task environment',
+		definition:
+			'The problem an agent is built to solve: its performance measure, environment, actuators and sensors.',
+		example: 'Driving a taxi on city roads.',
+		taught: '/unit-1/intelligent-agents#specifying-the-task-environment-peas'
+	},
+	{
+		id: 'peas',
+		term: 'PEAS',
+		definition:
+			'A way to describe a task environment: Performance measure, Environment, Actuators and Sensors.',
+		example: 'Taxi: safe trip; roads; steering and brake; cameras and GPS.',
+		taught: '/unit-1/intelligent-agents#specifying-the-task-environment-peas'
+	},
+	{
+		id: 'utility-function',
+		term: 'Utility function',
+		definition:
+			'A function that gives each state a number for how desirable it is; the agent maximises its expected value.',
+		example: 'A route scored on time, safety and cost together.',
+		taught: '/unit-1/intelligent-agents#utility-based-agents'
+	},
+	{
 		id: 'state-space',
 		term: 'State space',
 		definition:
@@ -128,11 +175,73 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/problem-solving-agents'
 	},
 	{
+		id: 'transition-model',
+		term: 'Transition model',
+		definition:
+			'A description of what each action does: RESULT(s, a) is the state reached by doing a in s.',
+		example: 'RESULT(In(Arad), Go(Zerind)) = In(Zerind).',
+		taught: '/unit-1/problem-solving-agents#well-defined-problems-and-solutions'
+	},
+	{
+		id: 'search-tree',
+		term: 'Search tree',
+		definition:
+			'A tree of nodes built by search: the root is the initial state and each child is reached by one action.',
+		example: 'Arad at the root, with Sibiu, Timisoara and Zerind as its children.',
+		taught: '/unit-1/problem-solving-agents#searching-for-solutions'
+	},
+	{
 		id: 'frontier',
 		term: 'Frontier',
 		definition: 'The set of nodes that a search has generated but not yet expanded.',
 		example: 'In BFS the frontier is a first-in, first-out queue.',
 		taught: '/unit-1/uninformed-search'
+	},
+	{
+		id: 'uninformed-search',
+		term: 'Uninformed search',
+		definition:
+			'Search that uses only the problem definition, with no estimate of how close a state is to the goal. Also called blind search.',
+		example: 'Breadth-first and depth-first search.',
+		taught: '/unit-1/uninformed-search#uninformed-search-strategies'
+	},
+	{
+		id: 'bfs',
+		term: 'Breadth-first search (BFS)',
+		definition: 'Search that expands the shallowest unexpanded node first, using a FIFO queue.',
+		example: 'Visits a tree level by level.',
+		taught: '/unit-1/uninformed-search#breadth-first-search'
+	},
+	{
+		id: 'ucs',
+		term: 'Uniform-cost search',
+		definition:
+			'Search that expands the node with the lowest path cost g(n) first, using a priority queue.',
+		example: 'Finds the shortest road route, not the one with fewest roads.',
+		taught: '/unit-1/uninformed-search#uniform-cost-search'
+	},
+	{
+		id: 'dfs',
+		term: 'Depth-first search (DFS)',
+		definition:
+			'Search that expands the deepest unexpanded node first, using a LIFO stack, and backtracks at dead ends.',
+		example: 'Follows one branch of a tree to the bottom before trying the next.',
+		taught: '/unit-1/uninformed-search#depth-first-search'
+	},
+	{
+		id: 'dls',
+		term: 'Depth-limited search',
+		definition: 'Depth-first search that does not expand nodes below a fixed depth limit l.',
+		example: 'With l = 2, nodes at depth 2 are treated as having no children.',
+		taught: '/unit-1/uninformed-search#depth-limited-search'
+	},
+	{
+		id: 'ids',
+		term: 'Iterative deepening search',
+		definition:
+			'Repeated depth-limited search with limits 0, 1, 2 and so on until a goal is found.',
+		example: 'Complete like BFS, with the small memory of DFS.',
+		taught: '/unit-1/uninformed-search#iterative-deepening-depth-first-search'
 	},
 	{
 		id: 'heuristic',
@@ -149,6 +258,45 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/informed-search'
 	},
 	{
+		id: 'greedy-best-first',
+		term: 'Greedy best-first search',
+		definition: 'Search that expands the node that seems closest to the goal, using f(n) = h(n).',
+		example: 'On Romania it finds a 450 km route when 418 km is possible.',
+		taught: '/unit-1/informed-search#greedy-best-first-search'
+	},
+	{
+		id: 'a-star',
+		term: 'A* search',
+		definition:
+			'Best-first search with f(n) = g(n) + h(n), the estimated cost of the cheapest solution through n.',
+		example: 'Finds the 418 km route from Arad to Bucharest.',
+		taught: '/unit-1/informed-search#a-search'
+	},
+	{
+		id: 'consistent',
+		term: 'Consistent heuristic',
+		definition:
+			'A heuristic where h(n) is at most the step cost to any successor plus that successor’s h; also called monotonic.',
+		example: 'Straight-line distance obeys the triangle inequality.',
+		taught: '/unit-1/informed-search#conditions-for-optimality-consistency'
+	},
+	{
+		id: 'adversarial-search',
+		term: 'Adversarial search',
+		definition:
+			'Search in a competitive environment, where an opponent’s moves must be taken into account; also called game search.',
+		example: 'Choosing a chess move by thinking about the replies.',
+		taught: '/unit-1/adversarial-search#games-and-adversarial-search'
+	},
+	{
+		id: 'alpha-beta',
+		term: 'Alpha-beta pruning',
+		definition:
+			'A way to compute the minimax decision while skipping branches that cannot affect it, using bounds α and β.',
+		example: 'Stops looking at a move once one reply already makes it worse than another option.',
+		taught: '/unit-1/adversarial-search#alpha-beta-pruning'
+	},
+	{
 		id: 'minimax',
 		term: 'Minimax',
 		definition:
@@ -162,6 +310,66 @@ export const glossary: GlossaryTerm[] = [
 			'A problem defined by variables, the values each can take, and constraints on which combinations are allowed.',
 		example: 'Colouring a map so that no two neighbours share a colour.',
 		taught: '/unit-1/constraint-satisfaction'
+	},
+	{
+		id: 'constraint-graph',
+		term: 'Constraint graph',
+		definition:
+			'A graph whose nodes are the variables of a CSP, with an edge between any two variables that share a constraint.',
+		example: 'In the Australia map, SA is joined to WA, NT, Q, NSW and V.',
+		taught: '/unit-1/constraint-satisfaction#example-map-colouring'
+	},
+	{
+		id: 'constraint-propagation',
+		term: 'Constraint propagation',
+		definition:
+			'Using the constraints to reduce the legal values of one variable, which can in turn reduce the legal values of others.',
+		taught: '/unit-1/constraint-satisfaction#inference-in-csps-constraint-propagation'
+	},
+	{
+		id: 'arc-consistency',
+		term: 'Arc consistency',
+		definition:
+			'A variable is arc-consistent with another if every value in its domain has some supporting value in the other domain.',
+		example: 'For Y = X² on digits, arc consistency leaves X in {0, 1, 2, 3}.',
+		taught: '/unit-1/constraint-satisfaction#arc-consistency'
+	},
+	{
+		id: 'backtracking-search',
+		term: 'Backtracking search',
+		definition:
+			'Depth-first search for a CSP that assigns one variable at a time and backtracks when a variable has no legal value left.',
+		taught: '/unit-1/backtracking-search#searching-for-a-csp-solution'
+	},
+	{
+		id: 'mrv',
+		term: 'Minimum-remaining-values heuristic',
+		definition:
+			'Choose next the variable with the fewest legal values left. Also called most constrained variable or fail-first.',
+		example: 'After WA = red and NT = green, SA has only blue left, so it is chosen next.',
+		taught: '/unit-1/backtracking-search#minimum-remaining-values-heuristic'
+	},
+	{
+		id: 'lcv',
+		term: 'Least-constraining-value heuristic',
+		definition:
+			'Try first the value that rules out the fewest choices for the neighbouring variables.',
+		taught: '/unit-1/backtracking-search#least-constraining-value-heuristic'
+	},
+	{
+		id: 'forward-checking',
+		term: 'Forward checking',
+		definition:
+			'After assigning a variable, delete from each unassigned neighbour every value that is inconsistent with the new assignment.',
+		example: 'After WA = red, red is removed from NT and SA.',
+		taught: '/unit-1/backtracking-search#forward-checking'
+	},
+	{
+		id: 'backjumping',
+		term: 'Backjumping',
+		definition:
+			'On a failure, go back to the most recent variable in the conflict set instead of the most recent variable overall.',
+		taught: '/unit-1/backtracking-search#backjumping-and-conflict-sets'
 	},
 	{
 		id: 'entailment',

@@ -6,7 +6,7 @@
 		checked: boolean;
 		onchange: () => void;
 		icon?: Component;
-		/** Hide the text label below this width (icon stays) */
+		/** Hide the text label visually, so only the icon and track show (the label stays for screen readers and as a tooltip) */
 		compact?: boolean;
 	}
 
@@ -76,14 +76,12 @@
 		font-variant-caps: all-small-caps;
 	}
 
-	@media (max-width: 899px) {
-		.compact .label,
-		.compact .state {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip: rect(0, 0, 0, 0);
-		}
+	.compact .label,
+	.compact .state {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
 	}
 </style>

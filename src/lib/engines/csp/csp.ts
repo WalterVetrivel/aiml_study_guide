@@ -89,6 +89,67 @@ export const australiaLayout: Record<string, [number, number]> = {
 	T: [345, 360]
 };
 
+/**
+ * A small timetable: five classes, three time slots. Classes that share a
+ * teacher or a student group must be at different times; the AI lecture must
+ * come before the OS lab; the ML teacher is busy at 9.
+ */
+export function timetable(): CSP {
+	const variables = ['AI', 'ML', 'DB', 'OS', 'CN'];
+	const different: [string, string][] = [
+		['AI', 'ML'],
+		['AI', 'DB'],
+		['ML', 'DB'],
+		['ML', 'OS'],
+		['DB', 'CN'],
+		['OS', 'CN']
+	];
+	const neighbours: Record<string, string[]> = Object.fromEntries(variables.map((v) => [v, []]));
+	for (const [a, b] of [...different, ['AI', 'OS'] as [string, string]]) {
+		neighbours[a].push(b);
+		neighbours[b].push(a);
+	}
+	return {
+		variables,
+		domains: Object.fromEntries(variables.map((v) => [v, ['9', '10', '11']])),
+		neighbours,
+		allowed: (X, x, Y, y) => {
+			if (X === 'AI' && Y === 'OS') return Number(x) < Number(y);
+			if (X === 'OS' && Y === 'AI') return Number(y) < Number(x);
+			return x !== y;
+		},
+		unary: { ML: (x) => x !== '9' },
+		describe: 'linked classes at different times, AI before OS, ML not at 9'
+	};
+}
+
+export const timetableLayout: Record<string, [number, number]> = {
+	AI: [110, 90],
+	ML: [260, 70],
+	DB: [180, 220],
+	OS: [380, 170],
+	CN: [330, 310]
+};
+
+/** Three variables with X < Y and Y < Z, the classic arc-consistency example */
+export function lessThanChain(): CSP {
+	const order = ['X', 'Y', 'Z'];
+	return {
+		variables: order,
+		domains: { X: ['1', '2', '3'], Y: ['1', '2', '3'], Z: ['1', '2', '3'] },
+		neighbours: { X: ['Y'], Y: ['X', 'Z'], Z: ['Y'] },
+		allowed: (A, a, B, b) =>
+			order.indexOf(A) < order.indexOf(B) ? Number(a) < Number(b) : Number(a) > Number(b),
+		describe: 'X < Y and Y < Z'
+	};
+}
+
+export const lessThanLayout: Record<string, [number, number]> = {
+	X: [80, 160],
+	Y: [230, 160],
+	Z: [380, 160]
+};
+
 /** n-queens: one queen per column; variable Qi is the row of the queen in column i */
 export function queens(n: number): CSP {
 	const vars = Array.from({ length: n }, (_, i) => `Q${i + 1}`);
@@ -371,7 +432,7 @@ export function backtrackingSearch(csp: CSP, o: BacktrackOptions = {}): Backtrac
 			}
 			backtracks++;
 			snap(
-				`${inf.ok ? `No consistent way to continue below ${X} = ${x}` : inf.note} Undo ${X} = ${x} and try the next value.`,
+				`${inf.ok ? `No consistent way to continue below ${X} = ${x}.` : inf.note} Undo ${X} = ${x} and try the next value.`,
 				'backtrack',
 				a,
 				d,

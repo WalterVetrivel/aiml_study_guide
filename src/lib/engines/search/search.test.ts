@@ -7,6 +7,7 @@ import {
 	depthLimited,
 	eightPuzzle,
 	graphProblem,
+	type GraphMap,
 	greedyBestFirst,
 	gridProblem,
 	idaStar,
@@ -174,5 +175,63 @@ describe('Grid', () => {
 		const b = breadthFirst(p);
 		expect(a.cost).toBe(b.path!.length - 1);
 		expect(a.expanded).toBeLessThan(b.expanded);
+	});
+});
+
+describe('directed graphs in the given order', () => {
+	// The example graph from the unit slides: 0 is the start, 3 the goal
+	const slides: GraphMap = {
+		nodes: { '0': [0, 0], '5': [1, 0], '2': [0, 1], '4': [1, 1], '3': [0, 2], '1': [1, 2] },
+		edges: [
+			['0', '5', 1],
+			['0', '2', 1],
+			['5', '4', 1],
+			['2', '4', 1],
+			['2', '3', 1],
+			['4', '1', 1],
+			['4', '2', 1]
+		],
+		directed: true,
+		ordered: true
+	};
+
+	it('BFS finds 0, 2, 3', () => {
+		expect(breadthFirst(graphProblem(slides, '0', '3')).path).toEqual(['0', '2', '3']);
+	});
+
+	it('DFS follows the first successor down: 0, 5, 4, 2, 3', () => {
+		expect(depthFirst(graphProblem(slides, '0', '3')).path).toEqual(['0', '5', '4', '2', '3']);
+	});
+
+	it('does not travel an edge backwards', () => {
+		expect(breadthFirst(graphProblem(slides, '3', '0')).outcome).toBe('failure');
+	});
+});
+
+describe('informed search on the small example graph', () => {
+	const small: GraphMap = {
+		nodes: { S: [0, 0], A: [0, 0], B: [0, 0], C: [0, 0], G: [0, 0] },
+		edges: [
+			['S', 'A', 1],
+			['S', 'B', 4],
+			['A', 'B', 2],
+			['A', 'C', 5],
+			['A', 'G', 12],
+			['B', 'C', 2],
+			['C', 'G', 3]
+		],
+		h: { S: 7, A: 6, B: 4, C: 2, G: 0 }
+	};
+
+	it('greedy best-first returns S, B, C, G with cost 9', () => {
+		const r = greedyBestFirst(graphProblem(small, 'S', 'G'));
+		expect(r.path).toEqual(['S', 'B', 'C', 'G']);
+		expect(r.cost).toBe(9);
+	});
+
+	it('A* returns the optimal S, A, B, C, G with cost 8', () => {
+		const r = aStar(graphProblem(small, 'S', 'G'));
+		expect(r.path).toEqual(['S', 'A', 'B', 'C', 'G']);
+		expect(r.cost).toBe(8);
 	});
 });

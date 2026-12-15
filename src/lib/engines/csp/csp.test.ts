@@ -5,8 +5,10 @@ import {
 	backtrackingSearch,
 	isSolution,
 	minConflicts,
+	lessThanChain,
 	pathConsistency,
-	queens
+	queens,
+	timetable
 } from './csp';
 
 describe('Australia map colouring', () => {
@@ -70,5 +72,22 @@ describe('n-queens', () => {
 		const csp = queens(8);
 		const a = minConflicts(csp, 2000, 7);
 		expect(a && isSolution(csp, a)).toBe(true);
+	});
+});
+
+describe('timetable and X < Y < Z examples', () => {
+	it('AC-3 reduces X < Y < Z to X = 1, Y = 2, Z = 3', () => {
+		const r = ac3(lessThanChain());
+		expect(r.consistent).toBe(true);
+		expect(r.domains).toEqual({ X: ['1'], Y: ['2'], Z: ['3'] });
+	});
+
+	it('backtracking finds a valid timetable', () => {
+		const csp = timetable();
+		const r = backtrackingSearch(csp);
+		expect(r.solution).not.toBeNull();
+		expect(isSolution(csp, r.solution!)).toBe(true);
+		expect(r.solution!.ML).not.toBe('9');
+		expect(Number(r.solution!.AI)).toBeLessThan(Number(r.solution!.OS));
 	});
 });

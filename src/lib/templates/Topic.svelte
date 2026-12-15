@@ -1,9 +1,16 @@
+<script lang="ts" module>
+	// Markdown elements that a component replaces on every topic page
+	import Table from '#lib/components/content/Table.svelte';
+	export { Table as table };
+</script>
+
 <script lang="ts">
 	/**
 	 * Template for every topic page written in Markdown (.svx).
 	 * Frontmatter: id (topic id from nav.ts), and optionally title and summary
-	 * for pages that are not topics, such as the style guide. Optional `reading`
-	 * and `videos` lists add Further reading and Related videos after the quiz.
+	 * for pages that are not topics, such as the style guide. An optional
+	 * `reading` list adds Further reading after the quiz. Related videos come
+	 * from src/lib/data/videos.ts, keyed by topic id.
 	 */
 	import type { Snippet } from 'svelte';
 	import { onDestroy } from 'svelte';
@@ -13,6 +20,7 @@
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import PrevNext from '#lib/components/layout/PrevNext.svelte';
 	import { toc } from '#lib/components/layout/toc.svelte';
+	import { videosFor } from '#lib/data/videos';
 	import ExploreFurther, { type ExternalLink } from '#lib/components/content/ExploreFurther.svelte';
 
 	interface Props {
@@ -21,17 +29,17 @@
 		summary?: string;
 		refs?: TextbookRef[];
 		reading?: ExternalLink[];
-		videos?: ExternalLink[];
 		children: Snippet;
 	}
 
-	let { id, title, summary, refs, reading, videos, children }: Props = $props();
+	let { id, title, summary, refs, reading, children }: Props = $props();
 
 	const topic = $derived(id ? topicById(id) : undefined);
 	const unit = $derived(topic ? unitByNumber(topic.unit) : undefined);
 	const pageTitle = $derived(topic?.title ?? title ?? '');
 	const pageSummary = $derived(topic?.summary ?? summary ?? '');
 	const pageRefs = $derived(topic?.refs ?? refs ?? []);
+	const videos = $derived(videosFor(id));
 
 	let article: HTMLElement | undefined = $state();
 

@@ -196,11 +196,13 @@ hr {
 	font-weight: 700;
 }
 
-.prose table {
-	display: block;
-	overflow-x: auto;
-	width: max-content;
+.prose .table-scroll {
 	max-width: 100%;
+	overflow-x: auto;
+}
+
+.prose table {
+	width: auto;
 	border: var(--border);
 	background: var(--surface);
 }

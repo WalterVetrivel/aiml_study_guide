@@ -212,3 +212,6 @@ export const textbookTwoPly: GameNode = {
 
 /** A three-ply example with branching factor 2, good for showing deeper cut-offs */
 export const threePly: GameNode = treeFromLeaves([3, 5, 6, 9, 1, 2, 0, -1], 2);
+
+/** The three-ply example in the unit notes: leaves 2, 3 | 5, 9 | 0, 1 | 7, 5 under D, E, F and G. Value 3. */
+export const notesThreePly: GameNode = treeFromLeaves([2, 3, 5, 9, 0, 1, 7, 5], 2);
