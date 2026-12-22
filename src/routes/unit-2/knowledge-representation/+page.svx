@@ -1,0 +1,153 @@
+---
+id: t09
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import CodeBlock from '#lib/components/content/CodeBlock.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import SemanticNetworkFigure from './SemanticNetworkFigure.svelte';
+	import RuleChainFigure from './RuleChainFigure.svelte';
+	import { classCode, rulesCode, useCode } from './code';
+	import { quiz } from './quiz';
+</script>
+
+## Knowledge representation and reasoning
+
+<Callout type="definition" title="Knowledge representation and reasoning (KR&R)">
+
+*KR&R* is the part of AI that *represents information about the real world* so that a computer can understand it and use it to solve complex tasks.
+
+</Callout>
+
+It has two parts:
+
+- *Knowledge representation*: how the agent *stores* what it knows.
+- *Reasoning*: how the agent *uses* what it knows to find new facts or make decisions.
+
+<Callout type="example">
+
+A doctor knows that flu causes fever. The doctor sees a patient with a fever and thinks of flu. The first part is stored knowledge. The second part is reasoning.
+
+</Callout>
+
+### Knowledge base and inference
+
+| Term | Meaning |
+| --- | --- |
+| <Term id="knowledge-base">Knowledge base (KB)</Term> | The set of *facts and rules* that the agent knows |
+| *Inference* | Getting *new facts* from the facts and rules in the knowledge base |
+| *Inference engine* | The program that does the inference |
+
+An agent that works in this way is called a *knowledge-based agent*. It does three things again and again:
+
+1. *Tell* the knowledge base what it senses.
+2. *Ask* the knowledge base what to do.
+3. Do the action, and tell the knowledge base about it.
+
+## Components of KR&R
+
+| Component | What it does | Example |
+| --- | --- | --- |
+| <Term id="ontology">Ontologies</Term> | Give a *structured framework* of the concepts and categories in a subject | Animal → Mammal → Cat |
+| *Rules* | Control how the system reaches *reasoned conclusions* | If x is a cat, then x is a mammal |
+| *Semantics* | Give *meaning* to the data | "Cat" means the animal, not a name |
+
+## Techniques of knowledge representation
+
+| Technique | How it stores knowledge | Example |
+| --- | --- | --- |
+| *Logical representation* | Uses *formal logic* to define relationships clearly. It supports deductive reasoning. | `∀x (Cat(x) → Mammal(x))` |
+| <Term id="semantic-network">Semantic networks</Term> | Use a *graph*. The nodes are concepts and the edges are relationships. | Tom —is a→ Cat |
+| *Frames and scripts* | Use *templates* for typical objects and situations | A frame for "Car" with slots for colour and owner. A script for eating at a restaurant: enter, order, eat, pay. |
+| *Rule-based systems* | Use *if-then rules* to make decisions, like a human expert | If the patient has a fever and a cough, then test for flu |
+
+### Worked example: a semantic network
+
+Tom is a cat. A cat is a mammal. A mammal is an animal. In a semantic network, Tom *inherits* the properties of every concept above him.
+
+<SemanticNetworkFigure />
+
+<Callout type="draw">
+
+Draw each concept in an oval. Draw an arrow for each relationship and write its name on the arrow, such as "is a" or "has".
+
+</Callout>
+
+## Types of reasoning
+
+*Reasoning* applies logic to the knowledge base to get new information or to make decisions.
+
+| Type | How it works | Is the conclusion certain? |
+| --- | --- | --- |
+| <Term id="deductive-reasoning">Deductive reasoning</Term> | From *known facts and rules* to a definite conclusion | *Yes*, if the facts and rules are true |
+| <Term id="inductive-reasoning">Inductive reasoning</Term> | From *specific observations* to a general rule | *No*, it is only likely |
+| <Term id="abductive-reasoning">Abductive reasoning</Term> | From an *observation* to its best explanation | *No*, other explanations are possible |
+
+*Examples:*
+
+- *Deductive:* You must be 18 to get a driver's licence. John is 17. Therefore, John cannot get a driver's licence.
+- *Inductive:* All the customers who ate at this restaurant liked the food. So, the food will be good if I go tomorrow.
+- *Abductive:* The floor is wet. So, it probably rained recently.
+
+<Callout type="remember">
+
+*Deductive:* rule to result. *Inductive:* examples to rule. *Abductive:* result to cause. Medical diagnosis uses abductive reasoning.
+
+</Callout>
+
+## Implementing a knowledge base
+
+We can build a small inference engine in Python in *five steps*:
+
+1. Define the `KnowledgeBase` class. It holds a set of facts and a list of rules.
+2. Add methods for adding facts and rules.
+3. Define the inference method. It applies every rule to the facts.
+4. Define the rules as functions.
+5. Create the knowledge base and use it.
+
+*Steps 1 to 3:* the class
+
+<CodeBlock code={classCode} />
+
+*Step 4:* the rules
+
+<CodeBlock code={rulesCode} />
+
+*Step 5:* use the knowledge base
+
+<CodeBlock code={useCode} output={"Inferred Facts: {'B'}"} />
+
+### Why the output is only B
+
+The `infer` method applies each rule *once* to the facts that are already stored. Only A is stored, so only the first rule works. B is returned, but it is not added to the facts.
+
+To get C, add B to the facts and run `infer` again. Repeating this until there are no new facts is called *forward chaining*.
+
+<RuleChainFigure />
+
+## Applications of KR&R
+
+| Application | How it uses KR&R |
+| --- | --- |
+| *Expert systems* | Copy the decisions of human experts, for example in medicine and finance |
+| *Natural language processing (NLP)* | Helps systems understand and produce human language |
+| *Robotics* | Helps robots move, handle objects and interact with their environment |
+| *Semantic web* | Uses ontologies to make web content understandable to machines |
+
+<KeyPoints>
+
+- *KR&R* stores knowledge about the world and uses it to solve complex tasks.
+- A *knowledge base* holds facts and rules. *Inference* finds new facts from them.
+- The components of KR&R are *ontologies*, *rules* and *semantics*.
+- The four techniques are *logical representation*, *semantic networks*, *frames and scripts*, and *rule-based systems*.
+- *Deductive reasoning* gives certain conclusions from known facts.
+- *Inductive reasoning* makes a general rule from observations.
+- *Abductive reasoning* finds the best explanation for an observation.
+- *Forward chaining* applies the rules again and again until there are no new facts.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

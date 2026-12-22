@@ -1,0 +1,218 @@
+---
+id: t11
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import ResolutionFigure from '#lib/engines/logic/ResolutionFigure.svelte';
+	import CrimeProofFigure from './CrimeProofFigure.svelte';
+	import { tomKb } from './proof';
+	import { quiz } from './quiz';
+</script>
+
+## First-order logic
+
+<Callout type="definition" title="First-order logic (FOL)">
+
+<Term id="first-order-logic">First-order logic</Term> extends propositional logic with *predicates* and *quantifiers*. It can describe *objects*, their *properties* and the *relationships* between them.
+
+</Callout>
+
+It is also called *predicate logic* or *first-order predicate calculus*.
+
+| | Propositional logic | First-order logic |
+| --- | --- | --- |
+| *Talks about* | Whole statements | Objects, properties and relationships |
+| *Variables for objects* | No | Yes |
+| *Quantifiers* | No | Yes: ∀ and ∃ |
+| *"All cats are mammals"* | One letter, such as P | `∀x (Cat(x) → Mammal(x))` |
+
+## Components of first-order logic
+
+| Component | Meaning | Example |
+| --- | --- | --- |
+| *Constants* | *Specific objects* | `Alice`, `2`, `NewYork` |
+| *Variables* | Stand for *any object* | `x`, `y`, `z` |
+| <Term id="predicate">Predicates</Term> | *Properties or relationships*. They are *true or false*. | `Likes(Alice, Bob)` |
+| *Functions* | Map an object to *another object* | `MotherOf(x)` is the mother of x |
+| <Term id="quantifier">Quantifiers</Term> | Say *how many* objects we mean | ∀, ∃ |
+| *Connectives* | Join statements | ∧, ∨, →, ↔, ¬ |
+
+<Callout type="remember">
+
+A *predicate* gives *true or false*. A *function* gives an *object*. `Likes(Alice, Bob)` is true or false, but `MotherOf(Alice)` is a person.
+
+</Callout>
+
+## Quantifiers
+
+| Quantifier | Read as | Example | Meaning |
+| --- | --- | --- | --- |
+| *Universal (∀)* | "For all" | `∀x (Person(x) → Mortal(x))` | All persons are mortal |
+| *Existential (∃)* | "There exists" | `∃x (Person(x) ∧ Likes(x, IceCream))` | There is a person who likes ice cream |
+
+<Callout type="remember">
+
+Use *→ with ∀* and *∧ with ∃*.
+
+`∀x (Person(x) ∧ Mortal(x))` is wrong. It says that everything in the world is a person and is mortal.
+
+</Callout>
+
+### Translating English into FOL
+
+| English | First-order logic |
+| --- | --- |
+| Tom is a cat. | `Cat(Tom)` |
+| All cats are mammals. | `∀x (Cat(x) → Mammal(x))` |
+| Some student likes AI. | `∃x (Student(x) ∧ Likes(x, AI))` |
+| No student likes exams. | `∀x (Student(x) → ¬Likes(x, Exams))` |
+| Everyone likes someone. | `∀x ∃y Likes(x, y)` |
+| There is someone whom everyone likes. | `∃y ∀x Likes(x, y)` |
+
+The last two sentences are different. When we mix ∀ and ∃, the *order matters*.
+
+<Expandable title="How ∀ and ∃ are connected">
+
+We can change one quantifier into the other by using ¬:
+
+- `¬∀x P(x)` is the same as `∃x ¬P(x)`. *Example:* "Not everyone passed" means "Someone did not pass."
+- `¬∃x P(x)` is the same as `∀x ¬P(x)`. *Example:* "No one passed" means "Everyone did not pass."
+
+</Expandable>
+
+## Syntax and semantics of first-order logic
+
+The *syntax* tells us how to write correct expressions:
+
+- *Terms* refer to objects. They are constants, variables and functions. *Example:* `MotherOf(Alice)`.
+- *Formulas* are statements. They are made of predicates, terms, quantifiers and connectives. *Example:* `Likes(Alice, Bob)`.
+
+The *semantics* tells us what the expressions mean:
+
+- The *domain* is the set of all objects we are talking about.
+- An *interpretation* chooses a domain and gives a meaning to the constants, functions and predicates.
+
+<Callout type="example">
+
+The domain is the natural numbers. `GreaterThan(x, y)` means "x is greater than y". If x = 5 and y = 3, then `GreaterThan(5, 3)` is *true* in this interpretation.
+
+</Callout>
+
+## Reasoning with first-order logic
+
+To use a rule with ∀, we replace the variable with an object. Then we apply *modus ponens*.
+
+### Worked example: Tom is an animal
+
+*Knowledge base:*
+
+1. `∀x (Cat(x) → Mammal(x))`: all cats are mammals.
+2. `∀x (Mammal(x) → Animal(x))`: all mammals are animals.
+3. `Cat(Tom)`: Tom is a cat.
+
+*Inference:*
+
+| Step | We use | We get |
+| --- | --- | --- |
+| 1 | Rule 1 with x = Tom, and `Cat(Tom)` | *`Mammal(Tom)`* |
+| 2 | Rule 2 with x = Tom, and `Mammal(Tom)` | *`Animal(Tom)`* |
+
+### Worked example: Colonel West is a criminal
+
+<Callout type="example" title="The problem">
+
+The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All of its missiles were sold to it by Colonel West, who is American. *Prove that Colonel West is a criminal.*
+
+</Callout>
+
+*Step 1:* write the sentences in first-order logic. The variables in the rules mean "for all".
+
+| No. | English | First-order logic |
+| --- | --- | --- |
+| 1 | It is a crime for an American to sell weapons to hostile nations | `American(x) ∧ Weapon(y) ∧ Sells(x, y, z) ∧ Hostile(z) → Criminal(x)` |
+| 2 | Nono has some missiles | `∃x (Owns(Nono, x) ∧ Missile(x))` |
+| 3 | West sold all of Nono's missiles to it | `Missile(x) ∧ Owns(Nono, x) → Sells(West, x, Nono)` |
+| 4 | Missiles are weapons | `Missile(x) → Weapon(x)` |
+| 5 | An enemy of America is hostile | `Enemy(x, America) → Hostile(x)` |
+| 6 | Nono is an enemy of America | `Enemy(Nono, America)` |
+| 7 | West is American | `American(West)` |
+
+*Step 2:* give a name to the missile in sentence 2. Call it *M1*. Now we have two facts: `Owns(Nono, M1)` and `Missile(M1)`.
+
+*Step 3:* apply the rules until we get `Criminal(West)`.
+
+| We use | We get |
+| --- | --- |
+| Rule 4 and `Missile(M1)` | `Weapon(M1)` |
+| Rule 3, `Missile(M1)` and `Owns(Nono, M1)` | `Sells(West, M1, Nono)` |
+| Rule 5 and `Enemy(Nono, America)` | `Hostile(Nono)` |
+| Rule 1 and the facts `American(West)`, `Weapon(M1)`, `Sells(West, M1, Nono)` and `Hostile(Nono)` | *`Criminal(West)`* |
+
+This method starts with the facts and moves to the goal. It is called *forward chaining*.
+
+<CrimeProofFigure />
+
+## Advanced concepts
+
+### Unification
+
+<Term id="unification">Unification</Term> finds a *substitution that makes two expressions the same*.
+
+| Expression 1 | Expression 2 | Substitution |
+| --- | --- | --- |
+| `Cat(x)` | `Cat(Tom)` | x = Tom |
+| `Likes(Alice, x)` | `Likes(y, Bob)` | x = Bob, y = Alice |
+| `Cat(Tom)` | `Dog(x)` | Not possible. The predicates are different. |
+
+### Resolution
+
+<Term id="resolution">Resolution</Term> is a rule used to prove theorems. It is a *proof by contradiction*:
+
+1. Assume that the goal is *false*. Add its negation to the knowledge base.
+2. Write everything as *clauses*. A clause is a list of statements joined by ∨.
+3. Combine two clauses that contain *opposite* statements, such as P and ¬P. The opposite statements cancel.
+4. If we get the *empty clause*, there is a contradiction. So the goal is *true*.
+
+The figure proves `Animal(Tom)`. It writes → as ⇒.
+
+<ResolutionFigure title="Proof by resolution: Tom is an animal" kb={tomKb} query="Animal(Tom)" />
+
+### Model checking and logic programming
+
+- *Model checking* tests if a system, such as software or hardware, meets its specification.
+- *Logic programming* languages, such as *Prolog*, use FOL to write programs. The programmer says *what* must be done, not *how* to do it.
+
+## Applications of first-order logic
+
+- *Knowledge representation*: symptoms and diseases in a medical diagnosis system.
+- *Automated theorem proving*: proving mathematical theorems and checking software.
+- *Natural language processing*: storing the meaning of sentences.
+- *Expert systems*: legal rules in a legal expert system.
+- *Semantic web*: describing how web resources are related.
+
+## Limitations of first-order logic
+
+- *Computational complexity*: reasoning is slow for large knowledge bases.
+- *Undecidable*: no algorithm can decide the truth of *every* FOL statement.
+- *Uncertainty*: it cannot handle probabilities. *Probabilistic logic* and *fuzzy logic* were developed for this.
+
+<KeyPoints>
+
+- *First-order logic* adds objects, predicates and quantifiers to propositional logic.
+- Its components are *constants, variables, predicates, functions, quantifiers* and *connectives*.
+- *∀* means "for all" and is used with *→*. *∃* means "there exists" and is used with *∧*.
+- *Terms* refer to objects. *Formulas* are true or false.
+- An *interpretation* gives a domain and a meaning to the symbols.
+- *Forward chaining* applies rules to facts until it reaches the goal.
+- *Unification* finds a substitution that makes two expressions the same.
+- *Resolution* proves a goal by showing that its negation gives a contradiction.
+- FOL is *undecidable* and cannot handle uncertainty.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

@@ -1,0 +1,106 @@
+import type { QuizQuestion } from '#lib/components/quiz/types';
+
+export const quiz: QuizQuestion[] = [
+	{
+		id: 't13-q1',
+		type: 'single',
+		prompt: 'What kind of graph is a Bayesian network?',
+		options: [
+			'An undirected graph',
+			'A directed acyclic graph',
+			'A directed graph with cycles',
+			'A binary tree'
+		],
+		answer: 1,
+		explanation: 'It is a DAG: the edges have directions and there are no directed cycles.',
+		section: '#bayesian-networks'
+	},
+	{
+		id: 't13-q2',
+		type: 'single',
+		prompt: 'What does an arrow from X to Y mean?',
+		options: [
+			'X has a direct influence on Y',
+			'Y is the parent of X',
+			'X and Y are independent',
+			'X is greater than Y'
+		],
+		answer: 0,
+		explanation: 'X is the parent of Y and has a direct influence on it.',
+		section: '#components-of-a-bayesian-network'
+	},
+	{
+		id: 't13-q3',
+		type: 'single',
+		prompt: 'What does a CPT give?',
+		options: [
+			'The names of all nodes',
+			"The probability of a node for each combination of its parents' values",
+			'The shortest path in the graph',
+			'The number of nodes'
+		],
+		answer: 1,
+		explanation: 'CPT means conditional probability table.',
+		section: '#components-of-a-bayesian-network'
+	},
+	{
+		id: 't13-q4',
+		type: 'single',
+		prompt: 'In the burglary network, what are the parents of Alarm?',
+		options: [
+			'JohnCalls and MaryCalls',
+			'Burglary and Earthquake',
+			'Burglary only',
+			'Earthquake and MaryCalls'
+		],
+		answer: 1,
+		explanation: 'A burglary or an earthquake can cause the alarm.',
+		section: '#example-the-burglar-alarm'
+	},
+	{
+		id: 't13-q5',
+		type: 'single',
+		prompt: 'How do we find a joint probability in a Bayesian network?',
+		options: [
+			'Add one CPT value for each node',
+			'Multiply one CPT value for each node',
+			'Take the largest CPT value',
+			'Divide the CPT values'
+		],
+		answer: 1,
+		explanation: 'The joint probability is the product of P(value given parents) for all nodes.',
+		section: '#semantics-of-a-bayesian-network'
+	},
+	{
+		id: 't13-q6',
+		type: 'single',
+		prompt: 'What is P(j, m, a, ¬b, ¬e) in the burglary network?',
+		options: ['0.63', '0.00628', '0.000628', '0.998'],
+		answer: 2,
+		explanation: '0.90 × 0.70 × 0.001 × 0.999 × 0.998 = 0.000628.',
+		section: '#worked-example-a-joint-probability'
+	},
+	{
+		id: 't13-q7',
+		type: 'numeric',
+		prompt: 'How many numbers does the burglary network need?',
+		answer: 10,
+		explanation: '1 + 1 + 4 + 2 + 2 = 10. The full joint distribution needs 31.',
+		section: '#fewer-numbers-to-store'
+	},
+	{
+		id: 't13-q8',
+		type: 'single',
+		prompt:
+			'We know that the alarm went off. Now we learn that there was a burglary. Does P(JohnCalls) change?',
+		options: [
+			'Yes, it goes up',
+			'Yes, it goes down',
+			'No, JohnCalls depends only on Alarm',
+			'We cannot say'
+		],
+		answer: 2,
+		explanation: 'JohnCalls is conditionally independent of Burglary, given Alarm.',
+		section: '#conditional-independence'
+	}
+];
