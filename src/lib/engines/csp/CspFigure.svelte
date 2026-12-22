@@ -338,90 +338,86 @@
 	}
 
 	.edge {
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.edge.arc {
-		stroke-width: 8;
+		stroke: var(--blue-ink);
+		stroke-width: 6;
 	}
 
 	.var circle {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
-	}
-
-	.var.current circle {
-		stroke-width: 7;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.var.empty circle {
+		fill: var(--incorrect-tint);
+		stroke: var(--incorrect);
+		stroke-width: 2;
 		stroke-dasharray: 6 4;
 	}
 
 	.var.red circle,
 	.chip.red rect {
-		fill: var(--unit-2);
+		fill: var(--incorrect-tint);
+		stroke: var(--incorrect);
 	}
 
 	.var.green circle,
 	.chip.green rect {
-		fill: var(--unit-4);
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
 	}
 
 	.var.blue circle,
 	.chip.blue rect {
-		fill: var(--unit-3);
+		fill: var(--blue-tint);
+		stroke: var(--blue-ink);
+	}
+
+	.var.current circle {
+		stroke: var(--ink);
+		stroke-width: 5;
 	}
 
 	.vname {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: 15px;
 		fill: var(--ink);
 	}
 
-	.var.red .vname,
-	.var.green .vname,
-	.var.blue .vname {
-		fill: var(--on-block);
-	}
-
 	.var.assigned circle {
-		fill: var(--accent);
-	}
-
-	.var.assigned .vname,
-	.vval {
-		fill: var(--on-block);
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
 	}
 
 	.vval {
 		font-size: 12px;
-		font-weight: 800;
+		font-weight: 600;
+		fill: var(--ink);
 	}
 
 	.chip.plain rect {
 		fill: var(--surface-muted);
-	}
-
-	.chip.plain text {
-		fill: var(--ink);
+		stroke: var(--ink-muted);
 	}
 
 	.chip rect {
-		stroke: var(--ink);
-		stroke-width: 2;
+		stroke-width: 1.5;
 	}
 
 	.chip text {
 		font-size: 11px;
-		font-weight: 800;
-		fill: var(--on-block);
+		font-weight: 600;
+		fill: var(--ink);
 	}
 
 	.chip.gone rect {
 		fill: var(--surface);
+		stroke: var(--ink-muted);
 		stroke-dasharray: 3 2;
 	}
 
@@ -436,7 +432,9 @@
 		width: min(100%, 420px);
 		aspect-ratio: 1;
 		margin: 0 auto;
-		border: var(--border);
+		overflow: hidden;
+		border: var(--border-control);
+		border-radius: var(--radius);
 	}
 
 	.board.n4 {
@@ -452,11 +450,11 @@
 	}
 
 	.sq.dark {
-		background: var(--surface-muted);
+		background: var(--green-tint);
 	}
 
 	.sq.current {
-		box-shadow: inset 0 0 0 3px var(--accent);
+		box-shadow: inset 0 0 0 3px var(--blue-ink);
 	}
 
 	.queen {
@@ -464,7 +462,7 @@
 	}
 
 	.x {
-		color: var(--ink-muted);
+		color: var(--incorrect);
 		font-size: 0.7em;
 	}
 </style>

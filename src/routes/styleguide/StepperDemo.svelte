@@ -128,42 +128,47 @@
 
 <style>
 	.graph .edge {
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.node circle {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.node.frontier circle {
-		stroke: var(--ink);
-		stroke-width: 6;
-		fill: var(--accent);
+		fill: var(--blue-tint);
+		stroke: var(--blue-ink);
+		stroke-width: 2.5;
+		stroke-dasharray: 5 3;
 	}
 
 	.node.current circle {
-		fill: var(--ink);
+		fill: var(--blue-strong);
+		stroke: var(--ink);
+		stroke-width: 4;
 	}
 
 	.node.current text {
-		fill: var(--paper);
+		fill: var(--on-strong);
 	}
 
 	.node.explored circle {
-		fill: var(--surface-muted);
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	.node text {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: 18px;
 	}
 
 	.tick {
 		fill: none;
-		stroke: var(--ink);
+		stroke: var(--green-ink);
 		stroke-width: 3;
 	}
 
@@ -173,7 +178,7 @@
 		align-items: center;
 		gap: var(--space-2);
 		margin-top: var(--space-3);
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.queue .label {
@@ -186,9 +191,9 @@
 		place-items: center;
 		width: 36px;
 		height: 36px;
-		border: var(--border);
-		background: var(--accent);
-		color: var(--on-block);
+		border: 2px dashed var(--blue-ink);
+		border-radius: var(--radius);
+		background: var(--blue-tint);
 	}
 
 	.empty {

@@ -143,26 +143,29 @@
 		place-items: center;
 		aspect-ratio: 1.2;
 		border: var(--border);
+		border-radius: 2px;
 		background: var(--surface);
 		padding: var(--space-1);
 	}
 
 	.sq.wall {
-		background: var(--ink);
+		border-color: var(--edge);
+		background: var(--edge);
 	}
 
 	.sq.plus {
-		background: var(--unit-4);
-		color: var(--on-block);
+		border-color: var(--green-strong);
+		background: var(--green-strong);
+		color: var(--on-strong);
 	}
 
 	.sq.minus {
-		background: var(--unit-2);
-		color: var(--on-block);
+		border: 2px solid var(--incorrect);
+		background: var(--incorrect-tint);
 	}
 
 	.sq.start {
-		border-width: 5px;
+		border: 3px solid var(--blue-ink);
 	}
 
 	.coord {
@@ -175,13 +178,13 @@
 
 	.big {
 		font-size: 30px;
-		font-weight: 900;
+		font-weight: 600;
 		line-height: 1;
 	}
 
 	.u {
 		font-size: var(--text-small);
-		font-weight: 700;
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 	}
 </style>

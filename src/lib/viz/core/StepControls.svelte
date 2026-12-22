@@ -53,14 +53,15 @@
 	}
 
 	.count {
-		font-weight: 800;
+		font-weight: 600;
 		font-size: var(--text-small);
 	}
 
 	.caption {
 		padding: var(--space-2) var(--space-3);
 		border: var(--border);
-		background: var(--paper);
+		border-radius: var(--radius);
+		background: var(--surface);
 		min-height: 3.5em;
 	}
 

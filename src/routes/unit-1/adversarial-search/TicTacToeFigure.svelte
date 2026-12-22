@@ -92,19 +92,20 @@
 		width: max-content;
 		margin: 0 auto;
 		padding: 4px;
-		background: var(--ink);
-		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--edge);
 	}
 
 	.cell {
 		display: grid;
 		place-items: center;
 		border: 0;
+		border-radius: 2px;
 		background: var(--surface);
 		color: var(--ink);
 		font: inherit;
 		font-size: 2rem;
-		font-weight: 900;
+		font-weight: 600;
 	}
 
 	button.cell:not([disabled]) {
@@ -112,8 +113,7 @@
 	}
 
 	button.cell:not([disabled]):hover {
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--blue-tint);
 	}
 
 	.val {
@@ -121,13 +121,13 @@
 		justify-items: center;
 		line-height: 1.1;
 		font-size: 0.95rem;
-		font-weight: 800;
+		font-weight: 600;
 		color: var(--ink-muted);
 	}
 
 	.val small {
 		font-size: 0.7rem;
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.val.win {

@@ -192,7 +192,7 @@
 	}
 
 	.head {
-		font-weight: 800;
+		font-weight: 600;
 		text-align: center;
 		align-self: end;
 	}
@@ -210,33 +210,35 @@
 		min-height: 7.5rem;
 		padding: var(--space-3);
 		text-align: left;
-		border: var(--border);
-		background: var(--surface);
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--button);
 		color: var(--ink);
-		box-shadow: var(--shadow-card);
+		box-shadow: var(--shadow-button);
 		cursor: pointer;
 		font: inherit;
-		transition:
-			transform 120ms ease,
-			box-shadow 120ms ease;
+		transition: transform var(--dur-press) var(--ease);
 	}
 
 	.cell:hover {
-		transform: translate(-1px, -1px);
+		background: var(--button-hover);
+		box-shadow: var(--shadow-button-hover);
 	}
 
 	.cell:active {
-		transform: translate(2px, 2px);
-		box-shadow: none;
+		box-shadow: var(--shadow-pressed);
+		transform: scale(0.98);
 	}
 
 	.cell[aria-pressed='true'] {
-		background: var(--unit-1);
-		color: var(--on-block);
+		border-color: var(--button-on-edge);
+		background: var(--button-on);
+		box-shadow: var(--shadow-pressed);
+		color: var(--on-strong);
 	}
 
 	.cell-title {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: var(--text-sub);
 	}
 
@@ -245,7 +247,7 @@
 	}
 
 	.detail .name {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: var(--text-sub);
 		margin-bottom: var(--space-2);
 	}
@@ -258,7 +260,7 @@
 	}
 
 	dt {
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	dd {
