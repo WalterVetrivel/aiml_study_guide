@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { ChevronDown, ChevronRight, House } from '@lucide/svelte';
+	import { ChevronDown, ChevronRight, FileText, House } from '@lucide/svelte';
+	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { extraLinks } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { href } from '#lib/paths';
@@ -38,7 +39,7 @@
 					aria-current={currentUnit === unit.number ? 'true' : undefined}
 					onclick={onnavigate}
 				>
-					{unit.number}
+					<FolderIcon size={34} mark={unit.number} />
 				</a>
 			</li>
 		{/each}
@@ -79,7 +80,7 @@
 						aria-current={path === href(`/${unit.slug}`) ? 'page' : undefined}
 						onclick={onnavigate}
 					>
-						<span class="num" aria-hidden="true">{unit.number}</span>
+						<FolderIcon size={24} open={expanded} />
 						<span>{unit.short}</span>
 					</a>
 					<button
@@ -106,11 +107,13 @@
 									aria-current={path === href(topicPath(topic)) ? 'page' : undefined}
 									onclick={onnavigate}
 								>
-									{topic.title}
+									<FileText size={16} aria-hidden="true" />
+									<span>{topic.title}</span>
 								</a>
 							{:else}
 								<span class="soon" title="Coming soon">
-									{topic.title}<span class="visually-hidden"> (coming soon)</span>
+									<FileText size={16} aria-hidden="true" />
+									<span>{topic.title}<span class="visually-hidden"> (coming soon)</span></span>
 								</span>
 							{/if}
 						</li>
@@ -143,28 +146,43 @@
 	}
 
 	a {
+		color: var(--ink);
 		text-decoration: none;
 	}
 
+	.tree a,
+	.soon {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		border-radius: var(--radius);
+		line-height: 1.3;
+	}
+
 	.tree > li + li {
-		margin-top: var(--space-1);
+		margin-top: 2px;
 	}
 
 	.plain,
 	.unit {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		padding: var(--space-2);
-		font-weight: 700;
-		border: var(--border-thin) solid transparent;
+		min-height: 44px;
+		padding: var(--space-1) var(--space-2);
+		font-weight: 500;
 	}
 
-	.plain[aria-current='page'],
-	.unit[aria-current='page'] {
-		border: var(--border-small);
+	.plain :global(svg) {
+		width: 24px;
+		flex: none;
+	}
+
+	.tree a:hover {
 		background: var(--accent);
-		color: var(--on-block);
+	}
+
+	.tree a[aria-current='page'] {
+		background: var(--accent-strong);
+		color: var(--on-strong);
+		font-weight: 500;
 	}
 
 	.unit-row {
@@ -177,64 +195,38 @@
 		min-width: 0;
 	}
 
-	.num {
-		display: grid;
-		place-items: center;
-		width: 28px;
-		height: 28px;
-		flex: none;
-		background: var(--accent);
-		color: var(--on-block);
-		border: var(--border-small);
-		font-weight: 900;
-	}
-
 	.expander {
 		display: grid;
 		place-items: center;
-		width: 40px;
+		width: 36px;
 		border: 0;
+		border-radius: var(--radius);
 		background: none;
 		color: var(--ink);
 		cursor: pointer;
 	}
 
 	.expander:hover {
-		background: var(--surface-muted);
+		background: var(--accent);
 	}
 
 	.topics {
-		margin: var(--space-1) 0 var(--space-2) calc(var(--space-2) + 13px);
-		border-left: var(--border);
+		margin: 2px 0 var(--space-2) 20px;
 	}
 
 	.topics a,
 	.soon {
-		display: block;
-		padding: var(--space-1) var(--space-3);
+		min-height: 32px;
+		padding: 5px var(--space-2);
 		font-size: var(--text-small);
-		line-height: 1.35;
 	}
 
-	.topics a[aria-current='page'] {
-		background: var(--accent);
-		color: var(--on-block);
-		font-weight: 700;
+	.topics :global(svg) {
+		flex: none;
 	}
 
 	.soon {
 		color: var(--ink-muted);
-	}
-
-	.soon::after {
-		content: '';
-		display: inline-block;
-		width: 7px;
-		height: 7px;
-		margin-left: var(--space-2);
-		border: var(--border-small);
-		border-width: 1.5px;
-		vertical-align: middle;
 	}
 
 	.divider {
@@ -244,25 +236,21 @@
 
 	.rail {
 		display: grid;
-		gap: var(--space-2);
+		gap: var(--space-1);
 		justify-items: center;
 	}
 
 	.rail a {
 		display: grid;
 		place-items: center;
-		width: 40px;
-		height: 40px;
-		border: var(--border);
-		background: var(--accent);
-		color: var(--on-block);
-		font-weight: 900;
+		width: 44px;
+		height: 44px;
+		border: 1px solid transparent;
+		border-radius: var(--radius);
 	}
 
-	.rail li:first-child a,
-	.rail .extra a {
-		background: var(--surface);
-		color: var(--ink);
+	.rail a:hover {
+		background: var(--accent);
 	}
 
 	.rail .extra.first {
@@ -270,6 +258,7 @@
 	}
 
 	.rail a[aria-current='true'] {
-		box-shadow: 3px 3px 0 0 var(--shadow-colour);
+		border-color: var(--accent-ink);
+		background: var(--accent);
 	}
 </style>

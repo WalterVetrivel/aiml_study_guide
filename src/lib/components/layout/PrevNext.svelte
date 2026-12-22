@@ -31,27 +31,34 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: var(--space-4);
-		margin-top: var(--space-7);
+		margin-top: var(--space-6);
 	}
 
 	a {
 		display: grid;
-		gap: var(--space-1);
-		padding: var(--space-4);
+		gap: 2px;
+		padding: var(--space-3) var(--space-4);
+		border: var(--border-control);
+		background: var(--button);
+		box-shadow: var(--shadow-button);
+		color: var(--ink);
 		text-decoration: none;
 		transition:
-			transform var(--dur-press) var(--ease),
-			box-shadow var(--dur-press) var(--ease);
+			transform var(--dur-hover) var(--ease),
+			box-shadow var(--dur-hover) var(--ease);
 	}
 
 	a:hover {
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--button-hover);
+		box-shadow: var(--shadow-button-hover);
+		color: var(--ink);
 	}
 
 	a:active {
-		transform: translate(6px, 6px);
-		box-shadow: var(--shadow-none);
+		background: var(--button-active);
+		box-shadow: var(--shadow-pressed);
+		transform: scale(0.98);
+		transition-duration: var(--dur-press);
 	}
 
 	.next {
@@ -63,8 +70,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-1);
+		color: var(--ink-muted);
 		font-size: var(--text-small);
-		font-weight: 600;
 	}
 
 	.next .dir {
@@ -72,8 +79,7 @@
 	}
 
 	.title {
-		font-weight: 800;
-		font-size: var(--text-sub);
+		font-weight: 600;
 	}
 
 	@media (max-width: 639px) {
