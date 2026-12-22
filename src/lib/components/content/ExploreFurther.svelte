@@ -72,12 +72,15 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		overflow: hidden;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
+		box-shadow: var(--shadow-card);
 	}
 
 	li + li {
-		border-top: var(--border-small);
+		border-top: var(--border);
 	}
 
 	a {
@@ -92,7 +95,16 @@
 
 	a:hover,
 	a:focus-visible {
-		background: var(--surface-muted);
+		background: var(--accent);
+	}
+
+	a:focus-visible {
+		outline-offset: -3px;
+	}
+
+	a > :global(svg) {
+		flex: none;
+		color: var(--accent-ink);
 	}
 
 	.text {
@@ -101,7 +113,7 @@
 	}
 
 	.title {
-		font-weight: 700;
+		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}

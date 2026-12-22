@@ -15,9 +15,10 @@
 <style>
 	.keypoints {
 		margin-top: var(--space-7);
+		padding: var(--space-4) var(--space-5) var(--space-5);
 		border: var(--border);
-		background: var(--unit-1);
-		color: var(--on-block);
+		border-radius: var(--radius);
+		background: var(--note);
 		box-shadow: var(--shadow-card);
 	}
 
@@ -25,15 +26,12 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		margin: 0;
-		padding: var(--space-3) var(--space-4);
-		border: 0;
-		border-bottom: var(--border);
-		border-color: var(--on-block);
+		margin: 0 0 var(--space-3);
 	}
 
-	.body {
-		padding: var(--space-4) var(--space-5);
+	h2 :global(svg),
+	.body :global(li::marker) {
+		color: var(--green-ink);
 	}
 
 	.body :global(ul) {
@@ -41,10 +39,5 @@
 		padding-left: var(--space-5);
 		display: grid;
 		gap: var(--space-2);
-	}
-
-	.body :global(li::marker) {
-		content: '■  ';
-		font-size: 0.8em;
 	}
 </style>

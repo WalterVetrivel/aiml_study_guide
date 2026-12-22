@@ -48,31 +48,29 @@
 
 <style>
 	.callout {
+		--box: var(--surface-muted);
+		padding: var(--space-3) var(--space-4) var(--space-4);
 		border: var(--border);
-		background: var(--surface);
-		padding: var(--space-4);
-		box-shadow: var(--shadow-button);
+		border-radius: var(--radius);
+		background: var(--box);
 	}
 
 	.label {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
-		margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-3);
-		padding: var(--space-1) var(--space-4);
-		border-bottom: var(--border);
-		font-weight: 800;
-		font-variant-caps: all-small-caps;
-		letter-spacing: 0.05em;
-		font-size: 1.05rem;
+		gap: var(--space-1) var(--space-2);
+		margin-bottom: var(--space-2);
+		font-weight: 600;
+	}
+
+	.label :global(svg) {
+		flex: none;
+		color: var(--box-icon, var(--ink-muted));
 	}
 
 	.title {
-		font-variant-caps: normal;
-		letter-spacing: 0;
-		font-weight: 700;
-		font-size: var(--text-body);
+		font-weight: 500;
 	}
 
 	.title::before {
@@ -90,49 +88,18 @@
 		margin-bottom: 0;
 	}
 
-	.definition .label {
-		background: var(--ink);
-		color: var(--paper);
+	.definition {
+		--box: var(--green-tint);
+		--box-icon: var(--green-ink);
 	}
 
 	.example {
-		background: var(--tint-example);
-	}
-	.example .label {
-		background: var(--unit-3);
-		color: var(--on-block);
-	}
-
-	.draw .label {
-		background: var(--surface-muted);
+		--box: var(--blue-tint);
+		--box-icon: var(--blue-ink);
 	}
 
 	.remember {
-		background: var(--tint-remember);
-	}
-	.remember .label {
-		background: var(--unit-1);
-		color: var(--on-block);
-	}
-
-	.going-further {
-		background: var(--surface-muted);
-		box-shadow: none;
-	}
-	.going-further .label {
-		color: var(--ink-muted);
-	}
-
-	.in-short .label {
-		background: var(--accent);
-		color: var(--on-block);
-	}
-
-	.disclaimer {
-		box-shadow: none;
-		border-style: dashed;
-	}
-	.disclaimer .label {
-		border-bottom-style: dashed;
+		--box: var(--note);
+		--box-icon: var(--green-ink);
 	}
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Plus, Minus } from '@lucide/svelte';
+	import { ChevronRight } from '@lucide/svelte';
 
 	interface Props {
 		title: string;
@@ -19,10 +19,7 @@
 		aria-controls={`${id}-panel`}
 		onclick={() => (open = !open)}
 	>
-		{#if open}<Minus size={18} aria-hidden="true" />{:else}<Plus
-				size={18}
-				aria-hidden="true"
-			/>{/if}
+		<ChevronRight size={18} aria-hidden="true" />
 		<span>{title}</span>
 	</button>
 	<div id={`${id}-panel`} class="panel" hidden={!open}>
@@ -32,7 +29,9 @@
 
 <style>
 	.expandable {
+		overflow: hidden;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 
@@ -44,21 +43,34 @@
 		min-height: 44px;
 		padding: var(--space-2) var(--space-4);
 		border: 0;
-		background: none;
+		background: var(--surface-muted);
 		color: var(--ink);
 		font: inherit;
-		font-weight: 700;
+		font-weight: 600;
 		text-align: left;
 		cursor: pointer;
 	}
 
-	button:hover,
-	.open button {
-		background: var(--surface-muted);
+	button:hover {
+		background: var(--accent);
+	}
+
+	button:focus-visible {
+		outline-offset: -3px;
+	}
+
+	button :global(svg) {
+		flex: none;
+		color: var(--accent-ink);
+		transition: transform var(--dur-step) var(--ease);
 	}
 
 	.open button {
 		border-bottom: var(--border);
+	}
+
+	.open button :global(svg) {
+		transform: rotate(90deg);
 	}
 
 	.panel {

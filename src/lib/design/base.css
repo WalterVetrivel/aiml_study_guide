@@ -155,6 +155,10 @@ hr {
 	border: 0;
 }
 
+figure {
+	margin: 0;
+}
+
 /* Long-form content written in Markdown */
 .prose {
 	max-width: var(--measure);
