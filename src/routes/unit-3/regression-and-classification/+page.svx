@@ -1,0 +1,174 @@
+---
+id: t18
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import TwoTasksFigure from './TwoTasksFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Two supervised tasks
+
+Supervised learning has two main tasks. The difference is in the *output*.
+
+- <Term id="regression">Regression</Term> predicts a *continuous numerical value*. *Example:* the price of a house.
+- <Term id="classification">Classification</Term> predicts a *category* (a discrete label). *Example:* spam or not spam.
+
+Choose a task in the figure. Then move the slider to give the model a new input.
+
+<TwoTasksFigure />
+
+## Regression
+
+<Callout type="definition" title="Regression">
+
+*Regression* is a supervised learning technique that predicts a *continuous numerical value* from input features. It models the relationship between the *dependent variable* (output) and the *independent variables* (inputs).
+
+</Callout>
+
+*Example:* predict the price of a house.
+
+- *Inputs:* size of the house, number of bedrooms, location
+- *Output:* the price, such as ₹45,00,000
+
+### Types of regression
+
+| Type | Main idea | Example |
+| --- | --- | --- |
+| *Linear regression* | Fits a *straight line* (or a plane) | House price from size and location |
+| *Polynomial regression* | Fits a *curve* | Population growth over time |
+| *Ridge and lasso regression* | Linear regression with *regularisation*, to reduce overfitting | Data with many features |
+| *Support vector regression (SVR)* | Uses the idea of support vector machines for regression | Stock price trends |
+| *Log-linear regression* | Models *counts and rates* | Number of website visits |
+
+The equation of linear regression is:
+
+```math
+y = w_0 + w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + \epsilon
+```
+
+Here the w values are the *weights* and ε is the *error term*.
+
+### Evaluation metrics for regression
+
+| Metric | Formula | Meaning |
+| --- | --- | --- |
+| <Term id="mae">Mean absolute error (MAE)</Term> | $`\frac{1}{n}\sum \lvert y_i - \hat{y}_i \rvert`$ | The average size of the errors |
+| <Term id="mse">Mean squared error (MSE)</Term> | $`\frac{1}{n}\sum (y_i - \hat{y}_i)^2`$ | Gives *large errors* a bigger penalty |
+| <Term id="r-squared">R-squared (R²)</Term> | $`1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}`$ | How much of the change in y the model explains. 1 is perfect. |
+
+Here y is the true value, ŷ is the prediction and ȳ is the average of the true values.
+
+### Worked example: MAE, MSE and R²
+
+Three houses have these prices, in thousands:
+
+| House | True price y | Predicted ŷ | Error y − ŷ | Error size | Squared error |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 200 | 210 | −10 | 10 | 100 |
+| 2 | 250 | 240 | 10 | 10 | 100 |
+| 3 | 300 | 320 | −20 | 20 | 400 |
+| *Total* | | | | *40* | *600* |
+
+- MAE = 40 ÷ 3 = *13.33*
+- MSE = 600 ÷ 3 = *200*
+- The average true price is 250. The squared differences from 250 are 2500, 0 and 2500, with total 5000.
+- R² = 1 − 600 ÷ 5000 = *0.88*
+
+The model explains 88% of the change in price. See how the largest error, 20, gives most of the MSE.
+
+## Classification
+
+<Callout type="definition" title="Classification">
+
+*Classification* is a supervised learning technique that predicts *categorical outcomes* (discrete labels). It assigns each input to one or more *predefined categories*.
+
+</Callout>
+
+The goal is to find a <Term id="decision-boundary">decision boundary</Term> that separates the classes.
+
+*Example:* classify an email.
+
+- *Inputs:* email content, sender address, subject line
+- *Output:* spam (1) or not spam (0)
+
+### Types of classification
+
+| Type | Meaning | Example |
+| --- | --- | --- |
+| *Binary* | *Two* classes | Spam or not spam |
+| *Multi-class* | *More than two* classes, and each input gets *one* | Handwritten digits 0 to 9 |
+| *Multi-label* | One input can get *many labels* | A photo with a cat, a dog and a tree |
+| *Imbalanced* | One class has *many more examples* than the other | Fraud detection, where most transactions are normal |
+
+### Common algorithms for classification
+
+1. Logistic regression
+2. Decision trees and random forests
+3. Support vector machines (SVM)
+4. K-nearest neighbours (KNN)
+5. Neural networks, for complex problems
+
+<Callout type="remember">
+
+*Logistic regression is a classification algorithm*, even though its name has the word "regression". It predicts the probability of a class.
+
+</Callout>
+
+### Evaluation metrics for classification
+
+| Metric | Meaning |
+| --- | --- |
+| *Accuracy* | Correct predictions ÷ all predictions |
+| *Precision* | Of all *predicted* positives, how many are really positive |
+| *Recall (sensitivity)* | Of all *actual* positives, how many the model found |
+| *F1-score* | The harmonic mean of precision and recall |
+| *ROC-AUC* | How well the model separates the classes |
+
+The page on [evaluation metrics](/unit-4/evaluation-metrics) has worked examples.
+
+<Callout type="example" title="Accuracy can mislead">
+
+In a bank, 990 of 1000 transactions are normal and 10 are fraud. A model that always says "normal" has 99% accuracy, but it finds no fraud. Its recall is 0. For *imbalanced* data, use precision, recall and F1-score.
+
+</Callout>
+
+## Differences between regression and classification
+
+| Aspect | Regression | Classification |
+| --- | --- | --- |
+| *Output* | Continuous values | Discrete categories |
+| *Goal* | Predict a number | Assign a class |
+| *What the model finds* | The *best-fit line or curve* | The *decision boundary* |
+| *Example* | House prices | Spam or not spam |
+| *Algorithms* | Linear regression, polynomial regression | Logistic regression, decision trees, SVM |
+| *Metrics* | MAE, MSE, R² | Accuracy, precision, recall, F1-score |
+
+Decision trees, random forests and KNN can do *both* tasks.
+
+## Applications
+
+| Regression | Classification |
+| --- | --- |
+| *Finance:* stock prices | *Healthcare:* cancer detection |
+| *Weather:* temperature and rainfall | *E-commerce:* will the user buy this product? |
+| *Energy:* electricity use | *Cybersecurity:* fraud and malware detection |
+
+<KeyPoints>
+
+- *Regression* predicts a continuous value. *Classification* predicts a category.
+- Types of regression: *linear, polynomial, ridge, lasso, SVR* and *log-linear*.
+- Types of classification: *binary, multi-class, multi-label* and *imbalanced*.
+- Regression metrics: *MAE, MSE* and *R²*.
+- Classification metrics: *accuracy, precision, recall, F1-score* and *ROC-AUC*.
+- MSE gives large errors a bigger penalty than MAE.
+- *Logistic regression* is a classification algorithm.
+- With imbalanced data, high accuracy can be misleading.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

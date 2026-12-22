@@ -1,0 +1,182 @@
+---
+id: t21
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import ScalingFigure from './ScalingFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Data preprocessing
+
+<Callout type="definition" title="Data preprocessing">
+
+<Term id="data-preprocessing">Data preprocessing</Term> is the process of *cleaning, transforming and organising raw data* into a structured format that is suitable for analysis or modelling.
+
+</Callout>
+
+Real data has mistakes, gaps and different formats. A model that learns from bad data gives bad results.
+
+On this page we use one example: preparing patient data to predict *diabetes*. The features are age, BMI, glucose level and blood pressure.
+
+### Steps in data preprocessing
+
+1. *Data collection*: gather raw data from databases, files, sensors or websites.
+2. *Data cleaning*: correct or remove wrong, missing and repeated data.
+3. *Data integration*: join data from different sources.
+4. *Data transformation*: change the data to a suitable scale and format.
+5. *Data reduction*: make the data smaller but keep the important information.
+6. *Data splitting*: divide the data into training, validation and test sets.
+
+## Data cleaning
+
+| Problem | What to do |
+| --- | --- |
+| *Missing values* | Fill them with the *mean*, *median* or *mode*, or by *interpolation*. Or remove the row. |
+| *Duplicates* | Find and remove repeated rows |
+| *Outliers* | Find them with the *Z-score*, the *IQR* or a plot. Then check them, and remove them if they are mistakes. |
+| *Noise* | Smooth the data with filters or *binning* |
+
+### Worked example: a missing value
+
+Five patients have these glucose values: 90, 110, *missing*, 100, 180.
+
+- *Mean* of the known values = (90 + 110 + 100 + 180) ÷ 4 = *120*
+- *Median* of the known values: in order they are 90, 100, 110, 180. The median is (100 + 110) ÷ 2 = *105*
+
+The value 180 is an outlier and it pulls the mean up. So the *median* is a better choice here. For categories, such as blood group, use the *mode*, the most common value.
+
+## Data integration
+
+We often combine data from many sources, such as a hospital database and a laboratory file. Common problems are:
+
+- *Schema mismatch*: one file says "DOB" and the other says "Date of birth".
+- *Duplicate entries*: the same patient is in both files.
+- *Different formats*: weight in kilograms in one file and in pounds in the other.
+
+## Data transformation
+
+### Normalisation and standardisation
+
+Features can have very different scales. Age goes from about 20 to 80, but income goes from thousands to lakhs. Many algorithms, such as KNN, SVM and gradient descent, then pay too much attention to the large numbers. *Feature scaling* solves this.
+
+| | <Term id="normalisation">Normalisation</Term> (min-max) | <Term id="standardisation">Standardisation</Term> (Z-score) |
+| --- | --- | --- |
+| *Formula* | $`x' = \frac{x - x_{min}}{x_{max} - x_{min}}`$ | $`z = \frac{x - \mu}{\sigma}`$ |
+| *Result* | Values from *0 to 1* | *Mean 0* and *standard deviation 1* |
+| *Outliers* | One outlier can push all other values close together | Less affected |
+
+### Worked example: scaling ages
+
+The ages are 20, 30, 40, 50 and 60.
+
+*Normalisation:* the minimum is 20 and the maximum is 60. For age 30: (30 − 20) ÷ (60 − 20) = *0.25*
+
+*Standardisation:* the mean μ is 40.
+
+- The squared differences are 400, 100, 0, 100 and 400. Their mean is 200.
+- σ = √200 = 14.14
+- For age 30: (30 − 40) ÷ 14.14 = *−0.71*
+
+| Age | 20 | 30 | 40 | 50 | 60 |
+| --- | --- | --- | --- | --- | --- |
+| Normalised | 0 | 0.25 | 0.5 | 0.75 | 1 |
+| Standardised | −1.41 | −0.71 | 0 | 0.71 | 1.41 |
+
+In the figure, change the largest age and see what an outlier does.
+
+<ScalingFigure />
+
+### Encoding categorical data
+
+Most algorithms need *numbers*. So we change categories into numbers.
+
+- *Label encoding:* give each category a number. Use it when the categories have an *order*. *Example:* low = 0, medium = 1, high = 2.
+- <Term id="one-hot-encoding">One-hot encoding</Term>: make *one column for each category*. Use it when there is *no order*.
+
+| Blood group | A | B | O |
+| --- | --- | --- | --- |
+| A | 1 | 0 | 0 |
+| O | 0 | 0 | 1 |
+| B | 0 | 1 | 0 |
+
+If we wrote A = 0, B = 1 and O = 2, the model would think that O is "larger" than A. This is not true, so one-hot encoding is better here.
+
+### Log transformation
+
+Some data is *skewed*: most values are small and a few are very large, such as income. Taking the *logarithm* reduces this skew.
+
+## Data reduction and splitting
+
+*Data reduction* has two main techniques:
+
+- *Feature selection*: keep only the useful features.
+- *Dimensionality reduction*: use PCA, t-SNE or LDA to make fewer new features.
+
+*Data splitting* divides the dataset:
+
+| Set | Use | Common share |
+| --- | --- | --- |
+| *Training set* | The model learns from it | 70% |
+| *Validation set* | We tune the model with it | 20% |
+| *Test set* | We do the final check with it | 10% |
+
+<Callout type="remember" title="Data leakage">
+
+Split the data *before* you scale it. Find the minimum, maximum, mean and standard deviation from the *training set only*. Then use the same numbers on the test set. Otherwise, information from the test set enters the training.
+
+</Callout>
+
+## Feature engineering
+
+<Callout type="definition" title="Feature engineering">
+
+<Term id="feature-engineering">Feature engineering</Term> is the process of *selecting, transforming and creating relevant features* from raw data to improve the performance of a machine learning model.
+
+</Callout>
+
+| Step | Meaning | Example |
+| --- | --- | --- |
+| *Feature selection* | Choose the most important features | Remove the patient's ID number |
+| *Feature extraction* | Get new features from existing ones | Take the day, month and hour from a timestamp; TF-IDF scores from text |
+| *Feature transformation* | Change the form of a feature | Log of income; one-hot encoding |
+| *Feature scaling* | Give all features a similar range | Normalisation, standardisation |
+| *Feature creation* | Make new features | BMI = weight ÷ height²; x₁ × x₂ |
+
+### Methods of feature selection
+
+| Method | How it works | Example |
+| --- | --- | --- |
+| *Filter methods* | Score each feature with a *statistical test*. No model is trained. | Correlation, chi-square |
+| *Wrapper methods* | Train a *model on different sets of features* and keep the best set | Recursive feature elimination (RFE) |
+| *Embedded methods* | The *model selects features while it trains* | Lasso, feature importance in random forests |
+
+Filter methods are the fastest. Wrapper methods are slow, because they train many models.
+
+## Differences between data preprocessing and feature engineering
+
+| Aspect | Data preprocessing | Feature engineering |
+| --- | --- | --- |
+| *Focus* | Cleaning and preparing raw data | Creating, selecting and transforming features |
+| *Goal* | Data quality and consistency | Better model performance |
+| *Techniques* | Missing values, normalisation, cleaning, splitting | Selection, extraction, transformation, creation |
+| *Scope* | The entire dataset | The features that the model uses |
+
+<KeyPoints>
+
+- *Data preprocessing* cleans, transforms and organises raw data.
+- The six steps are *collection, cleaning, integration, transformation, reduction* and *splitting*.
+- Fill missing values with the *mean, median* or *mode*. The median is safer when there are outliers.
+- *Normalisation* gives values from 0 to 1. *Standardisation* gives mean 0 and standard deviation 1.
+- Use *one-hot encoding* for categories with no order.
+- *Feature engineering* selects, transforms and creates features.
+- Feature selection methods are *filter, wrapper* and *embedded*.
+- Find the scaling values from the *training set only*.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

@@ -690,6 +690,852 @@ export const glossary: GlossaryTerm[] = [
 		term: 'Centroid',
 		definition: 'The mean position of all points in a cluster.',
 		taught: '/unit-5/k-means'
+	},
+	{
+		id: 'model',
+		term: 'Model',
+		definition:
+			'The output of a learning algorithm applied to data. It holds the learned patterns and makes predictions.',
+		example: 'A line that gives the price of a house from its area.',
+		taught: '/unit-3/what-is-machine-learning#key-components-of-machine-learning'
+	},
+	{
+		id: 'generalisation',
+		term: 'Generalisation',
+		definition: 'The ability of a model to work well on new, unseen data.',
+		example: 'A spam filter that also catches new kinds of spam.',
+		taught: '/unit-3/what-is-machine-learning#characteristics-of-machine-learning'
+	},
+	{
+		id: 'supervised-learning',
+		term: 'Supervised learning',
+		definition:
+			'Machine learning from labelled data, where each input comes with its correct output.',
+		example: 'Learning to detect spam from emails marked as spam or not spam.',
+		taught: '/unit-3/types-of-machine-learning#supervised-learning'
+	},
+	{
+		id: 'unsupervised-learning',
+		term: 'Unsupervised learning',
+		definition: 'Machine learning that finds patterns or groups in unlabelled data.',
+		example: 'Grouping customers by what they buy.',
+		taught: '/unit-3/types-of-machine-learning#unsupervised-learning'
+	},
+	{
+		id: 'semi-supervised-learning',
+		term: 'Semi-supervised learning',
+		definition:
+			'Machine learning that uses a small amount of labelled data with a large amount of unlabelled data.',
+		example: 'Using 100 labelled and 10,000 unlabelled X-rays.',
+		taught: '/unit-3/types-of-machine-learning#semi-supervised-learning'
+	},
+	{
+		id: 'reinforcement-learning',
+		term: 'Reinforcement learning (RL)',
+		definition:
+			'Machine learning in which an agent learns from rewards and penalties by interacting with an environment.',
+		example: 'A program that learns chess by playing many games.',
+		taught: '/unit-3/types-of-machine-learning#reinforcement-learning'
+	},
+	{
+		id: 'regression',
+		term: 'Regression',
+		definition: 'A supervised task that predicts a continuous number.',
+		example: 'Predicting the price of a house.',
+		taught: '/unit-3/regression-and-classification#regression'
+	},
+	{
+		id: 'classification',
+		term: 'Classification',
+		definition: 'A supervised task that predicts a category.',
+		example: 'Deciding if an email is spam or not spam.',
+		taught: '/unit-3/regression-and-classification#classification'
+	},
+	{
+		id: 'mae',
+		term: 'Mean absolute error (MAE)',
+		definition: 'The average size of the errors, without their signs.',
+		example: 'Errors 3, −1 and 2 give an MAE of 2.',
+		taught: '/unit-3/regression-and-classification#evaluation-metrics-for-regression'
+	},
+	{
+		id: 'mse',
+		term: 'Mean squared error (MSE)',
+		definition: 'The average of the squared errors. Large errors count more.',
+		example: 'Errors 3, −1 and 2 give an MSE of 4.67.',
+		taught: '/unit-3/regression-and-classification#evaluation-metrics-for-regression'
+	},
+	{
+		id: 'r-squared',
+		term: 'R-squared (R²)',
+		definition: 'The share of the change in the output that a regression model explains.',
+		example: 'R² = 0.88 means that the model explains 88% of the change.',
+		taught: '/unit-3/regression-and-classification#evaluation-metrics-for-regression'
+	},
+	{
+		id: 'clustering',
+		term: 'Clustering',
+		definition: 'Grouping data points so that points in the same group are similar.',
+		example: 'Customer segmentation.',
+		taught: '/unit-3/unsupervised-learning#clustering'
+	},
+	{
+		id: 'dimensionality-reduction',
+		term: 'Dimensionality reduction',
+		definition: 'Reducing the number of features while keeping the essential information.',
+		example: 'Drawing data with 50 features in two dimensions.',
+		taught: '/unit-3/unsupervised-learning#dimensionality-reduction'
+	},
+	{
+		id: 'pca',
+		term: 'Principal component analysis (PCA)',
+		definition: 'A method that projects data onto the directions with the largest variance.',
+		taught: '/unit-3/unsupervised-learning#principal-component-analysis-pca'
+	},
+	{
+		id: 'association-rule',
+		term: 'Association rule',
+		definition: 'A rule of the form X → Y that says which items often occur together.',
+		example: 'Bread → butter.',
+		taught: '/unit-3/unsupervised-learning#association-rule-learning'
+	},
+	{
+		id: 'support',
+		term: 'Support',
+		definition: 'The share of all transactions that contain all the items of a rule.',
+		example: 'Bread and butter are in 4 of 8 baskets, so the support is 0.5.',
+		taught: '/unit-3/unsupervised-learning#association-rule-learning'
+	},
+	{
+		id: 'confidence',
+		term: 'Confidence',
+		definition: 'Of the transactions that contain X, the share that also contain Y.',
+		example: 'Of 6 baskets with bread, 4 also have butter: 0.67.',
+		taught: '/unit-3/unsupervised-learning#association-rule-learning'
+	},
+	{
+		id: 'apriori',
+		term: 'Apriori algorithm',
+		definition: 'An algorithm that finds frequent itemsets and makes association rules from them.',
+		taught: '/unit-3/unsupervised-learning#apriori-algorithm'
+	},
+	{
+		id: 'anomaly-detection',
+		term: 'Anomaly detection',
+		definition: 'Finding data points that are very different from most of the data.',
+		example: 'A card payment of an unusual amount in another country.',
+		taught: '/unit-3/unsupervised-learning#anomaly-detection'
+	},
+	{
+		id: 'reward',
+		term: 'Reward',
+		definition: 'A number that tells the agent how good its last action was.',
+		example: '+1 for reaching the goal.',
+		taught: '/unit-3/reinforcement-learning#key-components-of-reinforcement-learning'
+	},
+	{
+		id: 'policy',
+		term: 'Policy',
+		definition: 'The strategy that tells an agent which action to take in each state.',
+		taught: '/unit-3/reinforcement-learning#key-components-of-reinforcement-learning'
+	},
+	{
+		id: 'exploration',
+		term: 'Exploration',
+		definition:
+			'Trying new actions to learn more about them. Exploitation means using the best-known action.',
+		example: 'Trying a new restaurant.',
+		taught: '/unit-3/reinforcement-learning#exploration-and-exploitation'
+	},
+	{
+		id: 'epsilon-greedy',
+		term: 'ε-greedy strategy',
+		definition:
+			'Choose a random action with a small probability ε, and the best-known action the rest of the time.',
+		example: 'With ε = 0.1, the agent explores about 1 time in 10.',
+		taught: '/unit-3/reinforcement-learning#exploration-and-exploitation'
+	},
+	{
+		id: 'q-learning',
+		term: 'Q-learning',
+		definition:
+			'An off-policy algorithm that learns the value of each action using the best Q-value of the next state.',
+		taught: '/unit-3/reinforcement-learning#q-learning'
+	},
+	{
+		id: 'sarsa',
+		term: 'SARSA',
+		definition:
+			'An on-policy algorithm that learns the value of each action using the next action that the agent really takes.',
+		taught: '/unit-3/reinforcement-learning#sarsa'
+	},
+	{
+		id: 'data-preprocessing',
+		term: 'Data preprocessing',
+		definition: 'Cleaning, transforming and organising raw data so that it is ready for a model.',
+		example: 'Filling missing values and scaling the features.',
+		taught: '/unit-3/data-preprocessing#data-preprocessing'
+	},
+	{
+		id: 'normalisation',
+		term: 'Normalisation',
+		definition: 'Scaling the values of a feature to the range 0 to 1.',
+		example: 'Ages from 20 to 60: age 30 becomes 0.25.',
+		taught: '/unit-3/data-preprocessing#normalisation-and-standardisation'
+	},
+	{
+		id: 'standardisation',
+		term: 'Standardisation',
+		definition: 'Scaling a feature so that it has mean 0 and standard deviation 1.',
+		taught: '/unit-3/data-preprocessing#normalisation-and-standardisation'
+	},
+	{
+		id: 'one-hot-encoding',
+		term: 'One-hot encoding',
+		definition:
+			'Changing a category into columns of 0s and a single 1, with one column for each category.',
+		example: 'Blood group B becomes 0, 1, 0.',
+		taught: '/unit-3/data-preprocessing#encoding-categorical-data'
+	},
+	{
+		id: 'feature-engineering',
+		term: 'Feature engineering',
+		definition: 'Selecting, transforming and creating features from raw data to improve a model.',
+		example: 'Making BMI from weight and height.',
+		taught: '/unit-3/data-preprocessing#feature-engineering'
+	},
+	{
+		id: 'variance',
+		term: 'Variance',
+		definition: 'The average squared distance of the values from their mean.',
+		example: 'The data 2, 4, 4, 6 has variance 2.',
+		taught: '/unit-3/probability-statistics-ml#basic-statistics'
+	},
+	{
+		id: 'correlation',
+		term: 'Correlation',
+		definition: 'A number from −1 to +1 that shows how strongly two features change together.',
+		example: 'Hours studied and marks have a positive correlation.',
+		taught: '/unit-3/probability-statistics-ml#basic-statistics'
+	},
+	{
+		id: 'probability-distribution',
+		term: 'Probability distribution',
+		definition: 'A description of how likely each value of a random variable is.',
+		example: 'A fair die gives each face the probability 1/6.',
+		taught: '/unit-3/probability-statistics-ml#probability-distributions'
+	},
+	{
+		id: 'gaussian-distribution',
+		term: 'Gaussian distribution',
+		definition:
+			'A bell-shaped distribution of continuous values, set by its mean and standard deviation. Also called the normal distribution.',
+		example: 'Heights of adults.',
+		taught: '/unit-3/probability-statistics-ml#gaussian-distribution'
+	},
+	{
+		id: 'mle',
+		term: 'Maximum likelihood estimation (MLE)',
+		definition: 'Choosing the parameters that make the observed data most probable.',
+		example: '7 heads in 10 tosses give P(heads) = 0.7.',
+		taught: '/unit-3/probability-statistics-ml#maximum-likelihood-estimation'
+	},
+	{
+		id: 'bias',
+		term: 'Bias',
+		definition:
+			'How far the average prediction of a model is from the truth. It is high when the model is too simple.',
+		taught: '/unit-3/probability-statistics-ml#bias-and-variance'
+	},
+	{
+		id: 'model-variance',
+		term: 'Variance of a model',
+		definition:
+			'How much a model changes when it is trained on a different sample. It is high when the model is too complex.',
+		taught: '/unit-3/probability-statistics-ml#bias-and-variance'
+	},
+	{
+		id: 'bias-variance-tradeoff',
+		term: 'Bias-variance trade-off',
+		definition:
+			'When a model becomes more complex, its bias goes down and its variance goes up. The best model has the lowest total error.',
+		taught: '/unit-3/probability-statistics-ml#bias-variance-trade-off'
+	},
+	{
+		id: 'cost-function',
+		term: 'Cost function',
+		definition:
+			'A function that measures the average error of a model over the training set as a single number.',
+		example: 'Mean squared error.',
+		taught: '/unit-3/gradient-descent#cost-function'
+	},
+	{
+		id: 'gradient-descent',
+		term: 'Gradient descent',
+		definition:
+			'An iterative algorithm that finds a minimum of a function by moving against the gradient.',
+		example: 'Walking downhill in fog, one step at a time.',
+		taught: '/unit-3/gradient-descent#gradient-descent'
+	},
+	{
+		id: 'epoch',
+		term: 'Epoch',
+		definition: 'One full pass through all the training data.',
+		taught: '/unit-3/gradient-descent#types-of-gradient-descent'
+	},
+	{
+		id: 'sgd',
+		term: 'Stochastic gradient descent (SGD)',
+		definition:
+			'Gradient descent that uses one random training example, or a small batch, for each update.',
+		taught: '/unit-3/gradient-descent#stochastic-gradient-descent'
+	},
+	{
+		id: 'local-minimum',
+		term: 'Local minimum',
+		definition:
+			'A point that is lower than all the points near it, but may not be the lowest of all.',
+		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
+	},
+	{
+		id: 'saddle-point',
+		term: 'Saddle point',
+		definition:
+			'A point with zero slope that is a minimum in one direction and a maximum in another.',
+		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
+	},
+	{
+		id: 'convex-function',
+		term: 'Convex function',
+		definition: 'A bowl-shaped function, in which every local minimum is also the global minimum.',
+		example: 'The cost of linear regression.',
+		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
+	},
+	{
+		id: 'linear-regression',
+		term: 'Linear regression',
+		definition: 'A model that predicts a number with a weighted sum of the features.',
+		example: 'Salary = 2.2 + 0.6 × years of experience.',
+		taught: '/unit-4/linear-regression#linear-regression'
+	},
+	{
+		id: 'multicollinearity',
+		term: 'Multicollinearity',
+		definition:
+			'A strong relationship between two or more features, which makes the weights of a linear model unreliable.',
+		example: 'Area in square feet and area in square metres.',
+		taught: '/unit-4/linear-regression#single-and-multiple-variables'
+	},
+	{
+		id: 'least-squares',
+		term: 'Least squares',
+		definition: 'The method that chooses the weights with the smallest sum of squared errors.',
+		taught: '/unit-4/linear-regression#least-squares'
+	},
+	{
+		id: 'regularisation',
+		term: 'Regularisation',
+		definition: 'Adding a penalty for large weights to the cost, to reduce overfitting.',
+		example: 'Ridge and lasso.',
+		taught: '/unit-4/regularisation#regularisation'
+	},
+	{
+		id: 'lambda',
+		term: 'Lambda (λ)',
+		definition: 'The number that controls the strength of the penalty in regularisation.',
+		example: 'λ = 0 means no penalty.',
+		taught: '/unit-4/regularisation#regularisation'
+	},
+	{
+		id: 'ridge',
+		term: 'Ridge regression',
+		definition: 'Linear regression with an L2 penalty: the sum of the squared weights.',
+		taught: '/unit-4/regularisation#ridge-regression'
+	},
+	{
+		id: 'lasso',
+		term: 'Lasso regression',
+		definition:
+			'Linear regression with an L1 penalty: the sum of the absolute weights. It can make some weights exactly 0.',
+		taught: '/unit-4/regularisation#lasso-regression'
+	},
+	{
+		id: 'bayesian-linear-regression',
+		term: 'Bayesian linear regression',
+		definition:
+			'Linear regression that gives a probability distribution for the weights and for each prediction.',
+		taught: '/unit-4/bayesian-linear-regression#bayesian-linear-regression'
+	},
+	{
+		id: 'discriminant-function',
+		term: 'Discriminant function',
+		definition:
+			'A function that gives a score to a class. The class with the highest score is chosen.',
+		example: 'g(x) = x₁ + 2x₂ − 6.',
+		taught: '/unit-4/logistic-regression#discriminant-function'
+	},
+	{
+		id: 'logistic-regression',
+		term: 'Logistic regression',
+		definition:
+			'A classification model that gives the probability of a class with the sigmoid function.',
+		example: 'The probability that a student passes, from the hours of study.',
+		taught: '/unit-4/logistic-regression#logistic-regression'
+	},
+	{
+		id: 'sigmoid',
+		term: 'Sigmoid function',
+		definition: 'An S-shaped function that changes any number into a value from 0 to 1.',
+		example: 'σ(0) = 0.5.',
+		taught: '/unit-4/logistic-regression#sigmoid-function'
+	},
+	{
+		id: 'cross-entropy',
+		term: 'Binary cross-entropy',
+		definition:
+			'The loss of logistic regression. It is large when the model is sure and wrong. Also called log loss.',
+		taught: '/unit-4/logistic-regression#loss-function'
+	},
+	{
+		id: 'one-vs-rest',
+		term: 'One-vs-Rest (OvR)',
+		definition:
+			'A way to classify many classes by training one classifier for each class against all the others.',
+		taught: '/unit-4/logistic-regression#more-than-two-classes'
+	},
+	{
+		id: 'softmax',
+		term: 'Softmax',
+		definition: 'A function that changes a list of scores into probabilities that add up to 1.',
+		example: 'Scores 2, 1 and 0 become 0.67, 0.24 and 0.09.',
+		taught: '/unit-4/logistic-regression#more-than-two-classes'
+	},
+	{
+		id: 'naive-bayes',
+		term: 'Naive Bayes',
+		definition:
+			'A classifier that uses Bayes’ theorem and assumes that the features are independent given the class.',
+		example: 'Spam filtering by words.',
+		taught: '/unit-4/naive-bayes#naive-bayes-classifier'
+	},
+	{
+		id: 'laplace-smoothing',
+		term: 'Laplace smoothing',
+		definition: 'Adding 1 to every count so that no probability is zero.',
+		example: '0/5 becomes 1/8 for a feature with 3 values.',
+		taught: '/unit-4/naive-bayes#zero-probability-problem'
+	},
+	{
+		id: 'svm',
+		term: 'Support vector machine (SVM)',
+		definition:
+			'A classifier that finds the hyperplane with the maximum margin between two classes.',
+		taught: '/unit-4/support-vector-machines#support-vector-machine'
+	},
+	{
+		id: 'margin',
+		term: 'Margin',
+		definition:
+			'The width of the empty space between the two classes around the hyperplane of an SVM.',
+		example: 'Margin = 2 ÷ the length of w.',
+		taught: '/unit-4/support-vector-machines#key-terms'
+	},
+	{
+		id: 'support-vector',
+		term: 'Support vector',
+		definition:
+			'A training point closest to the hyperplane of an SVM. These points decide its position.',
+		taught: '/unit-4/support-vector-machines#key-terms'
+	},
+	{
+		id: 'slack-variable',
+		term: 'Slack variable',
+		definition:
+			'A number that shows how far a point is inside the margin or on the wrong side in a soft margin SVM.',
+		taught: '/unit-4/support-vector-machines#soft-margin-svm'
+	},
+	{
+		id: 'kernel',
+		term: 'Kernel',
+		definition:
+			'A function that gives the dot product of two points in a higher-dimensional space without calculating the new features.',
+		example: 'The RBF kernel.',
+		taught: '/unit-4/support-vector-machines#kernel-trick'
+	},
+	{
+		id: 'decision-tree',
+		term: 'Decision tree',
+		definition:
+			'A model that asks a series of questions about the features and ends in a leaf with the prediction.',
+		example: 'If the outlook is overcast, play tennis.',
+		taught: '/unit-4/decision-trees#decision-tree'
+	},
+	{
+		id: 'information-gain',
+		term: 'Information gain',
+		definition: 'The entropy before a split minus the average entropy after it.',
+		example: 'Outlook has a gain of 0.247 in the tennis data.',
+		taught: '/unit-4/decision-trees#information-gain'
+	},
+	{
+		id: 'gini',
+		term: 'Gini index',
+		definition:
+			'A measure of how mixed the classes in a group are: 1 minus the sum of the squared class shares.',
+		example: 'A pure group has a Gini index of 0.',
+		taught: '/unit-4/decision-trees#gini-index'
+	},
+	{
+		id: 'pruning',
+		term: 'Pruning',
+		definition: 'Making a decision tree smaller, to reduce overfitting.',
+		taught: '/unit-4/decision-trees#stopping-and-pruning'
+	},
+	{
+		id: 'random-forest',
+		term: 'Random forest',
+		definition:
+			'An ensemble of decision trees that uses bootstrap samples and a random subset of features at each split.',
+		taught: '/unit-4/random-forests#random-forest'
+	},
+	{
+		id: 'bootstrap',
+		term: 'Bootstrap sample',
+		definition: 'A sample of the training data made by choosing rows at random with replacement.',
+		example: 'From A, B, C we may get A, C, C.',
+		taught: '/unit-4/random-forests#two-sources-of-randomness'
+	},
+	{
+		id: 'oob-error',
+		term: 'Out-of-bag error',
+		definition:
+			'The error of a forest, measured on the rows that each tree did not see in training.',
+		taught: '/unit-4/random-forests#out-of-bag-error'
+	},
+	{
+		id: 'underfitting',
+		term: 'Underfitting',
+		definition:
+			'When a model is too simple to learn the pattern, so its error is high on both training and test data.',
+		example: 'A straight line for curved data.',
+		taught: '/unit-4/overfitting-cross-validation#underfitting-good-fit-and-overfitting'
+	},
+	{
+		id: 'confusion-matrix',
+		term: 'Confusion matrix',
+		definition:
+			'A table that counts true positives, false positives, false negatives and true negatives.',
+		taught: '/unit-4/evaluation-metrics#confusion-matrix'
+	},
+	{
+		id: 'precision',
+		term: 'Precision',
+		definition: 'Of the examples predicted as positive, the share that are really positive.',
+		example: '40 of 50 emails marked as spam are spam: 0.8.',
+		taught: '/unit-4/evaluation-metrics#classification-metrics'
+	},
+	{
+		id: 'recall',
+		term: 'Recall',
+		definition:
+			'Of the examples that are really positive, the share that the model found. Also called sensitivity.',
+		example: '40 of 60 spam emails are found: 0.67.',
+		taught: '/unit-4/evaluation-metrics#classification-metrics'
+	},
+	{
+		id: 'f1-score',
+		term: 'F1-score',
+		definition: 'The harmonic mean of precision and recall.',
+		taught: '/unit-4/evaluation-metrics#classification-metrics'
+	},
+	{
+		id: 'roc-curve',
+		term: 'ROC curve',
+		definition:
+			'A curve of the true positive rate against the false positive rate for all thresholds.',
+		taught: '/unit-4/evaluation-metrics#threshold-and-roc-curve'
+	},
+	{
+		id: 'auc',
+		term: 'AUC',
+		definition: 'The area under the ROC curve. 1 is perfect and 0.5 is no better than guessing.',
+		taught: '/unit-4/evaluation-metrics#threshold-and-roc-curve'
+	},
+	{
+		id: 'hyperparameter',
+		term: 'Hyperparameter',
+		definition: 'A setting of a learning algorithm that we choose before training.',
+		example: 'K in KNN, or the depth of a tree.',
+		taught: '/unit-4/hyperparameter-tuning#hyperparameters'
+	},
+	{
+		id: 'hyperparameter-tuning',
+		term: 'Hyperparameter tuning',
+		definition: 'Finding the best values for the hyperparameters.',
+		taught: '/unit-4/hyperparameter-tuning#hyperparameters'
+	},
+	{
+		id: 'validation-set',
+		term: 'Validation set',
+		definition:
+			'Data used to compare models and choose hyperparameters. It is separate from the test set.',
+		taught: '/unit-4/hyperparameter-tuning#validation-set'
+	},
+	{
+		id: 'grid-search',
+		term: 'Grid search',
+		definition: 'Trying all possible combinations of the given hyperparameter values.',
+		example: '3 depths × 2 learning rates = 6 trials.',
+		taught: '/unit-4/hyperparameter-tuning#grid-search'
+	},
+	{
+		id: 'random-search',
+		term: 'Random search',
+		definition: 'Trying random combinations of hyperparameter values.',
+		taught: '/unit-4/hyperparameter-tuning#random-search'
+	},
+	{
+		id: 'bayesian-optimisation',
+		term: 'Bayesian optimisation',
+		definition: 'A tuning method that uses the results of earlier trials to choose the next one.',
+		taught: '/unit-4/hyperparameter-tuning#bayesian-optimisation'
+	},
+	{
+		id: 'early-stopping',
+		term: 'Early stopping',
+		definition: 'Stopping the training when the validation error starts to rise.',
+		taught: '/unit-4/hyperparameter-tuning#early-stopping'
+	},
+	{
+		id: 'interpretability',
+		term: 'Interpretability',
+		definition: 'How well a human can understand, explain and trust the predictions of a model.',
+		example: 'The rules of a decision tree.',
+		taught: '/unit-4/interpretability#interpretability'
+	},
+	{
+		id: 'black-box',
+		term: 'Black-box model',
+		definition: 'A model whose reasons are hard to understand.',
+		example: 'A deep neural network.',
+		taught: '/unit-4/interpretability#interpretable-and-black-box-models'
+	},
+	{
+		id: 'feature-importance',
+		term: 'Feature importance',
+		definition: 'A score that shows how much a model uses each feature.',
+		taught: '/unit-4/interpretability#feature-importance'
+	},
+	{
+		id: 'pdp',
+		term: 'Partial dependence plot (PDP)',
+		definition: 'A curve that shows how the average prediction changes when one feature changes.',
+		taught: '/unit-4/interpretability#partial-dependence-plot-pdp'
+	},
+	{
+		id: 'shap',
+		term: 'SHAP values',
+		definition: 'Numbers that show how much each feature adds to one prediction.',
+		example: 'Glucose adds +1.60 to the risk score.',
+		taught: '/unit-4/interpretability#shap-values'
+	},
+	{
+		id: 'lime',
+		term: 'LIME',
+		definition:
+			'A method that explains one prediction by fitting a simple model near that example.',
+		taught: '/unit-4/interpretability#lime'
+	},
+	{
+		id: 'base-learner',
+		term: 'Base learner',
+		definition: 'One of the models that are combined in an ensemble.',
+		example: 'One decision tree in a random forest.',
+		taught: '/unit-5/ensemble-learning#ensemble-learning'
+	},
+	{
+		id: 'voting',
+		term: 'Voting',
+		definition: 'Combining the outputs of several learners with a (weighted) sum.',
+		example: 'Three trees predict A, A and B. The answer is A.',
+		taught: '/unit-5/ensemble-learning#voting'
+	},
+	{
+		id: 'bagging',
+		term: 'Bagging',
+		definition:
+			'Bootstrap aggregating: training the same type of learner on different bootstrap samples and taking a vote.',
+		example: 'Random forest.',
+		taught: '/unit-5/ensemble-learning#bagging'
+	},
+	{
+		id: 'unstable-learner',
+		term: 'Unstable algorithm',
+		definition:
+			'A learning algorithm whose model changes a lot when the training set changes a little.',
+		example: 'Decision trees.',
+		taught: '/unit-5/ensemble-learning#stable-and-unstable-algorithms'
+	},
+	{
+		id: 'stacking',
+		term: 'Stacking',
+		definition: 'An ensemble in which another model learns how to combine the base models.',
+		taught: '/unit-5/ensemble-learning#stacking'
+	},
+	{
+		id: 'meta-model',
+		term: 'Meta-model',
+		definition: 'The model in stacking that learns from the predictions of the base models.',
+		example: 'Logistic regression over a tree, an SVM and KNN.',
+		taught: '/unit-5/ensemble-learning#stacking'
+	},
+	{
+		id: 'boosting',
+		term: 'Boosting',
+		definition:
+			'Training learners in sequence, where each one works on the mistakes of the previous ones.',
+		example: 'AdaBoost.',
+		taught: '/unit-5/boosting#boosting'
+	},
+	{
+		id: 'weak-learner',
+		term: 'Weak learner',
+		definition: 'A learner with an error probability less than 1/2, a little better than guessing.',
+		example: 'A tree with one split.',
+		taught: '/unit-5/boosting#weak-and-strong-learners'
+	},
+	{
+		id: 'strong-learner',
+		term: 'Strong learner',
+		definition: 'A learner whose error probability can be made as small as we want.',
+		taught: '/unit-5/boosting#weak-and-strong-learners'
+	},
+	{
+		id: 'decision-stump',
+		term: 'Decision stump',
+		definition: 'A decision tree with only one split.',
+		example: 'Predict + if x is less than 2.5.',
+		taught: '/unit-5/boosting#weak-and-strong-learners'
+	},
+	{
+		id: 'adaboost',
+		term: 'AdaBoost',
+		definition:
+			'Adaptive boosting: it uses the same training set again and gives more weight to the examples that were wrong.',
+		taught: '/unit-5/boosting#adaboost'
+	},
+	{
+		id: 'boosting-margin',
+		term: 'Margin (boosting)',
+		definition: 'The total vote for the correct class minus the largest vote for another class.',
+		taught: '/unit-5/boosting#why-adaboost-works'
+	},
+	{
+		id: 'k-means',
+		term: 'K-means',
+		definition:
+			'A clustering algorithm that puts each point in the cluster with the nearest of K centroids.',
+		taught: '/unit-5/k-means#k-means-clustering'
+	},
+	{
+		id: 'reconstruction-error',
+		term: 'Reconstruction error',
+		definition: 'The sum of the squared distances from each point to its nearest centroid.',
+		taught: '/unit-5/k-means#reconstruction-error'
+	},
+	{
+		id: 'leader-cluster',
+		term: 'Leader cluster algorithm',
+		definition:
+			'A clustering method that makes a new centroid when a point is far from all the existing ones.',
+		taught: '/unit-5/k-means#choosing-the-starting-centroids'
+	},
+	{
+		id: 'elbow-method',
+		term: 'Elbow method',
+		definition: 'Choosing the number of clusters where the curve of the error bends.',
+		taught: '/unit-5/k-means#choosing-k'
+	},
+	{
+		id: 'vector-quantisation',
+		term: 'Vector quantisation',
+		definition: 'Replacing each data point with the nearest value from a small set.',
+		example: 'Showing an image with only 256 colours.',
+		taught: '/unit-5/k-means#application-colour-quantisation'
+	},
+	{
+		id: 'instance-based-learning',
+		term: 'Instance-based learning',
+		definition: 'Learning by storing the training examples and comparing new examples with them.',
+		example: 'K-nearest neighbours.',
+		taught: '/unit-5/k-nearest-neighbours#instance-based-learning'
+	},
+	{
+		id: 'knn',
+		term: 'K-nearest neighbours (KNN)',
+		definition:
+			'An algorithm that gives a new point the most common class of its K closest training examples.',
+		taught: '/unit-5/k-nearest-neighbours#k-nearest-neighbours'
+	},
+	{
+		id: 'lazy-learner',
+		term: 'Lazy learner',
+		definition:
+			'An algorithm that only stores the data in training and does the work at prediction time.',
+		example: 'KNN.',
+		taught: '/unit-5/k-nearest-neighbours#lazy-learning'
+	},
+	{
+		id: 'euclidean-distance',
+		term: 'Euclidean distance',
+		definition: 'The straight-line distance between two points.',
+		example: 'From (1, 2) to (4, 6) it is 5.',
+		taught: '/unit-5/k-nearest-neighbours#distance-measures'
+	},
+	{
+		id: 'manhattan-distance',
+		term: 'Manhattan distance',
+		definition: 'The sum of the absolute differences between two points.',
+		example: 'From (1, 2) to (4, 6) it is 7.',
+		taught: '/unit-5/k-nearest-neighbours#distance-measures'
+	},
+	{
+		id: 'hamming-distance',
+		term: 'Hamming distance',
+		definition: 'The number of features that are different between two examples.',
+		taught: '/unit-5/k-nearest-neighbours#distance-measures'
+	},
+	{
+		id: 'gmm',
+		term: 'Gaussian mixture model (GMM)',
+		definition: 'A model that describes data as a weighted sum of several Gaussian distributions.',
+		taught: '/unit-5/gaussian-mixture-models#gaussian-mixture-model'
+	},
+	{
+		id: 'mixing-coefficient',
+		term: 'Mixing coefficient',
+		definition: 'The share of one component in a mixture. All of them add up to 1.',
+		taught: '/unit-5/gaussian-mixture-models#gaussian-mixture-model'
+	},
+	{
+		id: 'latent-variable',
+		term: 'Latent variable',
+		definition: 'A hidden variable that we cannot see in the data.',
+		example: 'The type of fruit, when we know only the weight.',
+		taught: '/unit-5/gaussian-mixture-models#how-the-model-makes-a-point'
+	},
+	{
+		id: 'em-algorithm',
+		term: 'Expectation-maximisation (EM)',
+		definition:
+			'An algorithm for models with hidden variables. It repeats the E-step and the M-step.',
+		taught: '/unit-5/gaussian-mixture-models#expectation-maximisation'
+	},
+	{
+		id: 'responsibility',
+		term: 'Responsibility',
+		definition: 'The probability that a component of a mixture made a given point.',
+		taught: '/unit-5/gaussian-mixture-models#e-step'
 	}
 ];
 

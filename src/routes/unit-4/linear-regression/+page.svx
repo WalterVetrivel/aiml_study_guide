@@ -1,0 +1,200 @@
+---
+id: t24
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import LeastSquaresFigure from './LeastSquaresFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Linear regression
+
+<Callout type="definition" title="Linear regression">
+
+<Term id="linear-regression">Linear regression</Term> models the relationship between the input variables x and the output y by *fitting a linear function* to the data.
+
+</Callout>
+
+*Example:* people with more years of experience usually have a higher salary. Linear regression finds the line that best shows this, and we use the line to predict the salary of a new person.
+
+<Formula label="Linear regression model" reading="The prediction is the intercept plus each weight times its feature.">
+
+```math
+\hat{y} = w_0 + w_1 x_1 + w_2 x_2 + \cdots + w_d x_d
+```
+
+</Formula>
+
+- *ŷ* is the predicted output.
+- *w₀* is the *intercept*: the value of ŷ when all inputs are 0.
+- *w₁ to w_d* are the *coefficients* (weights). Each one shows how much ŷ changes when its feature increases by 1.
+
+### Single and multiple variables
+
+| | Single variable | Multiple variables |
+| --- | --- | --- |
+| *Equation* | ŷ = w₀ + w₁x | ŷ = w₀ + w₁x₁ + ... + w_d x_d, or ŷ = wᵀx |
+| *Shape* | A *line* | A *plane* for 2 features, a *hyperplane* for more |
+| *Example* | Salary from years of experience | House price from area, rooms and location |
+| *Problems* | Uses only one feature | Overfitting, *multicollinearity*, needs feature scaling for gradient descent |
+
+<Term id="multicollinearity">Multicollinearity</Term> means that two or more features are *strongly related to each other*, such as the area of a house in square feet and in square metres. Then the model cannot tell which one is important, and the weights are not reliable.
+
+### Assumptions of linear regression
+
+1. *Linear relationship* between the inputs and the output
+2. *Independent errors*: one error does not affect another
+3. *Homoscedasticity*: the errors have the same spread everywhere
+4. *Normal distribution* of the errors
+5. *Little multicollinearity* between the features
+
+## Least squares
+
+Many lines are possible. Which one is the best? For each point, the *residual* is the true value minus the predicted value, y − ŷ.
+
+<Callout type="definition" title="Least squares">
+
+The <Term id="least-squares">least squares</Term> method chooses the weights that make the *sum of squared errors (SSE)* as small as possible.
+
+</Callout>
+
+```math
+SSE = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2
+```
+
+We square the errors so that positive and negative errors do not cancel each other.
+
+For one variable, the best weights are:
+
+<Formula label="Least squares for a line" reading="The slope is the sum of the products of the deviations, divided by the sum of the squared deviations of x. The intercept makes the line pass through the point of the averages.">
+
+```math
+w_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}, \qquad w_0 = \bar{y} - w_1 \bar{x}
+```
+
+</Formula>
+
+### Worked example: experience and salary
+
+The table shows the years of experience (x) and the salary (y, in lakh rupees per year) of five people.
+
+| x | y | x − x̄ | y − ȳ | (x − x̄)(y − ȳ) | (x − x̄)² |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | −2 | −2 | 4 | 4 |
+| 2 | 4 | −1 | 0 | 0 | 1 |
+| 3 | 5 | 0 | 1 | 0 | 0 |
+| 4 | 4 | 1 | 0 | 0 | 1 |
+| 5 | 5 | 2 | 1 | 2 | 4 |
+| *x̄ = 3* | *ȳ = 4* | | | *6* | *10* |
+
+1. Slope: w₁ = 6 ÷ 10 = *0.6*
+2. Intercept: w₀ = 4 − 0.6 × 3 = *2.2*
+3. The line is *ŷ = 2.2 + 0.6x*.
+4. For 6 years of experience: ŷ = 2.2 + 0.6 × 6 = *5.8 lakh*
+
+Each extra year adds 0.6 lakh to the predicted salary. The SSE of this line is 2.4. Try to find it yourself in the figure.
+
+<LeastSquaresFigure />
+
+### Normal equation
+
+With many features, we write the data as a matrix X and a vector y. The first column of X is all 1s, for the intercept. Then one formula gives all the weights:
+
+<Formula label="Normal equation" reading="The best weights are the inverse of X transpose X, times X transpose y.">
+
+```math
+w = (X^T X)^{-1} X^T y
+```
+
+</Formula>
+
+This is a *closed-form solution*: we get the answer directly, without repeated steps.
+
+- The cost is *convex* (bowl-shaped), so there is no local minimum that is worse than the global one.
+- If the errors are Gaussian, least squares gives the same answer as *maximum likelihood*.
+
+<Expandable title="The same example with the normal equation">
+
+X has the rows (1, 1), (1, 2), (1, 3), (1, 4) and (1, 5). So:
+
+```math
+X^T X = \begin{bmatrix} 5 & 15 \\ 15 & 55 \end{bmatrix}, \quad X^T y = \begin{bmatrix} 20 \\ 66 \end{bmatrix}
+```
+
+The determinant is 5 × 55 − 15 × 15 = 50.
+
+```math
+w = \frac{1}{50} \begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix} \begin{bmatrix} 20 \\ 66 \end{bmatrix} = \begin{bmatrix} 2.2 \\ 0.6 \end{bmatrix}
+```
+
+This is the same answer: w₀ = 2.2 and w₁ = 0.6.
+
+</Expandable>
+
+<Expandable title="Geometric meaning">
+
+The predictions ŷ are the *projection* of the vector y onto the column space of X. This is the closest point to y that the model can make. The residual vector y − ŷ is at a right angle to the column space of X.
+
+</Expandable>
+
+### Limitations of least squares
+
+- Finding the inverse of XᵀX is *slow* when there are many features.
+- It does not work if XᵀX is *singular* (has no inverse), for example when two features carry the same information.
+- It *overfits* when there are more features than examples.
+- It is *sensitive to outliers*, because the errors are squared.
+
+## Gradient descent for linear regression
+
+When the data is large or has many features, we use [gradient descent](/unit-3/gradient-descent) instead of the normal equation.
+
+The cost function is:
+
+```math
+J(w) = \frac{1}{2n} \sum_{i=1}^{n} (y_i - w^T x_i)^2
+```
+
+The number 2 makes the derivative simpler. It does not change the best weights. In each step we update all the weights:
+
+```math
+w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
+```
+
+| | Normal equation | Gradient descent |
+| --- | --- | --- |
+| *Method* | One calculation | Many small steps |
+| *Learning rate* | Not needed | Must be chosen |
+| *Many features* | Slow | Works well |
+| *Feature scaling* | Not needed | Recommended |
+| *If XᵀX is singular* | Does not work | Still works |
+
+*Tips:* scale the features, and use mini-batches for large data. One step of batch gradient descent takes time O(nd) for n samples and d features.
+
+## Strengths and limitations of linear regression
+
+| Strengths | Limitations |
+| --- | --- |
+| Simple and fast | Not suitable for *non-linear* data |
+| *Easy to interpret*: each weight has a meaning | Sensitive to *outliers* |
+| Has a closed-form solution | Affected by *multicollinearity* |
+| Works well when the relationship is linear | Can *overfit* when there are many features |
+
+<KeyPoints>
+
+- *Linear regression* fits ŷ = w₀ + w₁x₁ + ... to the data.
+- One feature gives a *line*, two give a *plane*, and more give a *hyperplane*.
+- *Least squares* makes the *sum of squared errors* as small as possible.
+- For one variable: w₁ = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)² and w₀ = ȳ − w₁x̄.
+- The *normal equation* is w = (XᵀX)⁻¹Xᵀy.
+- Use *gradient descent* when there are many features or a lot of data.
+- The assumptions are a linear relationship, independent errors, constant variance, normal errors and little multicollinearity.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

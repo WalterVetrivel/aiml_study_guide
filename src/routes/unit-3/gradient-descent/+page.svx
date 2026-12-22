@@ -1,0 +1,175 @@
+---
+id: t23
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import LearningRateFigure from './LearningRateFigure.svelte';
+	import DescentPathsFigure from './DescentPathsFigure.svelte';
+	import { sgd } from './pseudocode';
+	import { quiz } from './quiz';
+</script>
+
+## Cost function
+
+A model has *parameters* (weights). Training means finding the weights that give the *smallest error*. We need a way to measure the error.
+
+<Callout type="definition" title="Cost function">
+
+The <Term id="cost-function">cost function</Term> measures the difference between the *actual values* and the *predicted values*, as a single number.
+
+</Callout>
+
+| Loss function | Cost function |
+| --- | --- |
+| The error of *one* training example | The *average* error over the *whole* training set |
+
+For the line y = mx + c, the cost function is the mean squared error:
+
+```math
+J(m, c) = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - (m x_i + c) \right)^2
+```
+
+*Hypothesis:* y = mx + c. *Parameters:* m and c. *Goal:* make J(m, c) as small as possible.
+
+## Gradient descent
+
+<Callout type="definition" title="Gradient descent">
+
+<Term id="gradient-descent">Gradient descent</Term> is an *iterative optimisation algorithm* that finds a *minimum of a function*. In each step it moves the parameters in the direction of the *negative gradient*.
+
+</Callout>
+
+*Example:* you are on a hill in thick fog and want to reach the bottom. You cannot see far. So you feel the slope under your feet and take a step *downhill*. You repeat this until the ground is flat.
+
+The *gradient* is the slope of the cost function. It points *uphill*, so we go the *opposite* way.
+
+<Formula label="Gradient descent update rule" reading="The new weight is the old weight minus the learning rate times the slope of the cost function.">
+
+```math
+w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
+```
+
+</Formula>
+
+- If we move *against* the gradient, we reach a local *minimum*. This is gradient *descent*, also called *steepest descent*.
+- If we move *with* the gradient, we reach a local *maximum*. This is gradient *ascent*.
+
+### Steps of gradient descent
+
+1. Start with any values of the weights.
+2. Find the *gradient* (slope) of the cost function at this point.
+3. *Update* the weights: subtract the learning rate × the gradient.
+4. Repeat steps 2 and 3 until the cost *stops decreasing*. This is the *point of convergence*.
+
+Near the bottom the slope is smaller, so the steps become smaller by themselves.
+
+### Worked example: three steps
+
+Let the cost function be J(w) = (w − 3)². Its lowest point is at w = 3. The gradient is 2(w − 3). Start at w = 0 with α = 0.1.
+
+| Step | w | Gradient 2(w − 3) | New w = w − 0.1 × gradient | New cost |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | −6 | 0.6 | 5.76 |
+| 2 | 0.6 | −4.8 | 1.08 | 3.69 |
+| 3 | 1.08 | −3.84 | 1.464 | 2.36 |
+
+The weight moves towards 3, and the cost goes down from 9 to 2.36.
+
+## Learning rate
+
+The <Term id="learning-rate">learning rate (α)</Term> controls the *size of each step*.
+
+| Learning rate | Result |
+| --- | --- |
+| *Too small* | Very small steps. The training is *slow*. |
+| *Good* | Reaches the minimum in few steps |
+| *Too large* | Jumps over the minimum (*overshooting*). It may move from side to side or go further and further away (*diverge*). |
+
+Try the learning rates 0.02, 0.3, 0.95 and 1.05 in the figure.
+
+<LearningRateFigure />
+
+<Callout type="draw">
+
+Draw a U-shaped curve with the cost on the vertical axis and the weight on the horizontal axis. Mark the *starting point*, the steps going down and the *point of convergence* at the bottom.
+
+</Callout>
+
+## Types of gradient descent
+
+The types differ in *how many training examples* they use for *one update*. An <Term id="epoch">epoch</Term> is one full pass through all the training data.
+
+| | Batch | Stochastic (SGD) | Mini-batch |
+| --- | --- | --- | --- |
+| *Examples for one update* | All | One | A small group, such as 32 |
+| *Path to the minimum* | Smooth and stable | Noisy | Between the two |
+| *Cost of one update* | High | Low | Medium |
+| *Memory* | Needs all the data | Very little | Little |
+| *Good for* | Small datasets | Large datasets | Most deep learning |
+
+*Example:* we have 1000 examples and the mini-batch size is 100. In one epoch, batch gradient descent makes *1* update, SGD makes *1000*, and mini-batch makes *10*.
+
+Compare the three paths in the figure. The model is a line, and the centre of the rings is the lowest cost.
+
+<DescentPathsFigure />
+
+## Stochastic gradient descent
+
+<Callout type="definition" title="Stochastic gradient descent (SGD)">
+
+<Term id="sgd">Stochastic gradient descent</Term> is a type of gradient descent that uses *a single random training example* (or a small batch) to calculate the gradient and update the parameters.
+
+</Callout>
+
+"Stochastic" means *random*. The random choice makes the path noisy.
+
+<Pseudocode title="Stochastic gradient descent" code={sgd} />
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Each update is *fast* | The path is *noisy* |
+| Needs *little memory* | It moves around the minimum and may not stop exactly at it |
+| Good for *large datasets* | Needs a learning rate that becomes smaller over time |
+| The noise can help it *escape a local minimum* | |
+
+## Challenges with gradient descent
+
+### Local minima and saddle points
+
+Gradient descent stops where the slope is zero. This is not always the best point.
+
+- *Global minimum:* the lowest point of the whole function.
+- <Term id="local-minimum">Local minimum</Term>: lower than the points near it, but not the lowest of all.
+- <Term id="saddle-point">Saddle point</Term>: the slope is zero, but it is a *minimum in one direction and a maximum in another*. It has the shape of a horse's saddle.
+
+For a <Term id="convex-function">convex function</Term> (a bowl shape), every local minimum is also the global minimum. So linear regression does not have this problem, but neural networks do.
+
+### Vanishing and exploding gradients
+
+These problems occur in *deep neural networks*. *Backpropagation* finds the gradients from the last layer to the first by multiplying many numbers.
+
+| | Vanishing gradient | Exploding gradient |
+| --- | --- | --- |
+| *Cause* | Many numbers smaller than 1 are multiplied | Many numbers larger than 1 are multiplied |
+| *Result* | The first layers almost *stop learning* | The weights become very large, even *NaN*, and training is *unstable* |
+| *Remedies* | ReLU activation, good starting weights | *Gradient clipping*, a smaller learning rate |
+
+<KeyPoints>
+
+- The *cost function* measures the average error over the training set.
+- *Gradient descent* updates the weights with *w ← w − α × gradient*.
+- The *learning rate* α is the step size. Too small is slow, and too large can overshoot or diverge.
+- *Batch* uses all examples, *SGD* uses one, and *mini-batch* uses a small group for each update.
+- One *epoch* is one full pass through the training data.
+- The challenges are *local minima, saddle points*, and *vanishing* and *exploding gradients*.
+- For a *convex* function, every local minimum is the global minimum.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

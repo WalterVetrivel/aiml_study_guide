@@ -1,0 +1,165 @@
+---
+id: t37
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import BoostFigure from './BoostFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Boosting
+
+A student takes a mock exam and gets some questions wrong. Before the next exam, the student practises *those questions* the most. Boosting trains models in the same way.
+
+<Callout type="definition" title="Boosting">
+
+<Term id="boosting">Boosting</Term> trains base learners *in sequence*. Each new learner concentrates on the *mistakes of the previous learners*.
+
+</Callout>
+
+In [bagging](/unit-5/ensemble-learning), the learners differ by chance. In boosting, we *make* them different, so that they help each other.
+
+### Weak and strong learners
+
+- A <Term id="weak-learner">weak learner</Term> has an error probability *less than 1/2*. It is only a little better than guessing between two classes.
+- A <Term id="strong-learner">strong learner</Term> has a *very small error probability*, as small as we want.
+
+Boosting *combines weak learners to make a strong learner*.
+
+A common weak learner is a <Term id="decision-stump">decision stump</Term>: a decision tree with *only one split*.
+
+## The original boosting algorithm
+
+The first algorithm uses *three* weak learners. Divide a large training set at random into three parts, X1, X2 and X3.
+
+1. Train learner d1 on X1.
+2. Give X2 to d1. Take *all the examples that d1 gets wrong*, and the same number that it gets right. Train d2 on these.
+3. Give X3 to d1 and d2. Take the examples where they *disagree*. Train d3 on these.
+
+*To predict:* ask d1 and d2. If they agree, that is the answer. If they disagree, use the answer of d3.
+
+*Example:* d1 says spam and d2 says not spam. They disagree, so we ask d3. It says spam, and the answer is spam.
+
+*Disadvantage:* it needs a *very large training set*. The data is divided into three, and d2 and d3 use only a small part of X2 and X3.
+
+## AdaBoost
+
+<Callout type="definition" title="AdaBoost">
+
+<Term id="adaboost">AdaBoost</Term> (adaptive boosting) uses the *same training set again and again*. It changes the *weights of the examples* after each round, so that wrong examples become more important.
+
+</Callout>
+
+AdaBoost does not need a very large training set. It can combine *any number* of learners, not only three. The learners should be *simple*, so that they do not overfit.
+
+### Two kinds of weight
+
+- *Weight of an example:* it increases if the example was classified wrongly. The next learner pays more attention to it.
+- *Weight of a learner:* a more accurate learner has a *larger vote* in the final answer.
+
+### Algorithm steps
+
+1. Give each of the N examples the *same weight*, 1/N.
+2. Train a weak learner on the weighted examples.
+3. Find its *error* ε: add the weights of the examples that it gets wrong.
+4. If ε is more than 1/2, *stop*.
+5. Calculate $`\beta = \varepsilon / (1 - \varepsilon)`$.
+6. *Multiply the weights of the correct examples by β.* They become smaller.
+7. *Normalise:* divide all the weights by their sum, so that they add up to 1.
+8. Repeat from step 2 for the next learner.
+
+*To predict:* all the learners vote. The weight of each vote is:
+
+```math
+w = \log \frac{1}{\beta} = \log \frac{1 - \varepsilon}{\varepsilon}
+```
+
+Here, log is the natural logarithm. A smaller error gives a larger vote. The class with the largest total wins.
+
+<Callout type="remember">
+
+Some books use half of this value and call it α (alpha). The final answer is the same, because every vote is divided by the same number.
+
+</Callout>
+
+### Worked example: three rounds
+
+There are ten examples, x = 0 to 9, in two classes. No single split can separate them.
+
+| x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| *Class* | + | + | + | − | − | − | + | + | + | − |
+
+*Round 1.* Each weight is 0.1. The best stump predicts + if x is less than 2.5. It is wrong for 6, 7 and 8.
+
+- ε = 0.1 + 0.1 + 0.1 = *0.3*
+- β = 0.3 ÷ 0.7 = *0.429*
+- Vote = log(1/0.429) = *0.847*
+- Correct examples: 0.1 × 0.429 = 0.0429. Wrong examples stay at 0.1.
+- The sum is 7 × 0.0429 + 3 × 0.1 = 0.6. After dividing by 0.6, the weights are *0.071* (correct) and *0.167* (wrong).
+
+*Rounds 2 and 3* work in the same way:
+
+| Round | Stump predicts + if | Wrong examples | Error ε | β | Vote |
+| --- | --- | --- | --- | --- | --- |
+| 1 | x is less than 2.5 | 6, 7, 8 | 0.300 | 0.429 | 0.847 |
+| 2 | x is less than 8.5 | 3, 4, 5 | 0.214 | 0.273 | 1.299 |
+| 3 | x is more than 5.5 | 0, 1, 2, 9 | 0.182 | 0.222 | 1.504 |
+
+*Final vote for x = 4:* stump 1 says −, stump 2 says + and stump 3 says −. The total for + is 1.299. The total for − is 0.847 + 1.504 = 2.351. The answer is *−*, which is correct.
+
+Each stump makes at least three mistakes, but the three together make *no mistakes*.
+
+<BoostFigure />
+
+<Callout type="remember">
+
+Show the weights in a table after each round. The wrong examples must have larger weights than before. After normalising, check that all the weights add up to 1.
+
+</Callout>
+
+## Why AdaBoost works
+
+AdaBoost is successful because it *increases the margin*. Here, the <Term id="boosting-margin">margin</Term> of an example is the total vote for the correct class minus the largest vote for another class. With a larger margin, the examples are better separated, and an *error is less likely*.
+
+The training error can reach 0, and the margin can still grow in the next rounds. So the test error can continue to go down.
+
+## Differences between bagging and boosting
+
+| Aspect | Bagging | Boosting |
+| --- | --- | --- |
+| *Training* | Parallel: independent learners | Sequential: each depends on the previous |
+| *Data* | Random bootstrap samples | More weight on wrong examples |
+| *Vote* | Equal | Larger for accurate learners |
+| *Base learner* | Low bias, high variance (deep tree) | High bias, low variance (stump) |
+| *Main effect* | Reduces the *variance* | Reduces mainly the *bias* |
+| *Noisy data* | Robust | *Sensitive* |
+| *Example* | Random forest | AdaBoost |
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Makes a *strong learner* from weak ones | *Sensitive to noise and outliers*: wrong labels get large weights |
+| Few settings to choose | Training *cannot be parallel* |
+| Often *high accuracy* | Harder to interpret than one tree |
+
+*Applications:* face detection, spam filtering, customer loss prediction and medical diagnosis.
+
+<KeyPoints>
+
+- *Boosting* trains learners in sequence. Each one works on the mistakes of the previous ones.
+- A *weak learner* has an error less than 1/2. Boosting makes a *strong learner* from weak learners.
+- The original algorithm uses three learners and needs a very large training set.
+- *AdaBoost* uses the same training set again, with *new weights* after each round.
+- Correct examples are multiplied by *β = ε / (1 − ε)*, and then all the weights are normalised.
+- The vote of a learner is *log(1/β)*. A smaller error gives a larger vote.
+- AdaBoost works because it *increases the margin*.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

@@ -1,0 +1,155 @@
+---
+id: t29
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import SvmFigure from './SvmFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Support vector machine
+
+Many lines can separate two classes. Which one is the best? A support vector machine chooses the line that is *as far as possible from both classes*.
+
+<Callout type="definition" title="Support vector machine (SVM)">
+
+A <Term id="svm">support vector machine</Term> is a classifier that finds the *hyperplane* with the *maximum margin* between two classes. It is also called a *maximum margin classifier*.
+
+</Callout>
+
+*Example:* a road goes between two rows of houses. We want the widest road that touches no house. The middle line of the road is the decision boundary, and the width of the road is the margin.
+
+### Key terms
+
+| Term | Meaning |
+| --- | --- |
+| *Hyperplane* | The decision boundary: *f(x) = wᵀx + b = 0*. With two features, it is a line. |
+| <Term id="margin">Margin</Term> | The width of the empty space between the two classes |
+| <Term id="support-vector">Support vectors</Term> | The training points *closest to the hyperplane*. They decide where it goes. |
+
+If we remove a point that is not a support vector, the hyperplane does not change.
+
+<Callout type="draw">
+
+Draw two groups of points. Draw the hyperplane as a solid line in the middle, and two dotted lines on its sides that touch the closest points. Circle these points and write "support vectors". Mark the *margin* between the dotted lines.
+
+</Callout>
+
+## Hard margin SVM
+
+The labels are y = +1 and y = −1. All points must be on the correct side and *outside the margin*.
+
+- The hyperplane is wᵀx + b = 0.
+- The two dotted lines are wᵀx + b = +1 and wᵀx + b = −1.
+- The distance between them is the margin:
+
+<Formula label="Margin" reading="The margin is 2 divided by the length of the weight vector.">
+
+```math
+\text{Margin} = \frac{2}{\lVert w \rVert}
+```
+
+</Formula>
+
+To get the largest margin, we need the *smallest* length of w. So the optimisation problem is:
+
+<Formula label="Hard margin SVM" reading="Make the weights as small as possible, with every point on the correct side and outside the margin.">
+
+```math
+\min_{w, b} \; \frac{1}{2} \lVert w \rVert^2 \quad \text{subject to} \quad y_i (w^T x_i + b) \ge 1
+```
+
+</Formula>
+
+This works only if the data is *linearly separable*.
+
+### Worked example: two points
+
+Take one point of each class: (1, 1) with y = −1, and (3, 3) with y = +1. The best hyperplane has w = (0.5, 0.5) and b = −2.
+
+1. Check (1, 1): 0.5 + 0.5 − 2 = −1. It is on the line −1.
+2. Check (3, 3): 1.5 + 1.5 − 2 = +1. It is on the line +1.
+3. Both points are support vectors.
+4. The length of w is √(0.5² + 0.5²) = 0.707. Margin = 2 ÷ 0.707 = *2.83*
+5. A new point (4, 1): 2 + 0.5 − 2 = 0.5. This is more than 0, so the class is *+1*.
+
+The margin is the same as the distance between the two points, √8 = 2.83. This is the widest possible road between them.
+
+## Soft margin SVM
+
+Real data often has noise, and the classes overlap. A *soft margin* allows some points to be inside the margin or on the wrong side. Each such point has a <Term id="slack-variable">slack variable</Term> ξ (xi), which measures how far it is past its dotted line.
+
+<Formula label="Soft margin SVM" reading="Keep the weights small, and also keep the total of the slack variables small. C decides which one is more important.">
+
+```math
+\min_{w, b} \; \frac{1}{2} \lVert w \rVert^2 + C \sum_{i=1}^{m} \xi_i \quad \text{subject to} \quad y_i (w^T x_i + b) \ge 1 - \xi_i, \;\; \xi_i \ge 0
+```
+
+</Formula>
+
+| Value of ξ | Position of the point |
+| --- | --- |
+| *ξ = 0* | Correct side, outside the margin |
+| *Between 0 and 1* | Correct side, but inside the margin |
+| *More than 1* | Wrong side of the hyperplane |
+
+The number *C* controls the penalty for errors:
+
+| | Small C | Large C |
+| --- | --- | --- |
+| *Margin* | Wide | Narrow |
+| *Training errors* | More are allowed | Few are allowed |
+| *Risk* | Underfitting | Overfitting |
+
+## Kernel trick
+
+Sometimes no straight line can separate the classes. *Example:* one class is a ball in the centre, and the other class is a ring around it.
+
+The idea is to map the data to a *higher dimension*, where a flat plane can separate it. If we add a new feature, the distance from the centre, then the ball has small values and the ring has large values. Now they are easy to separate.
+
+<Callout type="definition" title="Kernel trick">
+
+A <Term id="kernel">kernel</Term> function K(x, z) gives the *dot product of two points in the higher-dimensional space*, without calculating the new features. This is called the *kernel trick*.
+
+</Callout>
+
+| Kernel | Formula | Use |
+| --- | --- | --- |
+| *Linear* | $`x^T z`$ | Linearly separable data; text |
+| *Polynomial* | $`(x^T z + 1)^d`$ | Curved boundaries |
+| *RBF (Gaussian)* | $`e^{-\gamma \lVert x - z \rVert^2}`$ | A good first choice for non-linear data |
+| *Sigmoid* | $`\tanh(a \, x^T z + c)`$ | Works like a neural network |
+
+In the figure, first change C for the student data. Then choose the ring data, and compare the linear and the RBF kernels.
+
+<SvmFigure />
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Works well on *small and medium datasets* | *Slow to train* on large datasets |
+| Good with *many features* | Hard to choose the *kernel* and *C* |
+| The large margin helps to *reduce overfitting* | Does not give probabilities directly |
+| Uses only the support vectors to predict | Hard to interpret with a non-linear kernel |
+
+*Applications:* face detection, bioinformatics, handwriting recognition and text categorisation.
+
+<KeyPoints>
+
+- *SVM* finds the hyperplane with the *maximum margin*.
+- *Support vectors* are the points closest to the hyperplane. They decide its position.
+- *Margin = 2 ÷ ‖w‖*. To maximise it, we minimise ½‖w‖².
+- *Hard margin* allows no errors. *Soft margin* allows some errors with slack variables ξ.
+- A *large C* gives a narrow margin and few errors. A *small C* gives a wide margin.
+- The *kernel trick* gives non-linear boundaries without calculating the new features.
+- Common kernels are *linear, polynomial, RBF* and *sigmoid*.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

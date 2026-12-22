@@ -1,0 +1,165 @@
+---
+id: t35
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import ExplainFigure from './ExplainFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Interpretability
+
+A bank's model refuses a loan. The customer asks "why?" If nobody can answer, the customer will not trust the bank. We need to understand how the model makes its decisions.
+
+<Callout type="definition" title="Interpretability">
+
+<Term id="interpretability">Interpretability</Term> is how well a *human can understand, explain and trust* the predictions of a model.
+
+</Callout>
+
+High interpretability means:
+
+- *Transparent* decisions: we can see how the model works.
+- *Traceable* logic: we can follow the steps from input to output.
+- *Explainable* outputs: we can give the reason for a prediction.
+
+### Importance of interpretability
+
+| Reason | Example |
+| --- | --- |
+| *Trust* | A doctor wants to know why the model says "cancer" |
+| *Debugging* | The model uses a wrong feature, and we can find it |
+| *Bias detection* | The model treats one group of people unfairly |
+| *Law and rules* | Laws such as the GDPR ask for information about automatic decisions |
+
+It is most important in *healthcare, finance, law* and *autonomous systems*.
+
+## Interpretable and black-box models
+
+| Model | Interpretability |
+| --- | --- |
+| Linear regression, logistic regression | *High* |
+| Decision tree | *High* |
+| Naive Bayes | *Medium* |
+| Random forest, gradient boosting | *Low* |
+| SVM | *Low* (with a non-linear kernel) |
+| Neural network | *Very low* |
+
+A model that is hard to understand is called a <Term id="black-box">black box</Term>. We see the input and the output, but not the reason.
+
+<Callout type="in-short">
+
+There is often a *trade-off*. Simple models are easy to explain, but may be less accurate. Complex models may be more accurate, but are hard to explain.
+
+</Callout>
+
+## Model-based interpretability
+
+Some models are easy to understand *by themselves*.
+
+### Coefficients of linear models
+
+The weights show how each feature changes the output.
+
+*Example:* a simple model of the risk of diabetes. The numbers are made up for this page.
+
+z = −8 + 0.04 × glucose + 0.05 × BMI + 0.02 × age
+
+- All three weights are *positive*, so a higher value means a higher risk.
+- If the glucose level goes up by 10, z goes up by 0.4.
+
+*Be careful:* a large weight does not always mean an important feature. The size of a weight depends on the *unit* of the feature. Scale the features before you compare the weights.
+
+### Decision paths of trees
+
+A tree gives a *rule* for each prediction. *Example:* "Glucose is more than 140 *and* BMI is more than 30, so the risk is high." A person can read this and check it.
+
+## Post-hoc interpretability
+
+*Post-hoc* means "after". We first train a complex model, and *then* use another method to explain it.
+
+| Method | Explains | Main idea |
+| --- | --- | --- |
+| <Term id="feature-importance">Feature importance</Term> | The *whole model* (global) | Which features does the model use most? |
+| <Term id="pdp">Partial dependence plot (PDP)</Term> | The *whole model* (global) | How does the average prediction change when *one feature* changes? |
+| <Term id="shap">SHAP values</Term> | *One prediction* (local). Averages give a global view. | How much does *each feature add* to this prediction? |
+| <Term id="lime">LIME</Term> | *One prediction* (local) | Fit a *simple model* near this one example |
+
+- *Global* explanation: how the model works in general
+- *Local* explanation: why the model gave *this* answer for *this* person
+
+### Feature importance
+
+In a random forest, we add the reduction in impurity from each feature. Another way is to *shuffle one feature* and see how much the accuracy falls. If it falls a lot, the feature is important.
+
+### Partial dependence plot (PDP)
+
+1. Choose one feature, such as glucose, and a value, such as 100.
+2. Set glucose = 100 for *all patients* and keep their other features.
+3. Find the *average prediction*.
+4. Repeat for 110, 120 and so on, and draw the curve.
+
+If the curve goes up, more glucose means a higher predicted risk.
+
+### SHAP values
+
+SHAP means *SHapley Additive exPlanations*. It comes from game theory, where it is used to *share a prize fairly* among the players of a team. Here the "players" are the features and the "prize" is the prediction.
+
+*Average prediction + SHAP values of all features = this prediction*
+
+A *positive* value pushes the prediction up. A *negative* value pushes it down.
+
+### Worked example: one patient
+
+We use the diabetes model above. For a linear model with independent features, the SHAP value is simple: *weight × (patient's value − average value)*.
+
+| Feature | Average | Patient | Weight | SHAP value |
+| --- | --- | --- | --- | --- |
+| Glucose | 120 | 160 | 0.04 | 0.04 × 40 = *+1.60* |
+| BMI | 30 | 35 | 0.05 | 0.05 × 5 = *+0.25* |
+| Age | 40 | 50 | 0.02 | 0.02 × 10 = *+0.20* |
+
+1. For the average patient: z = −8 + 4.8 + 1.5 + 0.8 = −0.9. The probability is 0.29.
+2. For this patient: z = −0.9 + 1.60 + 0.25 + 0.20 = *1.15*. The probability is *0.76*.
+
+*Explanation:* the risk is high mainly because of the *glucose level*. Change the values in the figure and see how the explanation changes.
+
+<ExplainFigure />
+
+### LIME
+
+LIME means *Local Interpretable Model-agnostic Explanations*. "Model-agnostic" means that it works with *any* model.
+
+1. Take the example that you want to explain.
+2. Make many *similar examples* with small changes.
+3. Ask the complex model to predict each one.
+4. Fit a *simple model*, such as linear regression. Similar examples count more.
+5. The weights of the simple model explain the prediction.
+
+## Advantages and challenges
+
+| Advantages | Challenges |
+| --- | --- |
+| Gives *trust and transparency* | *Trade-off* between accuracy and interpretability |
+| Helps to use AI in *safety-critical* fields | Complex models are *hard to explain* |
+| Helps to find *bias and errors* | Needs *expert knowledge* |
+| Useful for *debugging* | Explanations are only approximate for black-box models |
+
+<KeyPoints>
+
+- *Interpretability* is how well a human can understand, explain and trust a model.
+- *High:* linear and logistic regression, decision trees. *Low:* random forests, SVM. *Very low:* neural networks.
+- *Model-based* methods use the model itself: coefficients and decision paths.
+- *Post-hoc* methods explain a trained model: feature importance, PDP, SHAP and LIME.
+- *Global* explanations are for the whole model. *Local* explanations are for one prediction.
+- *SHAP* shows how much each feature adds to a prediction.
+- *LIME* fits a simple model near one example.
+- There is often a *trade-off* between accuracy and interpretability.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

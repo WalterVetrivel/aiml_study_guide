@@ -1,0 +1,155 @@
+---
+id: t32
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import OverfittingFigure from './OverfittingFigure.svelte';
+	import KFoldFigure from './KFoldFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Overfitting
+
+We want a model that works well on *new, unseen data*. This is called <Term id="generalisation">generalisation</Term>.
+
+<Callout type="definition" title="Overfitting">
+
+<Term id="overfitting">Overfitting</Term> occurs when a model learns the training data *too closely*, including the *noise*. It then performs poorly on unseen data.
+
+</Callout>
+
+*Example:* a student memorises the answers of last year's question paper. They get full marks on that paper. But in the exam the questions are different, and the student fails. The student *memorised* and did not *learn*.
+
+### Underfitting, good fit and overfitting
+
+| | <Term id="underfitting">Underfitting</Term> | Good fit | Overfitting |
+| --- | --- | --- | --- |
+| *Model* | Too simple | Right complexity | Too complex |
+| *Training error* | High | Low | Very low |
+| *Test error* | High | Low | *High* |
+| *Bias and variance* | High bias | Balanced | High variance |
+
+The figure fits a polynomial to 10 training points. Increase the degree. The training error always goes down, but the test error goes up again.
+
+<OverfittingFigure />
+
+### Causes of overfitting
+
+- The model is *too complex*, such as a very deep tree.
+- There is *too little training data*.
+- The data has *noise*.
+- There are *too many features*.
+- There is *no regularisation*.
+
+### Symptoms of overfitting
+
+- A *large gap* between the training accuracy and the test accuracy
+- Very high training scores and low validation or test scores
+
+*Example:* a decision tree without pruning has 99% accuracy on the training data and 70% on the test data. The gap of 29% shows overfitting.
+
+### Techniques to reduce overfitting
+
+| Technique | How it helps |
+| --- | --- |
+| *More data, data augmentation* | The model sees more variety. For images, we can turn or flip each picture. |
+| *Regularisation (L1, L2)* | Keeps the weights small |
+| *Pruning* | Cuts useless branches of a tree |
+| *Feature selection* | Removes features that add noise |
+| *Early stopping* | Stops training when the validation error starts to rise |
+| *Dropout* | Turns off random neurons while a neural network trains |
+| *Ensemble methods* | Join many models, as in bagging and random forests |
+| *Cross-validation* | Shows overfitting, and helps us choose a model that does not overfit |
+
+## Cross-validation
+
+If we test a model on only one part of the data, the result depends on luck. The test part may be very easy or very hard.
+
+<Callout type="definition" title="Cross-validation">
+
+<Term id="cross-validation">Cross-validation</Term> tests a model by dividing the dataset into *several different training and test splits*. It gives a more reliable estimate of the performance.
+
+</Callout>
+
+### Hold-out method
+
+This is the simplest method. Split the data *once*: 70 to 80% for training and 20 to 30% for testing. It is fast, but the result depends on a single split.
+
+### K-fold cross-validation
+
+This is the most common method.
+
+1. Shuffle the data and divide it into *K equal parts*, called *folds*.
+2. Train on *K − 1 folds* and test on the *one fold* that is left.
+3. *Repeat K times*. Each fold is the test fold once.
+4. Take the *average* of the K results.
+
+*Example with K = 5:*
+
+| Round | Test fold | Training folds | Accuracy |
+| --- | --- | --- | --- |
+| 1 | Fold 1 | 2, 3, 4, 5 | 80% |
+| 2 | Fold 2 | 1, 3, 4, 5 | 85% |
+| 3 | Fold 3 | 1, 2, 4, 5 | 90% |
+| 4 | Fold 4 | 1, 2, 3, 5 | 75% |
+| 5 | Fold 5 | 1, 2, 3, 4 | 80% |
+
+Final accuracy = (80 + 85 + 90 + 75 + 80) ÷ 5 = *82%*
+
+<KFoldFigure />
+
+*Every example is used for both training and testing*, but never in the same round. Common values are K = 5 and K = 10.
+
+### Stratified K-fold
+
+Use this when the classes are *imbalanced*. Each fold keeps the *same share of each class* as the whole dataset.
+
+*Example:* 10% of the patients have a disease. In a normal fold, there may be no sick patient by chance. In a stratified fold, about 10% of the patients are always sick.
+
+### Leave-one-out cross-validation (LOOCV)
+
+This is K-fold where *K is the number of samples*. Each round tests on *one* example and trains on all the others. With 50 examples, it needs 50 rounds. It is very slow for large data, so we use it only for *very small datasets*.
+
+### Time series cross-validation
+
+For data in time order, such as daily sales, we must *not shuffle*. We train on the *past* and test on the *future*.
+
+- Round 1: train on January to March, test on April.
+- Round 2: train on January to April, test on May.
+- Round 3: train on January to May, test on June.
+
+### Comparison of the methods
+
+| Method | Number of rounds | Use |
+| --- | --- | --- |
+| *Hold-out* | 1 | Large datasets, quick check |
+| *K-fold* | K (5 or 10) | Most cases |
+| *Stratified K-fold* | K | Imbalanced classes |
+| *LOOCV* | Number of samples | Very small datasets |
+| *Time series* | Depends on the data | Data in time order |
+
+### Advantages and disadvantages of cross-validation
+
+| Advantages | Disadvantages |
+| --- | --- |
+| *More reliable* than one split | Needs *more computation* |
+| *Uses all the data* for training and testing | LOOCV is very slow for large datasets |
+| Useful for *small datasets* and for choosing a model | Needs care with time series |
+
+<KeyPoints>
+
+- *Overfitting*: low training error and high test error. The model learned the noise.
+- *Underfitting*: high training error and high test error. The model is too simple.
+- Reduce overfitting with *more data, regularisation, pruning, early stopping, dropout, feature selection* and *ensembles*.
+- *K-fold*: train on K − 1 folds, test on 1 fold, repeat K times and take the average.
+- *Stratified K-fold* keeps the class proportions in each fold.
+- *LOOCV* is K-fold with K equal to the number of samples.
+- For *time series*, train on the past and test on the future.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

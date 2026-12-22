@@ -1,0 +1,152 @@
+---
+id: t17
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import LearningTypesFigure from './LearningTypesFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Types of machine learning
+
+Machine learning is divided into types by the *kind of data or feedback* that the system learns from.
+
+| Type | Learns from | Example |
+| --- | --- | --- |
+| *Supervised learning* | *Labelled* data | Predicting house prices |
+| *Unsupervised learning* | *Unlabelled* data | Grouping customers |
+| *Semi-supervised learning* | *A few labelled* and *many unlabelled* examples | Sorting photos when only a few have names |
+| *Reinforcement learning* | *Rewards and penalties* | A program that learns to play chess |
+
+A <Term id="label">label</Term> is the correct output for an example. For an email, the label can be "spam" or "not spam".
+
+The figure shows the same points in three ways. Choose a type and see what the algorithm is given.
+
+<LearningTypesFigure />
+
+## Supervised learning
+
+<Callout type="definition" title="Supervised learning">
+
+<Term id="supervised-learning">Supervised learning</Term> is a type of machine learning in which a model is trained on *labelled data*. It learns a *mapping function from inputs to outputs*, so that it can predict the output for new inputs.
+
+</Callout>
+
+The word "supervised" means that there is a teacher. The labels are like the answers that a teacher gives.
+
+### Key components
+
+| Component | Meaning | In house price prediction |
+| --- | --- | --- |
+| *Input data (features)* | What the model uses to predict | Area, number of rooms, location |
+| *Output data (label or target)* | What the model predicts | Price of the house |
+| *Training data* | Examples with known inputs and outputs | Houses already sold |
+| *Model* | The function that the algorithm learns, y = f(x) | A line that gives price from area |
+
+### Working of supervised learning
+
+1. *Training phase:* the model gets the inputs and their labels. It changes its internal *parameters (weights and biases)* to make the *error* between its predictions and the labels as small as possible.
+2. *Testing phase:* the model predicts the output for *new data*. We compare its answers with the true labels.
+
+### Two tasks
+
+- *Regression* predicts a *number*, such as a price.
+- *Classification* predicts a *category*, such as spam or not spam.
+
+The page on [regression and classification](/unit-3/regression-and-classification) explains both.
+
+### Steps to train a supervised model
+
+1. *Collect and preprocess* the data: clean it, handle missing values and scale the features.
+2. *Split the data*, for example 80% for training and 20% for testing.
+3. *Choose the model* for the type of problem.
+4. *Train the model* on the training set.
+5. *Evaluate the model* using suitable metrics.
+6. *Tune the hyperparameters*, such as the learning rate, with cross-validation on the training data.
+7. *Train the final model* with the best settings, and test it once on the test set.
+8. *Deploy the model* to make predictions on new data.
+
+<Callout type="remember">
+
+Never train or tune on the *test set*. If the model has already seen the test data, the test result is too good and we cannot trust it.
+
+</Callout>
+
+## Unsupervised learning
+
+<Callout type="definition" title="Unsupervised learning">
+
+<Term id="unsupervised-learning">Unsupervised learning</Term> is a type of machine learning in which the algorithm learns *patterns, structures or relationships* from *unlabelled data*. There is no target output.
+
+</Callout>
+
+Here there is no teacher. The algorithm finds groups or patterns by itself.
+
+*Example:* a shop has data about what its customers buy. Nobody has marked the customers with group names. The algorithm finds groups of similar customers, such as students, families and office workers.
+
+The main tasks are *clustering*, *dimensionality reduction*, *association rule learning* and *anomaly detection*. The page on [unsupervised learning](/unit-3/unsupervised-learning) explains them.
+
+## Semi-supervised learning
+
+<Callout type="definition" title="Semi-supervised learning">
+
+<Term id="semi-supervised-learning">Semi-supervised learning</Term> uses a *small amount of labelled data* together with a *large amount of unlabelled data*.
+
+</Callout>
+
+Labels cost time and money. A doctor must look at each X-ray before it gets a label, but unlabelled X-rays are easy to collect. Semi-supervised learning uses both.
+
+One simple method is *self-training*:
+
+1. Train a model on the few labelled examples.
+2. Use it to predict labels for the unlabelled examples.
+3. Add the predictions that the model is *most confident* about to the training data.
+4. Train again, and repeat.
+
+## Reinforcement learning
+
+<Callout type="definition" title="Reinforcement learning">
+
+<Term id="reinforcement-learning">Reinforcement learning (RL)</Term> is a type of machine learning in which an *agent* learns to make decisions by *interacting with an environment*. It tries to get the *maximum total reward* over time.
+
+</Callout>
+
+No one tells the agent the correct action. It tries an action and gets a *reward* or a *penalty*. This is *learning by trial and error*.
+
+*Example:* a robot learns to walk. It gets a reward for each step forward and a penalty when it falls. The page on [reinforcement learning](/unit-3/reinforcement-learning) explains this in detail.
+
+## Comparison of the types
+
+| Aspect | Supervised | Unsupervised | Reinforcement |
+| --- | --- | --- | --- |
+| *Data* | Labelled (input and output pairs) | Unlabelled | No fixed dataset; experience from actions |
+| *Goal* | Predict outputs for new inputs | Find hidden patterns | Learn the best actions |
+| *Feedback* | Direct: the correct answer | None | Reward or penalty, often later |
+| *Tasks* | Regression, classification | Clustering, dimensionality reduction | Control, games |
+| *Algorithms* | Linear regression, decision tree, SVM | K-means, PCA, Apriori | Q-learning, SARSA |
+| *Evaluation* | Accuracy, MAE, MSE | Difficult, because there is no correct answer | Total reward |
+| *Examples* | Spam detection, disease diagnosis | Customer segmentation | Chess, robotics, self-driving cars |
+
+### How to choose the type
+
+- Do you have the correct output for each example? Use *supervised learning*.
+- Do you have only a few labels? Use *semi-supervised learning*.
+- Do you have no labels, and want to find groups or patterns? Use *unsupervised learning*.
+- Must the system take actions one after another and learn from the results? Use *reinforcement learning*.
+
+<KeyPoints>
+
+- *Supervised learning* uses labelled data to learn a mapping from inputs to outputs.
+- *Unsupervised learning* finds patterns in unlabelled data.
+- *Semi-supervised learning* uses a few labelled and many unlabelled examples.
+- *Reinforcement learning* learns from rewards and penalties by trial and error.
+- The two supervised tasks are *regression* (a number) and *classification* (a category).
+- Split the data, for example 80% for training and 20% for testing. Keep the test set only for the final check.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

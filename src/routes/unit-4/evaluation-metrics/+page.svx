@@ -1,0 +1,142 @@
+---
+id: t33
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import ThresholdFigure from './ThresholdFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Confusion matrix
+
+A classifier can be wrong in two ways. It can raise a *false alarm*, or it can *miss* a real case. The confusion matrix counts both.
+
+<Callout type="definition" title="Confusion matrix">
+
+A <Term id="confusion-matrix">confusion matrix</Term> is a table that compares the *actual classes* with the *predicted classes*.
+
+</Callout>
+
+| | Predicted positive | Predicted negative |
+| --- | --- | --- |
+| *Actual positive* | *True positive (TP)* | *False negative (FN)* |
+| *Actual negative* | *False positive (FP)* | *True negative (TN)* |
+
+How to read the names: the second word is *what the model said*. The first word tells if the model was *right (true)* or *wrong (false)*.
+
+*For a spam filter (positive = spam):*
+
+- *TP:* a spam email marked as spam
+- *TN:* a normal email marked as normal
+- *FP:* a *normal* email marked as spam. You may miss an important email.
+- *FN:* a *spam* email marked as normal. It comes to your inbox.
+
+## Classification metrics
+
+| Metric | Formula | Question |
+| --- | --- | --- |
+| *Accuracy* | (TP + TN) ÷ all | How many predictions are correct? |
+| <Term id="precision">Precision</Term> | TP ÷ (TP + FP) | Of the *predicted* positives, how many are really positive? |
+| <Term id="recall">Recall</Term> (sensitivity, true positive rate) | TP ÷ (TP + FN) | Of the *actual* positives, how many did we find? |
+| *Specificity* | TN ÷ (TN + FP) | Of the actual negatives, how many did we find? |
+| *False positive rate* | FP ÷ (FP + TN) | How many negatives gave a false alarm? |
+
+<Formula label="F1-score" reading="Two times precision times recall, divided by precision plus recall.">
+
+```math
+F_1 = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+```
+
+</Formula>
+
+The <Term id="f1-score">F1-score</Term> is the *harmonic mean* of precision and recall. It is high only when *both* are high.
+
+### Worked example: spam filter
+
+We test a filter on 200 emails. 60 are spam and 140 are normal.
+
+| | Predicted spam | Predicted normal | Total |
+| --- | --- | --- | --- |
+| *Actual spam* | TP = 40 | FN = 20 | 60 |
+| *Actual normal* | FP = 10 | TN = 130 | 140 |
+
+- Accuracy = (40 + 130) ÷ 200 = *0.85*
+- Precision = 40 ÷ (40 + 10) = *0.80*
+- Recall = 40 ÷ (40 + 20) = *0.67*
+- Specificity = 130 ÷ (130 + 10) = *0.93*
+- F1-score = 2 × (0.80 × 0.67) ÷ (0.80 + 0.67) = *0.73*
+
+When the filter says "spam", it is right 80% of the time. But it finds only 67% of the spam.
+
+### Precision or recall
+
+| Choose | When | Example |
+| --- | --- | --- |
+| *High precision* | A *false positive* is costly | Spam filter: do not lose a normal email |
+| *High recall* | A *false negative* is costly | Cancer test: do not miss a sick patient |
+| *F1-score* | Both are important, or the classes are *imbalanced* | Fraud detection |
+
+<Callout type="remember">
+
+Do not trust *accuracy* alone when the classes are imbalanced. If 99% of the emails are normal, a model that always says "normal" has 99% accuracy but finds no spam.
+
+</Callout>
+
+## Threshold and ROC curve
+
+Most classifiers give a *probability* or a score. We choose a *threshold*, such as 0.5. A score at or above it means positive.
+
+- *Lower the threshold:* more positives are found. *Recall goes up*, but there are more false alarms.
+- *Raise the threshold:* fewer false alarms. *Precision usually goes up*, but recall goes down.
+
+<Callout type="definition" title="ROC curve">
+
+The <Term id="roc-curve">ROC curve</Term> shows the *true positive rate* against the *false positive rate* for *all thresholds*. ROC means receiver operating characteristic.
+
+</Callout>
+
+The <Term id="auc">AUC</Term> is the *area under the ROC curve*. It is one number for all thresholds.
+
+| AUC | Meaning |
+| --- | --- |
+| *1.0* | Perfect: the classes are fully separated |
+| *0.8 to 0.9* | Good |
+| *0.5* | No better than guessing (the diagonal line) |
+
+AUC is also the probability that a random positive example gets a *higher score* than a random negative example.
+
+Move the threshold in the figure. The point moves along the curve, and the four counts change.
+
+<ThresholdFigure />
+
+## Regression metrics
+
+For regression, we measure the size of the error y − ŷ.
+
+| Metric | Formula | Notes |
+| --- | --- | --- |
+| *MAE* | $`\frac{1}{n}\sum \lvert y_i - \hat{y}_i \rvert`$ | Average error. Easy to understand. |
+| *MSE* | $`\frac{1}{n}\sum (y_i - \hat{y}_i)^2`$ | Large errors count more |
+| *RMSE* | $`\sqrt{MSE}`$ | In the same unit as y |
+| *R²* | $`1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}`$ | 1 is perfect. 0 is the same as always predicting the average. |
+
+The [regression and classification](/unit-3/regression-and-classification) page has a worked example.
+
+<KeyPoints>
+
+- The *confusion matrix* has TP, FP, FN and TN.
+- *Accuracy* = (TP + TN) ÷ all.
+- *Precision* = TP ÷ (TP + FP). *Recall* = TP ÷ (TP + FN).
+- *F1-score* is the harmonic mean of precision and recall.
+- Use *recall* when a missed case is costly. Use *precision* when a false alarm is costly.
+- The *ROC curve* plots the true positive rate against the false positive rate. *AUC* = 1 is perfect, and 0.5 is guessing.
+- Regression metrics are *MAE, MSE, RMSE* and *R²*.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

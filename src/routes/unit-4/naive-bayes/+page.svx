@@ -1,0 +1,161 @@
+---
+id: t28
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import NaiveBayesFigure from './NaiveBayesFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Naive Bayes classifier
+
+<Callout type="definition" title="Naive Bayes">
+
+<Term id="naive-bayes">Naive Bayes</Term> is a *probabilistic generative model* for classification. It uses *Bayes' theorem* and assumes that the features are *conditionally independent given the class*.
+
+</Callout>
+
+*Example:* an email has the words "free" and "prize". The classifier asks: are these words more common in spam or in normal emails? How common is spam in general? It joins the answers and chooses the more probable class.
+
+### Generative and discriminative models
+
+| Generative model | Discriminative model |
+| --- | --- |
+| Learns *how each class makes its data*, P(x &#124; y) and P(y) | Learns the *boundary* between classes, or P(y &#124; x) directly |
+| *Example:* naive Bayes | *Example:* logistic regression, SVM |
+
+## Bayes' theorem for classification
+
+<Formula label="Bayes' theorem" reading="The probability of the class given the features is the likelihood times the prior, divided by the probability of the features.">
+
+```math
+P(y \mid x) = \frac{P(x \mid y) \, P(y)}{P(x)}
+```
+
+</Formula>
+
+- *P(y)* is the *prior*: how common the class is.
+- *P(x | y)* is the *likelihood*: how probable these features are in the class.
+- *P(y | x)* is the *posterior*: the probability of the class for this example.
+
+P(x) is the same for every class. So we can leave it out when we compare the classes:
+
+```math
+\hat{y} = \arg\max_y \; P(x \mid y) \, P(y)
+```
+
+### Naive independence assumption
+
+An example has many features, such as many words. To find P(x | y) for every combination, we would need a very large amount of data. So we assume that the features are *independent, given the class*. Then we can *multiply*:
+
+```math
+P(x \mid y) = \prod_{j=1}^{d} P(x_j \mid y)
+```
+
+It is called *naive* (simple) because this is rarely true. The words "machine" and "learning" often come together. But the classifier still works well in practice.
+
+### Steps of naive Bayes
+
+1. Find the *prior* P(y) of each class from the training data.
+2. Find the *likelihood* P(x_j | y) of each feature value in each class.
+3. For a new example, *multiply* the prior and all the likelihoods, for each class.
+4. Choose the class with the *largest* result.
+
+## Worked example: play tennis
+
+This table shows 14 days, and if a person played tennis on each day.
+
+| Day | Outlook | Temperature | Humidity | Wind | Play |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Sunny | Hot | High | Weak | No |
+| 2 | Sunny | Hot | High | Strong | No |
+| 3 | Overcast | Hot | High | Weak | Yes |
+| 4 | Rain | Mild | High | Weak | Yes |
+| 5 | Rain | Cool | Normal | Weak | Yes |
+| 6 | Rain | Cool | Normal | Strong | No |
+| 7 | Overcast | Cool | Normal | Strong | Yes |
+| 8 | Sunny | Mild | High | Weak | No |
+| 9 | Sunny | Cool | Normal | Weak | Yes |
+| 10 | Rain | Mild | Normal | Weak | Yes |
+| 11 | Sunny | Mild | Normal | Strong | Yes |
+| 12 | Overcast | Mild | High | Strong | Yes |
+| 13 | Overcast | Hot | Normal | Weak | Yes |
+| 14 | Rain | Mild | High | Strong | No |
+
+*Question:* today is *Sunny, Cool, High humidity and Strong wind*. Will the person play?
+
+*Step 1. Priors:* 9 days are Yes and 5 are No. So P(Yes) = 9/14 and P(No) = 5/14.
+
+*Step 2. Likelihoods:* count each value in each class.
+
+| Feature | P(value &#124; Yes) | P(value &#124; No) |
+| --- | --- | --- |
+| Outlook = Sunny | 2/9 | 3/5 |
+| Temperature = Cool | 3/9 | 1/5 |
+| Humidity = High | 3/9 | 4/5 |
+| Wind = Strong | 3/9 | 3/5 |
+
+*Step 3. Multiply:*
+
+- Yes: 9/14 × 2/9 × 3/9 × 3/9 × 3/9 = *0.0053*
+- No: 5/14 × 3/5 × 1/5 × 4/5 × 3/5 = *0.0206*
+
+*Step 4. Choose:* the value for No is larger, so the answer is *No, do not play*.
+
+To get a probability, divide by the total: P(No) = 0.0206 ÷ (0.0053 + 0.0206) = *0.80*
+
+Try other days in the figure.
+
+<NaiveBayesFigure />
+
+## Zero probability problem
+
+Look at Outlook = Overcast. It never occurs with No, so P(Overcast | No) = 0/5 = 0. One zero makes the *whole product 0*, even if the other features strongly say No.
+
+<Term id="laplace-smoothing">Laplace smoothing</Term> solves this. It adds 1 to every count:
+
+```math
+P(x_j \mid y) = \frac{\text{count} + 1}{\text{class total} + \text{number of values}}
+```
+
+Outlook has 3 values, so P(Overcast | No) = (0 + 1) ÷ (5 + 3) = *1/8*. This is small, but it is not zero.
+
+## Types of naive Bayes
+
+| Type | Feature type | Example |
+| --- | --- | --- |
+| *Gaussian* | *Continuous* values. Each feature has a normal distribution in each class. | Height, glucose level |
+| *Multinomial* | *Counts* | How many times each word is in a document |
+| *Bernoulli* | *Binary* values, 0 or 1 | If a word is in the email or not |
+
+The play tennis example uses *categorical* features, so we simply count the values.
+
+## Applications, advantages and disadvantages
+
+*Applications:* spam filtering, sentiment analysis, document classification and medical diagnosis.
+
+| Advantages | Disadvantages |
+| --- | --- |
+| *Fast* training and prediction | Assumes *independent features*, which is rarely true |
+| Works well with *text* | Depends on the chosen distribution |
+| Handles *many features* | A zero count needs smoothing |
+| Gives probabilities; needs little data | The probabilities may not be exact |
+
+<KeyPoints>
+
+- *Naive Bayes* is a *generative* classifier based on Bayes' theorem.
+- It assumes that the features are *conditionally independent given the class*.
+- It predicts the class with the largest *P(y) × product of P(x_j | y)*.
+- In the tennis example, the result is *No*, with probability 0.80.
+- *Laplace smoothing* adds 1 to each count, to avoid zero probabilities.
+- The types are *Gaussian* (continuous), *multinomial* (counts) and *Bernoulli* (binary).
+- It is fast and works well for text, such as spam filtering.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

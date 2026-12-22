@@ -1,0 +1,176 @@
+---
+id: t39
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import KnnFigure from './KnnFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Instance-based learning
+
+Many algorithms learn a model and then forget the training data. Instance-based learning does the opposite: it *keeps the examples*.
+
+<Callout type="definition" title="Instance-based learning">
+
+<Term id="instance-based-learning">Instance-based learning</Term> *stores the training examples in memory*. To classify a new example, it *compares* it with the stored ones.
+
+</Callout>
+
+### Components
+
+An instance-based learner has three parts. The *concept description (CD)* is the set of examples that it stores.
+
+1. *Similarity function:* calculates how similar the new example is to each stored example.
+2. *Classification function:* uses these similarities to choose a class for the new example.
+3. *Concept description updater:* records how well the stored examples classify, and decides *which examples to keep*.
+
+### Instance-based algorithms
+
+- K-nearest neighbours (KNN)
+- Self-organising map (SOM)
+- Learning vector quantisation (LVQ)
+- Locally weighted learning (LWL)
+- Case-based reasoning
+
+## K-nearest neighbours
+
+You move to a new town and want to know if a street is quiet. You ask the people who live *closest* to it. KNN works in the same way.
+
+<Callout type="definition" title="K-nearest neighbours">
+
+<Term id="knn">K-nearest neighbours (KNN)</Term> is a *supervised* learning algorithm. It finds the *K closest training examples* to a new point. For classification, the point gets the *most common class* among them.
+
+</Callout>
+
+*For regression*, KNN predicts the *average* value of the K neighbours. If the three nearest houses cost 40, 44 and 48 lakh, the prediction is 44 lakh.
+
+### Lazy learning
+
+KNN is a <Term id="lazy-learner">lazy learner</Term>. It does *almost nothing in training*: it only stores the data. All the work happens at *prediction time*, when it calculates the distances. So prediction is slow for a large dataset.
+
+### Algorithm steps
+
+1. *Choose K*, the number of neighbours.
+2. *Calculate the distance* from the new point to *every training point*.
+3. *Take the K points* with the smallest distances.
+4. *Count the classes* among these K neighbours.
+5. *Give the new point the class with the most votes.*
+
+## Distance measures
+
+| Distance | Used for | How to calculate it |
+| --- | --- | --- |
+| <Term id="euclidean-distance">Euclidean</Term> | Numbers | The straight-line distance |
+| <Term id="manhattan-distance">Manhattan</Term> | Numbers | The sum of the absolute differences |
+| <Term id="hamming-distance">Hamming</Term> | Categories | The number of features that are different |
+
+```math
+\text{Euclidean} = \sqrt{\sum_{i} (x_i - y_i)^2} \qquad \text{Manhattan} = \sum_{i} \lvert x_i - y_i \rvert
+```
+
+*Example:* the points are (1, 2) and (4, 6). The differences are 3 and 4.
+
+- Euclidean: √(9 + 16) = √25 = *5*
+- Manhattan: 3 + 4 = *7*
+
+*Hamming example:* (red, small, round) and (red, large, round) differ in one feature. The distance is *1*.
+
+### Feature scaling
+
+A feature with large numbers controls the distance. If one feature is income (thousands) and another is age (tens), the age has almost no effect. So *scale the features* to a similar range first.
+
+## Worked example: classify a new point
+
+Classify the point (3, 3) with the Euclidean distance.
+
+| Training point | Class | Distance to (3, 3) | Order |
+| --- | --- | --- | --- |
+| (2, 3) | A | √(1 + 0) = 1.00 | 1 |
+| (4, 4) | B | √(1 + 1) = 1.41 | 2 |
+| (3, 5) | A | √(0 + 4) = 2.00 | 3 |
+| (6, 3) | B | √(9 + 0) = 3.00 | 4 |
+| (6, 7) | B | √(9 + 16) = 5.00 | 5 |
+
+- *K = 3:* the neighbours are A, B and A. The answer is *A*.
+- *K = 5:* the neighbours are A, B, A, B and B. The answer is *B*.
+
+The same point gets a *different class when K changes*. So the choice of K is important.
+
+<KnnFigure />
+
+<Callout type="remember">
+
+Show the distance to every training point in a table. Then write the order, mark the K nearest, and count the votes.
+
+</Callout>
+
+## Choosing K
+
+There is no formula for the best K. We test several values.
+
+| Small K | Large K |
+| --- | --- |
+| *Unstable*, irregular boundary | *Smooth* boundary |
+| Sensitive to noise | Less sensitive to noise |
+| Can *overfit* (high variance) | Can *underfit* if it is too large (high bias) |
+
+If K is the number of all the training points, every new point gets the most common class.
+
+### Steps to choose K
+
+1. Take a range of values, such as K = 1 to 20.
+2. Find the *error rate* on validation data for each K.
+3. Plot the error rate against K.
+4. Choose the K with the *smallest error*.
+
+With two classes, use an *odd K*, so that a tie is not possible.
+
+<Callout type="draw">
+
+Draw two axes: K at the bottom and the error rate at the side. Draw a curve that starts high, falls to a lowest point, and slowly goes up again. Mark the lowest point as the best K.
+
+</Callout>
+
+## Differences between KNN and k-means
+
+The names are similar, but the algorithms are different.
+
+| Aspect | KNN | [K-means](/unit-5/k-means) |
+| --- | --- | --- |
+| *Type* | *Supervised* | *Unsupervised* |
+| *Task* | Classification or regression | Clustering |
+| *Data* | Labelled | Unlabelled |
+| *Meaning of K* | Number of *neighbours* | Number of *clusters* |
+| *Training* | Only stores the data | Repeats until the centroids stop moving |
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| *Simple* and easy to explain | *Slow prediction* on large data |
+| *No training* time | Needs *memory* for all the data |
+| New examples can be added at any time | Works badly with *many features* |
+| Works for classification and regression | Sensitive to *feature scale* and noise |
+
+With many features, all the points are far from each other, so "nearest" means little. This is the *curse of dimensionality*.
+
+*Applications:* recommendation systems, handwriting recognition, medical diagnosis and image search.
+
+<KeyPoints>
+
+- *Instance-based learning* stores the examples and compares new examples with them.
+- Its three parts are the *similarity function*, the *classification function* and the *concept description updater*.
+- *KNN* finds the K nearest training points and takes the most common class.
+- It calculates the distance to *every* training point. It is a *lazy learner*.
+- Common distances are *Euclidean*, *Manhattan* and *Hamming*.
+- A *small K* is unstable. A *large K* gives a smoother boundary, but it can underfit.
+- Choose the K with the smallest error on validation data.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />
