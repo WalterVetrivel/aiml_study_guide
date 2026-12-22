@@ -168,7 +168,7 @@ export const topics: Topic[] = [
 		1,
 		'informed-search',
 		'Informed search',
-		'Heuristics, greedy best-first, A* and memory-bounded A*.',
+		'Heuristics, greedy best-first search and A*.',
 		[
 			{ book: 'aima', sections: '3.5', title: 'Informed (Heuristic) Search Strategies' },
 			{ book: 'aima', sections: '3.6', title: 'Heuristic Functions' }

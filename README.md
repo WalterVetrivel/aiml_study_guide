@@ -1,6 +1,6 @@
 # Foundations of AI and ML: study guide
 
-A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in plain English, with full technical depth, interactive diagrams, key points and a short quiz on every topic.
+A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic.
 
 This guide helps students study. It does not replace the prescribed textbooks and class notes, which are the final word for exams.
 

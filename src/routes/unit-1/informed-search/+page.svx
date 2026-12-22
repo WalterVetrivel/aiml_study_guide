@@ -13,8 +13,8 @@ id: t05
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import GridSearchFigure from '#lib/engines/search/GridSearchFigure.svelte';
 	import EightPuzzleHeuristicsFigure from './EightPuzzleHeuristicsFigure.svelte';
-	import { bestFirst, greedy, astar, rbfs } from './pseudocode';
-	import { smallGraph } from './graphs';
+	import { astar } from './pseudocode';
+	import { greedyGraph, astarGraph } from './graphs';
 	import { quiz } from './quiz';
 </script>
 
@@ -22,136 +22,105 @@ id: t05
 
 <Callout type="definition" title="Informed search">
 
-An **informed search** strategy uses **problem-specific knowledge** beyond the definition of the problem itself. It can find solutions **more efficiently** than an uninformed strategy.
+*Informed search* uses *problem-specific knowledge* to find solutions more efficiently than uninformed search. It is also called *heuristic search*.
 
 </Callout>
 
-The general approach is **best-first search**. It is graph search in which the node to expand is chosen by an **evaluation function f(n)**. The node with the **lowest** f(n) is expanded first, so f(n) is a cost estimate. The frontier is a **priority queue ordered by f**.
+This knowledge comes from a <Term id="heuristic">heuristic</Term> function.
 
-<Pseudocode title="Best-first search" code={bestFirst} note="Uniform-cost search is this algorithm with f(n) = g(n). Greedy search and A* only change f." />
+<Callout type="definition" title="Heuristic function h(n)">
 
-Most best-first algorithms include a <Term id="heuristic">heuristic</Term> function in f.
-
-<Callout type="definition" title="Heuristic function">
-
-**h(n)** = the **estimated cost of the cheapest path** from the state at node n to a goal state.
+*h(n)* is the *estimated cost* of the cheapest path from node n to the goal. At the goal, h(n) = 0.
 
 </Callout>
-
-- h(n) depends only on the **state** at node n, unlike g(n), which depends on the path taken.
-- h(n) is **non-negative**, and if n is a goal node, **h(n) = 0**.
-- Heuristics are the most common way to give a search algorithm extra knowledge of the problem.
 
 <Callout type="example">
 
-Everyday example: to drive from Salem to Chennai, you may not know the road distance from each town, but you know roughly how far each town is from Chennai **in a straight line**. A town that is closer in a straight line is probably a better next stop.
+You are driving from Salem to Chennai. The *straight-line distance* from each town to Chennai is a heuristic. A town with a smaller distance is probably closer to Chennai by road.
 
 </Callout>
 
-On the Romania map, the heuristic is **h<sub>SLD</sub>**, the **straight-line distance** to Bucharest. It cannot be computed from the problem description itself, and it takes some experience to know that it is related to the real road distance.
+Three values are used on this page:
 
-| City | h<sub>SLD</sub> | City | h<sub>SLD</sub> |
-| --- | --- | --- | --- |
-| Arad | 366 | Mehadia | 241 |
-| Bucharest | 0 | Neamt | 234 |
-| Craiova | 160 | Oradea | 380 |
-| Drobeta | 242 | Pitesti | 100 |
-| Eforie | 161 | Rimnicu Vilcea | 193 |
-| Fagaras | 176 | Sibiu | 253 |
-| Giurgiu | 77 | Timisoara | 329 |
-| Hirsova | 151 | Urziceni | 80 |
-| Iasi | 226 | Vaslui | 199 |
-| Lugoj | 244 | Zerind | 374 |
+| Value | Meaning |
+| --- | --- |
+| *g(n)* | The *actual* cost from the start to node n |
+| *h(n)* | The *estimated* cost from node n to the goal |
+| *f(n)* | The *evaluation function*. The node with the *lowest f(n)* is expanded first. |
+
+## Informed versus uninformed search
+
+| | Informed search | Uninformed search |
+| --- | --- | --- |
+| *Other name* | Heuristic search | Blind search |
+| *Extra knowledge* | Uses a heuristic | Uses none |
+| *Direction* | Guided towards the goal | No guidance |
+| *Speed* | Usually faster | Usually slower |
+| *Cost of searching* | Lower | Higher |
+| *Examples* | Greedy best-first search, A\* search | BFS, DFS, uniform-cost search |
 
 ## Greedy best-first search
 
 <Callout type="definition" title="Greedy best-first search">
 
-<Term id="greedy-best-first">Greedy best-first search</Term> expands the node that appears to be **closest to the goal**, on the grounds that this is likely to lead to a solution quickly. It evaluates nodes using **only the heuristic**:
-
-**f(n) = h(n)**
+<Term id="greedy-best-first">Greedy best-first search</Term> expands the node that *seems closest to the goal*. It uses only the heuristic: *f(n) = h(n)*.
 
 </Callout>
 
-It ignores the cost already spent, g(n). It is like choosing roads only by how close each town looks to the destination, without looking at the length of the roads.
+It does not look at the cost of the edges.
 
 ### Algorithm
 
-<Pseudocode title="Greedy best-first search" code={greedy} />
+1. Put the start node in the frontier.
+2. If the frontier is empty, return *failure*.
+3. Remove the node with the *lowest h(n)*.
+4. If it is the goal, return the solution.
+5. If it is not the goal, add it to the closed list. Generate its successors and add them to the frontier.
+6. Go to step 2.
 
-In words:
+### Worked example: from P to S
 
-1. Put the start node on the frontier, a priority queue ordered by **h(n)**.
-2. If the frontier is empty, return failure.
-3. Remove the node with the **lowest h(n)**. If it is a goal, return the path to it.
-4. Add it to the explored set. Generate its successors and add the new ones to the frontier with their h values.
-5. Go to step 2.
+Find a path from P to S. The value h is written under each node. The numbers on the edges are costs.
 
-### Worked example 1: Arad to Bucharest
-
-| Step | Expand (h) | Frontier afterwards, by h |
+| Step | Expand (h) | Frontier (h) |
 | --- | --- | --- |
-| 0 | | Arad (366) |
-| 1 | Arad (366) | **Sibiu (253)**, Timisoara (329), Zerind (374) |
-| 2 | Sibiu (253) | **Fagaras (176)**, Rimnicu Vilcea (193), Timisoara (329), Zerind (374), Oradea (380) |
-| 3 | Fagaras (176) | **Bucharest (0)**, Rimnicu Vilcea (193), Timisoara (329), Zerind (374), Oradea (380) |
-| 4 | Bucharest (0) | Goal reached |
+| 1 | P (10) | A (11), *C (6)*, R (8) |
+| 2 | C (6) | A (11), R (8), M (9), *U (4)* |
+| 3 | U (4) | A (11), R (8), M (9), N (6), *S (0)* |
+| 4 | S (0) | Goal reached |
 
-The solution is **Arad → Sibiu → Fagaras → Bucharest**, with path cost 140 + 99 + 211 = **450 km**. Greedy search expanded only the nodes on the solution path, so the **search cost is minimal**.
+The solution is *P → C → U → S*. Its cost is 4 + 3 + 4 = *11*.
 
-But it is **not optimal**. The path **Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest** is **418 km**, 32 km shorter. Greedy search chose Fagaras because Fagaras *looks* closer, and never noticed the longer road from Fagaras.
+But the path *P → R → E → S* costs 4 + 5 + 1 = *10*. Greedy search missed this cheaper path because it does not look at edge costs.
 
-<GraphSearchFigure title="Greedy best-first search and A* on the Romania map" algorithm="greedy" choices={['greedy', 'astar', 'ucs']} />
-
-### Worked example 2: a small graph
-
-Find a path from **S** to **G**. The number under each node is its h value; the numbers on the edges are step costs.
-
-| Step | Expand (h) | Frontier afterwards (h) | Note |
-| --- | --- | --- | --- |
-| 0 | | S (7) | |
-| 1 | S (7) | **B (4)**, A (6) | B looks closer to G |
-| 2 | B (4) | **C (2)**, A (6) | A is already on the frontier |
-| 3 | C (2) | **G (0)**, A (6) | |
-| 4 | G (0) | | Goal |
-
-Greedy returns **S → B → C → G**, cost 4 + 2 + 3 = **9**. The cheapest path is S → A → B → C → G, cost **8**. Step through it below, then switch to A*.
-
-<GraphSearchFigure title="Greedy search and A* on a small graph" map={smallGraph} start="S" goal="G" algorithm="greedy" choices={['greedy', 'astar', 'ucs']} pickStart={false} showH="always" />
+<GraphSearchFigure title="Greedy best-first search from P to S" map={greedyGraph} start="P" goal="S" algorithm="greedy" choices={['greedy', 'ucs']} pickStart={false} showH="always" />
 
 ### Properties of greedy best-first search
 
-| Criterion | Greedy best-first search |
+| Property | Greedy best-first search |
 | --- | --- |
-| *Complete?* | **No** in the tree-search version, even in a finite space: it can **oscillate**. *Example:* from Iasi to Fagaras, h suggests Neamt first, a dead end; tree search goes back to Iasi and then to Neamt again for ever. The **graph-search** version is complete in **finite** spaces, but not in infinite ones. |
-| *Optimal?* | **No**, as both examples show. |
-| *Time* | **O(b<sup>m</sup>)** in the worst case, where m is the maximum depth. A good heuristic reduces this a lot. |
-| *Space* | **O(b<sup>m</sup>)**: it keeps all nodes in memory. |
+| *Complete?* | *No*. It can follow a dead end or loop for ever. If it remembers visited nodes, it is complete in a finite space. |
+| *Optimal?* | *No* |
+| *Time and space* | *O(b<sup>m</sup>)* in the worst case. A good heuristic makes both much smaller. |
 
 ### Advantages and disadvantages
 
 | Advantages | Disadvantages |
 | --- | --- |
-| Fast: heads straight for nodes near the goal | **Not optimal**: ignores the cost of edges, g(n) |
-| Simple: needs only a heuristic function | **Incomplete**: can loop or follow dead ends |
-| Often expands few nodes when the heuristic is good | Very **sensitive** to the quality of the heuristic |
-| | Can be misled by states that look close but lead nowhere (local minima) |
+| Fast, because it moves towards the goal | *Not optimal*, because it ignores edge costs |
+| Simple to implement | *Incomplete*: it may not find a solution |
+| Usually expands few nodes, so it uses less memory | Depends on the *quality of the heuristic* |
+| Works well with an accurate heuristic | Can get stuck in *local minima*: it takes the best next step but misses a better full path |
 
-<Callout type="in-short">
-
-Greedy best-first search uses f(n) = h(n): it expands whatever looks closest to the goal. It is often fast but neither optimal nor complete, because it ignores the cost already spent.
-
-</Callout>
-
-## A* search
+## A\* search
 
 <Callout type="definition" title="A* search">
 
-<Term id="a-star">A* search</Term> (pronounced "A-star") evaluates nodes by combining **g(n)**, the cost to reach the node, and **h(n)**, the estimated cost to get from the node to the goal.
+<Term id="a-star">A\* search</Term> (say "A star") uses both the *cost so far* and the *estimated cost to the goal*. It expands the node with the lowest f(n).
 
 </Callout>
 
-<Formula label="A* evaluation function" reading="f of n equals g of n plus h of n: the cost so far plus the estimated cost still to go.">
+<Formula label="A* evaluation function" reading="f of n equals g of n plus h of n.">
 
 ```math
 f(n) = g(n) + h(n)
@@ -159,95 +128,78 @@ f(n) = g(n) + h(n)
 
 </Formula>
 
-Since g(n) is the path cost from the start to n, and h(n) is the estimated cost of the cheapest path from n to the goal:
-
-**f(n) = estimated cost of the cheapest solution through n.**
-
-So to find the cheapest solution, A* tries the node with the lowest g(n) + h(n) first. A* is the same as uniform-cost search, except that it uses g + h instead of g. It is a variant of **Dijkstra's algorithm** guided by a heuristic.
+So f(n) is the *estimated cost of the cheapest solution that goes through n*. A\* is like *Dijkstra's algorithm*, but it also uses a heuristic.
 
 ### Algorithm
 
-A* keeps two lists.
+A\* uses two lists:
 
-- The **open list** (frontier): a priority queue of nodes to be expanded, lowest f first. At the start it holds only the start node.
-- The **closed list** (explored set): nodes already expanded, whose cheapest path is known.
+- *Open list*: nodes waiting to be expanded. It is a priority queue with the lowest f(n) first.
+- *Closed list*: nodes already expanded.
 
 <Pseudocode title="A* search" code={astar} />
 
-In words:
-
-1. Put the start node on the open list with g = 0 and f = h(start).
-2. If the open list is empty, return failure.
-3. Remove the node n with the **lowest f** from the open list. **If n is a goal, stop**: the path to n is optimal.
-4. Move n to the closed list.
-5. For each successor m of n, compute g' = g(n) + c(n, m). If m is new, add it with g(m) = g'. If m is already on the open list with a higher g, **update** its g and its parent. Set f(m) = g(m) + h(m).
-6. Go to step 2.
-
 <Callout type="remember">
 
-A* stops when the goal is **removed from the open list to be expanded**, not when it is first added. A goal found early may be reached later by a cheaper path.
+A\* stops when the goal is *removed from the open list*. It does not stop when the goal is only *added* to the open list, because a cheaper path may still be found.
 
 </Callout>
 
-### Worked example 1: Arad to Bucharest
+### Worked example 1: from S to G
 
 Each entry shows f = g + h.
 
-| Step | Expand | f = g + h | New frontier entries |
+| Step | Expand | Add to the open list | Open list now (f) |
 | --- | --- | --- | --- |
-| 1 | Arad | 366 = 0 + 366 | Sibiu 393 = 140 + 253, Timisoara 447 = 118 + 329, Zerind 449 = 75 + 374 |
-| 2 | Sibiu | 393 | Rimnicu Vilcea 413 = 220 + 193, Fagaras 415 = 239 + 176, Oradea 671 = 291 + 380 |
-| 3 | Rimnicu Vilcea | 413 | Pitesti 417 = 317 + 100, Craiova 526 = 366 + 160 |
-| 4 | Fagaras | 415 | **Bucharest 450 = 450 + 0** (generated, not yet expanded) |
-| 5 | Pitesti | 417 | Bucharest 418 = 418 + 0 **replaces** Bucharest 450 |
-| 6 | Bucharest | 418 | Goal: stop |
+| 1 | S | A = 4 + 8 = 12, B = 10 + 6 = 16, C = 11 + 5 = 16 | *A (12)*, B (16), C (16) |
+| 2 | A | D = 9 + 5 = 14. B through A is 12 + 6 = 18, which is worse than 16. | *D (14)*, B (16), C (16) |
+| 3 | D | F = 10 + 3 = 13, H = 25 + 7 = 32, I = 29 + 4 = 33 | *F (13)*, B (16), C (16), H (32), I (33) |
+| 4 | F | G = 23 + 0 = 23 | *B (16)*, C (16), G (23), H (32), I (33) |
+| 5 | B | Nothing better | *C (16)*, G (23), H (32), I (33) |
+| 6 | C | E = 31 + 3 = 34 | *G (23)*, H (32), I (33), E (34) |
+| 7 | G | Goal reached | |
 
-The solution is **Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest**, cost **418 km**, which is optimal. Note step 4: Bucharest appears on the frontier with f = 450, but A* does not stop, because Pitesti (417) has a lower f and may lead to a cheaper path. It does.
+The solution is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *23*.
 
-Choose "A* search" in the Romania figure above to step through this.
+At step 4, G is added to the open list. But A\* does not stop, because B and C have a lower f and may lead to a cheaper path.
 
-<Callout type="draw">
+<GraphSearchFigure title="A* search from S to G" map={astarGraph} start="S" goal="G" algorithm="astar" choices={['astar', 'greedy', 'ucs']} pickStart={false} showH="always" />
 
-Draw the search tree with f = g + h written under each node, as in the textbook. Circle the node expanded at each step and cross out the Bucharest 450 entry when the 418 path replaces it.
+### Worked example 2: Arad to Bucharest
 
-</Callout>
+Here h(n) is the *straight-line distance* to Bucharest. These are the values we need:
 
-### Worked example 2: the small graph
-
-The same graph as for greedy search, from S to G.
-
-| Step | Expand (f) | Frontier afterwards: node (g + h = f) | Note |
+| City | h | City | h |
 | --- | --- | --- | --- |
-| 0 | | S (0 + 7 = 7) | |
-| 1 | S (7) | A (1 + 6 = **7**), B (4 + 4 = 8) | |
-| 2 | A (7) | B (3 + 4 = **7**), C (6 + 2 = 8), G (13 + 0 = 13) | A cheaper path to B via A (3 < 4) **replaces** B (8) |
-| 3 | B (7) | C (5 + 2 = **7**), G (13) | A cheaper path to C via B (5 < 6) replaces C (8) |
-| 4 | C (7) | G (8 + 0 = **8**) | A cheaper path to G (8 < 13) replaces G (13) |
-| 5 | G (8) | | Goal: stop |
+| Arad | 366 | Pitesti | 100 |
+| Bucharest | 0 | Rimnicu Vilcea | 193 |
+| Craiova | 160 | Sibiu | 253 |
+| Fagaras | 176 | Timisoara | 329 |
+| Oradea | 380 | Zerind | 374 |
 
-A* returns **S → A → B → C → G**, cost **8**, the optimal path. Greedy returned cost 9. Choose "A* search" in the small-graph figure to check each step.
+| Step | Expand (f) | Add to the open list: f = g + h |
+| --- | --- | --- |
+| 1 | Arad (366) | *Sibiu 393* = 140 + 253, Timisoara 447 = 118 + 329, Zerind 449 = 75 + 374 |
+| 2 | Sibiu (393) | *Rimnicu Vilcea 413* = 220 + 193, Fagaras 415 = 239 + 176, Oradea 671 = 291 + 380 |
+| 3 | Rimnicu Vilcea (413) | Pitesti 417 = 317 + 100, Craiova 526 = 366 + 160 |
+| 4 | Fagaras (415) | Bucharest 450 = 450 + 0 |
+| 5 | Pitesti (417) | *Bucharest 418* = 418 + 0. This is cheaper, so it replaces 450. |
+| 6 | Bucharest (418) | Goal reached |
 
-### Conditions for optimality: admissibility
+The solution is *Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*. Its cost is *418 km*, which is optimal.
 
-<Callout type="definition" title="Admissible heuristic">
+Greedy search goes through Fagaras instead. Its path is *450 km*.
 
-A heuristic h(n) is <Term id="admissible">admissible</Term> if it **never overestimates** the cost to reach the goal: h(n) ≤ h*(n) for every node n, where h*(n) is the true cheapest cost from n to a goal.
+<GraphSearchFigure title="A* and greedy search on the Romania map" algorithm="astar" choices={['astar', 'greedy', 'ucs']} />
 
-</Callout>
+### When is A\* optimal?
 
-Admissible heuristics are **optimistic**: they think the cost of solving the problem is less than it actually is. Because g(n) is the actual cost so far, f(n) = g(n) + h(n) then **never overestimates** the true cost of a solution through n.
+A\* finds the cheapest path when the heuristic is good. There are two conditions:
 
-*Example:* straight-line distance is admissible, because the shortest path between two points is a straight line, so no road can be shorter.
+- <Term id="admissible">Admissible</Term>: h(n) *never overestimates* the real cost to the goal. *Example:* straight-line distance is admissible, because no road is shorter than a straight line.
+- <Term id="consistent">Consistent</Term>: h(n) is never more than the cost of a step to the next node plus the h of that node.
 
-### Conditions for optimality: consistency
-
-<Callout type="definition" title="Consistent heuristic">
-
-A heuristic is <Term id="consistent">consistent</Term> (or **monotonic**) if, for every node n and every successor n' generated by action a, the estimated cost from n is no greater than the step cost to n' plus the estimate from n':
-
-</Callout>
-
-<Formula label="Consistency (the triangle inequality)" reading="h of n is at most the cost of going from n to n prime, plus h of n prime.">
+<Formula label="Consistent heuristic" reading="h of n is at most the cost of going from n to n prime, plus h of n prime.">
 
 ```math
 h(n) \le c(n, a, n') + h(n')
@@ -255,161 +207,85 @@ h(n) \le c(n, a, n') + h(n')
 
 </Formula>
 
-This is a form of the **triangle inequality**: one side of a triangle cannot be longer than the sum of the other two. Every consistent heuristic is also admissible. h<sub>SLD</sub> is consistent.
+A\* with *tree search* is optimal if h is admissible. A\* with *graph search* is optimal if h is consistent. Every consistent heuristic is also admissible.
 
-### Why A* is optimal
+### Properties of A\*
 
-The textbook proves two results.
-
-1. **The tree-search version of A\* is optimal if h(n) is admissible.**
-2. **The graph-search version of A\* is optimal if h(n) is consistent.**
-
-The idea of the proof for graph search:
-
-1. If h is consistent, the values of f(n) along any path are **non-decreasing**: f(n') = g(n) + c(n, a, n') + h(n') ≥ g(n) + h(n) = f(n).
-2. Whenever A* selects a node n for expansion, the **optimal path to that node has been found**. Otherwise, another frontier node on the optimal path to n would have a lower f and would have been chosen first.
-3. So the sequence of nodes expanded has non-decreasing f, and the first goal node selected for expansion must be an optimal solution: all later nodes have f at least as large.
-
-A* expands nodes in **contours** of increasing f, like contour lines on a map. It expands all nodes with f(n) < C\* (the optimal cost), some with f(n) = C\*, and **none** with f(n) > C\*. Never expanding such nodes is called **pruning**. Among algorithms that extend paths from the root using the same heuristic, A* is **optimally efficient**: no other optimal algorithm is guaranteed to expand fewer nodes.
-
-### Properties of A*
-
-| Criterion | A* search |
+| Property | A\* search |
 | --- | --- |
-| *Complete?* | **Yes**, if there are finitely many nodes with cost ≤ C\* (true when every step cost exceeds some ε > 0 and b is finite) |
-| *Optimal?* | **Yes**: tree search with an **admissible** h, graph search with a **consistent** h |
-| *Time* | **Exponential** in the worst case: the number of nodes inside the goal contour is usually exponential in the solution length. A better heuristic reduces it. |
-| *Space* | **Exponential**: A* keeps **all generated nodes in memory**. It usually runs out of space long before it runs out of time. |
+| *Complete?* | *Yes*, if b is finite and every step has a positive cost |
+| *Optimal?* | *Yes*, with an admissible heuristic (tree search) or a consistent heuristic (graph search) |
+| *Time* | Exponential in the worst case. A better heuristic makes it faster. |
+| *Space* | Exponential. It keeps all generated nodes in memory. |
 
 ### Advantages, disadvantages and applications
 
 | Advantages | Disadvantages |
 | --- | --- |
-| Complete and optimal with a suitable heuristic | Keeps every node in memory, so impractical for very large problems |
-| Optimally efficient for a given heuristic | Speed depends heavily on the quality of the heuristic |
-| Flexible: any admissible heuristic can be used | Still exponential time in the worst case |
+| Complete and optimal with a good heuristic | Needs a lot of memory |
+| Can solve complex problems | Not practical for very large problems |
+| Expands fewer nodes than uniform-cost search | If h overestimates, it may miss the shortest path |
 
-A* is used for **path finding in games**, **robot motion planning**, **network routing**, **navigation systems** and planning problems in AI.
+A\* is used in *pathfinding in games*, *robotics*, *network routing* and *navigation systems*.
+
+Click cells in the grid to add walls. Then compare the algorithms.
 
 <GridSearchFigure title="Greedy search and A* on a grid" algorithm="astar" choices={['greedy', 'astar', 'ucs', 'bfs']} />
 
-<Callout type="in-short">
+## Greedy best-first search versus A\*
 
-A* uses f(n) = g(n) + h(n), the estimated cost of the cheapest solution through n. With an admissible heuristic (tree search) or a consistent heuristic (graph search), it is complete, optimal and optimally efficient. Its weakness is memory.
-
-</Callout>
-
-## Greedy best-first search versus A*
-
-| | Greedy best-first search | A* search |
+| | Greedy best-first search | A\* search |
 | --- | --- | --- |
 | *Evaluation function* | f(n) = h(n) | f(n) = g(n) + h(n) |
-| *Uses the cost so far, g(n)?* | No | Yes |
-| *Complete?* | No (tree search); yes in finite spaces with graph search | Yes |
-| *Optimal?* | No | Yes, with an admissible or consistent heuristic |
-| *Speed* | Often very fast | Slower, but finds the best path |
-| *Memory* | O(b<sup>m</sup>) | Exponential: all generated nodes |
-| *Romania result* | Arad → Sibiu → Fagaras → Bucharest, 450 km | Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest, 418 km |
+| *Uses the cost so far?* | No | Yes |
+| *Complete?* | No | Yes |
+| *Optimal?* | No | Yes, with a good heuristic |
+| *Speed* | Often faster | Often slower |
+| *Arad to Bucharest* | 450 km | 418 km |
 
-## Memory-bounded heuristic search
+<Expandable title="Saving memory: IDA*, RBFS and SMA*">
 
-A\* runs out of memory on large problems. Three variants limit memory.
+A\* can run out of memory. These versions use less:
 
-| Algorithm | Idea | Memory | Weakness |
-| --- | --- | --- | --- |
-| *Iterative deepening A\* (IDA\*)* | Iterative deepening where the cutoff is the **f-cost** (g + h), not the depth. Each iteration uses as its new cutoff the smallest f that exceeded the old one. | Linear | Repeats work; struggles when costs are real numbers |
-| *Recursive best-first search (RBFS)* | Recursive, like DFS, but keeps track of the f-value of the **best alternative path**. If the current node exceeds this limit, it unwinds and **backs up** the best f of the children it forgets. | Linear: O(bd) | Regenerates forgotten nodes many times ("changes its mind") |
-| *Simplified memory-bounded A\* (SMA\*)* | Runs A\* until memory is full. Then it **drops the worst leaf** (highest f) and backs up its value to the parent, so it can regenerate it later if needed. | All available memory | Can thrash on very hard problems, swapping nodes in and out |
-
-<Expandable title="The RBFS algorithm">
-
-<Pseudocode title="Recursive best-first search" code={rbfs} />
-
-On the Romania map, RBFS first follows Rimnicu Vilcea (413). Below it, the best leaf Pitesti has f = 417, which is worse than the alternative Fagaras (415). So it unwinds and backs up 417 to Rimnicu Vilcea, then tries Fagaras. Below Fagaras the best leaf is 450, worse than 417, so it switches back to Rimnicu Vilcea and finds Bucharest at 418.
+- *IDA\** (iterative deepening A\*) repeats a depth-first search with a limit on f(n), and increases the limit each time.
+- *RBFS* (recursive best-first search) follows the best path, but remembers the f value of the second-best path. It goes back when the second-best path becomes better.
+- *SMA\** (simplified memory-bounded A\*) works like A\* until the memory is full. Then it removes the node with the highest f(n).
 
 </Expandable>
 
 ## Heuristic functions
 
-The **8-puzzle** is the standard example for heuristics. A typical solution takes about 22 steps, and the branching factor is about 3. Two common admissible heuristics:
+The 8-puzzle has two well-known heuristics. Both are admissible.
 
-- **h<sub>1</sub> = the number of misplaced tiles.** Every misplaced tile must move at least once, so h<sub>1</sub> is admissible.
-- **h<sub>2</sub> = the sum of the distances of the tiles from their goal positions**, counting only horizontal and vertical moves. This is the **city-block** or **Manhattan distance**. Each move brings one tile one step closer, so h<sub>2</sub> is admissible.
+- *h1* is the *number of misplaced tiles*: tiles that are not in their goal position.
+- *h2* is the *Manhattan distance*: for each tile, count the horizontal and vertical moves to its goal position, and add them all.
 
 ### Worked example: computing h1 and h2
 
-Start state and goal state from the textbook (the blank is shown as a dash):
-
 | Start | | | | Goal | | |
 | --- | --- | --- | --- | --- | --- | --- |
-| 7 | 2 | 4 | | – | 1 | 2 |
-| 5 | – | 6 | | 3 | 4 | 5 |
+| 7 | 2 | 4 | | blank | 1 | 2 |
+| 5 | blank | 6 | | 3 | 4 | 5 |
 | 8 | 3 | 1 | | 6 | 7 | 8 |
 
-- *h<sub>1</sub>:* none of the eight tiles is in its goal square, so **h<sub>1</sub> = 8**.
-- *h<sub>2</sub>:* tile 1 is 3 moves from its goal square, tile 2 is 1, tile 3 is 2, tile 4 is 2, tile 5 is 2, tile 6 is 3, tile 7 is 3 and tile 8 is 2. So **h<sub>2</sub> = 3 + 1 + 2 + 2 + 2 + 3 + 3 + 2 = 18**.
+- All 8 tiles are in the wrong position. So *h1 = 8*.
+- For tiles 1 to 8, the distances are 3, 1, 2, 2, 2, 3, 3 and 2. So *h2 = 18*.
 
-The true solution cost is 26, so both estimates are below it, as admissible heuristics must be. Try your own boards below.
+The real cost of the solution is 26. Both heuristics are less than 26, so they do not overestimate.
+
+h2 is never smaller than h1, so it is closer to the real cost. We say that *h2 dominates h1*. A\* expands fewer nodes with h2.
 
 <EightPuzzleHeuristicsFigure />
 
-### Effective branching factor
-
-One way to measure a heuristic's quality is the **effective branching factor b\***. If A\* generates N nodes for a problem whose solution is at depth d, then b\* is the branching factor that a uniform tree of depth d would need to contain N + 1 nodes.
-
-<Formula label="Effective branching factor" reading="N plus 1 equals 1 plus b star plus b star squared and so on up to b star to the d.">
-
-```math
-N + 1 = 1 + b^* + (b^*)^2 + \cdots + (b^*)^d
-```
-
-</Formula>
-
-*Example:* if A\* finds a solution at depth 5 using 52 nodes, then b\* = 1.92. A well-designed heuristic has **b\* close to 1**.
-
-The textbook's experiment on random 8-puzzles (average nodes generated):
-
-| Depth d | Iterative deepening | A\* with h<sub>1</sub> | A\* with h<sub>2</sub> |
-| --- | --- | --- | --- |
-| 6 | 680 | 20 | 18 |
-| 12 | 3,644,035 | 227 | 73 |
-| 18 | too many | 3,056 | 363 |
-| 24 | too many | 39,135 | 1,641 |
-
-### Dominance
-
-h<sub>2</sub> is always at least as large as h<sub>1</sub>: for any node n, h<sub>2</sub>(n) ≥ h<sub>1</sub>(n). We say **h<sub>2</sub> dominates h<sub>1</sub>**. Domination translates directly into efficiency: A\* with h<sub>2</sub> never expands more nodes than A\* with h<sub>1</sub> (apart from ties). It is generally **better to use a larger heuristic**, as long as it is admissible and not too slow to compute.
-
-### Inventing heuristics from relaxed problems
-
-A **relaxed problem** has **fewer restrictions** on the actions. The cost of an optimal solution to a relaxed problem is an **admissible** heuristic for the original problem, and it is also consistent.
-
-The 8-puzzle rule is: *a tile can move from square A to square B if A is horizontally or vertically adjacent to B and B is blank.* Removing conditions gives three relaxed problems.
-
-1. A tile can move from A to B if A is adjacent to B. This gives **h<sub>2</sub>** (Manhattan distance).
-2. A tile can move from A to B if B is blank. This gives Gaschnig's heuristic.
-3. A tile can move from A to B. This gives **h<sub>1</sub>** (misplaced tiles).
-
-If several admissible heuristics are available and none dominates, use their maximum: **h(n) = max(h<sub>1</sub>(n), ..., h<sub>m</sub>(n))**, which is admissible and dominates them all.
-
-<Expandable title="Other ways to build heuristics">
-
-- **Pattern databases** store the exact cost of solving every instance of a **subproblem**, such as getting tiles 1, 2, 3 and 4 into place, ignoring the other tiles. Looking up these costs gives an admissible heuristic.
-- **Disjoint pattern databases** add the costs of separate subproblems by counting only the moves of each subproblem's own tiles.
-- **Learning heuristics from experience**: solve many instances, record features of each state (such as the number of misplaced tiles) and the true cost, and learn a function that predicts the cost.
-
-</Expandable>
-
 <KeyPoints>
 
-- *Informed search* uses a *heuristic* h(n), the estimated cost of the cheapest path from n to a goal. h(goal) = 0.
-- *Best-first search* expands the node with the lowest evaluation f(n), using a priority queue.
-- *Greedy best-first search* uses f(n) = h(n). It is fast but *neither optimal nor complete*; on Romania it returns 450 km instead of 418 km.
-- *A\** uses f(n) = g(n) + h(n), the estimated cost of the cheapest solution through n. It tests for the goal when a node is expanded.
-- A\* is *optimal* with an *admissible* heuristic (tree search) or a *consistent* heuristic (graph search). It is complete and optimally efficient, but keeps all nodes in memory.
-- *Admissible*: never overestimates. *Consistent*: h(n) ≤ c(n, a, n') + h(n'). Consistent implies admissible.
-- IDA\*, RBFS and SMA\* reduce A\*'s memory use.
-- For the 8-puzzle, h<sub>1</sub> = misplaced tiles and h<sub>2</sub> = Manhattan distance. h<sub>2</sub> *dominates* h<sub>1</sub> and is more efficient. Relaxed problems give admissible heuristics.
+- *Informed search* uses a *heuristic* h(n): the estimated cost from n to the goal.
+- *Greedy best-first search* uses f(n) = h(n). It is fast, but it is not complete and not optimal.
+- *A\** uses f(n) = g(n) + h(n): the cost so far plus the estimated cost to the goal.
+- A\* stops when the goal is removed from the open list, not when it is added.
+- An *admissible* heuristic never overestimates the real cost.
+- A\* is optimal with an admissible heuristic (tree search) or a consistent heuristic (graph search). It needs a lot of memory.
+- For the 8-puzzle, h1 is the number of misplaced tiles and h2 is the Manhattan distance. h2 is better.
 
 </KeyPoints>
 

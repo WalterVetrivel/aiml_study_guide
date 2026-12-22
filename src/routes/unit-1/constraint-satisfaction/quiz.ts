@@ -4,17 +4,10 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't07-q1',
 		type: 'multiple',
-		prompt: 'Which are the three components that define a CSP?',
-		options: [
-			'A set of variables X',
-			'A heuristic function h',
-			'A set of domains D',
-			'A set of constraints C',
-			'A path cost g'
-		],
+		prompt: 'Which three components define a CSP?',
+		options: ['Variables', 'A heuristic function', 'Domains', 'Constraints', 'A path cost'],
 		answer: [0, 2, 3],
-		explanation:
-			'A CSP is defined by X (variables), D (domains) and C (constraints). Heuristics and path costs belong to ordinary search.',
+		explanation: 'A CSP is (X, D, C): variables, domains and constraints.',
 		section: '#constraint-satisfaction-problems'
 	},
 	{
@@ -23,105 +16,100 @@ export const quiz: QuizQuestion[] = [
 		prompt: 'What is a solution to a CSP?',
 		options: [
 			'Any partial assignment',
-			'A complete assignment, even if it breaks a constraint',
-			'A consistent, complete assignment',
-			'A consistent assignment to at least one variable'
+			'A complete assignment that breaks one constraint',
+			'An assignment that is complete and consistent',
+			'An empty assignment'
 		],
 		answer: 2,
 		explanation:
-			'A solution gives every variable a value (complete) and violates no constraint (consistent).',
+			'Complete means every variable has a value. Consistent means no constraint is broken.',
 		section: '#constraint-satisfaction-problems'
 	},
 	{
 		id: 't07-q3',
-		type: 'single',
-		prompt: 'In the constraint graph for the Australia map, how many neighbours does SA have?',
-		options: ['3', '4', '5', '6'],
-		answer: 2,
-		explanation: 'SA borders WA, NT, Q, NSW and V, so it has 5 neighbours.',
+		type: 'numeric',
+		prompt: 'In the map colouring problem, how many regions share a border with SA?',
+		answer: 5,
+		explanation: 'SA touches WA, NT, Q, NSW and V.',
 		section: '#example-map-colouring'
 	},
 	{
 		id: 't07-q4',
 		type: 'single',
-		prompt:
-			'In the timetable example, the constraint "the ML teacher is busy at 9" is which kind of constraint?',
-		options: ['Unary', 'Binary', 'Global', 'Precedence'],
-		answer: 0,
+		prompt: 'What do the edges of a constraint graph show?',
+		options: ['Variables', 'Constraints between two variables', 'Possible values', 'Solutions'],
+		answer: 1,
 		explanation:
-			'It restricts the value of a single variable, ML, so it is a unary constraint. Node consistency removes 9 from D(ML).',
-		section: '#example-timetable-scheduling'
+			'The nodes are variables. An edge joins two variables that have a constraint between them.',
+		section: '#example-map-colouring'
 	},
 	{
 		id: 't07-q5',
 		type: 'single',
-		prompt: 'In TWO + TWO = FOUR, why are the carry digits C₁₀, C₁₀₀ and C₁₀₀₀ added as variables?',
-		options: [
-			'To make the domains smaller',
-			'They are auxiliary variables that let each column be written as its own constraint',
-			'They replace the Alldiff constraint',
-			'They are needed only when the puzzle has no solution'
-		],
-		answer: 1,
-		explanation:
-			'The carries link one column to the next, so each column becomes a constraint such as O + O = R + 10 · C₁₀.',
-		section: '#formulation-two--two--four'
+		prompt: '“ML cannot be at 9” is which type of constraint?',
+		options: ['Unary', 'Binary', 'Higher-order', 'All-diff'],
+		answer: 0,
+		explanation: 'It is about only one variable, ML.',
+		section: '#types-of-constraints'
 	},
 	{
 		id: 't07-q6',
 		type: 'numeric',
-		prompt: 'In SEND + MORE = MONEY, what digit is E?',
-		answer: 5,
-		explanation:
-			'The column reasoning gives M = 1, O = 0, S = 9, R = 8, and then E = 5, N = 6, D = 7, Y = 2: 9567 + 1085 = 10652.',
-		section: '#worked-example-send--more--money'
+		prompt: 'In TO + GO = OUT, what digit is G?',
+		answer: 8,
+		explanation: 'O = 1, T = 2, G = 8 and U = 0. Check: 21 + 81 = 102.',
+		section: '#worked-example-to--go--out'
 	},
 	{
 		id: 't07-q7',
 		type: 'single',
-		prompt:
-			'For the constraint Y = X² with X and Y digits, what does making X arc-consistent with Y leave in D(X)?',
-		options: ['{0, 1, 4, 9}', '{0, 1, 2, 3}', '{1, 2, 3}', '{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}'],
+		prompt: 'What is the purpose of inference in a CSP?',
+		options: [
+			'To add more variables',
+			'To reduce the search space',
+			'To make the domains larger',
+			'To remove all constraints'
+		],
 		answer: 1,
-		explanation:
-			'Only 0, 1, 2 and 3 have squares that are digits. {0, 1, 4, 9} is the result for Y.',
-		section: '#arc-consistency'
+		explanation: 'Inference removes values that can never be part of a solution.',
+		section: '#inference-in-csps-constraint-propagation'
 	},
 	{
 		id: 't07-q8',
-		type: 'order',
-		prompt: 'Put the steps of one AC-3 iteration in order.',
-		options: [
-			'Pop an arc (Xᵢ, Xⱼ) from the queue',
-			'Revise Dᵢ, deleting values with no support in Dⱼ',
-			'If Dᵢ is empty, return false',
-			'If Dᵢ shrank, add each arc (Xₖ, Xᵢ) back to the queue'
-		],
-		answer: [0, 1, 2, 3],
-		explanation:
-			'AC-3 pops an arc, revises the domain, fails on an empty domain, and otherwise re-queues the arcs pointing at the changed variable.',
-		section: '#the-ac-3-algorithm'
+		type: 'single',
+		prompt:
+			'The constraint is X > Y. The domains are X = {1, 5, 11} and Y = {3, 8, 15}. What is left in X after arc consistency?',
+		options: ['{1, 5, 11}', '{5, 11}', '{11}', '{1}'],
+		answer: 1,
+		explanation: 'X = 1 is not greater than any value of Y, so it is removed.',
+		section: '#arc-consistency'
 	},
 	{
 		id: 't07-q9',
 		type: 'single',
-		prompt:
-			'What is the worst-case time complexity of AC-3 with c arcs and domains of size at most d?',
-		options: ['O(c · d)', 'O(c · d²)', 'O(c · d³)', 'O(dⁿ)'],
-		answer: 2,
-		explanation:
-			'Each arc can be re-queued at most d times, and checking an arc takes O(d²), giving O(cd³).',
-		section: '#complexity-of-ac-3'
+		prompt: 'In AC-3, a domain becomes empty. What does this mean?',
+		options: [
+			'The solution is found',
+			'The problem has no solution',
+			'More variables are needed',
+			'The queue is empty'
+		],
+		answer: 1,
+		explanation: 'If a variable has no possible value, the problem cannot be solved.',
+		section: '#the-ac-3-algorithm'
 	},
 	{
 		id: 't07-q10',
-		type: 'single',
-		prompt:
-			'Australia with only two colours is arc-consistent but has no solution. Which kind of consistency detects this?',
-		options: ['Node consistency', 'Arc consistency', 'Path consistency', 'None, only search can'],
-		answer: 2,
-		explanation:
-			'Making {WA, SA} path-consistent with respect to NT removes every assignment, because NT cannot differ from both of two colours. The Alldiff check on WA, NT and SA also catches it.',
-		section: '#path-consistency'
+		type: 'multiple',
+		prompt: 'Which of these are applications of CSPs?',
+		options: [
+			'Timetable scheduling',
+			'Resource allocation',
+			'Checking circuit designs',
+			'Playing music'
+		],
+		answer: [0, 1, 2],
+		explanation: 'CSPs are used where many rules must be satisfied at the same time.',
+		section: '#applications-of-csps'
 	}
 ];

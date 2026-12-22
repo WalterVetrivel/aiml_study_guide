@@ -26,8 +26,8 @@
 	<h2 id="sources">Sources</h2>
 	<p>Topic pages are written from these sources, in this order of priority:</p>
 	<ol>
+		<li><strong>The unit notes and slides</strong> for Units 1 to 5.</li>
 		<li><strong>The prescribed textbooks.</strong> {BOOKS.aima}; {BOOKS.alpaydin}.</li>
-		<li><strong>The unit notes</strong> for Units 1 to 5, with their slides.</li>
 		<li><strong>Other sources,</strong> only to fill gaps, and always cited on the page.</li>
 	</ol>
 	<p>

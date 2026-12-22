@@ -83,11 +83,14 @@ Every algorithm has an interactive `Figure` with a step-through or chart, and a 
 
 ## Language
 
-- Use the terminology of the textbooks and the unit notes. Do not invent new names for ideas they already name, for example write "frontier", "goal test" and "transition model" as the textbook does.
+- Use the terminology of the unit notes and the textbooks. Do not invent new names for ideas they already name, for example write "frontier", "goal test" and "transition model" as the textbook does.
 - Headings are short, plain labels for what the section holds, such as "Uninformed search strategies" or "Properties of BFS". Do not write headings as questions or as sentences that lead into the next section, such as "Why this matters" or "Putting it all together".
 
-- Short sentences, one idea per paragraph, simple words. Most readers speak English as a second language.
-- Keep the full technical depth. A topic may feed several 16-mark answers.
+- English is not the first language of most readers. Use short sentences, common words and one idea per sentence. Avoid idioms.
+- Keep pages short. Aim for 1,000 to 1,500 words of reading, not counting the quiz. Cut a detail if the notes and slides do not teach it and students do not need it to understand the topic.
+- Keep the important keywords and definitions from the notes and slides, in their exact form. Explain each one in simple words.
+- Prefer a small table, a list or a worked example to a long paragraph. Use the examples from the notes and slides first.
+- Write algorithms as numbered steps or short pseudocode in plain words.
 - Bold the keywords an examiner looks for.
 - Wrap glossary words in `<Term id="...">` the first time they appear. `npm run check:content` fails if the id is not in `src/lib/data/glossary.ts`.
 - No course codes anywhere. The content check fails on anything that looks like one.
@@ -95,4 +98,4 @@ Every algorithm has an interactive `Figure` with a step-through or chart, and a 
 
 ## Sources
 
-Textbooks first, then the unit notes, then other sources. Textbook sections are listed in each topic's `refs` in `nav.ts`.
+The unit notes and slides come first. They decide what a page covers, how deep it goes and which examples it uses. The textbooks come second: use them to check that everything is correct and to fill small gaps. Do not reproduce them. Put useful extra detail from a textbook in a short `<Expandable>`, or leave it out. Textbook sections are listed in each topic's `refs` in `nav.ts`.

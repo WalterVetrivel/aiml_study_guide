@@ -112,6 +112,7 @@
 		background: none;
 		color: inherit;
 		font: inherit;
+		text-align: start;
 		text-decoration: underline dotted var(--highlight);
 		text-decoration-thickness: 3px;
 		text-underline-offset: 4px;

@@ -23,7 +23,9 @@
 				</a>
 			</li>
 		</ul>
-		<p class="small">{SITE_NAME}. Content is based on Russell and Norvig, and Alpaydin.</p>
+		<p class="small">
+			{SITE_NAME}. Content is based on the unit notes, Russell and Norvig, and Alpaydin.
+		</p>
 	</div>
 </footer>
 

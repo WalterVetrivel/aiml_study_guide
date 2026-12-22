@@ -39,7 +39,7 @@
 
 <Figure
 	title="An agent and its environment"
-	summary="An agent perceives its environment through sensors and acts on it through actuators. The agent program, in the middle, maps what it has perceived to an action. Choose an agent to see its sensors and actuators."
+	summary="The agent senses its environment through sensors and acts on it through actuators. Choose an agent to see examples."
 >
 	{#snippet visual()}
 		<div class="picker" role="group" aria-label="Kind of agent">

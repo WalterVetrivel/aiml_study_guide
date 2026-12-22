@@ -4,128 +4,121 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't04-q1',
 		type: 'single',
-		prompt: 'Which data structure does breadth-first search use for its frontier?',
-		options: ['LIFO stack', 'FIFO queue', 'Priority queue ordered by g(n)', 'Hash table'],
+		prompt: 'Which data structure does BFS use?',
+		options: ['Stack', 'FIFO queue', 'Priority queue', 'Hash table'],
 		answer: 1,
-		explanation: 'A FIFO queue removes the oldest, and so the shallowest, node first.',
+		explanation: 'A FIFO queue gives the oldest node first. So BFS goes level by level.',
 		section: '#breadth-first-search'
 	},
 	{
 		id: 't04-q2',
 		type: 'order',
 		prompt:
-			'In the tree with root S (children A, B; A has C, D; B has G, H), put the first five nodes BFS visits in order.',
+			'The root S has children A and B. A has children C and D. Put the first five nodes that BFS visits in order.',
 		options: ['A', 'S', 'C', 'B', 'D'],
 		answer: [1, 0, 3, 2, 4],
-		explanation: 'BFS goes level by level, left to right: S, then A and B, then C and D.',
+		explanation: 'BFS visits S, then A and B, then C and D.',
 		section: '#worked-example-2-a-tree-level-by-level'
 	},
 	{
 		id: 't04-q3',
 		type: 'single',
-		prompt: 'When is breadth-first search optimal?',
+		prompt: 'When is BFS optimal?',
 		options: [
 			'Always',
-			'When the path cost is a non-decreasing function of depth, such as equal step costs',
-			'Only on trees',
+			'When all actions have the same cost',
+			'Only when there is one goal',
 			'Never'
 		],
 		answer: 1,
 		explanation:
-			'BFS finds the shallowest goal. That is the cheapest only if deeper paths never cost less, for example when every step costs the same.',
+			'BFS finds the solution with the fewest steps. If all steps cost the same, this is also the cheapest.',
 		section: '#properties-of-bfs'
 	},
 	{
 		id: 't04-q4',
 		type: 'single',
-		prompt:
-			'Why does uniform-cost search apply the goal test when a node is expanded, not when it is generated?',
+		prompt: 'What does DFS do when it reaches a dead end?',
 		options: [
-			'To save memory',
-			'Because the first goal generated may be on a costly path; a cheaper path may still be found',
-			'Because it uses a stack',
-			'To make it complete'
+			'It stops and returns failure',
+			'It starts again from the root',
+			'It backtracks to the last node with unvisited successors',
+			'It changes to BFS'
 		],
-		answer: 1,
-		explanation:
-			'In the Sibiu example, Bucharest is first generated with cost 310, but a cheaper path of cost 278 is found later.',
-		section: '#worked-example-sibiu-to-bucharest'
+		answer: 2,
+		explanation: 'Going back to try another path is called backtracking.',
+		section: '#depth-first-search'
 	},
 	{
 		id: 't04-q5',
-		type: 'numeric',
-		prompt:
-			'In the Sibiu to Bucharest example, what is the cost of the path that uniform-cost search returns?',
-		answer: 278,
-		explanation: 'Sibiu → Rimnicu Vilcea → Pitesti → Bucharest: 80 + 97 + 101 = 278.',
-		section: '#worked-example-sibiu-to-bucharest'
+		type: 'multiple',
+		prompt: 'Which statements about DFS are true?',
+		options: [
+			'It uses a stack',
+			'It is always optimal',
+			'It can get stuck in an infinite loop',
+			'It needs less memory than BFS',
+			'It always finds the nearest goal'
+		],
+		answer: [0, 2, 3],
+		explanation:
+			'DFS uses a stack and little memory. But it can loop for ever, and it may find a deep goal first.',
+		section: '#properties-of-dfs'
 	},
 	{
 		id: 't04-q6',
 		type: 'single',
-		prompt: 'What is the space complexity of tree-search depth-first search?',
-		options: ['O(b^d)', 'O(b^m)', 'O(bm)', 'O(d)'],
+		prompt: 'What is the space complexity of DFS?',
+		options: ['O(b^d)', 'O(b^m)', 'O(bm)', 'O(V + E)'],
 		answer: 2,
-		explanation:
-			'DFS stores a single path from the root plus the unexpanded siblings of each node on it: about b nodes at each of m levels.',
+		explanation: 'DFS stores only one path and the unexpanded nodes next to it.',
 		section: '#properties-of-dfs'
 	},
 	{
 		id: 't04-q7',
-		type: 'multiple',
-		prompt: 'Which statements about depth-first search are true?',
-		options: [
-			'It uses a LIFO stack',
-			'It is always optimal',
-			'It can get stuck down an infinite path',
-			'It uses much less memory than BFS',
-			'It always finds the shallowest goal'
-		],
-		answer: [0, 2, 3],
-		explanation:
-			'DFS uses a stack and little memory, but it can follow an infinite path and may return a deep, costly goal.',
-		section: '#depth-first-search'
+		type: 'single',
+		prompt:
+			'The goal is at depth 3. Depth-limited search runs with limit l = 2. What does it return?',
+		options: ['The goal', 'Failure', 'Cutoff', 'It never stops'],
+		answer: 2,
+		explanation: 'Cutoff means there is no solution within the limit, but there may be one deeper.',
+		section: '#depth-limited-search'
 	},
 	{
 		id: 't04-q8',
 		type: 'single',
-		prompt:
-			'Depth-limited search with l = 2 is run on a tree whose only goal is at depth 3. What does it return?',
-		options: ['The goal', 'failure', 'cutoff', 'An infinite loop'],
-		answer: 2,
-		explanation:
-			'The goal is below the limit, so the search stops at depth 2 and reports cutoff: no solution within the limit.',
-		section: '#worked-example-the-tree-with-l--2-and-l--3'
+		prompt: 'Which node does uniform-cost search expand first?',
+		options: [
+			'The deepest node',
+			'The node with the lowest path cost g(n)',
+			'The oldest node',
+			'The node with the lowest h(n)'
+		],
+		answer: 1,
+		explanation: 'It uses a priority queue ordered by path cost.',
+		section: '#uniform-cost-search'
 	},
 	{
 		id: 't04-q9',
-		type: 'single',
-		prompt: 'What is the diameter of a state space used for?',
-		options: [
-			'Choosing the heuristic',
-			'Setting a good depth limit for depth-limited search',
-			'Measuring the branching factor',
-			'Ordering a priority queue'
-		],
-		answer: 1,
-		explanation:
-			'Any state can be reached from any other within the diameter, so it is a safe and small depth limit. For Romania it is 9.',
-		section: '#depth-limited-search'
+		type: 'numeric',
+		prompt: 'What is the cost of the path that uniform-cost search finds from Sibiu to Bucharest?',
+		answer: 278,
+		explanation: 'Sibiu → Rimnicu Vilcea → Pitesti → Bucharest: 80 + 97 + 101 = 278.',
+		section: '#uniform-cost-search'
 	},
 	{
 		id: 't04-q10',
 		type: 'single',
 		prompt:
-			'Which uninformed method is preferred when the search space is large and the solution depth is unknown?',
+			'The search space is large and we do not know the depth of the solution. Which uninformed method is best?',
 		options: [
 			'Breadth-first search',
 			'Depth-first search',
 			'Iterative deepening search',
-			'Bidirectional search'
+			'Depth-limited search'
 		],
 		answer: 2,
-		explanation:
-			'Iterative deepening is complete and optimal for equal step costs like BFS, but needs only O(bd) memory like DFS.',
-		section: '#iterative-deepening-depth-first-search'
+		explanation: 'It is complete like BFS and needs little memory like DFS.',
+		section: '#iterative-deepening-search'
 	}
 ];

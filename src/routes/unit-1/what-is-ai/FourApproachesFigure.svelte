@@ -25,13 +25,12 @@
 			name: 'The cognitive modelling approach',
 			question: 'Does the program think the way a person thinks?',
 			method:
-				'Build a theory of the mind, write it as a program, and compare the program’s steps with a person’s steps.',
+				'Learn how humans think. Write it as a program. Then compare the program’s steps with a person’s steps.',
 			ideas: [
-				'Three ways to study the mind: introspection, psychological experiments and brain imaging.',
-				'Newell and Simon’s General Problem Solver (GPS) compared its reasoning trace with human traces.',
-				'Cognitive science joins AI models with experiments from psychology.'
+				'We can study the mind using introspection, psychological experiments and brain imaging.',
+				'Example: the General Problem Solver (GPS) by Newell and Simon.'
 			],
-			limit: 'It needs a precise theory of how humans think, which we do not fully have.',
+			limit: 'We do not fully know how humans think.',
 			definitions: [
 				{
 					text: 'The exciting new effort to make computers think ... machines with minds',
@@ -49,14 +48,12 @@
 			col: 'Rationally',
 			name: 'The “laws of thought” approach',
 			question: 'Does the program reason correctly?',
-			method: 'Write knowledge in logic and use correct rules of inference to reach conclusions.',
+			method: 'Write facts in logic and use correct rules to reach a conclusion.',
 			ideas: [
 				'Aristotle’s syllogisms: Socrates is a man; all men are mortal; so Socrates is mortal.',
-				'The study of these laws started the field of logic.',
-				'The logicist tradition in AI builds intelligent systems on logical reasoning programs.'
+				'This approach started the field of logic.'
 			],
-			limit:
-				'Two obstacles: informal and uncertain knowledge is hard to state in logic, and solving a problem in principle is very different from solving it in practice.',
+			limit: 'Everyday knowledge is hard to write in logic, and large problems take too much time.',
 			definitions: [
 				{
 					text: 'The study of mental faculties through the use of computational models',
@@ -73,16 +70,14 @@
 			row: 'Acting',
 			col: 'Humanly',
 			name: 'The Turing test approach',
-			question: 'Does the program behave so like a person that we cannot tell the difference?',
+			question: 'Does the program behave like a person?',
 			method:
-				'A human interrogator asks written questions. The computer passes if the interrogator cannot tell whether the answers come from a person or a computer.',
+				'A human judge asks written questions. The computer passes if the judge cannot tell it from a person.',
 			ideas: [
 				'Needs natural language processing, knowledge representation, automated reasoning and machine learning.',
-				'The total Turing test adds a video signal and passing objects, so it also needs computer vision and robotics.',
-				'These six disciplines make up most of AI.'
+				'The total Turing test also needs computer vision and robotics.'
 			],
-			limit:
-				'Copying human behaviour is not the same as understanding intelligence, so researchers spend little effort on passing the test.',
+			limit: 'Copying human behaviour does not help us understand how intelligence works.',
 			definitions: [
 				{
 					text: 'The art of creating machines that perform functions that require intelligence when performed by people',
@@ -100,15 +95,13 @@
 			col: 'Rationally',
 			name: 'The rational agent approach',
 			question: 'Does the program do the right thing?',
-			method:
-				'Design an agent that acts to achieve the best outcome, or the best expected outcome when there is uncertainty.',
+			method: 'Build an agent that acts to get the best outcome, or the best expected outcome.',
 			ideas: [
-				'An agent perceives its environment and acts on it, autonomously and over time.',
-				'Correct inference is one way to act rationally, but not the only one. A reflex, such as pulling a hand off a hot stove, can also be rational.',
-				'This is the approach the textbook follows.'
+				'An agent senses its environment and acts on it.',
+				'Logic is one way to act rationally, but not the only way.',
+				'This course follows this approach.'
 			],
-			limit:
-				'Perfect rationality is too costly in complex environments, so real agents aim for limited rationality.',
+			limit: 'In complex environments, finding the perfect action takes too much time.',
 			definitions: [
 				{
 					text: 'Computational Intelligence is the study of the design of intelligent agents',
@@ -125,7 +118,7 @@
 
 <Figure
 	title="Four approaches to AI"
-	summary="Definitions of AI fall into four groups. The rows ask whether we care about thought or behaviour. The columns ask whether we measure against humans or against an ideal of rationality. Select a square to see the approach."
+	summary="The rows show thinking or acting. The columns show humanly or rationally. Select a square to see the approach and its definitions."
 >
 	{#snippet visual()}
 		<div class="matrix">

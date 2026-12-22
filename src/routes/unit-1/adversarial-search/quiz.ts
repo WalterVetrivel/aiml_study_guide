@@ -4,115 +4,114 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't06-q1',
 		type: 'single',
-		prompt: 'In a zero-sum game, what is true of the players’ utilities at the end?',
+		prompt: 'What is a zero-sum game?',
 		options: [
-			'They are always both positive',
-			'They are equal and opposite (they add up to a constant)',
-			'Only one player has a utility',
-			'They depend on chance'
+			'Both players always win',
+			'If one player wins, the other loses',
+			'The score is always 0 for both players',
+			'The game uses dice'
 		],
 		answer: 1,
-		explanation:
-			'One player’s gain is the other’s loss, so the total payoff is the same in every game.',
+		explanation: 'The gain of one player is the loss of the other player.',
 		section: '#games-and-adversarial-search'
 	},
 	{
 		id: 't06-q2',
 		type: 'multiple',
-		prompt: 'Which are part of the formal definition of a game?',
+		prompt: 'Which of these are part of the definition of a game?',
 		options: ['TERMINAL-TEST(s)', 'UTILITY(s, p)', 'PLAYER(s)', 'A heuristic h(n)', 'RESULT(s, a)'],
 		answer: [0, 1, 2, 4],
-		explanation:
-			'A game has S₀, PLAYER, ACTIONS, RESULT, TERMINAL-TEST and UTILITY. A heuristic is not part of the definition.',
+		explanation: 'The six elements are S₀, PLAYER, ACTIONS, RESULT, TERMINAL-TEST and UTILITY.',
 		section: '#formal-definition-of-a-game'
 	},
 	{
 		id: 't06-q3',
-		type: 'numeric',
-		prompt:
-			'MAX has three moves. MIN’s replies give utilities (3, 12, 8), (2, 4, 6) and (14, 5, 2). What is the minimax value of the root?',
-		answer: 3,
-		explanation: 'The MIN nodes are worth 3, 2 and 2. MAX takes the maximum: 3.',
-		section: '#worked-example-the-textbook-two-ply-game'
+		type: 'single',
+		prompt: 'What value does a MIN node take?',
+		options: [
+			'The maximum value of its children',
+			'The minimum value of its children',
+			'The average value of its children',
+			'The value of its first child'
+		],
+		answer: 1,
+		explanation: 'MIN chooses the minimum value. MAX chooses the maximum value.',
+		section: '#optimal-decisions-the-minimax-algorithm'
 	},
 	{
 		id: 't06-q4',
-		type: 'single',
-		prompt: 'What is the time complexity of minimax for branching factor b and maximum depth m?',
-		options: ['O(bm)', 'O(b^m)', 'O(b^(m/2))', 'O(m)'],
-		answer: 1,
-		explanation:
-			'Minimax explores the complete game tree depth-first, so time is O(b^m). Space is O(bm).',
-		section: '#properties-of-minimax'
+		type: 'numeric',
+		prompt:
+			'MAX has three moves. They lead to MIN nodes with children (3, 12, 8), (2, 4, 6) and (14, 5, 2). What is the value of the root?',
+		answer: 3,
+		explanation: 'The MIN nodes have values 3, 2 and 2. MAX takes the maximum, 3.',
+		section: '#worked-example-a-two-level-game-tree'
 	},
 	{
 		id: 't06-q5',
 		type: 'single',
-		prompt: 'Compared with minimax, alpha-beta pruning',
-		options: [
-			'can return a different, faster move',
-			'returns the same move while examining fewer nodes',
-			'needs a heuristic to work',
-			'only works on two-ply trees'
-		],
+		prompt: 'What is the time complexity of minimax?',
+		options: ['O(bm)', 'O(b^m)', 'O(b^(m/2))', 'O(m)'],
 		answer: 1,
-		explanation:
-			'Alpha-beta only skips branches that cannot affect the decision, so the result is identical.',
-		section: '#alpha-beta-pruning'
+		explanation: 'Minimax checks the whole tree, so the time is O(b^m).',
+		section: '#properties-of-minimax'
 	},
 	{
 		id: 't06-q6',
 		type: 'single',
-		prompt: 'What are the initial values of α and β?',
-		options: ['α = 0, β = 0', 'α = +∞, β = −∞', 'α = −∞, β = +∞', 'α = 1, β = −1'],
-		answer: 2,
-		explanation:
-			'α is the best value MAX has found, so it starts as low as possible. β is the best for MIN, so it starts as high as possible.',
-		section: '#alpha-and-beta'
+		prompt: 'How is alpha-beta pruning different from minimax?',
+		options: [
+			'It gives a different move',
+			'It gives the same move but checks fewer nodes',
+			'It works only for chess',
+			'It checks more nodes'
+		],
+		answer: 1,
+		explanation: 'It removes only the branches that cannot change the final decision.',
+		section: '#alpha-beta-pruning'
 	},
 	{
 		id: 't06-q7',
 		type: 'single',
-		prompt: 'When are the remaining children of a node pruned?',
-		options: ['When α < β', 'When α ≥ β', 'When the node is a MAX node', 'When a leaf has value 0'],
-		answer: 1,
+		prompt: 'What are the first values of α and β?',
+		options: ['α = 0, β = 0', 'α = +∞, β = −∞', 'α = −∞, β = +∞', 'α = 1, β = −1'],
+		answer: 2,
 		explanation:
-			'Once α ≥ β, the opponent higher up will never let play reach this node, so its other children cannot matter.',
+			'α is the best value for MAX, so it starts as low as possible. β is the best value for MIN, so it starts as high as possible.',
 		section: '#alpha-and-beta'
 	},
 	{
 		id: 't06-q8',
-		type: 'multiple',
-		prompt:
-			'In the notes example (D: 2, 3; E: 5, 9; F: 0, 1; G: 7, 5), which terminal values are never examined by alpha-beta?',
-		options: ['2', '9', '0', '7', '5 (under G)'],
-		answer: [1, 3, 4],
-		explanation:
-			'At E, α = 5 ≥ β = 3 prunes 9. At C, α = 3 ≥ β = 1 prunes the whole subtree G, so 7 and 5 are never examined.',
-		section: '#worked-example-the-three-ply-tree-from-the-notes'
+		type: 'single',
+		prompt: 'When do we prune?',
+		options: ['When α < β', 'When α ≥ β', 'At every MAX node', 'When a leaf has value 0'],
+		answer: 1,
+		explanation: 'When α ≥ β, the other children of the node cannot change the decision.',
+		section: '#alpha-and-beta'
 	},
 	{
 		id: 't06-q9',
-		type: 'single',
-		prompt: 'With perfect move ordering, how many nodes does alpha-beta examine?',
-		options: ['O(b^m)', 'O(b^(3m/4))', 'O(b^(m/2))', 'O(log b)'],
-		answer: 2,
+		type: 'multiple',
+		prompt:
+			'In the three-level example (D: 2, 3; E: 5, 9; F: 0, 1; G: 7, 5), which leaf values are never checked?',
+		options: ['2', '9', '0', '7', '5 (under G)'],
+		answer: [1, 3, 4],
 		explanation:
-			'Perfect ordering gives O(b^(m/2)): the search can go twice as deep in the same time.',
-		section: '#move-ordering'
+			'At E, 9 is pruned. At C, the whole subtree G is pruned, so 7 and 5 are not checked.',
+		section: '#worked-example-a-three-level-game-tree'
 	},
 	{
 		id: 't06-q10',
 		type: 'single',
-		prompt: 'Which is a limitation of alpha-beta pruning?',
+		prompt: 'What does alpha-beta pruning depend on to prune many branches?',
 		options: [
-			'It may choose a worse move than minimax',
-			'Its savings depend on the order in which moves are examined',
-			'It uses more memory than minimax',
-			'It cannot be used for chess'
+			'The size of the screen',
+			'Good move ordering',
+			'A random order of moves',
+			'A larger tree'
 		],
 		answer: 1,
-		explanation: 'With a poor order few branches are pruned, and the search is still exponential.',
-		section: '#advantages-and-limitations-of-alpha-beta-pruning'
+		explanation: 'If the best moves are checked first, more branches are pruned.',
+		section: '#move-ordering'
 	}
 ];

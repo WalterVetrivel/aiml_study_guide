@@ -1,44 +1,29 @@
-/** Game search algorithms from Russell and Norvig, sections 5.2 and 5.3 */
+/** Game search algorithms, simplified from Russell and Norvig, sections 5.2 and 5.3 */
 
 export const minimax = `
-function MINIMAX-DECISION(state) returns an action
-  return arg max over a in ACTIONS(s) of MIN-VALUE(RESULT(state, a))
-
-function MAX-VALUE(state) returns a utility value
-  if TERMINAL-TEST(state) then return UTILITY(state)
-  v ← −∞
-  for each a in ACTIONS(state) do
-    v ← MAX(v, MIN-VALUE(RESULT(state, a)))
-  return v
-
-function MIN-VALUE(state) returns a utility value
-  if TERMINAL-TEST(state) then return UTILITY(state)
-  v ← +∞
-  for each a in ACTIONS(state) do
-    v ← MIN(v, MAX-VALUE(RESULT(state, a)))
-  return v
+function MINIMAX(state)
+  if the game is over then return the utility of state
+  if it is MAX's turn then
+    return the maximum of MINIMAX(child) over all children
+  if it is MIN's turn then
+    return the minimum of MINIMAX(child) over all children
 `;
 
 export const alphaBeta = `
-function ALPHA-BETA-SEARCH(state) returns an action
-  v ← MAX-VALUE(state, −∞, +∞)
-  return the action in ACTIONS(state) with value v
-
-function MAX-VALUE(state, α, β) returns a utility value
-  if TERMINAL-TEST(state) then return UTILITY(state)
-  v ← −∞
-  for each a in ACTIONS(state) do
-    v ← MAX(v, MIN-VALUE(RESULT(state, a), α, β))
-    if v ≥ β then return v          // prune: MIN above will never allow this
-    α ← MAX(α, v)
-  return v
-
-function MIN-VALUE(state, α, β) returns a utility value
-  if TERMINAL-TEST(state) then return UTILITY(state)
-  v ← +∞
-  for each a in ACTIONS(state) do
-    v ← MIN(v, MAX-VALUE(RESULT(state, a), α, β))
-    if v ≤ α then return v          // prune: MAX above already has better
-    β ← MIN(β, v)
-  return v
+function ALPHA-BETA(state, α, β)          // start with α = −∞ and β = +∞
+  if the game is over then return the utility of state
+  if it is MAX's turn then
+    v ← −∞
+    for each child of state do
+      v ← MAX(v, ALPHA-BETA(child, α, β))
+      α ← MAX(α, v)
+      if α ≥ β then stop checking children   // prune
+    return v
+  if it is MIN's turn then
+    v ← +∞
+    for each child of state do
+      v ← MIN(v, ALPHA-BETA(child, α, β))
+      β ← MIN(β, v)
+      if α ≥ β then stop checking children   // prune
+    return v
 `;

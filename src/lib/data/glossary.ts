@@ -19,7 +19,7 @@ export const glossary: GlossaryTerm[] = [
 		id: 'artificial-intelligence',
 		term: 'Artificial intelligence (AI)',
 		definition:
-			'The study and design of machines that think or act intelligently, usually as agents that perceive and act to reach goals.',
+			'The simulation of human intelligence processes by machines, such as learning, reasoning and self-correction.',
 		example: 'A route planner that finds the fastest way home.',
 		taught: '/unit-1/what-is-ai'
 	},
@@ -35,14 +35,13 @@ export const glossary: GlossaryTerm[] = [
 		id: 'total-turing-test',
 		term: 'Total Turing test',
 		definition:
-			'A harder Turing test that adds a video signal and passing physical objects, so the machine also needs computer vision and robotics.',
+			'A harder Turing test that also checks if the machine can see and handle objects. It needs computer vision and robotics.',
 		taught: '/unit-1/what-is-ai#acting-humanly-the-turing-test-approach'
 	},
 	{
 		id: 'cognitive-science',
 		term: 'Cognitive science',
-		definition:
-			'The field that joins computer models from AI with experiments from psychology to build testable theories of the human mind.',
+		definition: 'The study of the human mind using computer models and experiments.',
 		taught: '/unit-1/what-is-ai#thinking-humanly-the-cognitive-modelling-approach'
 	},
 	{
@@ -86,10 +85,9 @@ export const glossary: GlossaryTerm[] = [
 	{
 		id: 'expert-system',
 		term: 'Expert system',
-		definition:
-			'A program that uses a large base of expert knowledge, often as if-then rules, to solve problems in a narrow domain.',
-		example: 'MYCIN, which diagnosed blood infections.',
-		taught: '/unit-1/what-is-ai#history-of-ai'
+		definition: 'A program that solves problems in one field using the knowledge of human experts.',
+		example: 'A medical diagnosis system.',
+		taught: '/unit-1/what-is-ai#applications-of-ai'
 	},
 	{
 		id: 'narrow-ai',
@@ -241,7 +239,7 @@ export const glossary: GlossaryTerm[] = [
 		definition:
 			'Repeated depth-limited search with limits 0, 1, 2 and so on until a goal is found.',
 		example: 'Complete like BFS, with the small memory of DFS.',
-		taught: '/unit-1/uninformed-search#iterative-deepening-depth-first-search'
+		taught: '/unit-1/uninformed-search#iterative-deepening-search'
 	},
 	{
 		id: 'heuristic',
@@ -278,7 +276,7 @@ export const glossary: GlossaryTerm[] = [
 		definition:
 			'A heuristic where h(n) is at most the step cost to any successor plus that successor’s h; also called monotonic.',
 		example: 'Straight-line distance obeys the triangle inequality.',
-		taught: '/unit-1/informed-search#conditions-for-optimality-consistency'
+		taught: '/unit-1/informed-search#when-is-a-optimal'
 	},
 	{
 		id: 'adversarial-search',
@@ -331,7 +329,8 @@ export const glossary: GlossaryTerm[] = [
 		term: 'Arc consistency',
 		definition:
 			'A variable is arc-consistent with another if every value in its domain has some supporting value in the other domain.',
-		example: 'For Y = X² on digits, arc consistency leaves X in {0, 1, 2, 3}.',
+		example:
+			'For X > Y with X in {1, 5, 11} and Y in {3, 8, 15}, X = 1 is removed because no Y is smaller than 1.',
 		taught: '/unit-1/constraint-satisfaction#arc-consistency'
 	},
 	{
@@ -354,7 +353,7 @@ export const glossary: GlossaryTerm[] = [
 		term: 'Least-constraining-value heuristic',
 		definition:
 			'Try first the value that rules out the fewest choices for the neighbouring variables.',
-		taught: '/unit-1/backtracking-search#least-constraining-value-heuristic'
+		taught: '/unit-1/backtracking-search#other-ordering-heuristics'
 	},
 	{
 		id: 'forward-checking',
@@ -366,10 +365,10 @@ export const glossary: GlossaryTerm[] = [
 	},
 	{
 		id: 'backjumping',
-		term: 'Backjumping',
+		term: 'Back-jumping',
 		definition:
 			'On a failure, go back to the most recent variable in the conflict set instead of the most recent variable overall.',
-		taught: '/unit-1/backtracking-search#backjumping-and-conflict-sets'
+		taught: '/unit-1/backtracking-search#back-jumping'
 	},
 	{
 		id: 'entailment',
