@@ -4,9 +4,11 @@ pre.code {
 	margin: 0;
 	padding: var(--space-4);
 	overflow-x: auto;
-	background: var(--surface-muted);
-	border: var(--border);
-	line-height: 1.5;
+	border: 1px solid var(--terminal-line);
+	border-radius: var(--radius);
+	background: var(--terminal);
+	color: var(--terminal-ink);
+	line-height: 1.6;
 	tab-size: 4;
 }
 
@@ -15,32 +17,18 @@ pre.twinkleplop .l {
 }
 
 .tok.keyword {
-	font-weight: 700;
-	color: #8a1c5c;
+	font-weight: 600;
+	color: var(--code-keyword);
 }
 .tok.function {
-	color: #1f5f99;
+	color: var(--code-function);
 }
 .tok.string {
-	color: #2f6b12;
+	color: var(--code-string);
 }
 .tok.number {
-	color: #9a3d00;
+	color: var(--code-number);
 }
 .tok.comment {
-	color: var(--ink-muted);
-	font-style: italic;
-}
-
-:root[data-theme='dark'] .tok.keyword {
-	color: #ff8cc6;
-}
-:root[data-theme='dark'] .tok.function {
-	color: #7cc7ff;
-}
-:root[data-theme='dark'] .tok.string {
-	color: #b5e68a;
-}
-:root[data-theme='dark'] .tok.number {
-	color: #ffb27a;
+	color: var(--terminal-muted);
 }

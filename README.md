@@ -10,7 +10,7 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - [mdsvex](https://github.com/pngwn/MDsveX) for topic pages written in Markdown (`.svx`)
 - [temml](https://temml.org) to turn maths into MathML at build time
 - d3-scale, d3-shape and d3-contour for chart maths; the charts themselves are plain SVG components
-- Lucide icons and the Prompt font, both self-hosted
+- Lucide icons and the Google Sans and Google Sans Code fonts, all self-hosted
 - Hosted on GitHub Pages, deployed by GitHub Actions
 
 There are no third-party scripts, fonts or analytics. The site ships a strict Content Security Policy with Trusted Types.
