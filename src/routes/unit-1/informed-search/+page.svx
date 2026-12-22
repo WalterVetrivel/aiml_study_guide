@@ -84,16 +84,16 @@ Find a path from P to S. The value h is written under each node. The numbers on 
 
 | Step | Expand (h) | Frontier (h) |
 | --- | --- | --- |
-| 1 | P (10) | A (11), *C (6)*, R (8) |
-| 2 | C (6) | A (11), R (8), M (9), *U (4)* |
-| 3 | U (4) | A (11), R (8), M (9), N (6), *S (0)* |
+| 1 | P (10) | A (11), *C (5)*, R (6) |
+| 2 | C (5) | A (11), R (6), M (9), *U (4)* |
+| 3 | U (4) | A (11), R (6), M (9), N (6), *S (0)* |
 | 4 | S (0) | Goal reached |
 
 The solution is *P → C → U → S*. Its cost is 4 + 3 + 4 = *11*.
 
 But the path *P → R → E → S* costs 4 + 5 + 1 = *10*. Greedy search missed this cheaper path because it does not look at edge costs.
 
-<GraphSearchFigure title="Greedy best-first search from P to S" map={greedyGraph} start="P" goal="S" algorithm="greedy" choices={['greedy', 'ucs']} pickStart={false} showH="always" />
+<GraphSearchFigure title="Greedy best-first search from P to S" map={greedyGraph} start="P" goal="S" algorithm="greedy" choices={['greedy', 'astar', 'ucs']} pickStart={false} showH="always" />
 
 ### Properties of greedy best-first search
 
@@ -153,10 +153,10 @@ Each entry shows f = g + h.
 | --- | --- | --- | --- |
 | 1 | S | A = 4 + 8 = 12, B = 10 + 6 = 16, C = 11 + 5 = 16 | *A (12)*, B (16), C (16) |
 | 2 | A | D = 9 + 5 = 14. B through A is 12 + 6 = 18, which is worse than 16. | *D (14)*, B (16), C (16) |
-| 3 | D | F = 10 + 3 = 13, H = 25 + 7 = 32, I = 29 + 4 = 33 | *F (13)*, B (16), C (16), H (32), I (33) |
-| 4 | F | G = 23 + 0 = 23 | *B (16)*, C (16), G (23), H (32), I (33) |
-| 5 | B | Nothing better | *C (16)*, G (23), H (32), I (33) |
-| 6 | C | E = 31 + 3 = 34 | *G (23)*, H (32), I (33), E (34) |
+| 3 | D | F = 10 + 3 = 13, H = 25 + 6 = 31, I = 29 + 4 = 33 | *F (13)*, B (16), C (16), H (31), I (33) |
+| 4 | F | G = 23 + 0 = 23 | *B (16)*, C (16), G (23), H (31), I (33) |
+| 5 | B | Nothing better | *C (16)*, G (23), H (31), I (33) |
+| 6 | C | E = 31 + 3 = 34 | *G (23)*, H (31), I (33), E (34) |
 | 7 | G | Goal reached | |
 
 The solution is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *23*.

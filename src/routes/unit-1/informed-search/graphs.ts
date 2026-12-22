@@ -2,8 +2,9 @@ import type { GraphMap } from '#lib/engines/search';
 
 /**
  * The greedy best-first example from the unit notes. Greedy search returns
- * P, C, U, S (cost 11); the cheapest path is P, R, E, S (cost 10). The notes'
- * heuristic overestimates at R and E, so A* is not offered on this graph.
+ * P, C, U, S (cost 11); the cheapest path is P, R, E, S (cost 10). The h values
+ * of R, E and C are lower than in the notes, so that h never overestimates and
+ * C still has the lowest h after P.
  */
 export const greedyGraph: GraphMap = {
 	nodes: {
@@ -36,12 +37,12 @@ export const greedyGraph: GraphMap = {
 		['L', 'N', 5],
 		['N', 'S', 6]
 	],
-	h: { P: 10, A: 11, C: 6, R: 8, M: 9, U: 4, E: 3, L: 9, N: 6, S: 0 },
+	h: { P: 10, A: 11, C: 5, R: 6, M: 9, U: 4, E: 1, L: 9, N: 6, S: 0 },
 	directed: true,
 	ordered: true
 };
 
-/** The A* example from the unit notes. The cheapest path is S, A, D, F, G (cost 23). */
+/** The A* example from the unit notes. The cheapest path is S, A, D, F, G (cost 23). h(H) is 6, not 7 as in the notes, so that h never overestimates. */
 export const astarGraph: GraphMap = {
 	nodes: {
 		S: [290, 40],
@@ -80,7 +81,7 @@ export const astarGraph: GraphMap = {
 		['J', 'K', 7],
 		['K', 'G', 16]
 	],
-	h: { S: 7, A: 8, B: 6, C: 5, D: 5, E: 3, F: 3, G: 0, H: 7, I: 4, J: 5, K: 3 },
+	h: { S: 7, A: 8, B: 6, C: 5, D: 5, E: 3, F: 3, G: 0, H: 6, I: 4, J: 5, K: 3 },
 	directed: true,
 	ordered: true
 };
