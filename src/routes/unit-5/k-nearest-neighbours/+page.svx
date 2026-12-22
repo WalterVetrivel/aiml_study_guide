@@ -8,6 +8,7 @@ id: t39
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import KnnFigure from './KnnFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -140,7 +141,7 @@ Draw two axes: K at the bottom and the error rate at the side. Draw a curve that
 
 The names are similar, but the algorithms are different.
 
-| Aspect | KNN | [K-means](/unit-5/k-means) |
+| Aspect | KNN | <a href={href('/unit-5/k-means')}>K-means</a> |
 | --- | --- | --- |
 | *Type* | *Supervised* | *Unsupervised* |
 | *Task* | Classification or regression | Clustering |

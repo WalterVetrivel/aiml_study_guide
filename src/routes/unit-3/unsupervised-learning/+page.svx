@@ -8,6 +8,7 @@ id: t19
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PcaFigure from './PcaFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -56,7 +57,7 @@ id: t19
 | *Hierarchical clustering* | Builds a *tree of clusters* by joining the closest clusters step by step |
 | *DBSCAN* | Makes clusters from areas where points are *dense*. Points far from any dense area are noise. |
 
-The page on [k-means clustering](/unit-5/k-means) shows the algorithm step by step.
+The page on <a href={href('/unit-5/k-means')}>k-means clustering</a> shows the algorithm step by step.
 
 ## Dimensionality reduction
 

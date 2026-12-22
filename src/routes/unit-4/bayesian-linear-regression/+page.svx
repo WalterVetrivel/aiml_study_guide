@@ -9,6 +9,7 @@ id: t26
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import UncertaintyFigure from './UncertaintyFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -33,7 +34,7 @@ Ordinary linear regression gives *one value* for each weight. This is called a *
 
 ## Prior, likelihood and posterior
 
-It uses [Bayes' rule](/unit-2/probability-bayes-rule):
+It uses <a href={href('/unit-2/probability-bayes-rule')}>Bayes' rule</a>:
 
 *Posterior ∝ likelihood × prior*
 

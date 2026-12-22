@@ -8,6 +8,7 @@ id: t40
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import EmFigure from './EmFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -147,7 +148,7 @@ In the same way, the new mean of component 2 is *4.64*. The means move from 2 an
 
 ## Differences between k-means and GMM
 
-| Aspect | [K-means](/unit-5/k-means) | GMM with EM |
+| Aspect | <a href={href('/unit-5/k-means')}>K-means</a> | GMM with EM |
 | --- | --- | --- |
 | *Assignment* | *Hard:* each point is in one cluster | *Soft:* a probability for each cluster |
 | *Cluster shape* | Round, similar size | Can be *long* (ellipse) and of different sizes |

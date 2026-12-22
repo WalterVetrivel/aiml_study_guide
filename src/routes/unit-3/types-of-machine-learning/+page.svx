@@ -8,6 +8,7 @@ id: t17
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import LearningTypesFigure from './LearningTypesFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -57,7 +58,7 @@ The word "supervised" means that there is a teacher. The labels are like the ans
 - *Regression* predicts a *number*, such as a price.
 - *Classification* predicts a *category*, such as spam or not spam.
 
-The page on [regression and classification](/unit-3/regression-and-classification) explains both.
+The page on <a href={href('/unit-3/regression-and-classification')}>regression and classification</a> explains both.
 
 ### Steps to train a supervised model
 
@@ -88,7 +89,7 @@ Here there is no teacher. The algorithm finds groups or patterns by itself.
 
 *Example:* a shop has data about what its customers buy. Nobody has marked the customers with group names. The algorithm finds groups of similar customers, such as students, families and office workers.
 
-The main tasks are *clustering*, *dimensionality reduction*, *association rule learning* and *anomaly detection*. The page on [unsupervised learning](/unit-3/unsupervised-learning) explains them.
+The main tasks are *clustering*, *dimensionality reduction*, *association rule learning* and *anomaly detection*. The page on <a href={href('/unit-3/unsupervised-learning')}>unsupervised learning</a> explains them.
 
 ## Semi-supervised learning
 
@@ -117,7 +118,7 @@ One simple method is *self-training*:
 
 No one tells the agent the correct action. It tries an action and gets a *reward* or a *penalty*. This is *learning by trial and error*.
 
-*Example:* a robot learns to walk. It gets a reward for each step forward and a penalty when it falls. The page on [reinforcement learning](/unit-3/reinforcement-learning) explains this in detail.
+*Example:* a robot learns to walk. It gets a reward for each step forward and a penalty when it falls. The page on <a href={href('/unit-3/reinforcement-learning')}>reinforcement learning</a> explains this in detail.
 
 ## Comparison of the types
 

@@ -8,6 +8,7 @@ id: t18
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import TwoTasksFigure from './TwoTasksFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -129,7 +130,7 @@ The goal is to find a <Term id="decision-boundary">decision boundary</Term> that
 | *F1-score* | The harmonic mean of precision and recall |
 | *ROC-AUC* | How well the model separates the classes |
 
-The page on [evaluation metrics](/unit-4/evaluation-metrics) has worked examples.
+The page on <a href={href('/unit-4/evaluation-metrics')}>evaluation metrics</a> has worked examples.
 
 <Callout type="example" title="Accuracy can mislead">
 

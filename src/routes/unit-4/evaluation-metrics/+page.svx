@@ -9,6 +9,7 @@ id: t33
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import ThresholdFigure from './ThresholdFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -125,7 +126,7 @@ For regression, we measure the size of the error y − ŷ.
 | *RMSE* | $`\sqrt{MSE}`$ | In the same unit as y |
 | *R²* | $`1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}`$ | 1 is perfect. 0 is the same as always predicting the average. |
 
-The [regression and classification](/unit-3/regression-and-classification) page has a worked example.
+The <a href={href('/unit-3/regression-and-classification')}>regression and classification</a> page has a worked example.
 
 <KeyPoints>
 

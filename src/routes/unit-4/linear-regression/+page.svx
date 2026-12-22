@@ -10,6 +10,7 @@ id: t24
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import LeastSquaresFigure from './LeastSquaresFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -152,7 +153,7 @@ The predictions ŷ are the *projection* of the vector y onto the column space of
 
 ## Gradient descent for linear regression
 
-When the data is large or has many features, we use [gradient descent](/unit-3/gradient-descent) instead of the normal equation.
+When the data is large or has many features, we use <a href={href('/unit-3/gradient-descent')}>gradient descent</a> instead of the normal equation.
 
 The cost function is:
 
