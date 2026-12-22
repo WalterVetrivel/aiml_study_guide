@@ -3,6 +3,7 @@
  * Content checks that run in CI and before every commit:
  * 1. No course or subject code appears anywhere in the published site or repo text.
  * 2. Every <Term id="..."> points at a term that exists in the glossary.
+ * 3. Links between pages use href(), so they work when the site is in a sub-folder.
  * Exits with code 1 and lists every problem it finds.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -63,6 +64,19 @@ for (const file of files.filter((f) => /\.(svelte|svx)$/.test(f))) {
 			);
 		}
 	}
+}
+
+// 3. Links that would miss the base path on GitHub Pages
+for (const file of files.filter((f) => /\.(svelte|svx)$/.test(f))) {
+	const lines = readFileSync(file, 'utf8').split('\n');
+	lines.forEach((line, i) => {
+		for (const m of line.matchAll(/\]\((\/[^)\s]*)\)|\shref="(\/[^"]*)"/g)) {
+			const path = m[1] ?? m[2];
+			problems.push(
+				`${relative(root, file)}:${i + 1} links to ${path} without the base path. Use <a href={href('${path}')}>`
+			);
+		}
+	});
 }
 
 if (problems.length) {

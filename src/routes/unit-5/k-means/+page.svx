@@ -9,6 +9,7 @@ id: t38
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PaletteFigure from './PaletteFigure.svelte';
 	import KMeansFigure from '#lib/engines/ml/KMeansFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -135,7 +136,7 @@ This is also *compression*. The image needs 8 bits for each pixel, not 24, plus 
 
 ## Link to expectation-maximisation
 
-The two steps of K-means are a simple form of the *expectation-maximisation (EM)* algorithm. Assigning the points is like the E-step. Moving the centroids is like the M-step. In K-means, a point belongs to *exactly one* cluster. In a [Gaussian mixture model](/unit-5/gaussian-mixture-models), it can belong partly to several.
+The two steps of K-means are a simple form of the *expectation-maximisation (EM)* algorithm. Assigning the points is like the E-step. Moving the centroids is like the M-step. In K-means, a point belongs to *exactly one* cluster. In a <a href={href('/unit-5/gaussian-mixture-models')}>Gaussian mixture model</a>, it can belong partly to several.
 
 ## Advantages, disadvantages and applications
 

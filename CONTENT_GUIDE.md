@@ -51,6 +51,10 @@ export const topicVideos: Record<string, ExternalLink[]> = {
 };
 ```
 
+### Links between pages
+
+Write `<a href={href('/unit-4/naive-bayes')}>naive Bayes</a>` and import `href` from `#lib/paths`. A Markdown link such as `[naive Bayes](/unit-4/naive-bayes)` breaks on GitHub Pages, where the site is in a sub-folder. `npm run check:content` finds these.
+
 ### Rules for outside links
 
 - Links must use `https://`. Others are dropped.

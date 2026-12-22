@@ -9,6 +9,7 @@ id: t36
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import CombineFigure from './CombineFigure.svelte';
 	import VotersFigure from './VotersFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -151,7 +152,7 @@ An algorithm is <Term id="unstable-learner">unstable</Term> if a *small change i
 
 If the training set is very large, use smaller samples. Otherwise, the samples are too similar.
 
-The [random forest](/unit-4/random-forests) is bagging with decision trees and random features.
+The <a href={href('/unit-4/random-forests')}>random forest</a> is bagging with decision trees and random features.
 
 ## Stacking
 
@@ -190,7 +191,7 @@ Draw the training data at the top, with arrows to three boxes: Tree, SVM and KNN
 | *Data* | Bootstrap samples | More weight on mistakes | K folds |
 | *Combination* | Vote or average | *Weighted vote* | *Learned by a meta-model* |
 | *Main effect* | Reduces the variance | Reduces mainly the bias | Uses the strengths of each model |
-| *Example* | Random forest | [AdaBoost](/unit-5/boosting) | Tree, SVM and KNN with logistic regression |
+| *Example* | Random forest | <a href={href('/unit-5/boosting')}>AdaBoost</a> | Tree, SVM and KNN with logistic regression |
 
 ## Advantages and disadvantages
 

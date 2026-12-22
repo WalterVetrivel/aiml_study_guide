@@ -9,6 +9,7 @@ id: t30
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import DecisionTreeFigure from '#lib/engines/ml/DecisionTreeFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -96,7 +97,7 @@ Information gain prefers features with *many values*. For example, a student's I
 
 ## Worked example: play tennis
 
-We use the 14 days from the [naive Bayes](/unit-4/naive-bayes) page: 9 Yes and 5 No. Which feature should be at the root?
+We use the 14 days from the <a href={href('/unit-4/naive-bayes')}>naive Bayes</a> page: 9 Yes and 5 No. Which feature should be at the root?
 
 *Step 1. Entropy of all the days:*
 

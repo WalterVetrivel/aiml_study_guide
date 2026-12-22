@@ -10,6 +10,7 @@ id: t25
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PenaltyFigure from './PenaltyFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -78,7 +79,7 @@ J(w) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{d} \lvert w_j \r
 
 ### Worked example: one weight
 
-We use the experience and salary data from the [linear regression](/unit-4/linear-regression) page. There, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. For one feature, the slopes are:
+We use the experience and salary data from the <a href={href('/unit-4/linear-regression')}>linear regression</a> page. There, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. For one feature, the slopes are:
 
 - Least squares: w₁ = 6 ÷ 10
 - Ridge: w₁ = 6 ÷ (10 + λ)

@@ -8,6 +8,7 @@ id: t37
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import BoostFigure from './BoostFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -21,7 +22,7 @@ A student takes a mock exam and gets some questions wrong. Before the next exam,
 
 </Callout>
 
-In [bagging](/unit-5/ensemble-learning), the learners differ by chance. In boosting, we *make* them different, so that they help each other.
+In <a href={href('/unit-5/ensemble-learning')}>bagging</a>, the learners differ by chance. In boosting, we *make* them different, so that they help each other.
 
 ### Weak and strong learners
 

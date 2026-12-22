@@ -11,6 +11,7 @@ id: t22
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import LikelihoodFigure from './LikelihoodFigure.svelte';
 	import BiasVarianceFigure from './BiasVarianceFigure.svelte';
+	import { href } from '#lib/paths';
 	import { quiz } from './quiz';
 </script>
 
@@ -81,7 +82,7 @@ P(C \mid x) = \frac{p(x \mid C) \, P(C)}{p(x)}
 - *p(x | C)* is the *likelihood*: how probable x is in this class.
 - *P(C | x)* is the *posterior*. We choose the class with the *highest posterior*.
 
-The page on [probability and Bayes' rule](/unit-2/probability-bayes-rule) explains the terms, and [naive Bayes](/unit-4/naive-bayes) uses this rule as a classifier.
+The page on <a href={href('/unit-2/probability-bayes-rule')}>probability and Bayes' rule</a> explains the terms, and <a href={href('/unit-4/naive-bayes')}>naive Bayes</a> uses this rule as a classifier.
 
 ## Maximum likelihood estimation
 
