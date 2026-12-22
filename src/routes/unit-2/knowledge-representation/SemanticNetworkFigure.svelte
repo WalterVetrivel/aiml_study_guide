@@ -67,7 +67,7 @@
 			{#each concepts.toReversed() as c (c.name)}
 				<button
 					type="button"
-					class="choice"
+					class="btn"
 					aria-pressed={selected === c.name}
 					onclick={() => (selected = c.name)}
 				>
@@ -175,46 +175,49 @@
 
 	ellipse {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.concept.on ellipse {
-		fill: var(--accent);
-		stroke-width: 4;
+		fill: var(--green-strong);
+		stroke: var(--ink);
+		stroke-width: 3;
 	}
 
 	.prop.on ellipse {
-		fill: var(--surface-muted);
-		stroke-width: 4;
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	text {
 		font-size: 15px;
-		font-weight: 700;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
 	.concept.on text {
-		fill: var(--on-block);
+		fill: var(--on-strong);
 	}
 
 	.rel {
 		font-size: 13px;
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.edge {
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 2;
 	}
 
 	.edge.on {
+		stroke: var(--green-ink);
 		stroke-width: 4;
 	}
 
 	.head {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.picker {
@@ -222,20 +225,5 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		margin-bottom: var(--space-4);
-	}
-
-	.choice {
-		padding: var(--space-2) var(--space-3);
-		border: var(--border);
-		background: var(--surface);
-		color: var(--ink);
-		font: inherit;
-		font-weight: 700;
-		cursor: pointer;
-	}
-
-	.choice[aria-pressed='true'] {
-		background: var(--accent);
-		color: var(--on-block);
 	}
 </style>

@@ -8,7 +8,7 @@
 		note?: string;
 		/** Text on the edge from the parent, such as an action or a branch value */
 		edgeLabel?: string;
-		/** Visual state: current, frontier, explored, path, pruned, max, min, chance, leaf */
+		/** Visual state: current, frontier, explored, path, pruned, pending, max, min, chance, leaf */
 		state?: string;
 		/** Draw as a square (for example MIN nodes or leaves) instead of a circle */
 		shape?: 'circle' | 'square' | 'triangle-up' | 'triangle-down' | 'box';
@@ -77,6 +77,13 @@
 			{@const a = pos.get(n.parent)!}
 			{@const b = pos.get(n.id)!}
 			<line class="edge {byId.get(n.id)?.state ?? ''}" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+			{#if byId.get(n.id)?.state === 'pruned' && byId.get(n.parent)?.state !== 'pruned'}
+				<path
+					class="cut"
+					d="M-6,-6 L6,6 M-6,6 L6,-6"
+					transform={`translate(${a.x + (b.x - a.x) * 0.36},${a.y + (b.y - a.y) * 0.36})`}
+				/>
+			{/if}
 		{/if}
 	{/each}
 	{#each layout.nodes as n (n.id)}
@@ -140,22 +147,34 @@
 	}
 
 	.edge {
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 2;
 	}
 
 	.edge.path {
-		stroke-width: 6;
+		stroke: var(--green-ink);
+		stroke-width: 5;
 	}
 
 	.edge.pruned {
+		stroke: var(--incorrect);
 		stroke-dasharray: 5 5;
-		opacity: 0.6;
+	}
+
+	.edge.pending {
+		stroke-dasharray: 5 5;
+	}
+
+	/* Marks the branch that was cut */
+	.cut {
+		stroke: var(--incorrect);
+		stroke-width: 3;
+		stroke-linecap: round;
 	}
 
 	.edge-label {
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
@@ -163,13 +182,13 @@
 	.node :global(rect),
 	.node :global(path) {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.node-label {
 		font-size: 13px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
@@ -182,51 +201,58 @@
 	.node.frontier :global(circle),
 	.node.frontier :global(rect),
 	.node.frontier :global(path) {
-		fill: var(--accent);
-		stroke-width: 5;
-	}
-
-	.node.frontier .node-label {
-		fill: var(--on-block);
+		fill: var(--blue-tint);
+		stroke: var(--blue-ink);
+		stroke-width: 2.5;
+		stroke-dasharray: 5 3;
 	}
 
 	.node.current :global(circle),
 	.node.current :global(rect),
 	.node.current :global(path) {
-		fill: var(--ink);
+		fill: var(--blue-strong);
+		stroke: var(--ink);
+		stroke-width: 4;
 	}
 
 	.node.current .node-label,
 	.node.current .note.inside {
-		fill: var(--paper);
+		fill: var(--on-strong);
 	}
 
 	.node.explored :global(circle),
 	.node.explored :global(rect),
 	.node.explored :global(path) {
-		fill: var(--surface-muted);
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	.node.path :global(circle),
 	.node.path :global(rect),
 	.node.path :global(path) {
-		fill: var(--unit-4);
-		stroke-width: 5;
+		fill: var(--green-strong);
+		stroke: var(--ink);
+		stroke-width: 3;
 	}
 
 	.node.path .node-label,
-	.node.path .note.inside,
-	.node.frontier .note.inside {
-		fill: var(--on-block);
+	.node.path .note.inside {
+		fill: var(--on-strong);
 	}
 
-	/* Muted, but still opaque, so edges do not show through the node */
 	.node.pruned :global(circle),
 	.node.pruned :global(rect),
 	.node.pruned :global(path) {
-		fill: var(--surface);
-		stroke: var(--ink-muted);
+		fill: var(--incorrect-tint);
+		stroke: var(--incorrect);
+		stroke-width: 2;
 		stroke-dasharray: 4 3;
+	}
+
+	.node.pending :global(rect),
+	.node.pending :global(circle) {
+		stroke-dasharray: 5 3;
 	}
 
 	.node.pruned :global(text) {

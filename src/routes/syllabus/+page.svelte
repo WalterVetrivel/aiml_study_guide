@@ -77,33 +77,33 @@
 		gap: var(--space-3);
 	}
 
-	h2 a {
-		text-decoration: none;
-		border-bottom: 6px solid var(--accent);
-	}
-
 	.table-wrap {
 		overflow-x: auto;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
+		box-shadow: var(--shadow-card);
 	}
 
 	th,
 	td {
-		border: var(--border-small);
-		padding: var(--space-2) var(--space-3);
+		padding: var(--space-3) var(--space-4);
 		text-align: left;
 		vertical-align: top;
 	}
 
 	th {
-		background: var(--ink);
-		color: var(--paper);
+		background: var(--surface-muted);
+		font-weight: 600;
 	}
 
 	td:first-child {
-		font-weight: 600;
+		font-weight: 500;
 		min-width: 14rem;
+	}
+
+	tbody tr {
+		border-top: var(--border);
 	}
 
 	ul {

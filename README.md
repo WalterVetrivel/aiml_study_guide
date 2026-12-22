@@ -10,7 +10,7 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - [mdsvex](https://github.com/pngwn/MDsveX) for topic pages written in Markdown (`.svx`)
 - [temml](https://temml.org) to turn maths into MathML at build time
 - d3-scale, d3-shape and d3-contour for chart maths; the charts themselves are plain SVG components
-- Lucide icons and the Prompt font, both self-hosted
+- Lucide icons and the Google Sans and Google Sans Code fonts, all self-hosted
 - Hosted on GitHub Pages, deployed by GitHub Actions
 
 There are no third-party scripts, fonts or analytics. The site ships a strict Content Security Policy with Trusted Types.
@@ -32,6 +32,7 @@ npm run preview    # serve the built site at http://localhost:4173
 npm run lint           # Prettier and ESLint
 npm run check          # svelte-check (types)
 npm run check:content  # no course codes anywhere; every <Term> is in the glossary
+npm run check:style    # colours and sizes come from the design tokens
 npm run test:unit      # Vitest
 npm run test:e2e       # Playwright + axe accessibility tests (light and dark), and no sideways scroll at 320 px
 npm run verify         # everything above except the e2e tests, then a build
@@ -50,13 +51,21 @@ src/
   lib/
     components/   layout, content (callouts, terms, key points), quiz, ui, unit pages
     data/         nav.ts (units, topics, order), syllabus.ts, glossary.ts
-    design/       tokens.css, base.css, code.css
+    design/       tokens.css (every colour, size and time), base.css, code.css, motion.css
     templates/    Topic.svelte, the layout every topic page uses
     viz/          core (stepper, figure, sliders) and charts
   routes/         one folder per page; topic pages are .svx files
 static/           favicon, theme-init.js (applies the saved theme before first paint)
-scripts/          check-content.mjs
+scripts/          check-content.mjs, check-style.mjs, screenshots.mjs
 e2e/              Playwright tests
 ```
+
+## Style
+
+The look is a paper background with green and blue, raised buttons and 4 px corners. Change it in `tokens.css`; components never type in a colour, and `npm run check:style` checks this.
+
+- Pale colours (`--green-tint`, `--blue-tint`, `--note`) go behind `--ink` text. Strong colours (`--green-strong`, `--blue-strong`) go behind `--on-strong` text. `--accent` follows the section: green for Units 1 and 2, blue for Units 3 to 5.
+- In diagrams, solid blue with a thick outline is the current step, pale blue with a dashed outline is waiting, pale green is finished, solid green is the answer, and red with a dashed outline is removed. Use the outline as well as the colour.
+- Multiply playful movements by `--move`, so that Reduce motion turns them off.
 
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component.

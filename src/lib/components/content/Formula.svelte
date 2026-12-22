@@ -20,20 +20,22 @@
 
 <style>
 	.formula {
-		margin: 0;
+		overflow: hidden;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
+		box-shadow: var(--shadow-card);
 	}
 
 	.label {
-		padding: var(--space-1) var(--space-4);
+		padding: var(--space-2) var(--space-4);
 		border-bottom: var(--border);
-		font-weight: 800;
 		background: var(--surface-muted);
+		font-weight: 600;
 	}
 
 	.math {
-		padding: var(--space-2) var(--space-4);
+		padding: var(--space-3) var(--space-4);
 		overflow-x: auto;
 	}
 
@@ -41,8 +43,7 @@
 		display: flex;
 		gap: var(--space-2);
 		align-items: baseline;
-		padding: var(--space-2) var(--space-4);
-		border-top: var(--border-small);
-		border-top-style: dashed;
+		padding: var(--space-3) var(--space-4);
+		border-top: var(--border);
 	}
 </style>

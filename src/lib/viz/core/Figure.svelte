@@ -71,7 +71,9 @@
 <style>
 	.figure {
 		margin: var(--space-5) 0;
+		overflow: hidden;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 		container-type: inline-size;
@@ -83,21 +85,19 @@
 		justify-content: space-between;
 		align-items: center;
 		gap: var(--space-3);
+		min-height: 46px;
 		padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
 		border-bottom: var(--border);
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--surface-muted);
 	}
 
 	.title {
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.toggle {
+		flex: none;
 		min-height: 36px;
-		background: var(--surface);
-		color: var(--ink);
-		border-width: var(--border-thin);
 	}
 
 	.grid {
@@ -149,6 +149,7 @@
 
 	.table-alt :global(table) {
 		border: var(--border);
+		font-size: var(--text-small);
 	}
 
 	.table-alt :global(th),
@@ -159,7 +160,7 @@
 	}
 
 	.table-alt :global(th) {
-		background: var(--ink);
-		color: var(--paper);
+		background: var(--surface-muted);
+		font-weight: 600;
 	}
 </style>

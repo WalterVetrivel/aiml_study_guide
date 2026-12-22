@@ -98,7 +98,9 @@
 	.map-scroll {
 		overflow-x: auto;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
+		box-shadow: var(--shadow-card);
 		padding: var(--space-3);
 	}
 
@@ -113,22 +115,25 @@
 
 	.edge {
 		fill: none;
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 2;
 	}
 
 	.arrowhead {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.node rect {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 1.5;
+		rx: 4px;
 	}
 
 	.node.ready rect {
 		fill: var(--accent);
+		stroke: var(--accent-ink);
+		stroke-width: 2;
 	}
 
 	.node.planned rect {
@@ -137,16 +142,12 @@
 
 	.node text {
 		font-size: 14px;
-		font-weight: 700;
+		font-weight: 500;
 		fill: var(--ink);
-	}
-
-	.node.ready text {
-		fill: var(--on-block);
 	}
 
 	a.node:hover rect,
 	a.node:focus-visible rect {
-		stroke-width: 5;
+		stroke-width: 4;
 	}
 </style>

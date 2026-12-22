@@ -208,32 +208,33 @@
 		gap: var(--space-2);
 		min-height: 40px;
 		padding: var(--space-1) var(--space-2) var(--space-1) var(--space-3);
-		border: var(--border);
-		background: var(--surface);
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--button);
+		box-shadow: var(--shadow-button);
 		color: var(--ink);
 		font: inherit;
-		font-weight: 600;
+		font-weight: 500;
 		cursor: pointer;
-		transition:
-			transform var(--dur-press) var(--ease),
-			box-shadow var(--dur-press) var(--ease);
 	}
 
 	.trigger:hover {
-		box-shadow: var(--shadow-button);
-		transform: translate(-2px, -2px);
+		background: var(--button-hover);
+		box-shadow: var(--shadow-button-hover);
 	}
 
 	.trigger:active {
-		box-shadow: var(--shadow-none);
-		transform: none;
+		background: var(--button-active);
+		box-shadow: var(--shadow-pressed);
 	}
 
 	kbd {
 		white-space: nowrap;
 		padding: 0 var(--space-1);
 		border: var(--border-small);
+		border-radius: 3px;
 		background: var(--surface-muted);
+		color: var(--ink-muted);
 		font-family: var(--font-mono);
 		font-size: 0.8rem;
 		line-height: 1.5;
@@ -245,6 +246,7 @@
 		margin: 10vh auto auto;
 		padding: 0;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		box-shadow: var(--shadow-overlay);
@@ -257,7 +259,7 @@
 	}
 
 	.search::backdrop {
-		background: rgb(0 0 0 / 0.5);
+		background: var(--backdrop);
 	}
 
 	.bar {
@@ -266,8 +268,7 @@
 		gap: var(--space-2);
 		padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
 		border-bottom: var(--border);
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--surface-muted);
 	}
 
 	.bar input {
@@ -275,20 +276,16 @@
 		min-width: 0;
 		min-height: 44px;
 		padding: 0 var(--space-3);
-		border: var(--border);
-		border-color: var(--on-block);
-		background: #fff;
-		color: #111;
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--surface);
+		color: var(--ink);
 		font: inherit;
 		font-size: var(--text-sub);
 	}
 
 	.bar input::-webkit-search-cancel-button {
 		display: none;
-	}
-
-	.bar .btn {
-		color: var(--on-block);
 	}
 
 	.body {
@@ -311,18 +308,18 @@
 
 	.chip {
 		padding: var(--space-1) var(--space-3);
-		border: var(--border-small);
-		background: var(--surface-muted);
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--button);
 		color: var(--ink);
 		font: inherit;
 		font-size: var(--text-small);
-		font-weight: 600;
+		font-weight: 500;
 		cursor: pointer;
 	}
 
 	.chip:hover {
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--button-hover);
 	}
 
 	ul {
@@ -338,14 +335,15 @@
 		align-items: center;
 		gap: var(--space-3);
 		padding: var(--space-2) var(--space-3);
-		border: var(--border-thin) solid transparent;
-		color: inherit;
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		color: var(--ink);
 		text-decoration: none;
 	}
 
 	li.active a {
-		border-color: var(--ink);
-		background: var(--surface-muted);
+		border-color: var(--blue-ink);
+		background: var(--blue-tint);
 	}
 
 	.icon {
@@ -354,21 +352,15 @@
 		width: 32px;
 		height: 32px;
 		flex: none;
-		border: var(--border-small);
-		color: var(--on-block);
+		border-radius: var(--radius);
+		background: var(--green-tint);
+		color: var(--green-ink);
 	}
 
-	.icon.topic {
-		background: var(--unit-1);
-	}
-	.icon.section {
-		background: var(--unit-3);
-	}
-	.icon.term {
-		background: var(--unit-2);
-	}
+	.icon.section,
 	.icon.page {
-		background: var(--unit-4);
+		background: var(--blue-tint);
+		color: var(--blue-ink);
 	}
 
 	.text {
@@ -378,7 +370,7 @@
 	}
 
 	.title {
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.context {

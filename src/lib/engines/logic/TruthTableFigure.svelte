@@ -129,18 +129,17 @@
 	}
 
 	.tt th {
-		background: var(--ink);
-		color: var(--paper);
+		background: var(--surface-muted);
+		font-weight: 600;
 		white-space: nowrap;
 	}
 
 	.tt td.t {
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.tt tr.model td {
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--green-tint);
 	}
 
 	.field {
@@ -149,14 +148,15 @@
 	}
 
 	label {
-		font-weight: 700;
+		font-weight: 600;
 		font-size: var(--text-small);
 	}
 
 	textarea,
 	input {
 		width: 100%;
-		border: var(--border);
+		border: var(--border-control);
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		font: inherit;
@@ -170,6 +170,6 @@
 	}
 
 	.error {
-		font-weight: 700;
+		font-weight: 600;
 	}
 </style>

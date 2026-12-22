@@ -25,8 +25,12 @@
 	}
 
 	label {
-		font-weight: 700;
+		font-weight: 600;
 		font-size: var(--text-small);
+	}
+
+	select:hover {
+		background: var(--green-tint);
 	}
 
 	select {
@@ -34,9 +38,11 @@
 		min-width: 0;
 		min-height: 44px;
 		padding: var(--space-1) var(--space-2);
-		border: var(--border);
+		border: var(--border-control);
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		font: inherit;
+		cursor: pointer;
 	}
 </style>

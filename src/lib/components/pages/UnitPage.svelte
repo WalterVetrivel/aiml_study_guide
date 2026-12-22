@@ -2,6 +2,7 @@
 	import { ArrowRight } from '@lucide/svelte';
 	import { unitByNumber, topicsForUnit, topicPath, SITE_NAME } from '#lib/data/nav';
 	import { href } from '#lib/paths';
+	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import DisclaimerNote from '#lib/components/content/DisclaimerNote.svelte';
 	import ConceptMap from './ConceptMap.svelte';
 
@@ -18,7 +19,7 @@
 
 <div class="unit-page {unit.accent}">
 	<header class="hero">
-		<p class="num" aria-hidden="true">{unit.number}</p>
+		<FolderIcon size={120} mark={unit.number} open />
 		<div>
 			<p class="tag">Unit {unit.number}</p>
 			<h1>{unit.title}</h1>
@@ -84,26 +85,17 @@
 	.hero {
 		display: grid;
 		grid-template-columns: auto 1fr;
-		gap: var(--space-5);
+		gap: var(--space-5) var(--space-6);
 		align-items: center;
-		padding: var(--space-5);
+		padding: var(--space-5) var(--space-6);
 		border: var(--border);
-		background: var(--accent);
-		color: var(--on-block);
+		border-radius: var(--radius);
+		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
 
 	.hero .tag {
-		border-color: var(--on-block);
-	}
-
-	.num {
-		font-size: clamp(4rem, 12vw, 8rem);
-		font-weight: 900;
-		line-height: 0.85;
-		padding: 0 var(--space-4);
-		border-right: var(--border);
-		border-color: var(--on-block);
+		background: var(--accent);
 	}
 
 	h1 {
@@ -113,7 +105,6 @@
 
 	.summary {
 		font-size: var(--text-sub);
-		font-weight: 600;
 	}
 
 	section {
@@ -130,8 +121,11 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		overflow: hidden;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
+		box-shadow: var(--shadow-card);
 	}
 
 	.topic-list li + li {
@@ -147,6 +141,14 @@
 		text-decoration: none;
 	}
 
+	a.row:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.row.planned .index {
+		background: var(--surface-muted);
+	}
+
 	.row.planned {
 		grid-template-columns: 40px 1fr auto;
 		color: var(--ink-muted);
@@ -154,7 +156,7 @@
 
 	a.row:hover {
 		background: var(--accent);
-		color: var(--on-block);
+		color: var(--ink);
 	}
 
 	.index {
@@ -162,10 +164,10 @@
 		place-items: center;
 		width: 36px;
 		height: 36px;
-		border: var(--border);
-		font-weight: 900;
+		border-radius: var(--radius);
+		background: var(--accent);
 		color: var(--ink);
-		background: var(--paper);
+		font-weight: 600;
 	}
 
 	.text {
@@ -173,7 +175,7 @@
 	}
 
 	.title {
-		font-weight: 800;
+		font-weight: 600;
 		color: var(--ink);
 	}
 
@@ -185,14 +187,18 @@
 		.hero {
 			grid-template-columns: 1fr;
 		}
-		.num {
-			border-right: 0;
-			padding: 0;
-		}
 		h1 {
 			font-size: var(--text-page);
 		}
 		.row,
+		a.row:focus-visible {
+			outline-offset: -3px;
+		}
+
+		.row.planned .index {
+			background: var(--surface-muted);
+		}
+
 		.row.planned {
 			grid-template-columns: 36px 1fr;
 		}

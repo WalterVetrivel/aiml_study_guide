@@ -160,7 +160,7 @@
 		left: var(--space-4);
 		bottom: calc(-1 * var(--space-2));
 		height: var(--space-2);
-		border-left: var(--border);
+		border-left: 2px solid var(--edge);
 	}
 
 	.era {
@@ -171,42 +171,41 @@
 		padding: var(--space-1) var(--space-2);
 		text-align: left;
 		font: inherit;
-		border: var(--border);
+		border: var(--border-control);
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		cursor: pointer;
-		transition:
-			transform 120ms ease,
-			box-shadow 120ms ease;
 	}
 
 	.era.rise {
-		border-left-width: 8px;
+		border-color: var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.era.fall {
-		border-style: dashed;
+		border: 1px dashed var(--incorrect);
+		background: var(--incorrect-tint);
 	}
 
 	.era:hover {
-		transform: translate(-1px, -1px);
-		box-shadow: 3px 3px 0 0 var(--shadow-colour);
+		box-shadow: var(--shadow-button-hover);
 	}
 
 	.era[aria-pressed='true'] {
-		background: var(--unit-1);
-		color: var(--on-block);
-		box-shadow: var(--shadow-card);
+		border: 1px solid var(--button-on-edge);
+		background: var(--button-on);
+		color: var(--on-strong);
 	}
 
 	.years {
 		font-family: var(--font-mono);
 		font-size: var(--text-small);
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.ename {
-		font-weight: 800;
+		font-weight: 600;
 		line-height: 1.25;
 	}
 
@@ -218,7 +217,7 @@
 	}
 
 	.title {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: var(--text-sub);
 		display: flex;
 		flex-wrap: wrap;
@@ -252,16 +251,19 @@
 		display: inline-block;
 		width: 1.5rem;
 		height: 1rem;
-		border: var(--border-small);
+		border: var(--border-control);
+		border-radius: 2px;
 		background: var(--surface);
 	}
 
 	.key.rise {
-		border-left-width: 6px;
+		border-color: var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.key.fall {
-		border-style: dashed;
+		border: 1px dashed var(--incorrect);
+		background: var(--incorrect-tint);
 	}
 
 	@media (max-width: 720px) {

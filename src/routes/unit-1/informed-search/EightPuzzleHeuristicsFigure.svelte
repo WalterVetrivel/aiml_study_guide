@@ -184,7 +184,7 @@
 	}
 
 	.cap {
-		font-weight: 800;
+		font-weight: 600;
 		margin-bottom: var(--space-2);
 		text-align: center;
 	}
@@ -195,25 +195,25 @@
 		grid-template-rows: repeat(3, 56px);
 		gap: 4px;
 		padding: 4px;
-		border: var(--border);
-		background: var(--ink);
+		border-radius: var(--radius);
+		background: var(--edge);
 	}
 
 	.cell {
 		display: grid;
 		place-items: center;
 		border: 0;
+		border-radius: 2px;
 		background: var(--surface);
 		color: var(--ink);
 		font: inherit;
 		font-size: 1.5rem;
-		font-weight: 900;
+		font-weight: 600;
 	}
 
 	button.cell:not([disabled]) {
 		cursor: pointer;
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--blue-tint);
 	}
 
 	button.cell[disabled] {
@@ -221,12 +221,12 @@
 	}
 
 	.cell.misplaced {
-		outline: 3px dashed var(--ink);
+		outline: 3px dashed var(--incorrect);
 		outline-offset: -8px;
 	}
 
 	.cell.blank {
-		background: var(--ink);
+		background: transparent;
 	}
 
 	.goal .cell {
@@ -234,7 +234,7 @@
 	}
 
 	.goal .cell.blank {
-		background: var(--ink);
+		background: transparent;
 	}
 
 	.key {
@@ -249,7 +249,7 @@
 	.swatch {
 		width: 16px;
 		height: 16px;
-		border: 2px dashed var(--ink);
+		border: 2px dashed var(--incorrect);
 	}
 
 	.score p {

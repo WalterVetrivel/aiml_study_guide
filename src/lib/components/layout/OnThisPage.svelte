@@ -67,17 +67,22 @@
 
 <style>
 	.otp {
+		padding: var(--space-3);
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
 		font-size: var(--text-small);
 	}
 
 	.title {
-		font-weight: 900;
-		text-transform: uppercase;
-		margin-bottom: var(--space-3);
+		padding: 0 var(--space-2);
+		margin-bottom: var(--space-2);
+		font-size: var(--text-body);
+		font-weight: 600;
 	}
 
 	.group + .group {
-		margin-top: var(--space-4);
+		margin-top: var(--space-3);
 		padding-top: var(--space-3);
 		border-top: var(--border);
 	}
@@ -85,53 +90,55 @@
 	.group-label {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-1);
-		padding: 0 var(--space-2);
-		margin-bottom: var(--space-2);
-		border: var(--border-small);
-		font-weight: 800;
-		font-variant-caps: all-small-caps;
-		letter-spacing: 0.05em;
-		background: var(--accent);
-		color: var(--on-block);
+		gap: 6px;
+		padding: 1px var(--space-2);
+		margin-bottom: var(--space-1);
+		border-radius: var(--radius);
+		background: var(--green-tint);
+		font-weight: 500;
 	}
 
 	.revise .group-label {
-		background: var(--unit-1);
+		background: var(--note);
 	}
 
-	.practise .group-label {
-		background: var(--highlight);
-	}
-
+	.practise .group-label,
 	.explore .group-label {
-		background: var(--unit-4);
+		background: var(--blue-tint);
 	}
 
 	ul {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-left: var(--border);
-	}
-
-	li.sub a {
-		padding-left: var(--space-5);
-		font-weight: 400;
 	}
 
 	a {
 		display: flex;
 		align-items: center;
-		gap: var(--space-1);
-		padding: var(--space-1) var(--space-3);
-		text-decoration: none;
-		font-weight: 600;
+		gap: 6px;
+		padding: 5px var(--space-2);
+		border-radius: var(--radius);
+		color: var(--ink);
+		font-weight: 500;
 		line-height: 1.35;
+		text-decoration: none;
 	}
 
-	a[aria-current='location'] {
-		background: var(--ink);
-		color: var(--paper);
+	li.sub a {
+		padding-left: var(--space-5);
+		color: var(--ink-muted);
+		font-weight: 400;
+	}
+
+	a:hover {
+		background: var(--surface-muted);
+		color: var(--ink);
+	}
+
+	a[aria-current='location'],
+	li.sub a[aria-current='location'] {
+		background: var(--accent);
+		color: var(--ink);
 	}
 </style>

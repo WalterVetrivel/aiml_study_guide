@@ -72,7 +72,7 @@
 
 <style>
 	.head {
-		font-weight: 800;
+		font-weight: 600;
 		margin-bottom: var(--space-2);
 	}
 
@@ -85,12 +85,17 @@
 		padding: 0;
 	}
 
+	.row li {
+		margin: 0;
+	}
+
 	.fact,
 	.rule {
-		border: var(--border);
+		border: var(--border-control);
+		border-radius: var(--radius);
 		background: var(--surface);
 		padding: var(--space-2) var(--space-4);
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.fact {
@@ -101,13 +106,13 @@
 	}
 
 	.fact.known {
-		border-style: solid;
-		background: var(--accent);
-		color: var(--on-block);
+		border: 1px solid var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.rule.fires {
-		background: var(--accent);
-		color: var(--on-block);
+		border-color: var(--button-on-edge);
+		background: var(--button-on);
+		color: var(--on-strong);
 	}
 </style>

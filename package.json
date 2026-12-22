@@ -19,7 +19,10 @@
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test",
 		"check:content": "node scripts/check-content.mjs",
-		"verify": "npm run lint && npm run check && npm run check:content && npm run test:unit -- --run && npm run build",
+		"verify": "npm run lint && npm run check && npm run check:content && npm run check:style && npm run test:unit -- --run && npm run build",
+		"check:style": "node scripts/check-style.mjs",
+		"check:unchanged": "node scripts/compare-text.mjs",
+		"screenshots": "node scripts/screenshots.mjs",
 		"datasets": "node scripts/generate-datasets.mjs"
 	},
 	"devDependencies": {
@@ -47,7 +50,8 @@
 		"vitest": "^5.1.0"
 	},
 	"dependencies": {
-		"@fontsource/prompt": "^5.3.0",
+		"@fontsource-variable/google-sans": "^5.3.5",
+		"@fontsource-variable/google-sans-code": "^5.3.3",
 		"@lucide/svelte": "^1.87.0",
 		"d3-contour": "^4.0.3",
 		"d3-scale": "^4.0.3",

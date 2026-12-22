@@ -1,0 +1,39 @@
+/*
+ * Small movements of the icon in a link or button under the pointer. Each one
+ * says what the control does. --move is 0 when motion is reduced.
+ */
+:is(a, button, label) .lucide-icon {
+	transition: transform var(--dur-play) var(--spring);
+}
+
+:is(a, button):not([disabled]):hover .lucide-arrow-right {
+	transform: translateX(calc(5px * var(--move)));
+}
+
+:is(a, button):not([disabled]):hover .lucide-arrow-left {
+	transform: translateX(calc(-5px * var(--move)));
+}
+
+:is(a, button):not([disabled]):hover .lucide-arrow-up {
+	transform: translateY(calc(-4px * var(--move)));
+}
+
+:is(a, button):not([disabled]):hover .lucide-step-forward {
+	transform: translateX(calc(3px * var(--move)));
+}
+
+:is(a, button):not([disabled]):hover .lucide-step-back {
+	transform: translateX(calc(-3px * var(--move)));
+}
+
+:is(a, button):not([disabled]):hover .lucide-rotate-ccw {
+	transform: rotate(calc(-200deg * var(--move)));
+}
+
+.btn:not([disabled]):hover :is(.lucide-check, .lucide-play, .lucide-search, .lucide-copy) {
+	transform: scale(calc(1 + 0.22 * var(--move)));
+}
+
+:is(a, button):hover .lucide-moon {
+	transform: rotate(calc(-24deg * var(--move)));
+}

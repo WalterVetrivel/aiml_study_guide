@@ -26,23 +26,29 @@
 	<pre class="code"><code>{code}</code></pre>
 	{#if output}
 		<p class="out-label">Expected output</p>
-		<pre class="code output"><code>{output}</code></pre>
+		<pre class="code"><code>{output}</code></pre>
 	{/if}
 </div>
 
 <style>
 	.codeblock {
+		overflow: hidden;
 		border: var(--border);
-		box-shadow: var(--shadow-button);
+		border-radius: var(--radius);
+		box-shadow: var(--shadow-card);
+	}
+
+	.bar,
+	.out-label {
+		background: var(--surface-muted);
+		font-weight: 600;
 	}
 
 	.bar {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding-left: var(--space-4);
-		border-bottom: var(--border);
-		background: var(--surface);
+		padding: 2px var(--space-1) 2px var(--space-4);
 	}
 
 	.bar .btn {
@@ -50,24 +56,16 @@
 	}
 
 	.lang {
-		font-weight: 800;
-		font-variant-caps: all-small-caps;
+		text-transform: capitalize;
 	}
 
 	pre {
 		border: 0;
+		border-radius: 0;
 	}
 
 	.out-label {
-		padding: var(--space-1) var(--space-4);
-		border-top: var(--border);
-		border-bottom: var(--border-small);
-		font-weight: 700;
+		padding: var(--space-2) var(--space-4);
 		font-size: var(--text-small);
-		background: var(--surface);
-	}
-
-	.output {
-		background: var(--paper);
 	}
 </style>

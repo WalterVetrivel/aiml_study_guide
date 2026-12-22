@@ -2,6 +2,7 @@
 	import {
 		ListChecks,
 		Check,
+		X,
 		ArrowRight,
 		RotateCcw,
 		CircleCheck,
@@ -67,6 +68,14 @@
 		order = copy;
 	}
 
+	/** The mark on an option after checking: a tick for a right one, a cross for a wrong choice */
+	function markOf(i: number): 'right' | 'wrong' | '' {
+		if (!checked) return '';
+		const right = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+		const chosen = Array.isArray(response) ? response.includes(i) : response === i;
+		return right ? 'right' : chosen ? 'wrong' : '';
+	}
+
 	const canCheck = $derived(
 		q.type === 'order'
 			? true
@@ -81,171 +90,214 @@
 		<ListChecks size={24} aria-hidden="true" /> Quiz
 	</h2>
 
-	<div class="card-body">
-		{#if finished}
-			<div class="summary" role="status">
-				<p class="score">You scored {score} out of {questions.length}.</p>
-				<p>
-					{score === questions.length
-						? 'Well done. You have this topic covered.'
-						: 'Read the sections for the questions you missed, then try again.'}
-				</p>
-				<ol class="review">
-					{#each questions as item, i (item.id)}
-						<li class={results[i] ? 'ok' : 'bad'}>
-							{#if results[i]}<CircleCheck size={16} aria-hidden="true" />{:else}<CircleX
-									size={16}
-									aria-hidden="true"
-								/>{/if}
-							<span>{item.prompt}</span>
-							{#if !results[i] && item.section}<a href={item.section}>Review</a>{/if}
-						</li>
-					{/each}
-				</ol>
-				<button type="button" class="btn primary" onclick={restart}>
-					<RotateCcw size={18} aria-hidden="true" /> Start again
-				</button>
-			</div>
-		{:else}
-			<p class="progress">Question {index + 1} of {questions.length}</p>
-			<fieldset disabled={checked}>
-				<legend>{q.prompt}</legend>
-
-				{#if q.type === 'single'}
-					<div class="options">
-						{#each q.options ?? [] as option, i (i)}
-							<label class="option" class:right={checked && q.answer === i}>
-								<input type="radio" name={`${uid}-${q.id}`} value={i} bind:group={response} />
-								<span>{option}</span>
-							</label>
-						{/each}
-					</div>
-				{:else if q.type === 'multiple'}
-					<p class="hint">Choose all that apply.</p>
-					<div class="options">
-						{#each q.options ?? [] as option, i (i)}
-							<label
-								class="option"
-								class:right={checked && Array.isArray(q.answer) && q.answer.includes(i)}
-							>
-								<input
-									type="checkbox"
-									checked={Array.isArray(response) && response.includes(i)}
-									onchange={() => toggleMultiple(i)}
-								/>
-								<span>{option}</span>
-							</label>
-						{/each}
-					</div>
-				{:else if q.type === 'numeric'}
-					<label class="numeric">
-						<span>Your answer</span>
-						<input type="text" inputmode="decimal" bind:value={response} autocomplete="off" />
-					</label>
-				{:else if q.type === 'order'}
-					<p class="hint">Use the arrows to put the steps in order, first at the top.</p>
-					<ol class="order">
-						{#each order as optionIndex, pos (optionIndex)}
-							<li>
-								<span>{q.options?.[optionIndex]}</span>
-								<span class="moves">
-									<button
-										type="button"
-										class="btn icon-only quiet"
-										aria-label={`Move "${q.options?.[optionIndex]}" up`}
-										disabled={pos === 0 || checked}
-										onclick={() => move(pos, -1)}
-									>
-										<ChevronUp size={16} aria-hidden="true" />
-									</button>
-									<button
-										type="button"
-										class="btn icon-only quiet"
-										aria-label={`Move "${q.options?.[optionIndex]}" down`}
-										disabled={pos === order.length - 1 || checked}
-										onclick={() => move(pos, 1)}
-									>
-										<ChevronDown size={16} aria-hidden="true" />
-									</button>
-								</span>
+	<div class="window">
+		{#if !finished}<p class="bar">Question {index + 1} of {questions.length}</p>{/if}
+		<div class="steps" aria-hidden="true">
+			{#each questions as item, i (item.id)}
+				<span class:done={finished || i < index} class:now={!finished && i === index}></span>
+			{/each}
+		</div>
+		<div class="body">
+			{#if finished}
+				<div class="summary" role="status">
+					<p class="score">You scored {score} out of {questions.length}.</p>
+					<p>
+						{score === questions.length
+							? 'Well done. You have this topic covered.'
+							: 'Read the sections for the questions you missed, then try again.'}
+					</p>
+					<ol class="review">
+						{#each questions as item, i (item.id)}
+							<li class={results[i] ? 'ok' : 'bad'}>
+								{#if results[i]}<CircleCheck size={16} aria-hidden="true" />{:else}<CircleX
+										size={16}
+										aria-hidden="true"
+									/>{/if}
+								<span>{item.prompt}</span>
+								{#if !results[i] && item.section}<a href={item.section}>Review</a>{/if}
 							</li>
 						{/each}
 					</ol>
-				{/if}
-			</fieldset>
+					<button type="button" class="btn primary" onclick={restart}>
+						<RotateCcw size={18} aria-hidden="true" /> Start again
+					</button>
+				</div>
+			{:else}
+				<fieldset disabled={checked}>
+					<legend>{q.prompt}</legend>
 
-			<div class="feedback" role="status" aria-live="polite">
-				{#if checked}
-					<div class={correct ? 'result ok' : 'result bad'}>
-						<p class="verdict">
-							{#if correct}<CircleCheck size={20} aria-hidden="true" /> Correct{:else}<CircleX
-									size={20}
-									aria-hidden="true"
-								/> Not quite{/if}
-						</p>
-						<p>{q.explanation}</p>
-						{#if q.type === 'order' && !correct}
-							<p>
-								Correct order: {(q.answer as number[]).map((i) => q.options?.[i]).join(', then ')}.
+					{#if q.type === 'single'}
+						<div class="options">
+							{#each q.options ?? [] as option, i (i)}
+								<label class="option {markOf(i)}">
+									<input type="radio" name={`${uid}-${q.id}`} value={i} bind:group={response} />
+									{@render badge(markOf(i))}
+									<span>{option}</span>
+								</label>
+							{/each}
+						</div>
+					{:else if q.type === 'multiple'}
+						<p class="hint">Choose all that apply.</p>
+						<div class="options">
+							{#each q.options ?? [] as option, i (i)}
+								{@const chosen = Array.isArray(response) && response.includes(i)}
+								<label class="option {markOf(i)}">
+									<input type="checkbox" checked={chosen} onchange={() => toggleMultiple(i)} />
+									{@render badge(markOf(i) || (chosen ? 'chosen' : ''))}
+									<span>{option}</span>
+								</label>
+							{/each}
+						</div>
+					{:else if q.type === 'numeric'}
+						<label class="numeric">
+							<span>Your answer</span>
+							<input type="text" inputmode="decimal" bind:value={response} autocomplete="off" />
+						</label>
+					{:else if q.type === 'order'}
+						<p class="hint">Use the arrows to put the steps in order, first at the top.</p>
+						<ol class="order">
+							{#each order as optionIndex, pos (optionIndex)}
+								{@const mark = checked
+									? (q.answer as number[])[pos] === optionIndex
+										? 'right'
+										: 'wrong'
+									: ''}
+								<li class={mark}>
+									<span class="badge" aria-hidden="true"></span>
+									<span class="step">{q.options?.[optionIndex]}</span>
+									<span class="moves">
+										<button
+											type="button"
+											class="btn icon-only quiet"
+											aria-label={`Move "${q.options?.[optionIndex]}" up`}
+											disabled={pos === 0 || checked}
+											onclick={() => move(pos, -1)}
+										>
+											<ChevronUp size={16} aria-hidden="true" />
+										</button>
+										<button
+											type="button"
+											class="btn icon-only quiet"
+											aria-label={`Move "${q.options?.[optionIndex]}" down`}
+											disabled={pos === order.length - 1 || checked}
+											onclick={() => move(pos, 1)}
+										>
+											<ChevronDown size={16} aria-hidden="true" />
+										</button>
+									</span>
+								</li>
+							{/each}
+						</ol>
+					{/if}
+				</fieldset>
+
+				<div class="feedback" role="status" aria-live="polite">
+					{#if checked}
+						<div class={correct ? 'result ok' : 'result bad'}>
+							<p class="verdict">
+								{#if correct}<CircleCheck size={20} aria-hidden="true" /> Correct{:else}<CircleX
+										size={20}
+										aria-hidden="true"
+									/> Not quite{/if}
 							</p>
-						{/if}
-						{#if q.type === 'numeric' && !correct}
-							<p>The answer is {q.answer}.</p>
-						{/if}
-						{#if q.section}<p><a href={q.section}>Read the section again</a></p>{/if}
-					</div>
-				{/if}
-			</div>
+							<p>{q.explanation}</p>
+							{#if q.type === 'order' && !correct}
+								<p>
+									Correct order: {(q.answer as number[])
+										.map((i) => q.options?.[i])
+										.join(', then ')}.
+								</p>
+							{/if}
+							{#if q.type === 'numeric' && !correct}
+								<p>The answer is {q.answer}.</p>
+							{/if}
+							{#if q.section}<p><a href={q.section}>Read the section again</a></p>{/if}
+						</div>
+					{/if}
+				</div>
 
-			<div class="actions">
-				{#if !checked}
-					<button type="button" class="btn primary" onclick={check} disabled={!canCheck}>
-						<Check size={18} aria-hidden="true" /> Check answer
+				<div class="actions">
+					{#if !checked}
+						<button type="button" class="btn primary" onclick={check} disabled={!canCheck}>
+							<Check size={18} aria-hidden="true" /> Check answer
+						</button>
+					{:else}
+						<button type="button" class="btn primary" onclick={next}>
+							<ArrowRight size={18} aria-hidden="true" />
+							{index < questions.length - 1 ? 'Next question' : 'See my score'}
+						</button>
+					{/if}
+					<button type="button" class="btn" onclick={restart}>
+						<RotateCcw size={18} aria-hidden="true" /> Start again
 					</button>
-				{:else}
-					<button type="button" class="btn primary" onclick={next}>
-						<ArrowRight size={18} aria-hidden="true" />
-						{index < questions.length - 1 ? 'Next question' : 'See my score'}
-					</button>
-				{/if}
-				<button type="button" class="btn" onclick={restart}>
-					<RotateCcw size={18} aria-hidden="true" /> Start again
-				</button>
-			</div>
-		{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
+<!-- The letter comes from CSS, and screen readers skip it: they read the real input -->
+{#snippet badge(state: 'right' | 'wrong' | 'chosen' | '')}
+	<span class="badge" class:letter={!state} aria-hidden="true">
+		{#if state === 'wrong'}<X size={18} strokeWidth={3} />{:else if state}<Check
+				size={18}
+				strokeWidth={3}
+			/>{/if}
+	</span>
+{/snippet}
+
 <style>
 	.quiz {
-		margin-top: var(--space-6);
-		border: var(--border);
-		background: var(--surface);
-		box-shadow: var(--shadow-card);
+		margin-top: var(--space-7);
 	}
 
 	h2 {
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		margin: 0;
-		padding: var(--space-3) var(--space-4);
-		border: 0;
-		border-bottom: var(--border);
-		background: var(--unit-4);
-		color: var(--on-block);
+		margin: 0 0 var(--space-4);
 	}
 
-	.card-body {
-		padding: var(--space-4) var(--space-5) var(--space-5);
+	h2 :global(svg) {
+		color: var(--blue-ink);
+	}
+
+	.window {
+		overflow: hidden;
+		border: var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	.bar {
+		padding: var(--space-2) var(--space-5);
+		background: var(--surface-muted);
+		font-weight: 600;
+	}
+
+	.steps {
+		display: flex;
+		gap: 2px;
+		background: var(--surface-muted);
+	}
+
+	.steps span {
+		flex: 1;
+		height: 4px;
+		background: var(--line);
+		transition: background-color var(--dur-step) var(--ease);
+	}
+
+	.steps .done,
+	.steps .now {
+		background: var(--blue-ink);
+	}
+
+	.body {
+		padding: var(--space-5);
 		display: grid;
 		gap: var(--space-4);
-	}
-
-	.progress {
-		font-size: var(--text-small);
-		font-weight: 700;
-		color: var(--ink-muted);
 	}
 
 	fieldset {
@@ -257,63 +309,194 @@
 
 	legend {
 		font-size: var(--text-sub);
-		font-weight: 700;
-		margin-bottom: var(--space-3);
+		font-weight: 600;
+		margin-bottom: var(--space-4);
 		padding: 0;
 	}
 
 	.hint {
 		font-size: var(--text-small);
 		color: var(--ink-muted);
-		margin-bottom: var(--space-2);
+		margin-bottom: var(--space-3);
 	}
 
 	.options {
 		display: grid;
-		gap: var(--space-2);
+		grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+		gap: 10px;
+		counter-reset: option;
+	}
+
+	.option,
+	.order li {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		min-height: 58px;
+		padding: var(--space-2) var(--space-4) var(--space-2) 10px;
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--button);
+		box-shadow: var(--shadow-button);
 	}
 
 	.option {
-		display: flex;
-		gap: var(--space-3);
-		align-items: flex-start;
-		padding: var(--space-2) var(--space-3);
-		border: var(--border-small);
-		background: var(--paper);
+		position: relative;
+		counter-increment: option;
 		cursor: pointer;
+		transition: transform var(--dur-press) var(--ease);
+	}
+
+	/* The real input covers the whole card, so it takes clicks, taps and keys */
+	.option input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: inherit;
+	}
+
+	.badge {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 36px;
+		height: 36px;
+		border-radius: var(--radius);
+		background: var(--blue-tint);
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	.letter::before {
+		content: counter(option, upper-alpha);
+		content: counter(option, upper-alpha) / '';
+	}
+
+	.option:hover {
+		background: var(--button-hover);
+	}
+
+	.option:active {
+		transform: scale(calc(1 - 0.02 * var(--move)));
+	}
+
+	.badge {
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.option:hover .badge {
+		transform: rotate(calc(-7deg * var(--move))) scale(calc(1 + 0.06 * var(--move)));
+	}
+
+	.option:has(input:checked) .badge {
+		animation: pop var(--dur-play) var(--spring);
+	}
+
+	fieldset:disabled .option .badge {
+		transform: none;
+	}
+
+	fieldset:disabled .right {
+		animation: hop 500ms var(--ease);
+	}
+
+	fieldset:disabled .wrong {
+		animation: shake var(--dur-play) var(--ease);
+	}
+
+	@keyframes pop {
+		from {
+			transform: scale(calc(1 - 0.3 * var(--move)));
+		}
+	}
+
+	@keyframes hop {
+		35% {
+			transform: translateY(calc(-6px * var(--move)));
+		}
+		70% {
+			transform: translateY(calc(1px * var(--move)));
+		}
+	}
+
+	@keyframes shake {
+		20%,
+		60% {
+			transform: translateX(calc(-5px * var(--move)));
+		}
+		40%,
+		80% {
+			transform: translateX(calc(5px * var(--move)));
+		}
 	}
 
 	.option:has(input:checked) {
-		border-width: var(--border-thick);
-		background: var(--surface-muted);
+		border-color: var(--blue-ink);
+		background: var(--blue-tint);
+		box-shadow: inset 0 0 0 1px var(--blue-ink);
 	}
 
-	.option.right {
-		outline: 3px solid var(--correct);
+	.option:has(input:checked) .badge {
+		background: var(--blue-strong);
+		color: var(--on-strong);
+	}
+
+	.option:has(input:focus-visible) {
+		outline: 3px solid var(--blue-ink);
 		outline-offset: 2px;
 	}
 
-	input[type='radio'],
-	input[type='checkbox'] {
-		width: 20px;
-		height: 20px;
-		margin-top: 2px;
-		accent-color: var(--ink);
-		flex: none;
+	fieldset:disabled .option {
+		background: var(--surface);
+		box-shadow: none;
+		cursor: default;
+		transform: none;
+	}
+
+	fieldset:disabled .right {
+		border-color: var(--correct);
+		background: var(--green-tint);
+		box-shadow: inset 0 0 0 1px var(--correct);
+	}
+
+	fieldset:disabled .right .badge {
+		background: var(--green-strong);
+		color: var(--on-strong);
+	}
+
+	fieldset:disabled .wrong {
+		border-color: var(--incorrect);
+		background: var(--incorrect-tint);
+		box-shadow: inset 0 0 0 1px var(--incorrect);
+	}
+
+	fieldset:disabled .wrong .badge {
+		background: var(--incorrect);
+		color: var(--surface);
+	}
+
+	@media (forced-colors: active) {
+		.option:has(input:checked) {
+			outline: 2px solid Highlight;
+		}
 	}
 
 	.numeric {
 		display: grid;
 		gap: var(--space-1);
 		max-width: 16rem;
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.numeric input {
-		min-height: 44px;
-		padding: var(--space-2);
-		border: var(--border);
-		background: var(--paper);
+		min-height: 48px;
+		padding: var(--space-2) var(--space-3);
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--surface);
 		color: var(--ink);
 		font: inherit;
 	}
@@ -323,28 +506,20 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: var(--space-2);
-		counter-reset: pos;
+		gap: 10px;
+		counter-reset: position;
 	}
 
 	.order li {
-		counter-increment: pos;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-		padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
-		border: var(--border-small);
-		background: var(--paper);
+		counter-increment: position;
+		padding-right: 10px;
 	}
 
-	.order li::before {
-		content: counter(pos);
-		font-weight: 900;
-		margin-right: var(--space-2);
+	.order .badge::before {
+		content: counter(position);
 	}
 
-	.order li > span:first-of-type {
+	.step {
 		flex: 1;
 	}
 
@@ -357,21 +532,27 @@
 		min-height: 36px;
 		min-width: 36px;
 		padding: var(--space-1);
-		border-width: var(--border-thin);
 	}
 
 	.result {
 		padding: var(--space-3) var(--space-4);
-		border: var(--border);
+		border: 1px solid var(--correct);
+		border-radius: var(--radius);
+		background: var(--green-tint);
 		display: grid;
 		gap: var(--space-2);
+	}
+
+	.result.bad {
+		border-color: var(--incorrect);
+		background: var(--incorrect-tint);
 	}
 
 	.verdict {
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.ok .verdict {
@@ -390,13 +571,13 @@
 
 	.summary {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		justify-items: start;
 	}
 
 	.score {
 		font-size: var(--text-section);
-		font-weight: 900;
+		font-weight: 600;
 	}
 
 	.review {
@@ -409,8 +590,13 @@
 
 	.review li {
 		display: flex;
-		gap: var(--space-2);
+		gap: var(--space-3);
 		align-items: baseline;
+	}
+
+	.review :global(svg) {
+		flex: none;
+		translate: 0 2px;
 	}
 
 	.review .ok :global(svg) {

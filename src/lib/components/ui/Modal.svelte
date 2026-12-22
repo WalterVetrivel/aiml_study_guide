@@ -45,6 +45,7 @@
 		max-height: calc(100dvh - 64px);
 		padding: 0;
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		box-shadow: var(--shadow-overlay);
@@ -55,7 +56,7 @@
 	}
 
 	.modal::backdrop {
-		background: rgb(0 0 0 / 0.5);
+		background: var(--backdrop);
 	}
 
 	.head {
@@ -65,8 +66,12 @@
 		gap: var(--space-4);
 		padding: var(--space-3) var(--space-4);
 		border-bottom: var(--border);
-		background: var(--accent);
-		color: var(--on-block);
+		background: var(--surface-muted);
+	}
+
+	.head h2 {
+		margin: 0;
+		font-size: var(--text-sub);
 	}
 
 	.head .btn {
@@ -77,6 +82,7 @@
 		margin: var(--space-4);
 		padding: var(--space-4);
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface-muted);
 		display: grid;
 		place-items: center;
@@ -112,10 +118,9 @@
 		place-items: center;
 		width: 32px;
 		height: 32px;
-		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--accent);
-		color: var(--on-block);
-		font-weight: 900;
+		font-weight: 600;
 	}
 
 	@keyframes modal-in {

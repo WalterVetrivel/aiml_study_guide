@@ -77,28 +77,27 @@
 		gap: var(--space-2);
 		align-items: center;
 		padding: var(--space-1) var(--space-2);
-		border: var(--border-small);
+		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 
 	.num {
-		font-weight: 800;
+		font-weight: 600;
 		min-width: 2ch;
 	}
 
 	.clauses li.parent {
-		background: var(--accent);
-		color: var(--on-block);
-		border-width: 3px;
+		border: 2px solid var(--blue-ink);
+		background: var(--blue-tint);
 	}
 
 	.clauses li.added {
-		background: var(--unit-4);
-		color: var(--on-block);
-		border-width: 3px;
+		border: 2px solid var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.clauses li.empty {
-		font-weight: 900;
+		font-weight: 600;
 	}
 </style>

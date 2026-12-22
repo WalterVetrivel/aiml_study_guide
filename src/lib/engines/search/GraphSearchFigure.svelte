@@ -331,16 +331,17 @@
 	}
 
 	.road {
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 2;
 	}
 
 	.arrowhead {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.road.on-path {
-		stroke-width: 7;
+		stroke: var(--green-ink);
+		stroke-width: 6;
 	}
 
 	.cost {
@@ -350,40 +351,47 @@
 
 	.map.big-text .cost {
 		font-size: 14px;
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.city circle,
 	.city rect {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.city.start circle {
-		stroke-width: 5;
+		stroke-width: 4;
 	}
 
 	.city.frontier circle,
 	.city.frontier rect {
-		fill: var(--accent);
-		stroke-width: 5;
+		fill: var(--blue-tint);
+		stroke: var(--blue-ink);
+		stroke-width: 2.5;
+		stroke-dasharray: 5 3;
 	}
 
 	.city.current circle,
 	.city.current rect {
-		fill: var(--ink);
+		fill: var(--blue-strong);
+		stroke: var(--ink);
+		stroke-width: 4;
 	}
 
 	.city.explored circle,
 	.city.explored rect {
-		fill: var(--surface-muted);
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	.city.path circle,
 	.city.path rect {
-		fill: var(--unit-4);
-		stroke-width: 5;
+		fill: var(--green-strong);
+		stroke: var(--ink);
+		stroke-width: 3;
 	}
 
 	.inside-label {
@@ -391,24 +399,20 @@
 		fill: var(--ink);
 	}
 
-	.city.current .inside-label {
-		fill: var(--paper);
-	}
-
-	.city.frontier .inside-label,
+	.city.current .inside-label,
 	.city.path .inside-label {
-		fill: var(--on-block);
+		fill: var(--on-strong);
 	}
 
 	.tick {
 		fill: none;
-		stroke: var(--ink);
+		stroke: var(--green-ink);
 		stroke-width: 2.5;
 	}
 
 	.name {
 		font-size: 12px;
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.hval {
@@ -434,38 +438,35 @@
 
 	.key {
 		display: inline-block;
-		width: 14px;
-		height: 14px;
-		border: var(--border-small);
+		width: 16px;
+		height: 16px;
+		border: 1px solid var(--ink-muted);
+		border-radius: 2px;
 		background: var(--surface);
 	}
 
 	.key.current {
-		background: var(--ink);
+		border: 2px solid var(--ink);
+		background: var(--blue-strong);
 	}
 
 	.key.frontier {
-		background: var(--accent);
-		border-width: 3px;
+		border: 2px dashed var(--blue-ink);
+		background: var(--blue-tint);
 	}
 
 	.key.explored {
-		background: var(--surface-muted);
+		border-color: var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.key.path {
-		background: var(--unit-4);
-	}
-
-	.caption {
-		padding: var(--space-2) var(--space-3);
-		border: var(--border);
-		background: var(--surface);
-		font-size: var(--text-small);
+		border: 2px solid var(--ink);
+		background: var(--green-strong);
 	}
 
 	.frontier .label {
-		font-weight: 700;
+		font-weight: 600;
 		font-size: var(--text-small);
 		margin-bottom: var(--space-1);
 	}
@@ -475,6 +476,11 @@
 		font-size: var(--text-small);
 		border-collapse: collapse;
 		background: var(--surface);
+	}
+
+	.frontier th {
+		background: var(--surface-muted);
+		font-weight: 600;
 	}
 
 	.frontier th,

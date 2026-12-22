@@ -284,48 +284,51 @@
 	}
 
 	.arc {
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.head {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.bn-node circle {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.bn-node.observed circle {
-		fill: var(--surface-muted);
-		stroke-dasharray: 5 3;
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	.bn-node.query circle {
-		fill: var(--accent);
-		stroke-width: 5;
+		fill: var(--blue-strong);
+		stroke: var(--ink);
+		stroke-width: 4;
 	}
 
 	.nm {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: 18px;
 		fill: var(--ink);
 	}
 
 	.bn-node.query .nm {
-		fill: var(--on-block);
+		fill: var(--on-strong);
 	}
 
 	.lb {
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.cpts {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: flex-start;
 		gap: var(--space-3);
 		margin-top: var(--space-3);
 	}
@@ -337,9 +340,10 @@
 	}
 
 	.cpt caption {
-		font-weight: 700;
+		font-weight: 600;
 		text-align: left;
 		padding-bottom: 2px;
+		white-space: nowrap;
 	}
 
 	.cpt th,
@@ -352,20 +356,21 @@
 	.evidence {
 		display: grid;
 		gap: var(--space-2);
-		border: var(--border-small);
-		padding: var(--space-2) var(--space-3);
+		border: var(--border);
+		border-radius: var(--radius);
+		padding: var(--space-2) var(--space-3) var(--space-3);
 		margin: 0;
 	}
 
 	legend {
-		font-weight: 700;
+		font-weight: 600;
 		font-size: var(--text-small);
 		padding: 0 var(--space-1);
 	}
 
 	.chart-title {
 		margin-top: var(--space-4);
-		font-weight: 700;
+		font-weight: 600;
 		font-size: var(--text-small);
 	}
 
