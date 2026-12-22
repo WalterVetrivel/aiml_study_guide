@@ -690,6 +690,326 @@ export const glossary: GlossaryTerm[] = [
 		term: 'Centroid',
 		definition: 'The mean position of all points in a cluster.',
 		taught: '/unit-5/k-means'
+	},
+	{
+		id: 'model',
+		term: 'Model',
+		definition:
+			'The output of a learning algorithm applied to data. It holds the learned patterns and makes predictions.',
+		example: 'A line that gives the price of a house from its area.',
+		taught: '/unit-3/what-is-machine-learning#key-components-of-machine-learning'
+	},
+	{
+		id: 'generalisation',
+		term: 'Generalisation',
+		definition: 'The ability of a model to work well on new, unseen data.',
+		example: 'A spam filter that also catches new kinds of spam.',
+		taught: '/unit-3/what-is-machine-learning#characteristics-of-machine-learning'
+	},
+	{
+		id: 'supervised-learning',
+		term: 'Supervised learning',
+		definition:
+			'Machine learning from labelled data, where each input comes with its correct output.',
+		example: 'Learning to detect spam from emails marked as spam or not spam.',
+		taught: '/unit-3/types-of-machine-learning#supervised-learning'
+	},
+	{
+		id: 'unsupervised-learning',
+		term: 'Unsupervised learning',
+		definition: 'Machine learning that finds patterns or groups in unlabelled data.',
+		example: 'Grouping customers by what they buy.',
+		taught: '/unit-3/types-of-machine-learning#unsupervised-learning'
+	},
+	{
+		id: 'semi-supervised-learning',
+		term: 'Semi-supervised learning',
+		definition:
+			'Machine learning that uses a small amount of labelled data with a large amount of unlabelled data.',
+		example: 'Using 100 labelled and 10,000 unlabelled X-rays.',
+		taught: '/unit-3/types-of-machine-learning#semi-supervised-learning'
+	},
+	{
+		id: 'reinforcement-learning',
+		term: 'Reinforcement learning (RL)',
+		definition:
+			'Machine learning in which an agent learns from rewards and penalties by interacting with an environment.',
+		example: 'A program that learns chess by playing many games.',
+		taught: '/unit-3/types-of-machine-learning#reinforcement-learning'
+	},
+	{
+		id: 'regression',
+		term: 'Regression',
+		definition: 'A supervised task that predicts a continuous number.',
+		example: 'Predicting the price of a house.',
+		taught: '/unit-3/regression-and-classification#regression'
+	},
+	{
+		id: 'classification',
+		term: 'Classification',
+		definition: 'A supervised task that predicts a category.',
+		example: 'Deciding if an email is spam or not spam.',
+		taught: '/unit-3/regression-and-classification#classification'
+	},
+	{
+		id: 'mae',
+		term: 'Mean absolute error (MAE)',
+		definition: 'The average size of the errors, without their signs.',
+		example: 'Errors 3, −1 and 2 give an MAE of 2.',
+		taught: '/unit-3/regression-and-classification#evaluation-metrics-for-regression'
+	},
+	{
+		id: 'mse',
+		term: 'Mean squared error (MSE)',
+		definition: 'The average of the squared errors. Large errors count more.',
+		example: 'Errors 3, −1 and 2 give an MSE of 4.67.',
+		taught: '/unit-3/regression-and-classification#evaluation-metrics-for-regression'
+	},
+	{
+		id: 'r-squared',
+		term: 'R-squared (R²)',
+		definition: 'The share of the change in the output that a regression model explains.',
+		example: 'R² = 0.88 means that the model explains 88% of the change.',
+		taught: '/unit-3/regression-and-classification#evaluation-metrics-for-regression'
+	},
+	{
+		id: 'clustering',
+		term: 'Clustering',
+		definition: 'Grouping data points so that points in the same group are similar.',
+		example: 'Customer segmentation.',
+		taught: '/unit-3/unsupervised-learning#clustering'
+	},
+	{
+		id: 'dimensionality-reduction',
+		term: 'Dimensionality reduction',
+		definition: 'Reducing the number of features while keeping the essential information.',
+		example: 'Drawing data with 50 features in two dimensions.',
+		taught: '/unit-3/unsupervised-learning#dimensionality-reduction'
+	},
+	{
+		id: 'pca',
+		term: 'Principal component analysis (PCA)',
+		definition: 'A method that projects data onto the directions with the largest variance.',
+		taught: '/unit-3/unsupervised-learning#principal-component-analysis-pca'
+	},
+	{
+		id: 'association-rule',
+		term: 'Association rule',
+		definition: 'A rule of the form X → Y that says which items often occur together.',
+		example: 'Bread → butter.',
+		taught: '/unit-3/unsupervised-learning#association-rule-learning'
+	},
+	{
+		id: 'support',
+		term: 'Support',
+		definition: 'The share of all transactions that contain all the items of a rule.',
+		example: 'Bread and butter are in 4 of 8 baskets, so the support is 0.5.',
+		taught: '/unit-3/unsupervised-learning#association-rule-learning'
+	},
+	{
+		id: 'confidence',
+		term: 'Confidence',
+		definition: 'Of the transactions that contain X, the share that also contain Y.',
+		example: 'Of 6 baskets with bread, 4 also have butter: 0.67.',
+		taught: '/unit-3/unsupervised-learning#association-rule-learning'
+	},
+	{
+		id: 'apriori',
+		term: 'Apriori algorithm',
+		definition: 'An algorithm that finds frequent itemsets and makes association rules from them.',
+		taught: '/unit-3/unsupervised-learning#apriori-algorithm'
+	},
+	{
+		id: 'anomaly-detection',
+		term: 'Anomaly detection',
+		definition: 'Finding data points that are very different from most of the data.',
+		example: 'A card payment of an unusual amount in another country.',
+		taught: '/unit-3/unsupervised-learning#anomaly-detection'
+	},
+	{
+		id: 'reward',
+		term: 'Reward',
+		definition: 'A number that tells the agent how good its last action was.',
+		example: '+1 for reaching the goal.',
+		taught: '/unit-3/reinforcement-learning#key-components-of-reinforcement-learning'
+	},
+	{
+		id: 'policy',
+		term: 'Policy',
+		definition: 'The strategy that tells an agent which action to take in each state.',
+		taught: '/unit-3/reinforcement-learning#key-components-of-reinforcement-learning'
+	},
+	{
+		id: 'exploration',
+		term: 'Exploration',
+		definition:
+			'Trying new actions to learn more about them. Exploitation means using the best-known action.',
+		example: 'Trying a new restaurant.',
+		taught: '/unit-3/reinforcement-learning#exploration-and-exploitation'
+	},
+	{
+		id: 'epsilon-greedy',
+		term: 'ε-greedy strategy',
+		definition:
+			'Choose a random action with a small probability ε, and the best-known action the rest of the time.',
+		example: 'With ε = 0.1, the agent explores about 1 time in 10.',
+		taught: '/unit-3/reinforcement-learning#exploration-and-exploitation'
+	},
+	{
+		id: 'q-learning',
+		term: 'Q-learning',
+		definition:
+			'An off-policy algorithm that learns the value of each action using the best Q-value of the next state.',
+		taught: '/unit-3/reinforcement-learning#q-learning'
+	},
+	{
+		id: 'sarsa',
+		term: 'SARSA',
+		definition:
+			'An on-policy algorithm that learns the value of each action using the next action that the agent really takes.',
+		taught: '/unit-3/reinforcement-learning#sarsa'
+	},
+	{
+		id: 'data-preprocessing',
+		term: 'Data preprocessing',
+		definition: 'Cleaning, transforming and organising raw data so that it is ready for a model.',
+		example: 'Filling missing values and scaling the features.',
+		taught: '/unit-3/data-preprocessing#data-preprocessing'
+	},
+	{
+		id: 'normalisation',
+		term: 'Normalisation',
+		definition: 'Scaling the values of a feature to the range 0 to 1.',
+		example: 'Ages from 20 to 60: age 30 becomes 0.25.',
+		taught: '/unit-3/data-preprocessing#normalisation-and-standardisation'
+	},
+	{
+		id: 'standardisation',
+		term: 'Standardisation',
+		definition: 'Scaling a feature so that it has mean 0 and standard deviation 1.',
+		taught: '/unit-3/data-preprocessing#normalisation-and-standardisation'
+	},
+	{
+		id: 'one-hot-encoding',
+		term: 'One-hot encoding',
+		definition:
+			'Changing a category into columns of 0s and a single 1, with one column for each category.',
+		example: 'Blood group B becomes 0, 1, 0.',
+		taught: '/unit-3/data-preprocessing#encoding-categorical-data'
+	},
+	{
+		id: 'feature-engineering',
+		term: 'Feature engineering',
+		definition: 'Selecting, transforming and creating features from raw data to improve a model.',
+		example: 'Making BMI from weight and height.',
+		taught: '/unit-3/data-preprocessing#feature-engineering'
+	},
+	{
+		id: 'variance',
+		term: 'Variance',
+		definition: 'The average squared distance of the values from their mean.',
+		example: 'The data 2, 4, 4, 6 has variance 2.',
+		taught: '/unit-3/probability-statistics-ml#basic-statistics'
+	},
+	{
+		id: 'correlation',
+		term: 'Correlation',
+		definition: 'A number from −1 to +1 that shows how strongly two features change together.',
+		example: 'Hours studied and marks have a positive correlation.',
+		taught: '/unit-3/probability-statistics-ml#basic-statistics'
+	},
+	{
+		id: 'probability-distribution',
+		term: 'Probability distribution',
+		definition: 'A description of how likely each value of a random variable is.',
+		example: 'A fair die gives each face the probability 1/6.',
+		taught: '/unit-3/probability-statistics-ml#probability-distributions'
+	},
+	{
+		id: 'gaussian-distribution',
+		term: 'Gaussian distribution',
+		definition:
+			'A bell-shaped distribution of continuous values, set by its mean and standard deviation. Also called the normal distribution.',
+		example: 'Heights of adults.',
+		taught: '/unit-3/probability-statistics-ml#gaussian-distribution'
+	},
+	{
+		id: 'mle',
+		term: 'Maximum likelihood estimation (MLE)',
+		definition: 'Choosing the parameters that make the observed data most probable.',
+		example: '7 heads in 10 tosses give P(heads) = 0.7.',
+		taught: '/unit-3/probability-statistics-ml#maximum-likelihood-estimation'
+	},
+	{
+		id: 'bias',
+		term: 'Bias',
+		definition:
+			'How far the average prediction of a model is from the truth. It is high when the model is too simple.',
+		taught: '/unit-3/probability-statistics-ml#bias-and-variance'
+	},
+	{
+		id: 'model-variance',
+		term: 'Variance of a model',
+		definition:
+			'How much a model changes when it is trained on a different sample. It is high when the model is too complex.',
+		taught: '/unit-3/probability-statistics-ml#bias-and-variance'
+	},
+	{
+		id: 'bias-variance-tradeoff',
+		term: 'Bias-variance trade-off',
+		definition:
+			'When a model becomes more complex, its bias goes down and its variance goes up. The best model has the lowest total error.',
+		taught: '/unit-3/probability-statistics-ml#bias-variance-trade-off'
+	},
+	{
+		id: 'cost-function',
+		term: 'Cost function',
+		definition:
+			'A function that measures the average error of a model over the training set as a single number.',
+		example: 'Mean squared error.',
+		taught: '/unit-3/gradient-descent#cost-function'
+	},
+	{
+		id: 'gradient-descent',
+		term: 'Gradient descent',
+		definition:
+			'An iterative algorithm that finds a minimum of a function by moving against the gradient.',
+		example: 'Walking downhill in fog, one step at a time.',
+		taught: '/unit-3/gradient-descent#gradient-descent'
+	},
+	{
+		id: 'epoch',
+		term: 'Epoch',
+		definition: 'One full pass through all the training data.',
+		taught: '/unit-3/gradient-descent#types-of-gradient-descent'
+	},
+	{
+		id: 'sgd',
+		term: 'Stochastic gradient descent (SGD)',
+		definition:
+			'Gradient descent that uses one random training example, or a small batch, for each update.',
+		taught: '/unit-3/gradient-descent#stochastic-gradient-descent'
+	},
+	{
+		id: 'local-minimum',
+		term: 'Local minimum',
+		definition:
+			'A point that is lower than all the points near it, but may not be the lowest of all.',
+		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
+	},
+	{
+		id: 'saddle-point',
+		term: 'Saddle point',
+		definition:
+			'A point with zero slope that is a minimum in one direction and a maximum in another.',
+		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
+	},
+	{
+		id: 'convex-function',
+		term: 'Convex function',
+		definition: 'A bowl-shaped function, in which every local minimum is also the global minimum.',
+		example: 'The cost of linear regression.',
+		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
 	}
 ];
 

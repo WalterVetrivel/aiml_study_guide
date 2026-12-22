@@ -1,0 +1,175 @@
+---
+id: t22
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import LikelihoodFigure from './LikelihoodFigure.svelte';
+	import BiasVarianceFigure from './BiasVarianceFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Role of probability and statistics in ML
+
+Data is a *sample* from the real world. It is never complete, and it has noise. Probability and statistics help us to work with this *uncertainty*.
+
+| Idea | Use in machine learning |
+| --- | --- |
+| *Mean and variance* | Describe the data; scale the features |
+| *Probability distributions* | Describe how the data is spread |
+| *Bayes' rule* | Classify using probabilities, as in naive Bayes |
+| *Maximum likelihood* | Find the best parameters of a model |
+| *Bias and variance* | Explain why a model makes errors |
+
+## Basic statistics
+
+| Measure | Meaning | For the data 2, 4, 4, 6 |
+| --- | --- | --- |
+| *Mean (μ)* | The average | 16 ÷ 4 = 4 |
+| *Median* | The middle value in order | 4 |
+| *Mode* | The most common value | 4 |
+| <Term id="variance">Variance (σ²)</Term> | The average squared distance from the mean | (4 + 0 + 0 + 4) ÷ 4 = 2 |
+| *Standard deviation (σ)* | The square root of the variance | √2 = 1.41 |
+
+The mean of a random variable is also called its *expected value*, E[x]. For a fair die, E[x] = (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 3.5.
+
+*Covariance* tells us how two features change together. If it is positive, both increase together. If it is negative, one goes up when the other goes down. <Term id="correlation">Correlation</Term> is covariance on a scale from *−1 to +1*.
+
+*Example:* hours studied and marks have a positive correlation.
+
+## Probability distributions
+
+A <Term id="probability-distribution">probability distribution</Term> tells us *how likely each value of a random variable is*.
+
+| Distribution | Use | Example |
+| --- | --- | --- |
+| *Bernoulli* | One trial with *two outcomes*. P(x = 1) = p. | One toss of a coin; spam or not spam |
+| *Binomial* | The *number of successes* in n trials | Number of heads in 10 tosses |
+| *Multinomial* | Each trial has *more than two outcomes* | Rolling a die; counting words in a document |
+| *Gaussian (normal)* | *Continuous* values around a mean | Height, marks, measurement errors |
+
+### Gaussian distribution
+
+The <Term id="gaussian-distribution">Gaussian distribution</Term> has the shape of a *bell*. It has two parameters: the *mean μ* gives the centre, and the *standard deviation σ* gives the width.
+
+<Formula label="Gaussian (normal) distribution" reading="The curve is highest at the mean and falls on both sides. The standard deviation controls how fast it falls.">
+
+```math
+p(x) = \frac{1}{\sqrt{2\pi}\,\sigma} \, e^{-\frac{(x - \mu)^2}{2\sigma^2}}
+```
+
+</Formula>
+
+About *68%* of the values are within 1σ of the mean, about *95%* within 2σ, and about *99.7%* within 3σ.
+
+*Example:* the marks in a class have mean 60 and standard deviation 10. Then about 95% of the students have marks between 40 and 80.
+
+## Bayes' rule for classification
+
+We can classify an example x by finding the *most probable class C*:
+
+```math
+P(C \mid x) = \frac{p(x \mid C) \, P(C)}{p(x)}
+```
+
+- *P(C)* is the *prior*: how common the class is.
+- *p(x | C)* is the *likelihood*: how probable x is in this class.
+- *P(C | x)* is the *posterior*. We choose the class with the *highest posterior*.
+
+The page on [probability and Bayes' rule](/unit-2/probability-bayes-rule) explains the terms, and [naive Bayes](/unit-4/naive-bayes) uses this rule as a classifier.
+
+## Maximum likelihood estimation
+
+We have data and a model with unknown parameters θ. How do we find θ?
+
+<Callout type="definition" title="Maximum likelihood estimation (MLE)">
+
+<Term id="mle">Maximum likelihood estimation</Term> chooses the parameters that make the *observed data most probable*.
+
+</Callout>
+
+For independent examples, the likelihood is a *product* of probabilities. We take the *logarithm*, which changes the product into a *sum*. This is easier to work with, and the best θ stays the same.
+
+<Formula label="Log likelihood" reading="Add the logarithm of the probability of each example. The best parameters give the largest total.">
+
+```math
+\mathcal{L}(\theta) = \sum_{i=1}^{N} \log p(x_i \mid \theta)
+```
+
+</Formula>
+
+### Worked example: a coin
+
+We toss a coin 10 times and get 7 heads. What is the probability of heads, p?
+
+- The likelihood is p⁷ × (1 − p)³.
+- For p = 0.5, this is 0.00098. For p = 0.7, it is 0.00222. For p = 0.9, it is 0.00048.
+- The largest value is at p = 0.7. So the estimate is *7 ÷ 10 = 0.7*.
+
+### MLE for a Gaussian
+
+For a Gaussian, maximum likelihood gives simple answers:
+
+- The best *μ* is the *mean of the data*.
+- The best *σ²* is the *variance of the data* (divide by N).
+
+For the data 2, 4, 4 and 6, the best values are μ = 4 and σ = 1.41. Move the sliders in the figure to find them. The log likelihood should be as large as possible.
+
+<LikelihoodFigure />
+
+<Expandable title="MAP estimation">
+
+*Maximum a posteriori (MAP)* estimation also uses a *prior* belief about the parameters. It chooses the θ that maximises the likelihood × the prior. With a flat prior, where all values are equally likely, MAP gives the same answer as MLE.
+
+*Example:* you toss a new coin 3 times and get 3 heads. MLE says p = 1, so the coin always gives heads. MAP can include your belief that most coins are fair, so its answer is closer to 0.5.
+
+</Expandable>
+
+## Bias and variance
+
+We train a model on a sample. With a *different sample*, we get a slightly different model. The error of a model comes from three parts:
+
+<Formula label="Parts of the error" reading="The expected error is the squared bias, plus the variance, plus the noise that no model can remove.">
+
+```math
+\text{Error} = \text{Bias}^2 + \text{Variance} + \text{Noise}
+```
+
+</Formula>
+
+| | <Term id="bias">Bias</Term> | <Term id="model-variance">Variance</Term> |
+| --- | --- | --- |
+| *Meaning* | How far the *average model* is from the truth | How much the model *changes* when the training sample changes |
+| *High when* | The model is *too simple* | The model is *too complex* |
+| *Result* | *Underfitting* | *Overfitting* |
+| *Example* | A straight line for curved data | A very wavy curve that touches every point |
+
+*A game of darts:* if all your darts land close together but far from the centre, you have high bias. If they land all over the board, you have high variance.
+
+### Bias-variance trade-off
+
+When the model becomes more complex, the *bias goes down* and the *variance goes up*. We want the model in the middle, with the *lowest total error*. This is the <Term id="bias-variance-tradeoff">bias-variance trade-off</Term>.
+
+The figure fits the same type of model to 8 different samples. Change the degree of the polynomial. With degree 1 the curves agree but they are wrong. With a high degree they do not agree.
+
+<BiasVarianceFigure />
+
+<KeyPoints>
+
+- *Mean* is the average. *Variance* is the average squared distance from the mean.
+- *Bernoulli* is for two outcomes. *Gaussian* is for continuous values around a mean.
+- In a Gaussian, about 95% of the values are within 2σ of the mean.
+- *MLE* chooses the parameters that make the observed data most probable.
+- For a Gaussian, MLE gives the *mean* and the *variance* of the data.
+- *Error = bias² + variance + noise*.
+- *High bias* means underfitting. *High variance* means overfitting.
+- A more complex model has lower bias and higher variance.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

@@ -1,0 +1,186 @@
+---
+id: t19
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import PcaFigure from './PcaFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Unsupervised learning
+
+<Callout type="definition" title="Unsupervised learning">
+
+<Term id="unsupervised-learning">Unsupervised learning</Term> is a type of machine learning in which the algorithm learns *patterns, structures or relationships* from *unlabelled data*. There is no predefined target or output.
+
+</Callout>
+
+### Key characteristics
+
+- *No labels*: the data has only input features.
+- *Exploratory*: we want to understand the structure of the data.
+- *Patterns and groupings*: it finds clusters, associations or a smaller set of dimensions.
+
+### Working of unsupervised learning
+
+1. *Input:* give the algorithm unlabelled data.
+2. *Learning:* the algorithm compares the data points and looks at how similar they are.
+3. *Output:* the result is a set of clusters, reduced dimensions or association rules.
+
+### Types of unsupervised learning
+
+| Type | What it does | Popular algorithms |
+| --- | --- | --- |
+| *Clustering* | Groups similar data points | K-means, hierarchical clustering, DBSCAN |
+| *Dimensionality reduction* | Reduces the number of features | PCA, t-SNE, autoencoders |
+| *Association rule learning* | Finds items that often occur together | Apriori, Eclat |
+| *Anomaly detection* | Finds unusual data points | Isolation forest, one-class SVM, Gaussian mixture models |
+
+## Clustering
+
+<Callout type="definition" title="Clustering">
+
+<Term id="clustering">Clustering</Term> groups similar data points into *clusters*. Points in the *same cluster* should be as similar as possible. Points in *different clusters* should be as different as possible.
+
+</Callout>
+
+*Examples:* customer segmentation and image segmentation.
+
+| Algorithm | Main idea |
+| --- | --- |
+| *K-means* | Divides the data into *k clusters* around their centres (centroids) |
+| *Hierarchical clustering* | Builds a *tree of clusters* by joining the closest clusters step by step |
+| *DBSCAN* | Makes clusters from areas where points are *dense*. Points far from any dense area are noise. |
+
+The page on [k-means clustering](/unit-5/k-means) shows the algorithm step by step.
+
+## Dimensionality reduction
+
+<Callout type="definition" title="Dimensionality reduction">
+
+<Term id="dimensionality-reduction">Dimensionality reduction</Term> *reduces the number of features* but keeps the *essential information*.
+
+</Callout>
+
+It is useful because it:
+
+- makes data easier to draw and understand
+- makes algorithms faster
+- removes noise
+
+*Example:* genetic data can have thousands of features for each person. We reduce them before the analysis.
+
+### Principal component analysis (PCA)
+
+<Term id="pca">PCA</Term> projects the data onto *new directions*, called *principal components*.
+
+- The *first principal component* is the direction in which the data has the *largest variance* (spread).
+- The second one is at a right angle to the first, and has the next largest variance.
+- We keep the first few components and drop the rest.
+
+Turn the line in the figure. Find the direction that keeps the most variance.
+
+<PcaFigure />
+
+*Steps of PCA:*
+
+1. *Standardise* the features, so that they have the same scale.
+2. Find the *covariance matrix* of the features.
+3. Find the *eigenvectors and eigenvalues* of this matrix. The eigenvectors are the directions, and the eigenvalues are the variances.
+4. Keep the *k eigenvectors with the largest eigenvalues*.
+5. *Project* the data onto them.
+
+Other methods are *t-SNE*, which draws high-dimensional data in 2D, and *autoencoders*, which are neural networks.
+
+## Association rule learning
+
+<Callout type="definition" title="Association rule learning">
+
+<Term id="association-rule">Association rule learning</Term> finds *rules* that describe relationships between items in a large dataset.
+
+</Callout>
+
+*Example:* *market basket analysis*. "If a customer buys bread, they are likely to buy butter." The shop can put these items near each other.
+
+Two numbers tell us how good a rule X → Y is:
+
+- <Term id="support">Support</Term> = the share of all baskets that have *both X and Y*
+- <Term id="confidence">Confidence</Term> = of the baskets that have X, the share that *also have Y*
+
+### Worked example: bread and butter
+
+A shop has 8 baskets:
+
+| Basket | Items |
+| --- | --- |
+| 1 | bread, milk |
+| 2 | bread, butter, eggs, milk |
+| 3 | butter, eggs, milk |
+| 4 | bread, butter, milk |
+| 5 | bread, butter, eggs |
+| 6 | bread, butter, milk |
+| 7 | bread, eggs |
+| 8 | butter, milk |
+
+For the rule *bread → butter*:
+
+- Bread and butter are together in baskets 2, 4, 5 and 6. Support = 4 ÷ 8 = *0.5*
+- Bread is in 6 baskets, and 4 of them also have butter. Confidence = 4 ÷ 6 = *0.67*
+
+So 67% of the customers who bought bread also bought butter.
+
+### Apriori algorithm
+
+The <Term id="apriori">Apriori algorithm</Term> first finds the *frequent itemsets*. These are sets of items whose support is at least a chosen minimum. Then it makes rules from them.
+
+It uses one idea to save time: *if a set is not frequent, no larger set that contains it can be frequent*. So it does not check those larger sets.
+
+## Anomaly detection
+
+<Callout type="definition" title="Anomaly detection">
+
+<Term id="anomaly-detection">Anomaly detection</Term> finds data points that are *very different from most of the data*. These points are called *outliers*.
+
+</Callout>
+
+*Examples:*
+
+- *Fraud detection:* a card is always used in Salem for small amounts. One day it is used in another country for a very large amount.
+- *Manufacturing:* finding defective products.
+- *Cybersecurity:* unusual traffic in a network.
+
+## Advantages and challenges
+
+| Advantages | Challenges |
+| --- | --- |
+| *No labels needed*, so it costs less | *Hard to evaluate*, because there is no correct answer |
+| Finds *hidden patterns* | Results can be *hard to interpret* without knowledge of the subject |
+| Works for *many kinds of problems* | It may learn *noise* as if it were a pattern |
+| Useful for *large datasets* that nobody can label | It is hard to choose the *right algorithm* |
+
+## Applications
+
+- *Healthcare:* find subtypes of a disease from genetic data.
+- *Retail:* divide customers into groups for marketing.
+- *Documents:* group news articles by topic.
+- *Social networks:* find communities of friends.
+- *Images:* compress an image or group similar images.
+
+<KeyPoints>
+
+- *Unsupervised learning* finds patterns in unlabelled data.
+- The four types are *clustering, dimensionality reduction, association rule learning* and *anomaly detection*.
+- *Clustering*: K-means, hierarchical clustering and DBSCAN.
+- *PCA* keeps the directions with the *largest variance*.
+- *Support* is the share of baskets with both items. *Confidence* is the share of baskets with X that also have Y.
+- *Apriori* finds frequent itemsets and then makes rules.
+- *Anomaly detection* finds outliers, such as fraud.
+- The main challenge is evaluation, because there are no labels.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

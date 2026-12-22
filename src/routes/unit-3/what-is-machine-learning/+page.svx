@@ -1,0 +1,138 @@
+---
+id: t16
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import NestedFieldsFigure from './NestedFieldsFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Definition of machine learning
+
+<Callout type="definition" title="Machine learning">
+
+<Term id="machine-learning">Machine learning (ML)</Term> is a branch of artificial intelligence that enables systems to *automatically learn and improve from experience* without being *explicitly programmed*.
+
+</Callout>
+
+In normal programming, a person writes the rules. In machine learning, the computer *finds the rules from data*.
+
+| | Normal programming | Machine learning |
+| --- | --- | --- |
+| *We give* | Rules and data | Data and answers |
+| *We get* | Answers | Rules (a *model*) |
+
+*Example:* to find spam, we could write a rule such as "if the email has the word prize, it is spam". But spam changes all the time. A machine learning system looks at many old emails and learns the patterns by itself.
+
+### Key components of machine learning
+
+| Component | Meaning |
+| --- | --- |
+| *Data* | The examples that the system learns from. Good data is the base of a good model. |
+| *Algorithm* | The procedure that finds patterns in the data, such as a decision tree or a neural network |
+| <Term id="model">Model</Term> | The *output* of the algorithm. It holds the learned patterns and makes predictions. |
+| *Training* | The algorithm learns the relationship between the input <Term id="feature">features</Term> and the target |
+| *Testing and validation* | We check the model on *new, unseen data* |
+| *Feedback loop* | Some systems keep learning when new data arrives |
+
+### Example: spam detection
+
+1. *Data:* collect emails. Each one is marked "spam" or "not spam".
+2. *Training:* the algorithm finds patterns, such as certain words or unknown senders.
+3. *Model:* the learned patterns are stored.
+4. *Testing:* check the model on emails that it has not seen.
+5. *Prediction:* the model marks a new email as spam or not spam.
+
+### Characteristics of machine learning
+
+- *Data-driven*: it learns from data, not from fixed rules.
+- *Adaptive*: it can improve with more data and training.
+- *Generalisation*: a good model works well on *new, unseen* data.
+- *Iterative*: we train, test and improve the model many times.
+
+<Callout type="remember">
+
+The aim of machine learning is <Term id="generalisation">generalisation</Term>. A model that is good only on its training data is not useful.
+
+</Callout>
+
+## Significance of machine learning
+
+1. *Automation of tasks*: it does repeated work, such as filtering spam.
+2. *Accuracy and efficiency*: it finds patterns in large amounts of data quickly, as in medical diagnosis and fraud detection.
+3. *Adaptability and scalability*: it learns from new data and can handle growing datasets.
+4. *Data-driven decisions*: businesses use it for market analysis and demand forecasting.
+5. *Real-time applications*: self-driving cars and financial trading need fast decisions.
+6. *Personalisation*: Netflix, YouTube and Amazon recommend items for each user.
+7. *Cost reduction*: predictive maintenance finds a fault before the machine breaks down.
+8. *New technology*: ML is the base of natural language processing, computer vision and robotics.
+
+## AI, machine learning and deep learning
+
+The three fields are *nested*. Deep learning is a part of machine learning, and machine learning is a part of AI.
+
+<NestedFieldsFigure />
+
+<Callout type="draw">
+
+Draw three circles, one inside the other. The outer circle is AI, the middle one is ML and the inner one is DL. Write one example in each.
+
+</Callout>
+
+### Differences between AI, ML and DL
+
+| Aspect | Artificial intelligence (AI) | Machine learning (ML) | <Term id="deep-learning">Deep learning (DL)</Term> |
+| --- | --- | --- | --- |
+| *Definition* | Machines that mimic human intelligence | A subset of AI that learns from data | A subset of ML that uses *neural networks with many layers* |
+| *Scope* | Includes ML, DL and rule-based systems | Algorithms that learn and improve | Learning from large datasets with deep networks |
+| *Data* | May or may not need data | Mostly structured data | Large amounts of data, often unstructured (images, audio, text) |
+| *Features* | Rules can be written by hand | People usually choose the features | Learns the features *automatically* from raw data |
+| *Hardware* | Standard hardware is enough for simple systems | Moderate computing power | High-performance GPUs or TPUs |
+| *Techniques* | Rule-based logic, search | Decision trees, linear regression, SVM | CNNs (for images), RNNs (for sequences) |
+| *Examples* | Expert systems, chatbots, robotics | Spam filters, recommendation systems, fraud detection | Image recognition, speech to text, self-driving cars |
+
+<Callout type="in-short">
+
+All deep learning is machine learning, and all machine learning is AI. But not all AI is machine learning. A rule-based expert system is AI, and it does not learn.
+
+</Callout>
+
+## Applications of machine learning
+
+| Area | Examples |
+| --- | --- |
+| *Healthcare* | Disease diagnosis from X-rays, drug discovery, personalised medicine |
+| *Finance* | Fraud detection, credit scoring, algorithmic trading |
+| *Retail and e-commerce* | Recommendation systems, customer segmentation, inventory management |
+| *Transportation* | Self-driving cars, route optimisation, traffic management |
+| *Education* | Personalised learning, automated grading, finding students who need help |
+| *Entertainment* | Film and song recommendation, speech recognition |
+| *Manufacturing* | Quality control, predictive maintenance |
+| *Agriculture* | Crop monitoring, pest detection, yield prediction |
+| *Energy* | Demand forecasting, smart grids |
+| *Cybersecurity* | Threat detection, malware detection, spam filtering |
+| *Social media* | Content moderation, fake news detection, sentiment analysis |
+
+<Callout type="example" title="Exam tip">
+
+For a long answer, choose four or five areas. For each one, write the *input data*, what the model *predicts* and the *benefit*. For example, credit scoring uses a customer's income and past loans to predict if the customer will repay a new loan. This helps the bank to reduce its losses.
+
+</Callout>
+
+<KeyPoints>
+
+- *Machine learning* is a branch of AI in which systems learn from data without being explicitly programmed.
+- The key components are *data, algorithm, model, training, testing* and *feedback loop*.
+- A *model* is the output of a learning algorithm applied to data.
+- *Generalisation* means that the model works well on new, unseen data.
+- *DL is a subset of ML, and ML is a subset of AI*.
+- In ML, people usually choose the features. In DL, the network learns the features from raw data.
+- ML is used in healthcare, finance, retail, transport, education and many other areas.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />
