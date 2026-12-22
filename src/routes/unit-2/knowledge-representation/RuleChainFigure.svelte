@@ -85,6 +85,10 @@
 		padding: 0;
 	}
 
+	.row li {
+		margin: 0;
+	}
+
 	.fact,
 	.rule {
 		border: var(--border-control);

@@ -328,6 +328,7 @@
 	.cpts {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: flex-start;
 		gap: var(--space-3);
 		margin-top: var(--space-3);
 	}
@@ -342,6 +343,7 @@
 		font-weight: 600;
 		text-align: left;
 		padding-bottom: 2px;
+		white-space: nowrap;
 	}
 
 	.cpt th,

@@ -32,6 +32,7 @@ npm run preview    # serve the built site at http://localhost:4173
 npm run lint           # Prettier and ESLint
 npm run check          # svelte-check (types)
 npm run check:content  # no course codes anywhere; every <Term> is in the glossary
+npm run check:style    # colours and sizes come from the design tokens
 npm run test:unit      # Vitest
 npm run test:e2e       # Playwright + axe accessibility tests (light and dark), and no sideways scroll at 320 px
 npm run verify         # everything above except the e2e tests, then a build
