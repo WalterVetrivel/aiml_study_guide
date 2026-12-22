@@ -35,45 +35,54 @@
 		gap: var(--space-2);
 		min-height: 40px;
 		padding: var(--space-1) var(--space-2);
-		border: var(--border);
-		background: var(--surface);
+		border: var(--border-control);
+		border-radius: var(--radius);
+		background: var(--button);
+		box-shadow: var(--shadow-button);
 		color: var(--ink);
 		font: inherit;
 		font-size: var(--text-small);
-		font-weight: 600;
+		font-weight: 500;
 		cursor: pointer;
+	}
+
+	.switch:hover {
+		background: var(--button-hover);
+		box-shadow: var(--shadow-button-hover);
 	}
 
 	.track {
 		position: relative;
 		width: 34px;
 		height: 18px;
-		border: var(--border-small);
+		border: var(--border-control);
+		border-radius: 9px;
 		background: var(--paper);
 	}
 
 	.thumb {
 		position: absolute;
-		top: 1px;
-		left: 1px;
+		top: 2px;
+		left: 2px;
 		width: 12px;
 		height: 12px;
-		background: var(--ink);
+		border-radius: 50%;
+		background: var(--ink-muted);
 		transition: transform var(--dur-press) var(--ease);
 	}
 
 	[aria-checked='true'] .track {
-		background: var(--accent);
+		border-color: var(--button-on-edge);
+		background: var(--blue-strong);
 	}
 
 	[aria-checked='true'] .thumb {
 		transform: translateX(16px);
-		background: var(--on-block);
+		background: var(--on-strong);
 	}
 
 	.state {
 		min-width: 2ch;
-		font-variant-caps: all-small-caps;
 	}
 
 	.compact .label,

@@ -32,7 +32,7 @@
 <style>
 	.footer {
 		border-top: var(--border);
-		background: var(--surface);
+		background: var(--surface-muted);
 		padding: var(--space-6) var(--space-4);
 	}
 
@@ -49,7 +49,8 @@
 		max-width: var(--measure);
 		padding: var(--space-3) var(--space-4);
 		border: var(--border);
-		background: var(--paper);
+		border-radius: var(--radius);
+		background: var(--surface);
 	}
 
 	ul {
@@ -60,7 +61,7 @@
 		margin: 0;
 		padding: 0;
 		justify-content: center;
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	ul a {

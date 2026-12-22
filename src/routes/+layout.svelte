@@ -53,10 +53,14 @@
 		top: -100px;
 		z-index: 50;
 		padding: var(--space-2) var(--space-4);
-		background: var(--accent);
-		color: var(--on-block);
-		border: var(--border);
-		font-weight: 700;
+		border-radius: var(--radius);
+		background: var(--accent-strong);
+		color: var(--on-strong);
+		font-weight: 600;
+	}
+
+	.skip:hover {
+		color: var(--on-strong);
 	}
 
 	.skip:focus {

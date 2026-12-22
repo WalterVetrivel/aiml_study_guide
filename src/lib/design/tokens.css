@@ -80,6 +80,12 @@
 	--tip-ink: #f4f8f0;
 	--tip-link: #a9d2f5;
 
+	/* Folder icons; the back and front follow the section colour */
+	--folder-back: #3a6d20;
+	--folder-front: #6fa844;
+	--folder-sheet: #fffefa;
+	--folder-ink: #10201b;
+
 	/* Borders, corners and shadows */
 	--border-thick: 1px;
 	--border-thin: 1px;
@@ -92,6 +98,7 @@
 	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #1d382817;
 	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #1d38281f;
 	--shadow-pressed: inset 0 1px 3px #00000033;
+	--shadow-bar: 0 1px 2px #1d382808, 0 2px 6px #1d38280d;
 	--shadow-overlay: 0 4px 12px #1d382814, 0 20px 48px #1d382824;
 	--shadow-none: 0 0 0 0 transparent;
 
@@ -208,6 +215,8 @@
 	--accent: var(--green-tint);
 	--accent-ink: var(--green-ink);
 	--accent-strong: var(--green-strong);
+	--folder-back: #3a6d20;
+	--folder-front: #6fa844;
 }
 .accent-unit-3,
 .accent-unit-4,
@@ -216,4 +225,6 @@
 	--accent: var(--blue-tint);
 	--accent-ink: var(--blue-ink);
 	--accent-strong: var(--blue-strong);
+	--folder-back: #1c578c;
+	--folder-front: #4a92cf;
 }
