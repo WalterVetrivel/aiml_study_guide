@@ -90,6 +90,11 @@
 		box-shadow: var(--shadow-card);
 	}
 
+	/* A long unit title wraps instead of making a phone page scroll sideways */
+	.header .tag {
+		white-space: normal;
+	}
+
 	.summary {
 		font-size: var(--text-sub);
 		max-width: var(--measure);
@@ -123,6 +128,13 @@
 		}
 		.rightnav {
 			display: none;
+		}
+	}
+
+	/* Long words such as "representation" must fit on the smallest phones */
+	@media (max-width: 399px) {
+		h1 {
+			font-size: var(--text-section);
 		}
 	}
 </style>
