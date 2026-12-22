@@ -1,0 +1,236 @@
+---
+id: t15
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+	import PiFigure from './PiFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Approximate inference
+
+<Callout type="definition" title="Approximate inference">
+
+<Term id="approximate-inference">Approximate inference</Term> finds an *estimate* of a probability, not the exact value. It needs *much less computation* than exact inference.
+
+</Callout>
+
+### Need for approximate inference
+
+- Exact inference is *not practical for large networks*.
+- Its cost can grow *exponentially* with the number of variables and dependencies.
+- In many problems, a *good estimate* is enough.
+
+| | Exact inference | Approximate inference |
+| --- | --- | --- |
+| *Answer* | Exact | An estimate |
+| *Speed on large networks* | Very slow | Much faster |
+| *Examples* | Variable elimination, junction tree, belief propagation | Sampling, variational inference, loopy belief propagation |
+
+There are three groups of techniques: *sampling methods*, *variational inference* and *loopy belief propagation*.
+
+## Monte Carlo methods
+
+<Callout type="definition" title="Monte Carlo methods">
+
+<Term id="monte-carlo">Monte Carlo methods</Term> use *random samples* to estimate a value. More samples give a better estimate.
+
+</Callout>
+
+The steps are:
+
+1. *Define the problem*: decide what you want to estimate.
+2. *Generate random samples*.
+3. *Compute the estimate*: usually, count or average the samples.
+
+### Example: estimating π
+
+Put random points in a square of side 1. Draw a quarter circle of radius 1 inside it. The area of the quarter circle is π/4. So:
+
+π ≈ 4 × (points inside the quarter circle ÷ total points)
+
+<PiFigure />
+
+## Direct sampling
+
+*Direct sampling* creates samples from a Bayesian network that has *no evidence*. It samples each variable in order, with *parents before children*.
+
+### The sprinkler network
+
+*Cloudy* weather influences the *Sprinkler* and *Rain*. The sprinkler and rain both make the *grass wet*.
+
+| Cloudy | P(Sprinkler = true) | P(Rain = true) |
+| --- | --- | --- |
+| true | 0.1 | 0.8 |
+| false | 0.5 | 0.2 |
+
+| Sprinkler | Rain | P(WetGrass = true) |
+| --- | --- | --- |
+| true | true | 0.99 |
+| true | false | 0.90 |
+| false | true | 0.90 |
+| false | false | 0.00 |
+
+The prior is P(Cloudy = true) = 0.5.
+
+### Worked example: one sample
+
+The order is Cloudy, Sprinkler, Rain, WetGrass.
+
+| Step | Sample from | (true, false) | Suppose we get |
+| --- | --- | --- | --- |
+| 1 | P(Cloudy) | (0.5, 0.5) | *true* |
+| 2 | P(Sprinkler &#124; Cloudy = true) | (0.1, 0.9) | *false* |
+| 3 | P(Rain &#124; Cloudy = true) | (0.8, 0.2) | *true* |
+| 4 | P(WetGrass &#124; Sprinkler = false, Rain = true) | (0.9, 0.1) | *true* |
+
+The sample is *[true, false, true, true]*. The probability of getting this sample is 0.5 × 0.9 × 0.8 × 0.9 = *0.324*. So we expect about 32.4% of all samples to be this one.
+
+### Finding the estimate
+
+Count the samples that match, and divide by the total.
+
+<Callout type="example">
+
+We generate 1000 samples. Rain is true in 511 of them. So the estimate is P(Rain = true) ≈ 511 ÷ 1000 = *0.511*. The exact value is 0.5.
+
+</Callout>
+
+<Expandable title="Sampling when there is evidence">
+
+The textbook gives two simple methods:
+
+- *Rejection sampling*: generate samples as above, but throw away those that do not match the evidence. It wastes many samples when the evidence is rare.
+- *Likelihood weighting*: fix the evidence variables to their observed values. Give each sample a weight that shows how likely the evidence is in that sample.
+
+You can try both in the figure below.
+
+</Expandable>
+
+## Markov chain Monte Carlo (MCMC)
+
+<Callout type="definition" title="Markov chain Monte Carlo">
+
+<Term id="mcmc">MCMC</Term> does not create each sample from the beginning. It makes a *small random change to the last sample*. After many steps, the samples follow the distribution that we want.
+
+</Callout>
+
+Two common MCMC algorithms are *Metropolis-Hastings* and *Gibbs sampling*.
+
+### Gibbs sampling
+
+<Term id="gibbs-sampling">Gibbs sampling</Term> changes *one variable at a time*:
+
+1. *Fix* the evidence variables to their observed values.
+2. Give the other variables *random* starting values.
+3. Choose one non-evidence variable. *Sample a new value* for it, using the current values of the other variables.
+4. *Repeat* step 3 many times. Each state that we visit is one sample.
+
+In a Bayesian network, step 3 needs only the variable's *Markov blanket*: its parents, its children and its children's other parents.
+
+### Worked example: P(Rain | Sprinkler = true, WetGrass = true)
+
+The order in each state is [Cloudy, Sprinkler, Rain, WetGrass]. Sprinkler and WetGrass always stay true.
+
+| Step | What happens | State |
+| --- | --- | --- |
+| Start | Cloudy and Rain get random values: true and false | [true, *true*, false, *true*] |
+| 1 | Sample Cloudy, given Sprinkler = true and Rain = false. Suppose we get false. | [false, *true*, false, *true*] |
+| 2 | Sample Rain, given Cloudy = false, Sprinkler = true and WetGrass = true. Suppose we get true. | [false, *true*, true, *true*] |
+| ... | Repeat many times | |
+
+Suppose we visit 80 states. Rain is true in *20* of them and false in *60*. Now normalise:
+
+- P(Rain = true) ≈ 20 ÷ 80 = *0.25*
+- P(Rain = false) ≈ 60 ÷ 80 = *0.75*
+
+The exact value for Rain = true is 0.32. With more samples, the estimate comes closer to it. Change the number of samples in the figure to see this.
+
+<BayesNetFigure title="Sampling in the sprinkler network" network="sprinkler" method="gibbs" />
+
+## Variational inference
+
+<Callout type="definition" title="Variational inference">
+
+<Term id="variational-inference">Variational inference</Term> changes inference into an *optimisation problem*. It finds a *simple distribution* that is *as close as possible* to the true posterior.
+
+</Callout>
+
+It does not use random samples to represent the posterior. It works well for large datasets.
+
+The steps are:
+
+1. *Choose a family of distributions* q(z) that is easy to work with.
+2. *Define the objective*. This is usually the *Evidence Lower Bound (ELBO)*.
+3. *Optimise the ELBO*, for example with gradient descent, to find the best q(z).
+
+<Formula label="Evidence Lower Bound (ELBO)" reading="The average, under q of z, of the log of the joint probability of x and z, minus the log of q of z.">
+
+```math
+\text{ELBO} = \mathbb{E}_{q(z)}\left[\log p(x, z) - \log q(z)\right]
+```
+
+</Formula>
+
+Here x is the *observed data*, z is the *hidden variables*, and q(z) is the *approximate posterior*. A *higher ELBO* means that q(z) is closer to the true posterior.
+
+| Method | Main idea | Advantage | Disadvantage |
+| --- | --- | --- | --- |
+| *Mean-field approximation* | Assumes that all variables are *independent* | Simple and fast | Less accurate |
+| *Structured variational methods* | Keep *some dependencies* between variables | More accurate | More computation |
+
+*Example:* variational autoencoders (VAEs) use variational inference to generate new data, such as images.
+
+## Loopy belief propagation
+
+<Callout type="definition" title="Loopy belief propagation">
+
+<Term id="loopy-belief-propagation">Loopy belief propagation (LBP)</Term> uses belief propagation on networks that have *loops*. The answer is approximate.
+
+</Callout>
+
+The sprinkler network has a loop: Cloudy, Sprinkler, WetGrass, Rain and back to Cloudy (without the arrow directions).
+
+The steps are:
+
+1. *Initialisation*: set starting messages on all edges.
+2. *Message passing*: update the messages *again and again*, using the messages from the neighbours.
+3. *Belief update*: compute the probability at each node from its incoming messages.
+
+LBP *does not always converge*. This means that the messages may never settle to fixed values. When it converges, the estimates are often good.
+
+*Example:* in stereo vision, LBP uses neighbouring pixels to estimate how far away each pixel is.
+
+## Challenges in approximate inference
+
+- *Convergence*: MCMC may need many steps before its estimates are good.
+- *Scalability*: very large networks can still need a lot of computation.
+- *Quality*: the accuracy depends on the method, its settings and the network.
+
+## Applications of approximate inference
+
+- *Machine learning*: clustering, classification and regression.
+- *Medical diagnosis*: linking symptoms and diseases in large networks.
+- *Robotics*: combining sensor data and making decisions in real time.
+
+<KeyPoints>
+
+- *Approximate inference* gives an estimate with much less computation than exact inference.
+- *Monte Carlo methods* use random samples. More samples give a better estimate.
+- *Direct sampling* samples each variable in order, with parents before children.
+- *MCMC* changes the last sample a little to get the next one.
+- *Gibbs sampling* is an MCMC method. It fixes the evidence and samples one variable at a time.
+- *Variational inference* finds a simple distribution close to the true posterior by optimising the *ELBO*.
+- *Mean-field approximation* assumes that all variables are independent.
+- *Loopy belief propagation* works on networks with loops, but it may not converge.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

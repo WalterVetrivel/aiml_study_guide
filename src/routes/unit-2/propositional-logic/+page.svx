@@ -1,0 +1,196 @@
+---
+id: t10
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import TruthTableFigure from '#lib/engines/logic/TruthTableFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Propositions
+
+<Callout type="definition" title="Proposition">
+
+A <Term id="proposition">proposition</Term> is a declarative statement that is *either true or false, but not both*.
+
+</Callout>
+
+| Statement | Is it a proposition? |
+| --- | --- |
+| The sky is blue. | Yes (true) |
+| Cats are aquatic animals. | Yes (false) |
+| Close the door. | No. It is a command. |
+| What time is it? | No. It is a question. |
+
+*Propositional logic* is the logic of propositions. We use capital letters such as *P*, *Q* and *R* for propositions. *Example:* P: The sky is blue.
+
+## Syntax of propositional logic
+
+The *syntax* tells us how to write correct expressions. There are three parts:
+
+- *Propositions*: capital letters such as P and Q.
+- *Logical connectives*: symbols that join propositions, such as ∧ and ∨.
+- *Parentheses*: brackets that show which part to do first.
+
+An expression that follows these rules is called a *well-formed formula (WFF)*. *Example:* `(P ∧ Q) → R` is a WFF, but `P ∧ → Q` is not.
+
+### Logical connectives
+
+| Connective | Name | When it is true | Example |
+| --- | --- | --- | --- |
+| *¬P* (NOT) | *Negation* | When P is false | It is not raining |
+| *P ∧ Q* (AND) | *Conjunction* | When both are true | It is sunny and it is warm |
+| *P ∨ Q* (OR) | *Disjunction* | When at least one is true | It is sunny or it is raining |
+| *P → Q* (IMPLIES) | *Implication* | Always, except when P is true and Q is false | If you study, you will pass |
+| *P ↔ Q* (IFF) | *Biconditional* | When both have the same value | You will pass if and only if you study |
+
+When there are no brackets, the order is ¬, ∧, ∨, →, ↔. So `¬P ∧ Q` means `(¬P) ∧ Q`.
+
+Some textbooks write ⇒ for → and ⇔ for ↔. The meaning is the same.
+
+## Truth tables
+
+The *semantics* tells us what an expression means: is it true or false? We find this with a *truth table*. It lists *all possible combinations* of truth values.
+
+| P | Q | ¬P | P ∧ Q | P ∨ Q | P → Q | P ↔ Q |
+| --- | --- | --- | --- | --- | --- | --- |
+| T | T | F | T | T | *T* | T |
+| T | F | F | F | T | *F* | F |
+| F | T | T | F | T | *T* | F |
+| F | F | T | F | F | *T* | T |
+
+With n propositions, the truth table has *2ⁿ rows*.
+
+<Callout type="remember">
+
+P → Q is false in *only one case*: P is true and Q is false. "If you study, you will pass" is broken only when you study and still fail. If you do not study, the statement is not broken.
+
+</Callout>
+
+### Tautology, contradiction and contingency
+
+| Type | Meaning | Example |
+| --- | --- | --- |
+| <Term id="tautology">Tautology</Term> | *Always true* | P ∨ ¬P |
+| *Contradiction* | *Always false* | P ∧ ¬P |
+| *Contingency* | *Sometimes true, sometimes false* | P ∧ Q |
+
+### Facts about propositional logic
+
+- *Bivalence*: a proposition is true or false. There is nothing in between.
+- *Compositionality*: the value of a complex proposition depends on the values of its parts.
+- *Non-ambiguity*: each proposition has only one meaning.
+
+## Logical equivalence
+
+<Callout type="definition" title="Logical equivalence">
+
+Two statements are <Term id="logical-equivalence">logically equivalent</Term> (≡) if they have the *same truth value in every case*.
+
+</Callout>
+
+### Worked example: S → T ≡ ¬S ∨ T
+
+| S | T | S → T | ¬S | ¬S ∨ T |
+| --- | --- | --- | --- | --- |
+| T | T | *T* | F | *T* |
+| T | F | *F* | F | *F* |
+| F | T | *T* | T | *T* |
+| F | F | *T* | T | *T* |
+
+The columns for S → T and ¬S ∨ T are the same. So the two statements are equivalent.
+
+Another useful equivalence is *P ↔ Q ≡ (P → Q) ∧ (Q → P)*.
+
+### Properties of operators
+
+| Property | With ∧ | With ∨ |
+| --- | --- | --- |
+| *Commutativity* | P ∧ Q ≡ Q ∧ P | P ∨ Q ≡ Q ∨ P |
+| *Associativity* | (P ∧ Q) ∧ R ≡ P ∧ (Q ∧ R) | (P ∨ Q) ∨ R ≡ P ∨ (Q ∨ R) |
+| *Distributivity* | P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R) | P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R) |
+| *Identity* | P ∧ true ≡ P | P ∨ false ≡ P |
+| *Domination* | P ∧ false ≡ false | P ∨ true ≡ true |
+| *Idempotence* | P ∧ P ≡ P | P ∨ P ≡ P |
+
+*Double negation:* ¬(¬P) ≡ P.
+
+<Expandable title="Two more equivalences from the textbook">
+
+- *De Morgan's laws*: ¬(P ∧ Q) ≡ ¬P ∨ ¬Q, and ¬(P ∨ Q) ≡ ¬P ∧ ¬Q.
+- *Contraposition*: P → Q ≡ ¬Q → ¬P.
+
+</Expandable>
+
+## Inference rules
+
+An *inference rule* lets us get a new true statement from statements that we already know.
+
+| Rule | We know | We can conclude |
+| --- | --- | --- |
+| <Term id="modus-ponens">Modus ponens</Term> | P → Q and *P* | *Q* |
+| <Term id="modus-tollens">Modus tollens</Term> | P → Q and *¬Q* | *¬P* |
+
+<Callout type="example">
+
+The rule is: "If it rains, then the ground is wet."
+
+- *Modus ponens:* It rains. So, the ground is wet.
+- *Modus tollens:* The ground is not wet. So, it did not rain.
+
+</Callout>
+
+<Callout type="remember">
+
+If the ground is wet, we *cannot* conclude that it rained. Someone may have washed the floor.
+
+</Callout>
+
+### Checking an inference with a truth table
+
+The knowledge base *entails* a statement if the statement is true in *every row where the knowledge base is true*. This is called <Term id="entailment">entailment</Term>, written *KB ⊨ α*.
+
+The figure starts with modus ponens. The highlighted row is the only row where the knowledge base is true, and Q is true there. To check modus tollens, change the second line of the knowledge base to `¬Q` and the query to `¬P`.
+
+<TruthTableFigure title="Checking inference with a truth table" />
+
+## Applications of propositional logic
+
+- *Knowledge representation*: expert systems store knowledge as propositions and rules.
+- *Automated reasoning*: inference rules find new facts from known facts.
+- *Problem solving and planning*: the STRIPS planning system uses it to describe the conditions and effects of actions.
+- *Decision making*: logical rules store the conditions for a decision.
+- *Natural language processing*: sentences are changed into logical form.
+- *Game theory and multi-agent systems*: it models what agents believe and do.
+
+## Limitations of propositional logic
+
+| Limitation | Meaning |
+| --- | --- |
+| *Lack of expressiveness* | It cannot talk about objects and their relationships |
+| *No quantifiers* | It cannot say "for all" or "there exists". *Example:* "All human beings are mortal." |
+| *Scalability* | The truth table doubles in size with each new proposition |
+| *Limited inference* | It handles only true or false, not probabilities |
+
+First-order logic solves the first two problems. Probability solves the last one.
+
+<KeyPoints>
+
+- A *proposition* is a statement that is either true or false, but not both.
+- The five connectives are *¬, ∧, ∨, →* and *↔*.
+- *P → Q* is false only when P is true and Q is false.
+- A *truth table* lists every combination of truth values. It has 2ⁿ rows for n propositions.
+- A *tautology* is always true. A *contradiction* is always false. A *contingency* can be either.
+- *S → T ≡ ¬S ∨ T*.
+- *Modus ponens*: from P → Q and P, conclude Q.
+- *Modus tollens*: from P → Q and ¬Q, conclude ¬P.
+- Propositional logic has no objects, no quantifiers and no probabilities.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

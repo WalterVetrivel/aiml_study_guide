@@ -1,0 +1,214 @@
+---
+id: t14
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+	import JunctionTreeFigure from './JunctionTreeFigure.svelte';
+	import { href } from '#lib/paths';
+	import { quiz } from './quiz';
+</script>
+
+## Exact inference
+
+<Callout type="definition" title="Exact inference">
+
+<Term id="exact-inference">Exact inference</Term> computes the *exact probability distribution* of some variables, given the *observed evidence* on other variables.
+
+</Callout>
+
+Every inference problem has three kinds of variables:
+
+| Variable | Meaning | In the query P(B &#124; j) |
+| --- | --- | --- |
+| *Query* variable | What we want to find | Burglary |
+| *Evidence* variables | What we have observed | JohnCalls = true |
+| *Hidden* variables | All the others | Earthquake, Alarm, MaryCalls |
+
+There are three main methods:
+
+1. *Variable elimination*
+2. *Junction tree algorithm*
+3. *Belief propagation*
+
+### The general formula
+
+To answer a query, we add up the joint probability over all values of the hidden variables. This is called *summing out* the hidden variables.
+
+<Formula label="Inference by summing out" reading="The probability of the query Q and the evidence e is the sum, over all values of the hidden variables, of the product of all the CPT values.">
+
+```math
+P(Q, e) = \sum_{z_1} \sum_{z_2} \cdots \sum_{z_k} \prod_{i=1}^{n} P(X_i \mid \text{parents}(X_i))
+```
+
+</Formula>
+
+Here z₁ to z<sub>k</sub> are the *hidden* variables. Doing this sum directly is called *inference by enumeration*. It repeats many calculations, so it is slow.
+
+## Variable elimination
+
+<Callout type="definition" title="Variable elimination">
+
+<Term id="variable-elimination">Variable elimination</Term> *sums out the hidden variables one by one*. It stores the results in tables, so it does not repeat calculations.
+
+</Callout>
+
+The tables are called *factors*. The steps are:
+
+1. *Factorisation*: write one factor for each CPT in the network.
+2. *Elimination*: for each hidden variable, multiply the factors that contain it. Then sum over its values.
+3. *Normalisation*: divide by the total, so that the probabilities add up to 1.
+
+### Worked example: P(Burglary | JohnCalls = true)
+
+John called. What is the probability of a burglary? We use the CPTs of the <a href={href('/unit-2/bayesian-networks')}>burglary network</a>.
+
+*Step 1: write the factors.* John called, so J is fixed to true.
+
+| Factor | Comes from |
+| --- | --- |
+| f(B) | P(B) |
+| f(E) | P(E) |
+| f(A, B, E) | P(A &#124; B, E) |
+| f(A) for John | P(j &#124; A): 0.90 if a, 0.05 if ¬a |
+| f(M, A) | P(M &#124; A) |
+
+*Step 2: choose the order.* We eliminate Mary (M), then Earthquake (E), then Alarm (A).
+
+*Step 3: eliminate M.* For every value of A, P(m | A) + P(¬m | A) = 1. So this factor becomes 1 and disappears.
+
+<Callout type="remember">
+
+You can ignore a variable if it is not an *ancestor* of a query variable or an evidence variable. Here, that is MaryCalls.
+
+</Callout>
+
+*Step 4: eliminate E.* Multiply f(E) and f(A, B, E), then sum over E.
+
+| | Calculation | Result |
+| --- | --- | --- |
+| a, b | 0.95 × 0.002 + 0.94 × 0.998 | *0.94002* |
+| a, ¬b | 0.29 × 0.002 + 0.001 × 0.998 | *0.00158* |
+| ¬a, b | 1 − 0.94002 | *0.05998* |
+| ¬a, ¬b | 1 − 0.00158 | *0.99842* |
+
+*Step 5: eliminate A.* Multiply by John's factor, then sum over A.
+
+| | Calculation | Result |
+| --- | --- | --- |
+| b | 0.90 × 0.94002 + 0.05 × 0.05998 | *0.8490* |
+| ¬b | 0.90 × 0.00158 + 0.05 × 0.99842 | *0.0513* |
+
+*Step 6: multiply by the prior P(B).*
+
+- P(b, j) = 0.001 × 0.8490 = *0.00085*
+- P(¬b, j) = 0.999 × 0.0513 = *0.05129*
+
+*Step 7: normalise.* The total is 0.00085 + 0.05129 = 0.05214.
+
+P(b | j) = 0.00085 ÷ 0.05214 ≈ *0.016*, or 1.6%
+
+John's call raises the probability of a burglary from 0.1% to 1.6%. It is still small, because burglaries are rare and John sometimes calls by mistake.
+
+Check the answer in the figure. The figure eliminates A before E, but the answer is the same. Then set MaryCalls to true and see what happens.
+
+<BayesNetFigure title="Variable elimination on the burglary network" method="elimination" evidence={{ J: 'true' }} />
+
+## Junction tree algorithm
+
+<Callout type="definition" title="Junction tree algorithm">
+
+The <Term id="junction-tree">junction tree algorithm</Term> changes the Bayesian network into a *tree of cliques*. Then it passes messages through the tree. It is also called the *clique tree algorithm*.
+
+</Callout>
+
+A *clique* is a group of nodes in which *every node is connected to every other node*.
+
+The steps are:
+
+1. *Triangulation*: first, connect the parents of each node and remove the arrow directions. Then make sure that every cycle of four or more nodes has a *chord*. A chord is an edge that joins two nodes of the cycle that are not next to each other in it.
+2. *Building the junction tree*: find the cliques and join them into a tree. The variables shared by two cliques are called the *separator*.
+3. *Message passing*: send messages *in to the root* (collect), and then *out from the root* (distribute).
+
+<JunctionTreeFigure />
+
+<Expandable title="The message formula">
+
+The message from clique i to clique j sums out every variable that is *not in the separator S*:
+
+```math
+m_{i \to j}(S) = \sum_{C_i \setminus S} \phi_{C_i}(X_{C_i})
+```
+
+Here φ is the *potential function* of the clique. It is the product of the clique's factors and of the messages it has received from its other neighbours.
+
+</Expandable>
+
+Variable elimination answers *one query* at a time. After message passing, a junction tree can give the probability of *every variable*.
+
+## Belief propagation
+
+<Callout type="definition" title="Belief propagation">
+
+In <Term id="belief-propagation">belief propagation (BP)</Term>, each node *sends messages to its neighbours*. The messages are used to find the probability at each node. It is exact when the network is a *tree*.
+
+</Callout>
+
+The steps are:
+
+1. *Initialisation*: each node starts with its own evidence and conditional probabilities.
+2. *Message passing*: nodes send messages to their neighbours and receive messages from them.
+3. *Belief update*: each node multiplies its incoming messages and normalises the result.
+
+### Worked example: W → S → F
+
+Use the network of <a href={href('/unit-2/bayesian-networks')}>weather, sickness and fever</a>. We observe a *fever* (F = 1). What is the probability of sickness?
+
+S receives two messages:
+
+| Message | Meaning | S = 1 | S = 0 |
+| --- | --- | --- | --- |
+| From W | P(S) from the weather | 0.4 × 0.3 + 0.1 × 0.7 = *0.19* | *0.81* |
+| From F | P(F = 1 &#124; S) | *0.8* | *0.05* |
+| *Product* | | 0.152 | 0.0405 |
+| *Belief* | Divide by 0.1925 | *0.79* | *0.21* |
+
+The fever raises the probability of sickness from 0.19 to 0.79.
+
+If the network has loops, we can first change it into a junction tree, or use *loopy belief propagation*, which is approximate.
+
+## Comparison of the methods
+
+| Method | Main idea | Best for |
+| --- | --- | --- |
+| *Variable elimination* | Sum out hidden variables one by one | One query |
+| *Junction tree* | Make a tree of cliques, then pass messages | Many queries on the same network |
+| *Belief propagation* | Pass messages between nodes | Networks that are trees |
+
+## Challenges of exact inference
+
+- *Exponential complexity*: in the worst case, the time grows exponentially with the number of variables. So exact inference is not practical for large, highly connected networks.
+- *Memory*: the methods must store large tables.
+- *Loops*: networks with loops need larger factors or cliques.
+
+For such networks, we use *approximate inference*.
+
+<KeyPoints>
+
+- *Exact inference* finds the exact probability of the query variables, given the evidence.
+- Variables are *query*, *evidence* or *hidden*. Hidden variables are *summed out*.
+- *Variable elimination* has three steps: factorisation, elimination and normalisation.
+- In the burglary network, P(b | j) ≈ 0.016.
+- The *junction tree algorithm* has three steps: triangulation, building the junction tree and message passing.
+- *Belief propagation* has three steps: initialisation, message passing and belief update. It is exact on trees.
+- Exact inference can take *exponential time* and a lot of memory in large networks.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

@@ -371,18 +371,258 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/backtracking-search#back-jumping'
 	},
 	{
+		id: 'knowledge-base',
+		term: 'Knowledge base (KB)',
+		definition: 'The set of facts and rules that an agent knows.',
+		example: 'Facts: Tom is a cat. Rules: all cats are mammals.',
+		taught: '/unit-2/knowledge-representation#knowledge-base-and-inference'
+	},
+	{
+		id: 'ontology',
+		term: 'Ontology',
+		definition: 'A structured framework of the concepts and categories in a subject.',
+		example: 'Animal, mammal and cat, and how they are related.',
+		taught: '/unit-2/knowledge-representation#components-of-krr'
+	},
+	{
+		id: 'semantic-network',
+		term: 'Semantic network',
+		definition:
+			'A graph that stores knowledge: the nodes are concepts and the edges are relationships.',
+		example: 'Tom is a Cat; Cat is a Mammal.',
+		taught: '/unit-2/knowledge-representation#techniques-of-knowledge-representation'
+	},
+	{
+		id: 'deductive-reasoning',
+		term: 'Deductive reasoning',
+		definition: 'Reasoning from known facts and rules to a certain conclusion.',
+		example: 'You must be 18 to get a licence. John is 17, so he cannot get one.',
+		taught: '/unit-2/knowledge-representation#types-of-reasoning'
+	},
+	{
+		id: 'inductive-reasoning',
+		term: 'Inductive reasoning',
+		definition:
+			'Reasoning from specific observations to a general rule that is likely, but not certain.',
+		example: 'Every customer liked the food, so the food is good.',
+		taught: '/unit-2/knowledge-representation#types-of-reasoning'
+	},
+	{
+		id: 'abductive-reasoning',
+		term: 'Abductive reasoning',
+		definition: 'Reasoning from an observation to its best explanation.',
+		example: 'The floor is wet, so it probably rained.',
+		taught: '/unit-2/knowledge-representation#types-of-reasoning'
+	},
+	{
+		id: 'proposition',
+		term: 'Proposition',
+		definition: 'A declarative statement that is either true or false, but not both.',
+		example: 'The sky is blue.',
+		taught: '/unit-2/propositional-logic#propositions'
+	},
+	{
+		id: 'tautology',
+		term: 'Tautology',
+		definition: 'A proposition that is always true.',
+		example: 'P ∨ ¬P',
+		taught: '/unit-2/propositional-logic#tautology-contradiction-and-contingency'
+	},
+	{
+		id: 'logical-equivalence',
+		term: 'Logical equivalence',
+		definition:
+			'Two statements are logically equivalent if they have the same truth value in every case.',
+		example: 'S → T and ¬S ∨ T',
+		taught: '/unit-2/propositional-logic#logical-equivalence'
+	},
+	{
+		id: 'modus-ponens',
+		term: 'Modus ponens',
+		definition: 'The inference rule: if P → Q and P are true, then Q is true.',
+		example: 'If it rains, the ground is wet. It rains. So, the ground is wet.',
+		taught: '/unit-2/propositional-logic#inference-rules'
+	},
+	{
+		id: 'modus-tollens',
+		term: 'Modus tollens',
+		definition: 'The inference rule: if P → Q and ¬Q are true, then ¬P is true.',
+		example: 'If it rains, the ground is wet. The ground is not wet. So, it did not rain.',
+		taught: '/unit-2/propositional-logic#inference-rules'
+	},
+	{
+		id: 'first-order-logic',
+		term: 'First-order logic (FOL)',
+		definition: 'Logic with objects, predicates and quantifiers. Also called predicate logic.',
+		example: '∀x (Cat(x) → Mammal(x)) means all cats are mammals.',
+		taught: '/unit-2/first-order-logic'
+	},
+	{
+		id: 'predicate',
+		term: 'Predicate',
+		definition:
+			'A property of an object or a relationship between objects, which is true or false.',
+		example: 'Likes(Alice, Bob) means Alice likes Bob.',
+		taught: '/unit-2/first-order-logic#components-of-first-order-logic'
+	},
+	{
+		id: 'quantifier',
+		term: 'Quantifier',
+		definition:
+			'A symbol that says how many objects a statement is about: ∀ (for all) or ∃ (there exists).',
+		example: '∃x Likes(x, IceCream) means someone likes ice cream.',
+		taught: '/unit-2/first-order-logic#quantifiers'
+	},
+	{
+		id: 'unification',
+		term: 'Unification',
+		definition: 'Finding a substitution that makes two logical expressions the same.',
+		example: 'Cat(x) and Cat(Tom) become the same with x = Tom.',
+		taught: '/unit-2/first-order-logic#unification'
+	},
+	{
+		id: 'resolution',
+		term: 'Resolution',
+		definition:
+			'An inference rule that proves a goal by showing that its negation leads to a contradiction.',
+		taught: '/unit-2/first-order-logic#resolution'
+	},
+	{
+		id: 'prior-probability',
+		term: 'Prior probability',
+		definition: 'The belief in an event before considering any other information.',
+		example: 'P(Total = 11) = 1/18 for two dice.',
+		taught: '/unit-2/probability-bayes-rule#prior-and-conditional-probability'
+	},
+	{
+		id: 'independence',
+		term: 'Independence',
+		definition: 'Two events are independent if one does not change the probability of the other.',
+		example: 'The results of two dice.',
+		taught: '/unit-2/probability-bayes-rule#independence'
+	},
+	{
+		id: 'likelihood',
+		term: 'Likelihood',
+		definition: 'P(B | A): the probability of the evidence B if A is true.',
+		example: '70% of patients with meningitis have a stiff neck.',
+		taught: '/unit-2/probability-bayes-rule#key-terms'
+	},
+	{
+		id: 'posterior-probability',
+		term: 'Posterior probability',
+		definition: 'P(A | B): the updated belief in A after seeing the evidence B.',
+		example: 'The probability of a disease after a test result.',
+		taught: '/unit-2/probability-bayes-rule#key-terms'
+	},
+	{
+		id: 'cpt',
+		term: 'Conditional probability table (CPT)',
+		definition:
+			'A table that gives the probability of a node for each combination of its parents’ values.',
+		example: 'P(Alarm) for each value of Burglary and Earthquake.',
+		taught: '/unit-2/bayesian-networks#components-of-a-bayesian-network'
+	},
+	{
+		id: 'joint-distribution',
+		term: 'Full joint distribution',
+		definition: 'The probability of every combination of values of all the variables.',
+		taught: '/unit-2/bayesian-networks#semantics-of-a-bayesian-network'
+	},
+	{
+		id: 'markov-blanket',
+		term: 'Markov blanket',
+		definition: 'The parents, the children and the children’s other parents of a node.',
+		example: 'The Markov blanket of Burglary is Alarm and Earthquake.',
+		taught: '/unit-2/bayesian-networks#conditional-independence'
+	},
+	{
+		id: 'exact-inference',
+		term: 'Exact inference',
+		definition:
+			'Computing the exact probability of some variables, given evidence about other variables.',
+		example: 'Variable elimination.',
+		taught: '/unit-2/exact-inference#exact-inference'
+	},
+	{
+		id: 'variable-elimination',
+		term: 'Variable elimination',
+		definition:
+			'An exact inference method that sums out the hidden variables one by one and stores the results in factors.',
+		taught: '/unit-2/exact-inference#variable-elimination'
+	},
+	{
+		id: 'junction-tree',
+		term: 'Junction tree algorithm',
+		definition:
+			'An exact inference method that changes the network into a tree of cliques and passes messages through it.',
+		taught: '/unit-2/exact-inference#junction-tree-algorithm'
+	},
+	{
+		id: 'belief-propagation',
+		term: 'Belief propagation',
+		definition:
+			'An inference method in which nodes send messages to their neighbours. It is exact on trees.',
+		taught: '/unit-2/exact-inference#belief-propagation'
+	},
+	{
+		id: 'approximate-inference',
+		term: 'Approximate inference',
+		definition:
+			'Finding an estimate of a probability with much less computation than exact inference.',
+		example: 'Gibbs sampling.',
+		taught: '/unit-2/approximate-inference#approximate-inference'
+	},
+	{
+		id: 'monte-carlo',
+		term: 'Monte Carlo methods',
+		definition: 'Methods that use random samples to estimate a value.',
+		example: 'Estimating π with random points in a square.',
+		taught: '/unit-2/approximate-inference#monte-carlo-methods'
+	},
+	{
+		id: 'mcmc',
+		term: 'Markov chain Monte Carlo (MCMC)',
+		definition:
+			'Sampling methods that make each new sample by a small random change to the last one.',
+		example: 'Gibbs sampling and Metropolis-Hastings.',
+		taught: '/unit-2/approximate-inference#markov-chain-monte-carlo-mcmc'
+	},
+	{
+		id: 'gibbs-sampling',
+		term: 'Gibbs sampling',
+		definition:
+			'An MCMC method that samples one non-evidence variable at a time, given the current values of the others.',
+		taught: '/unit-2/approximate-inference#gibbs-sampling'
+	},
+	{
+		id: 'variational-inference',
+		term: 'Variational inference',
+		definition:
+			'Finding a simple distribution that is as close as possible to the true posterior, by optimisation.',
+		example: 'Mean-field approximation.',
+		taught: '/unit-2/approximate-inference#variational-inference'
+	},
+	{
+		id: 'loopy-belief-propagation',
+		term: 'Loopy belief propagation',
+		definition:
+			'Belief propagation used on a network with loops. The answer is approximate and it may not converge.',
+		taught: '/unit-2/approximate-inference#loopy-belief-propagation'
+	},
+	{
 		id: 'entailment',
 		term: 'Entailment',
 		definition:
 			'A sentence entails another when the second is true in every world where the first is true.',
-		taught: '/unit-2/propositional-logic'
+		taught: '/unit-2/propositional-logic#checking-an-inference-with-a-truth-table'
 	},
 	{
 		id: 'conditional-probability',
 		term: 'Conditional probability',
 		definition: 'The probability of an event given that another event is known to have happened.',
 		example: 'P(rain | cloudy) is the chance of rain when it is cloudy.',
-		taught: '/unit-2/probability-bayes-rule'
+		taught: '/unit-2/probability-bayes-rule#prior-and-conditional-probability'
 	},
 	{
 		id: 'bayesian-network',

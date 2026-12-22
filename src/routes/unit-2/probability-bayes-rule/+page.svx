@@ -1,0 +1,186 @@
+---
+id: t12
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import DiceFigure from './DiceFigure.svelte';
+	import BayesRuleFigure from './BayesRuleFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Probabilistic reasoning
+
+<Callout type="definition" title="Probabilistic reasoning">
+
+*Probabilistic reasoning* uses *probability* to represent and work with *uncertainty*.
+
+</Callout>
+
+Logic needs complete and exact information. The real world is often *uncertain*. *Example:* a patient has a fever. It may be flu, but we cannot be sure. Probability tells us *how likely* it is.
+
+### Need for probabilistic reasoning in AI
+
+| Area | How probability helps |
+| --- | --- |
+| *Machine learning* | Learns from incomplete or noisy data |
+| *Robotics* | Helps a robot act in a changing and uncertain environment |
+| *Natural language processing* | Handles words and sentences with more than one meaning |
+| *Decision-making systems* | Compares how likely different outcomes are |
+
+## Basic probability
+
+The *probability* of an event is a number from 0 to 1. The number 0 means impossible and 1 means certain. The probabilities of all possible outcomes add up to 1, so *P(¬A) = 1 − P(A)*.
+
+A *random variable* is a variable whose value depends on chance. *Example:* Weather can be sunny, rainy or cloudy.
+
+### Prior and conditional probability
+
+| Type | Meaning | Written as |
+| --- | --- | --- |
+| <Term id="prior-probability">Prior probability</Term> (unconditional) | Our belief *before* we have any other information | P(A) |
+| <Term id="conditional-probability">Conditional probability</Term> (posterior) | Our belief *after* we have some *evidence* B | P(A &#124; B), read as "A given B" |
+
+<Formula label="Conditional probability" reading="The probability of A given B is the probability of A and B together, divided by the probability of B. P(B) must be more than 0.">
+
+```math
+P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+```
+
+</Formula>
+
+### Worked example: two dice
+
+We roll two fair dice. There are 6 × 6 = *36 outcomes*, and each one has probability 1/36.
+
+*Prior probability:* what is the probability that the total is 11? Two outcomes give 11: (5, 6) and (6, 5).
+
+P(Total = 11) = 1/36 + 1/36 = *1/18*
+
+*Conditional probability:* we now see that the first die is 5. What is the probability that the total is 11? Only (5, 6) is possible.
+
+P(Total = 11 | Die 1 = 5) = (1/36) ÷ (1/6) = *1/6*
+
+The evidence changed the probability from 1/18 to 1/6.
+
+<DiceFigure />
+
+### Product rule
+
+When we rearrange the formula for conditional probability, we get the *product rule*:
+
+- P(A ∩ B) = P(A | B) P(B)
+- P(A ∩ B) = P(B | A) P(A)
+
+### Independence
+
+Two events are <Term id="independence">independent</Term> if one *does not change the probability* of the other. Then:
+
+- P(A | B) = P(A)
+- P(A ∩ B) = P(A) P(B)
+
+*Example:* the result of the first die does not change the result of the second die. So P(both are 6) = 1/6 × 1/6 = 1/36.
+
+## Bayes' rule
+
+<Formula label="Bayes' rule" reading="The probability of A given B is the probability of B given A, times the probability of A, divided by the probability of B.">
+
+```math
+P(A \mid B) = \frac{P(B \mid A) \, P(A)}{P(B)}
+```
+
+</Formula>
+
+It is also called *Bayes' law* or *Bayes' theorem*. It *updates our belief* when we get new evidence.
+
+### Derivation
+
+1. Write the product rule in two ways: P(A ∩ B) = P(A | B) P(B) and P(A ∩ B) = P(B | A) P(A).
+2. The left sides are equal, so the right sides are equal: P(A | B) P(B) = P(B | A) P(A).
+3. Divide both sides by P(B). This gives *Bayes' rule*.
+
+### Key terms
+
+| Term | Symbol | Meaning |
+| --- | --- | --- |
+| *Prior* | P(A) | Belief in A *before* the evidence |
+| <Term id="likelihood">Likelihood</Term> | P(B &#124; A) | How probable the evidence B is *if A is true* |
+| *Evidence* | P(B) | How probable the evidence B is, *whether A is true or not* |
+| <Term id="posterior-probability">Posterior</Term> | P(A &#124; B) | Belief in A *after* the evidence |
+
+Dividing by P(B) is called *normalisation*. It makes the posterior probabilities add up to 1.
+
+### Cause and effect
+
+We often see an *effect* and want to find its *cause*. Bayes' rule becomes:
+
+```math
+P(\text{cause} \mid \text{effect}) = \frac{P(\text{effect} \mid \text{cause}) \, P(\text{cause})}{P(\text{effect})}
+```
+
+This is useful in *medical diagnosis*. Doctors usually know P(symptom | disease). They want to find P(disease | symptom).
+
+### Worked example: meningitis
+
+*Given:*
+
+- Meningitis causes a stiff neck 70% of the time: P(s | m) = 0.7
+- The prior probability of meningitis is P(m) = 1/50,000
+- The prior probability of a stiff neck is P(s) = 0.01
+
+*Find:* the probability that a patient with a stiff neck has meningitis, P(m | s).
+
+```math
+P(m \mid s) = \frac{P(s \mid m) \, P(m)}{P(s)} = \frac{0.7 \times 1/50000}{0.01} = 0.0014
+```
+
+So fewer than *1 in 700* patients with a stiff neck have meningitis. The disease is so rare that the posterior stays small, even though the likelihood is high.
+
+### Worked example: spam email
+
+Sometimes P(B) is not given. Then we find it by adding the two cases:
+
+<Formula label="Finding the evidence" reading="Add the probability of B when A is true and the probability of B when A is false.">
+
+```math
+P(B) = P(B \mid A) \, P(A) + P(B \mid \neg A) \, P(\neg A)
+```
+
+</Formula>
+
+*Given:* 40% of emails are spam. The word "offer" is in 50% of spam emails and in 5% of other emails.
+
+*Find:* an email has the word "offer". What is the probability that it is spam?
+
+1. P(offer) = 0.5 × 0.4 + 0.05 × 0.6 = 0.2 + 0.03 = *0.23*
+2. P(spam | offer) = 0.2 ÷ 0.23 = *0.87*
+
+The word "offer" raises the probability of spam from 0.40 to 0.87.
+
+<BayesRuleFigure />
+
+## Importance of Bayes' rule in AI
+
+- *Probabilistic reasoning*: a self-driving car updates its beliefs as its sensors give new, noisy data.
+- *Machine learning*: Bayesian models start with prior knowledge and improve as they see more data.
+- *Classification and prediction*: spam detection and medical diagnosis.
+- *Anomaly detection*: finds unusual patterns, such as security threats.
+
+<KeyPoints>
+
+- *Probabilistic reasoning* handles uncertainty.
+- *Prior probability* P(A) is our belief before the evidence. *Posterior probability* P(A | B) is our belief after the evidence.
+- *Conditional probability*: P(A | B) = P(A ∩ B) / P(B).
+- *Product rule*: P(A ∩ B) = P(A | B) P(B).
+- A and B are *independent* if P(A ∩ B) = P(A) P(B).
+- *Bayes' rule*: P(A | B) = P(B | A) P(A) / P(B).
+- Its four terms are *prior, likelihood, evidence* and *posterior*.
+- Bayes' rule finds the probability of a *cause* from its *effect*, as in medical diagnosis.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />
