@@ -195,16 +195,19 @@ svg text {
 }
 
 .prose .table-scroll {
-	width: fit-content;
-	max-width: 100%;
 	overflow-x: auto;
 	border: var(--border);
 	border-radius: var(--radius);
 	background: var(--surface);
 }
 
+/* Tables in the text fill the column; tables inside figures fit their content */
 .prose table {
 	width: auto;
+}
+
+.prose .table-scroll > table {
+	width: 100%;
 }
 
 .prose th,
