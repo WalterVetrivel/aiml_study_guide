@@ -115,6 +115,11 @@
 		min-width: 0;
 	}
 
+	/* Fills the column, so its right edge meets the study note and the Next button */
+	.main-col > .prose {
+		max-width: none;
+	}
+
 	.rightnav {
 		position: sticky;
 		top: calc(var(--topbar-height) + var(--space-4));
