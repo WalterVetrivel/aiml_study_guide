@@ -26,7 +26,7 @@
 	<pre class="code"><code>{code}</code></pre>
 	{#if output}
 		<p class="out-label">Expected output</p>
-		<pre class="code output"><code>{output}</code></pre>
+		<pre class="code"><code>{output}</code></pre>
 	{/if}
 </div>
 
@@ -65,9 +65,5 @@
 		font-weight: 700;
 		font-size: var(--text-small);
 		background: var(--surface);
-	}
-
-	.output {
-		background: var(--paper);
 	}
 </style>

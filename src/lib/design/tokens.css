@@ -4,45 +4,96 @@
  */
 
 :root {
-	/* Surfaces and ink (light theme) */
-	--paper: #fffdf5;
-	--surface: #ffffff;
-	--surface-muted: #f2efe6;
-	--ink: #111111;
-	--ink-muted: #3d3d3d;
+	/* Surfaces, text and lines (light theme) */
+	--paper: #f1f4ec;
+	--surface: #fdfefb;
+	--surface-muted: #f4f7f0;
+	--ink: #1d2822;
+	--ink-muted: #4c5951;
+	/* Card borders and dividers */
+	--line: #d5dccf;
+	/* Borders of buttons and inputs: 3:1 on the paper and on cards */
+	--edge: #858f80;
 
-	/* Unit colours: always used with --on-block text */
-	--unit-1: #ffd23f;
-	--unit-2: #ff5da2;
-	--unit-3: #3dd6f5;
-	--unit-4: #a3e635;
-	--unit-5: #ff8a3d;
-	--highlight: #b79cff;
-	--on-block: #111111;
+	/*
+	 * Green and blue. Each has three strengths:
+	 * ink for text and lines, tint for pale blocks with --ink text,
+	 * strong for solid blocks with --on-strong text.
+	 */
+	--green-ink: #3b7522;
+	--green-tint: #e2f0d6;
+	--green-strong: #3f7a24;
+	--blue-ink: #1b5e9b;
+	--blue-tint: #dcebf8;
+	--blue-strong: #1f5f99;
+	--on-strong: #ffffff;
+	--note: #e9f3c4;
+
+	/* Units 1 and 2 (AI) are green, Units 3 to 5 (ML) are blue */
+	--unit-1: var(--green-tint);
+	--unit-2: var(--green-tint);
+	--unit-3: var(--blue-tint);
+	--unit-4: var(--blue-tint);
+	--unit-5: var(--blue-tint);
+	--highlight: var(--blue-tint);
+	--on-block: var(--ink);
 
 	/* Tints for callouts */
-	--tint-example: #ddf7fd;
-	--tint-remember: #fff4c7;
+	--tint-example: var(--blue-tint);
+	--tint-remember: var(--note);
 	--tint-going-further: var(--surface-muted);
 
 	/* Feedback */
-	--correct: #0f7b3f;
-	--incorrect: #c81e1e;
+	--correct: #3b7522;
+	--incorrect: #a5291f;
+	--incorrect-tint: #fbe6e2;
 
-	/* The colour of the current section; pages override it */
-	--accent: var(--unit-1);
-	/* Hard shadows use ink in light mode and the section colour in dark mode */
-	--shadow-colour: var(--ink);
+	/* The colour of the current section; the .accent-unit-* classes change it */
+	--accent: var(--green-tint);
+	--accent-ink: var(--green-ink);
+	--accent-strong: var(--green-strong);
 
-	/* Borders and shadows */
-	--border-thick: 3px;
-	--border-thin: 2px;
-	--border: var(--border-thick) solid var(--ink);
-	--border-small: var(--border-thin) solid var(--ink);
-	--shadow-card: 6px 6px 0 0 var(--shadow-colour);
-	--shadow-button: 4px 4px 0 0 var(--shadow-colour);
-	--shadow-overlay: 8px 8px 0 0 var(--shadow-colour);
-	--shadow-none: 0 0 0 0 var(--shadow-colour);
+	/* Buttons: a slight gradient with a light top edge */
+	--button: linear-gradient(#ffffff, #edf1e7);
+	--button-hover: linear-gradient(#ffffff, #e2f0d6);
+	--button-active: #edf1e7;
+	--button-main: linear-gradient(#48802b, #3a6f20);
+	--button-main-hover: linear-gradient(#427827, #33641b);
+	--button-main-active: #335f1c;
+	--button-main-edge: #305c1a;
+	--button-on: linear-gradient(#1b568d, #22659f);
+	--button-on-edge: #174a79;
+	--top-edge: #ffffff;
+
+	/* Terminal windows for code and algorithms, dark in both themes */
+	--terminal: #10201b;
+	--terminal-ink: #dff0df;
+	--terminal-muted: #a9b8ab;
+	--terminal-line: #2b3d36;
+	--code-keyword: #ff9bcf;
+	--code-function: #9accf5;
+	--code-string: #a8dc84;
+	--code-number: #ffb98a;
+
+	/* Tooltips are the reverse of the page */
+	--tip: #1d2822;
+	--tip-ink: #f4f8f0;
+	--tip-link: #a9d2f5;
+
+	/* Borders, corners and shadows */
+	--border-thick: 1px;
+	--border-thin: 1px;
+	--border: 1px solid var(--line);
+	--border-small: 1px solid var(--line);
+	--border-control: 1px solid var(--edge);
+	--radius: 4px;
+	--shadow-colour: transparent;
+	--shadow-card: 0 2px 6px #1d382808, 0 12px 32px #1d382812;
+	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #1d382817;
+	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #1d38281f;
+	--shadow-pressed: inset 0 1px 3px #00000033;
+	--shadow-overlay: 0 4px 12px #1d382814, 0 20px 48px #1d382824;
+	--shadow-none: 0 0 0 0 transparent;
 
 	/* Spacing (4 px base) */
 	--space-1: 4px;
@@ -62,13 +113,15 @@
 	--topbar-height: 64px;
 
 	/* Type */
-	--font-sans: 'Prompt', system-ui, sans-serif;
-	--font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+	--font-sans: 'Google Sans', system-ui, sans-serif;
+	--font-mono:
+		'Google Sans Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono',
+		monospace;
 	--text-small: 0.875rem;
 	--text-body: 1rem;
-	--text-sub: 1.25rem;
-	--text-section: 1.5rem;
-	--text-page: 2rem;
+	--text-sub: 1.125rem;
+	--text-section: 1.5625rem;
+	--text-page: 2.375rem;
 	--text-display: 2.5rem;
 	--leading-body: 1.6;
 	--leading-tight: 1.2;
@@ -80,43 +133,57 @@
 	--dur-step: 240ms;
 	--ease: cubic-bezier(0.2, 0, 0, 1);
 
-	/* Charts */
-	--chart-grid: #8a877e;
-	--series-1: var(--unit-3);
-	--series-2: var(--unit-2);
-	--series-3: var(--unit-1);
-	--series-4: var(--unit-4);
-	--series-5: var(--unit-5);
-	--seq-low: #fffdf5;
-	--seq-high: #3dd6f5;
+	/* Charts: next-door colours in this order pass a colour-blindness check */
+	--chart-grid: var(--line);
+	--series-1: #2170b8;
+	--series-2: #c2600c;
+	--series-3: #8a4fa3;
+	--series-4: #3f7a24;
+	--series-5: #c93f6b;
+	--seq-low: #dcebf8;
+	--seq-high: #5e9bd1;
 
 	color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-	--paper: #0b0b0b;
-	--surface: #161616;
-	--surface-muted: #222222;
-	--ink: #f5f3ea;
-	--ink-muted: #c9c6bc;
+	--paper: #111412;
+	--surface: #1b1f1c;
+	--surface-muted: #222723;
+	--ink: #eef1ea;
+	--ink-muted: #b6c0b7;
+	--line: #39423b;
+	--edge: #7b897f;
 
-	--unit-1: #ffd23f;
-	--unit-2: #f0609e;
-	--unit-3: #3cc8e4;
-	--unit-4: #9ad63a;
-	--unit-5: #f28640;
-	--highlight: #a891f0;
+	--green-ink: #a0d47d;
+	--green-tint: #293d1f;
+	--blue-ink: #93c6f0;
+	--blue-tint: #1c374d;
+	--note: #333f1f;
 
-	--tint-example: #0f2e35;
-	--tint-remember: #352d0c;
+	--correct: #a0d47d;
+	--incorrect: #ffb0a6;
+	--incorrect-tint: #47211d;
 
-	--correct: #4ade80;
-	--incorrect: #f87171;
+	--button: linear-gradient(#2f3731, #232a25);
+	--button-hover: linear-gradient(#2f3731, #293d1f);
+	--button-active: #232a25;
+	--top-edge: #ffffff17;
 
-	--shadow-colour: var(--accent);
-	--chart-grid: #77746c;
-	--seq-low: #161616;
-	--seq-high: #3cc8e4;
+	--tip: #eef3ea;
+	--tip-ink: #1d2822;
+	--tip-link: #1b5e9b;
+
+	--shadow-card: 0 12px 32px #00000044;
+	--shadow-overlay: 0 20px 48px #00000088;
+
+	--series-1: #4a92cf;
+	--series-2: #d9812e;
+	--series-3: #a873c9;
+	--series-4: #6fa844;
+	--series-5: #d6608a;
+	--seq-low: #1c374d;
+	--seq-high: #2f6ea5;
 
 	color-scheme: dark;
 }
@@ -128,22 +195,25 @@
 	--dur-step: 0ms;
 }
 
+/* On phones, page titles are smaller */
+@media (max-width: 639px) {
+	:root {
+		--text-page: 1.95rem;
+	}
+}
+
 /* Section colour helpers: set on any wrapper to recolour accents inside it */
-.accent-unit-1 {
-	--accent: var(--unit-1);
-}
+.accent-unit-1,
 .accent-unit-2 {
-	--accent: var(--unit-2);
+	--accent: var(--green-tint);
+	--accent-ink: var(--green-ink);
+	--accent-strong: var(--green-strong);
 }
-.accent-unit-3 {
-	--accent: var(--unit-3);
-}
-.accent-unit-4 {
-	--accent: var(--unit-4);
-}
-.accent-unit-5 {
-	--accent: var(--unit-5);
-}
+.accent-unit-3,
+.accent-unit-4,
+.accent-unit-5,
 .accent-highlight {
-	--accent: var(--highlight);
+	--accent: var(--blue-tint);
+	--accent-ink: var(--blue-ink);
+	--accent-strong: var(--blue-strong);
 }
