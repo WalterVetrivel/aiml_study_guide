@@ -112,7 +112,7 @@ test.describe('quiz', () => {
 	test('a wrong choice is marked beside the right one', async ({ page }) => {
 		await open(page, '/styleguide');
 		const quiz = page.getByRole('region', { name: 'Quiz' });
-		await quiz.getByText('A stack (last in, first out)').click();
+		await quiz.getByRole('radio', { name: 'A stack' }).click();
 		await quiz.getByRole('button', { name: 'Check answer' }).click();
 		await expect(quiz.locator('.option.wrong')).toContainText('A stack');
 		await expect(quiz.locator('.option.right')).toContainText('A queue');
