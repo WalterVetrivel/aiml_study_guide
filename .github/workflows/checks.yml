@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The style migration check compares with the commit where the branch left main
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -28,6 +31,9 @@ jobs:
         run: npm run test:unit -- --run
       - name: Build
         run: npm run build
+      - name: Style migration check (no text, links or labels changed)
+        if: github.base_ref == 'feat/new-style' || github.head_ref == 'feat/new-style'
+        run: node scripts/compare-text.mjs --built
       - name: Install browser for accessibility tests
         run: npx playwright install --with-deps chromium
       - name: Accessibility and layout tests
