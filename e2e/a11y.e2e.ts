@@ -27,7 +27,34 @@ const pages = [
 	'/unit-2/probability-bayes-rule',
 	'/unit-2/bayesian-networks',
 	'/unit-2/exact-inference',
-	'/unit-2/approximate-inference'
+	'/unit-2/approximate-inference',
+	'/unit-3',
+	'/unit-3/what-is-machine-learning',
+	'/unit-3/types-of-machine-learning',
+	'/unit-3/regression-and-classification',
+	'/unit-3/unsupervised-learning',
+	'/unit-3/reinforcement-learning',
+	'/unit-3/data-preprocessing',
+	'/unit-3/probability-statistics-ml',
+	'/unit-3/gradient-descent',
+	'/unit-4/linear-regression',
+	'/unit-4/regularisation',
+	'/unit-4/bayesian-linear-regression',
+	'/unit-4/logistic-regression',
+	'/unit-4/naive-bayes',
+	'/unit-4/support-vector-machines',
+	'/unit-4/decision-trees',
+	'/unit-4/random-forests',
+	'/unit-4/overfitting-cross-validation',
+	'/unit-4/evaluation-metrics',
+	'/unit-4/hyperparameter-tuning',
+	'/unit-4/interpretability',
+	'/unit-5',
+	'/unit-5/ensemble-learning',
+	'/unit-5/boosting',
+	'/unit-5/k-means',
+	'/unit-5/k-nearest-neighbours',
+	'/unit-5/gaussian-mixture-models'
 ];
 
 for (const theme of ['light', 'dark'] as const) {
@@ -49,18 +76,18 @@ for (const theme of ['light', 'dark'] as const) {
 	}
 }
 
-test('phone layout has no sideways scroll', async ({ page }) => {
-	await page.setViewportSize({ width: 320, height: 700 });
-	for (const path of pages) {
+for (const path of pages) {
+	test(`${path} has no sideways scroll on a phone`, async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 700 });
 		// Floating tooltips are kept on screen by script, so wait for the page to hydrate
 		await page.goto(path, { waitUntil: 'networkidle' });
 		await page.evaluate(() => document.fonts.ready);
 		const overflow = await page.evaluate(
 			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
 		);
-		expect(overflow, path).toBeLessThanOrEqual(0);
-	}
-});
+		expect(overflow).toBeLessThanOrEqual(0);
+	});
+}
 
 test('search finds a topic section and opens it', async ({ page }) => {
 	// The shortcut is added when the page hydrates
