@@ -70,6 +70,10 @@
 		align-items: center;
 	}
 
+	.floating .btn {
+		box-shadow: var(--shadow-overlay);
+	}
+
 	.hidden {
 		visibility: hidden;
 	}
@@ -86,8 +90,10 @@
 		padding: var(--space-4);
 		border: 0;
 		border-top: var(--border);
-		background: var(--paper);
+		border-radius: var(--radius) var(--radius) 0 0;
+		background: var(--surface);
 		color: var(--ink);
+		box-shadow: var(--shadow-overlay);
 	}
 
 	.sheet::backdrop {

@@ -38,7 +38,6 @@
 		min-height: 36px;
 		min-width: 36px;
 		padding: var(--space-1);
-		border-width: var(--border-thin);
 	}
 
 	.tip {
@@ -46,12 +45,12 @@
 		left: 50%;
 		bottom: calc(100% + 6px);
 		translate: -50% 0;
-		padding: 0 var(--space-2);
-		border: var(--border-small);
-		background: var(--ink);
-		color: var(--paper);
+		padding: var(--space-1) var(--space-2);
+		border-radius: var(--radius);
+		background: var(--tip);
+		color: var(--tip-ink);
 		font-size: var(--text-small);
-		font-weight: 600;
+		font-weight: 500;
 		white-space: nowrap;
 		opacity: 0;
 		pointer-events: none;

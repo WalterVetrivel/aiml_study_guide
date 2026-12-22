@@ -93,8 +93,9 @@
 		gap: var(--space-4);
 		height: var(--topbar-height);
 		padding: 0 var(--space-4);
-		background: var(--surface);
+		background: var(--surface-muted);
 		border-bottom: var(--border);
+		box-shadow: var(--shadow-bar);
 	}
 
 	.left {
@@ -109,16 +110,15 @@
 		align-items: center;
 		gap: var(--space-2);
 		text-decoration: none;
-		font-weight: 900;
-		text-transform: uppercase;
-		letter-spacing: -0.01em;
+		color: var(--ink);
+		font-weight: 700;
+		font-size: 1.0625rem;
 		line-height: 1.1;
 		min-width: 0;
 	}
 
 	.brand:hover {
-		background: none;
-		color: inherit;
+		color: var(--ink);
 	}
 
 	.mark {
@@ -127,10 +127,10 @@
 		width: 36px;
 		height: 36px;
 		flex: none;
-		background: var(--unit-1);
-		color: var(--on-block);
-		border: var(--border);
-		box-shadow: 3px 3px 0 0 var(--shadow-colour);
+		border: 1px solid var(--button-main-edge);
+		border-radius: var(--radius);
+		background: var(--button-main);
+		color: var(--on-strong);
 		font-size: 0.95rem;
 	}
 
@@ -153,25 +153,29 @@
 	}
 
 	.pages a {
-		display: block;
-		padding: var(--space-1) var(--space-3);
-		border: var(--border-thin) solid transparent;
-		font-weight: 600;
+		display: grid;
+		align-items: center;
+		min-height: 40px;
+		padding: 0 var(--space-3);
+		border: 1px solid transparent;
+		border-radius: var(--radius);
+		color: var(--ink);
+		font-weight: 500;
 		white-space: nowrap;
 		text-decoration: none;
-		transition: background-color var(--dur-hover) var(--ease);
 	}
 
 	.pages a:hover {
-		background: var(--surface-muted);
-		color: inherit;
+		border-color: var(--edge);
+		background: var(--button-hover);
+		box-shadow: var(--shadow-button);
 	}
 
 	.pages a[aria-current='page'] {
-		border-color: var(--ink);
-		background: var(--accent);
-		color: var(--on-block);
-		font-weight: 800;
+		border-color: var(--button-on-edge);
+		background: var(--button-on);
+		box-shadow: var(--shadow-pressed);
+		color: var(--on-strong);
 	}
 
 	.settings {

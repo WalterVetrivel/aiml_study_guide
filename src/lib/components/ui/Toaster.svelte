@@ -24,11 +24,11 @@
 		align-items: center;
 		gap: var(--space-2);
 		padding: var(--space-2) var(--space-4);
-		border: var(--border);
-		background: var(--ink);
-		color: var(--paper);
-		font-weight: 600;
-		box-shadow: var(--shadow-button);
+		border-radius: var(--radius);
+		background: var(--tip);
+		color: var(--tip-ink);
+		font-weight: 500;
+		box-shadow: var(--shadow-overlay);
 		animation: toast-in var(--dur-tip) var(--ease);
 	}
 
