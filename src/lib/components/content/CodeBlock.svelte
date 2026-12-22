@@ -55,12 +55,8 @@
 		min-height: 36px;
 	}
 
-	.lang::first-letter {
-		text-transform: uppercase;
-	}
-
 	.lang {
-		display: inline-block;
+		text-transform: capitalize;
 	}
 
 	pre {

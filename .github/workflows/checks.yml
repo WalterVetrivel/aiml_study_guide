@@ -27,6 +27,8 @@ jobs:
         run: npm run check
       - name: Content check (no course codes, glossary terms exist)
         run: npm run check:content
+      - name: Style check (colours and sizes come from the design tokens)
+        run: npm run check:style
       - name: Unit tests
         run: npm run test:unit -- --run
       - name: Build

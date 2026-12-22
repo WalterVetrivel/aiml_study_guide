@@ -29,26 +29,12 @@
 	--on-strong: #ffffff;
 	--note: #e9f3c4;
 
-	/* Units 1 and 2 (AI) are green, Units 3 to 5 (ML) are blue */
-	--unit-1: var(--green-tint);
-	--unit-2: var(--green-tint);
-	--unit-3: var(--blue-tint);
-	--unit-4: var(--blue-tint);
-	--unit-5: var(--blue-tint);
-	--highlight: var(--blue-tint);
-	--on-block: var(--ink);
-
-	/* Tints for callouts */
-	--tint-example: var(--blue-tint);
-	--tint-remember: var(--note);
-	--tint-going-further: var(--surface-muted);
-
 	/* Feedback */
 	--correct: #3b7522;
 	--incorrect: #a5291f;
 	--incorrect-tint: #fbe6e2;
 
-	/* The colour of the current section; the .accent-unit-* classes change it */
+	/* The colour of the current section: green for Units 1 and 2 (AI), blue for Units 3 to 5 (ML) */
 	--accent: var(--green-tint);
 	--accent-ink: var(--green-ink);
 	--accent-strong: var(--green-strong);
@@ -96,20 +82,19 @@
 	--bark: #5b4632;
 
 	/* Borders, corners and shadows */
-	--border-thick: 1px;
-	--border-thin: 1px;
 	--border: 1px solid var(--line);
 	--border-small: 1px solid var(--line);
 	--border-control: 1px solid var(--edge);
 	--radius: 4px;
-	--shadow-colour: transparent;
 	--shadow-card: 0 2px 6px #1d382808, 0 12px 32px #1d382812;
 	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #1d382817;
 	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #1d38281f;
+	--shadow-button-main: inset 0 1px 0 #ffffff33, 0 1px 2px #1d382817;
+	--shadow-paper: #0a2a3a24;
 	--shadow-pressed: inset 0 1px 3px #00000033;
 	--shadow-bar: 0 1px 2px #1d382808, 0 2px 6px #1d38280d;
 	--shadow-overlay: 0 4px 12px #1d382814, 0 20px 48px #1d382824;
-	--shadow-none: 0 0 0 0 transparent;
+	--backdrop: #00000080;
 
 	/* Spacing (4 px base) */
 	--space-1: 4px;
@@ -147,7 +132,12 @@
 	--dur-hover: 160ms;
 	--dur-tip: 120ms;
 	--dur-step: 240ms;
+	--dur-play: 400ms;
 	--ease: cubic-bezier(0.2, 0, 0, 1);
+	/* Goes a little too far and settles, for icons and badges */
+	--spring: linear(0, 0.36 12%, 0.86 26%, 1.08 38%, 1.11 45%, 1.03 60%, 0.99 74%, 1);
+	/* Multiplies every playful movement; Reduce motion sets it to 0 */
+	--move: 1;
 
 	/* Charts: next-door colours in this order pass a colour-blindness check */
 	--chart-grid: var(--line);
@@ -156,7 +146,6 @@
 	--series-3: #8a4fa3;
 	--series-4: #3f7a24;
 	--series-5: #c93f6b;
-	--seq-low: #dcebf8;
 	--seq-high: #5e9bd1;
 
 	color-scheme: light;
@@ -206,7 +195,6 @@
 	--series-3: #a873c9;
 	--series-4: #6fa844;
 	--series-5: #d6608a;
-	--seq-low: #1c374d;
 	--seq-high: #2f6ea5;
 
 	color-scheme: dark;
@@ -217,6 +205,8 @@
 	--dur-hover: 0ms;
 	--dur-tip: 0ms;
 	--dur-step: 0ms;
+	--dur-play: 0ms;
+	--move: 0;
 }
 
 /* On phones, page titles are smaller */

@@ -66,7 +66,7 @@
 
 	/* Each layer of paper casts a small shadow on the one behind it */
 	.cut {
-		filter: drop-shadow(0 -2px 6px #0a2a3a24);
+		filter: drop-shadow(0 -2px 6px var(--shadow-paper));
 	}
 
 	.sun {

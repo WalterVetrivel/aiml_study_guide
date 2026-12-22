@@ -19,7 +19,15 @@ const pages = [
 	'/unit-1/informed-search',
 	'/unit-1/adversarial-search',
 	'/unit-1/constraint-satisfaction',
-	'/unit-1/backtracking-search'
+	'/unit-1/backtracking-search',
+	'/unit-2',
+	'/unit-2/knowledge-representation',
+	'/unit-2/propositional-logic',
+	'/unit-2/first-order-logic',
+	'/unit-2/probability-bayes-rule',
+	'/unit-2/bayesian-networks',
+	'/unit-2/exact-inference',
+	'/unit-2/approximate-inference'
 ];
 
 for (const theme of ['light', 'dark'] as const) {

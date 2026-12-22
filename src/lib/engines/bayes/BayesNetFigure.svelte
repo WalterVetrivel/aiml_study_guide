@@ -27,17 +27,26 @@
 	interface Props {
 		title?: string;
 		network?: 'burglary' | 'sprinkler';
+		/** Inference method chosen at the start; see the Method menu for the values */
+		method?: string;
+		/** Evidence set at the start for `network`, for example { J: 'true' } */
+		evidence?: Record<string, string>;
 	}
 
-	let { title = 'Inference in a Bayesian network', network: netProp = 'burglary' }: Props =
-		$props();
+	let {
+		title = 'Inference in a Bayesian network',
+		network: netProp = 'burglary',
+		method: methodProp = 'enumeration',
+		evidence: evidenceProp
+	}: Props = $props();
 
 	// svelte-ignore state_referenced_locally
 	let netName = $state<string>(netProp);
 	const net = $derived<BayesNet>(netName === 'burglary' ? burglary : sprinkler);
 	let evidenceState = $state<Record<string, string>>({ J: 'true', M: 'true' });
 	let query = $state('B');
-	let method = $state('enumeration');
+	// svelte-ignore state_referenced_locally
+	let method = $state(methodProp);
 	let samples = $state(1000);
 
 	$effect(() => {
@@ -49,6 +58,7 @@
 			evidenceState = { S: 'true', W: 'true' };
 			query = 'R';
 		}
+		if (evidenceProp && netName === netProp) evidenceState = { ...evidenceProp };
 	});
 
 	const evidence = $derived(
@@ -318,6 +328,7 @@
 	.cpts {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: flex-start;
 		gap: var(--space-3);
 		margin-top: var(--space-3);
 	}
@@ -332,6 +343,7 @@
 		font-weight: 600;
 		text-align: left;
 		padding-bottom: 2px;
+		white-space: nowrap;
 	}
 
 	.cpt th,

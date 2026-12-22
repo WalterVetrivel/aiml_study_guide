@@ -8,7 +8,7 @@
 		note?: string;
 		/** Text on the edge from the parent, such as an action or a branch value */
 		edgeLabel?: string;
-		/** Visual state: current, frontier, explored, path, pruned, max, min, chance, leaf */
+		/** Visual state: current, frontier, explored, path, pruned, pending, max, min, chance, leaf */
 		state?: string;
 		/** Draw as a square (for example MIN nodes or leaves) instead of a circle */
 		shape?: 'circle' | 'square' | 'triangle-up' | 'triangle-down' | 'box';
@@ -161,6 +161,10 @@
 		stroke-dasharray: 5 5;
 	}
 
+	.edge.pending {
+		stroke-dasharray: 5 5;
+	}
+
 	/* Marks the branch that was cut */
 	.cut {
 		stroke: var(--incorrect);
@@ -243,6 +247,12 @@
 		fill: var(--incorrect-tint);
 		stroke: var(--incorrect);
 		stroke-width: 2;
+		stroke-dasharray: 4 3;
+	}
+
+	.node.pending :global(rect),
+	.node.pending :global(circle) {
+		stroke-dasharray: 5 3;
 	}
 
 	.node.pruned :global(text) {

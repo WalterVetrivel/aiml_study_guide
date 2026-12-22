@@ -380,7 +380,57 @@
 	}
 
 	.option:active {
-		transform: scale(0.98);
+		transform: scale(calc(1 - 0.02 * var(--move)));
+	}
+
+	.badge {
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.option:hover .badge {
+		transform: rotate(calc(-7deg * var(--move))) scale(calc(1 + 0.06 * var(--move)));
+	}
+
+	.option:has(input:checked) .badge {
+		animation: pop var(--dur-play) var(--spring);
+	}
+
+	fieldset:disabled .option .badge {
+		transform: none;
+	}
+
+	fieldset:disabled .right {
+		animation: hop 500ms var(--ease);
+	}
+
+	fieldset:disabled .wrong {
+		animation: shake var(--dur-play) var(--ease);
+	}
+
+	@keyframes pop {
+		from {
+			transform: scale(calc(1 - 0.3 * var(--move)));
+		}
+	}
+
+	@keyframes hop {
+		35% {
+			transform: translateY(calc(-6px * var(--move)));
+		}
+		70% {
+			transform: translateY(calc(1px * var(--move)));
+		}
+	}
+
+	@keyframes shake {
+		20%,
+		60% {
+			transform: translateX(calc(-5px * var(--move)));
+		}
+		40%,
+		80% {
+			transform: translateX(calc(5px * var(--move)));
+		}
 	}
 
 	.option:has(input:checked) {

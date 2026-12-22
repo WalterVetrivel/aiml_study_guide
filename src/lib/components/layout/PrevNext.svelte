@@ -57,7 +57,7 @@
 	a:active {
 		background: var(--button-active);
 		box-shadow: var(--shadow-pressed);
-		transform: scale(0.98);
+		transform: scale(calc(1 - 0.02 * var(--move)));
 		transition-duration: var(--dur-press);
 	}
 
