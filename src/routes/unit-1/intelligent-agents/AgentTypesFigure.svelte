@@ -63,13 +63,11 @@
 				['rules', 'act'],
 				['act', 'actuators']
 			],
-			rule: 'Chooses an action from the current percept only, using if-then rules: if condition then action.',
-			uses: 'The current percept and a fixed table of condition-action rules. No memory.',
-			example:
-				'The vacuum agent: if the square is dirty then Suck; if in A then Right; if in B then Left. A car driver who brakes when the car in front brakes.',
+			rule: 'Uses only the current percept and if-then rules.',
+			uses: 'The current percept and condition-action rules. It has no memory.',
+			example: 'The vacuum agent: if the square is dirty, then suck.',
 			strength: 'Very simple and fast.',
-			limit:
-				'Works only if the environment is fully observable. With partial observability it can loop for ever; randomising the action can help it escape.'
+			limit: 'Works well only if the environment is fully observable.'
 		},
 		{
 			id: 'model',
@@ -97,13 +95,11 @@
 				['rules', 'act'],
 				['act', 'actuators']
 			],
-			rule: 'Keeps an internal state: its best guess about the parts of the world it cannot see now. It updates the state from the new percept and a model of the world, then applies condition-action rules.',
-			uses: 'Internal state, a transition model (how the world evolves and what my actions do) and a sensor model, plus condition-action rules.',
-			example:
-				'A self-driving car that remembers a car in its blind spot after it disappears from view, because it knows cars do not vanish.',
-			strength: 'Handles partially observable environments.',
-			limit:
-				'Still chooses by fixed rules, so it cannot plan towards a goal it has not been given rules for.'
+			rule: 'Remembers the parts of the world it cannot see now. Then it uses if-then rules.',
+			uses: 'An internal state (memory), a model of how the world works, and condition-action rules.',
+			example: 'A self-driving car that remembers a car in its blind spot.',
+			strength: 'Works in partially observable environments.',
+			limit: 'It still follows fixed rules, so it cannot plan for a goal.'
 		},
 		{
 			id: 'goal',
@@ -133,14 +129,11 @@
 				['goals', 'act'],
 				['act', 'actuators']
 			],
-			rule: 'Knows what states it wants to reach (the goal). It considers the future: “what will happen if I do this?”, and picks actions that lead to the goal. Search and planning find these action sequences.',
-			uses: 'A model of the world plus goal information that describes desirable situations.',
-			example:
-				'A taxi at a junction can turn left, right or go straight. Which is right depends on the passenger’s destination, the goal.',
-			strength:
-				'Flexible: change the goal and the same agent behaves differently, without rewriting rules.',
-			limit:
-				'Goals only say “happy” or “unhappy”. It cannot tell a quick, safe, cheap route from a slow, risky one if both reach the goal.'
+			rule: 'Thinks about the future: “If I do this, will I reach my goal?” It uses search and planning.',
+			uses: 'A model of the world and a goal.',
+			example: 'A taxi that chooses its turns based on the destination.',
+			strength: 'Flexible. To change its behaviour, change the goal.',
+			limit: 'It cannot tell a good route from a bad route if both reach the goal.'
 		},
 		{
 			id: 'utility',
@@ -178,13 +171,11 @@
 				['happy', 'act'],
 				['act', 'actuators']
 			],
-			rule: 'A utility function measures how desirable a state is, as a number. The rational utility-based agent chooses the action that maximises expected utility, averaged over the possible outcomes.',
-			uses: 'A model of the world plus a utility function, an internal version of the performance measure.',
-			example:
-				'A taxi that picks the route that is fastest, safest and cheapest overall, trading these off when they conflict.',
-			strength:
-				'Handles conflicting goals (speed versus safety) and uncertainty about which goals can be reached.',
-			limit: 'Computing expected utility for every choice can be very expensive.'
+			rule: 'A utility function gives each state a number that shows how good it is. The agent chooses the action with the highest expected utility.',
+			uses: 'A model of the world and a utility function.',
+			example: 'A taxi that balances speed, safety and cost.',
+			strength: 'Can choose well when goals conflict, such as speed and safety.',
+			limit: 'Calculating the utility of every choice can take a lot of time.'
 		},
 		{
 			id: 'learning',
@@ -213,12 +204,12 @@
 				['problem', 'perf'],
 				['perf', 'actuators']
 			],
-			rule: 'Any of the agents above can become a learning agent. The performance element chooses actions. The critic tells the learning element how well the agent is doing against a fixed performance standard. The learning element improves the performance element. The problem generator suggests new, exploratory actions.',
-			uses: 'Feedback from the critic, so it can work in unknown environments and get better than its initial knowledge.',
+			rule: 'The performance element chooses actions. The critic gives feedback. The learning element uses the feedback to improve. The problem generator suggests new actions to try.',
+			uses: 'Feedback from the critic.',
 			example:
-				'A taxi that makes a sharp turn and hears other drivers shouting (the critic’s feedback). The learning element forms the rule “that was a bad action”, and the performance element changes.',
-			strength: 'Improves with experience and can work in environments it did not know at first.',
-			limit: 'Needs time and feedback to learn, and exploring can be costly in the short run.'
+				'A taxi makes a sharp turn and other drivers shout. It learns that this was a bad action.',
+			strength: 'Improves with experience and can work in unknown environments.',
+			limit: 'Needs time and feedback to learn.'
 		}
 	];
 
@@ -261,7 +252,7 @@
 
 <Figure
 	title="Agent structures"
-	summary="The five basic kinds of agent program. Rounded boxes are knowledge the agent holds; square boxes are steps of its reasoning. Arrows show how information flows from the sensors to the actuators. Choose a type to compare."
+	summary="Rounded boxes show what the agent knows. Square boxes show the steps it follows. Choose an agent type to compare."
 >
 	{#snippet visual()}
 		<div class="picker" role="group" aria-label="Agent type">

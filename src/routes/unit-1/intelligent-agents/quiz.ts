@@ -6,137 +6,125 @@ export const quiz: QuizQuestion[] = [
 		type: 'single',
 		prompt: 'What is the difference between the agent function and the agent program?',
 		options: [
-			'They are two names for the same thing',
-			'The agent function is an abstract mapping from percept sequences to actions; the agent program is the code that implements it',
+			'They are the same',
+			'The agent function is a mathematical description; the agent program is the code that implements it',
 			'The agent program is the hardware; the agent function is the software',
-			'The agent function only uses the current percept; the agent program uses the whole history'
+			'The agent function uses sensors; the agent program uses actuators'
 		],
 		answer: 1,
 		explanation:
-			'The agent function is a mathematical description of behaviour. The agent program is a concrete implementation that runs on the architecture.',
+			'The agent function maps percept sequences to actions. The agent program is the real code that does this.',
 		section: '#agents-and-environments'
 	},
 	{
 		id: 't02-q2',
 		type: 'multiple',
-		prompt: 'What does rationality at a given time depend on?',
+		prompt: 'What does rationality depend on?',
 		options: [
 			'The performance measure',
-			'The agent’s prior knowledge of the environment',
-			'The actions the agent can perform',
-			'The agent’s percept sequence to date',
-			'The actual outcome of every action'
+			'What the agent already knows',
+			'The actions the agent can do',
+			'The percept sequence so far',
+			'Knowing the future'
 		],
 		answer: [0, 1, 2, 3],
 		explanation:
-			'These are the four things the textbook lists. Knowing the actual outcome would be omniscience, which rationality does not require.',
+			'Rationality depends on these four things. A rational agent does not need to know the future.',
 		section: '#what-rationality-depends-on'
 	},
 	{
 		id: 't02-q3',
 		type: 'single',
 		prompt:
-			'Each move of the vacuum agent now costs one point. The reflex vacuum agent keeps moving after both squares are clean. Is it rational?',
+			'The vacuum agent now loses one point for each move. It keeps moving after both squares are clean. Is it rational?',
 		options: [
-			'Yes, because it still cleans every dirty square',
-			'No, because a better agent would do nothing once it knows both squares are clean',
-			'Yes, because reflex agents are always rational',
-			'No, because it cannot perceive dirt'
+			'Yes, because it cleans every dirty square',
+			'No, because a better agent would stop when both squares are clean',
+			'Yes, because all agents are rational',
+			'No, because it cannot sense dirt'
 		],
 		answer: 1,
 		explanation:
-			'With a move penalty, moving back and forth loses points. A rational agent maximises the performance measure, so it should stop once both squares are clean.',
+			'Each extra move loses a point. A rational agent tries to get the best score, so it should stop.',
 		section: '#worked-example-is-the-vacuum-agent-rational'
 	},
 	{
 		id: 't02-q4',
 		type: 'single',
-		prompt: 'In PEAS, which item belongs under Actuators for an automated taxi?',
+		prompt: 'Which of these is an actuator of an automated taxi?',
 		options: ['GPS', 'Pedestrians', 'Brake', 'Safe trip'],
 		answer: 2,
 		explanation:
-			'The brake is something the taxi uses to act on the world. GPS is a sensor, pedestrians are part of the environment and a safe trip is part of the performance measure.',
+			'The taxi uses the brake to act. GPS is a sensor, pedestrians are in the environment, and a safe trip is a performance measure.',
 		section: '#specifying-the-task-environment-peas'
 	},
 	{
 		id: 't02-q5',
 		type: 'single',
-		prompt: 'Chess played with a clock is which kind of environment?',
+		prompt: 'What kind of environment is chess with a clock?',
 		options: ['Static', 'Dynamic', 'Semi-dynamic', 'Continuous'],
 		answer: 2,
 		explanation:
-			'The board does not change while a player thinks, but the score does, because time runs out. That is semi-dynamic.',
+			'The board does not change while the player thinks, but the time left changes. This is semi-dynamic.',
 		section: '#properties-of-task-environments'
 	},
 	{
 		id: 't02-q6',
 		type: 'single',
 		prompt: 'Which environment is episodic?',
-		options: [
-			'Taxi driving',
-			'Chess',
-			'Spotting defective parts on an assembly line',
-			'Medical diagnosis'
-		],
+		options: ['Taxi driving', 'Chess', 'Checking parts for defects', 'Crossword puzzle'],
 		answer: 2,
-		explanation:
-			'Each part is judged on its own; the decision about one part does not affect the next. The others are sequential.',
+		explanation: 'Each part is checked separately. One decision does not affect the next.',
 		section: '#properties-of-task-environments'
 	},
 	{
 		id: 't02-q7',
 		type: 'single',
-		prompt: 'Why does a simple reflex agent fail in a partially observable environment?',
+		prompt: 'When does a simple reflex agent work well?',
 		options: [
-			'It has no actuators',
-			'It chooses using only the current percept, which may not show everything needed to decide',
-			'It needs a utility function',
-			'It cannot follow condition-action rules'
+			'When the environment is fully observable',
+			'When the environment is partially observable',
+			'When it has many goals',
+			'Only when it has a utility function'
 		],
-		answer: 1,
-		explanation:
-			'A simple reflex agent ignores the percept history. If the current percept does not reveal the relevant state, it can act wrongly or loop for ever.',
+		answer: 0,
+		explanation: 'It uses only the current percept. So the percept must show everything it needs.',
 		section: '#simple-reflex-agents'
 	},
 	{
 		id: 't02-q8',
 		type: 'single',
-		prompt: 'What does a model-based reflex agent add to a simple reflex agent?',
-		options: [
-			'Goals',
-			'A utility function',
-			'An internal state updated with a transition model and a sensor model',
-			'A critic and a problem generator'
-		],
+		prompt: 'What does a model-based reflex agent have that a simple reflex agent does not have?',
+		options: ['Goals', 'A utility function', 'An internal state (memory)', 'Sensors'],
 		answer: 2,
 		explanation:
-			'It keeps track of the world it cannot see now, using knowledge of how the world evolves, what its actions do and how the world shows up in its percepts.',
+			'It remembers the parts of the world that it cannot see now, and updates this memory with a model.',
 		section: '#model-based-reflex-agents'
 	},
 	{
 		id: 't02-q9',
 		type: 'single',
-		prompt: 'When is a utility-based agent better than a goal-based agent?',
+		prompt:
+			'Two routes reach the same place. One is faster and one is safer. Which agent can compare how good they are?',
 		options: [
-			'When there is only one way to reach the goal',
-			'When goals conflict, or no goal can be reached with certainty',
-			'When the environment is fully observable',
-			'When the agent has no model of the world'
+			'Simple reflex agent',
+			'Model-based reflex agent',
+			'Goal-based agent',
+			'Utility-based agent'
 		],
-		answer: 1,
+		answer: 3,
 		explanation:
-			'Goals only separate happy from unhappy states. A utility function gives trade-offs between conflicting goals and weighs the chance of success.',
+			'A utility function gives each state a number that shows how good it is. A goal only says if the place is reached.',
 		section: '#utility-based-agents'
 	},
 	{
 		id: 't02-q10',
-		type: 'order',
-		prompt:
-			'Put the parts of a learning agent in the order feedback flows, starting from the part that judges the agent.',
-		options: ['Critic', 'Learning element', 'Performance element'],
-		answer: [0, 1, 2],
+		type: 'single',
+		prompt: 'Which part of a learning agent tells it how well it is doing?',
+		options: ['Performance element', 'Critic', 'Learning element', 'Problem generator'],
+		answer: 1,
 		explanation:
-			'The critic compares behaviour with the performance standard and sends feedback to the learning element, which then improves the performance element.',
+			'The critic gives feedback. The learning element uses the feedback to improve the performance element.',
 		section: '#learning-agents'
 	}
 ];

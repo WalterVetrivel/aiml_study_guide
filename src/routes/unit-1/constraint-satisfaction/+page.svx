@@ -17,289 +17,205 @@ id: t07
 
 ## Constraint satisfaction problems
 
-In ordinary search, each state is **atomic**: a black box with no internal structure. A <Term id="csp">constraint satisfaction problem</Term> (CSP) uses a **factored representation** instead: each state is a set of **variables**, each of which has a **value**. A problem is solved when every variable has a value that satisfies all the **constraints** on it.
+<Callout type="definition" title="Constraint satisfaction problem (CSP)">
 
-<Callout type="definition" title="Constraint satisfaction problem">
-
-A CSP is defined by three components, **X**, **D** and **C**.
-
-- **X** is a set of **variables**, &#123;X₁, ..., Xₙ&#125;.
-- **D** is a set of **domains**, &#123;D₁, ..., Dₙ&#125;, one for each variable. Domain Dᵢ is the set of allowable values &#123;v₁, ..., vₖ&#125; for Xᵢ.
-- **C** is a set of **constraints** that specify allowable combinations of values.
+A <Term id="csp">constraint satisfaction problem</Term> is a problem defined by *variables* and *constraints*. The goal is to give each variable a value so that *all constraints are satisfied*.
 
 </Callout>
 
-Each constraint Cᵢ is a pair ⟨*scope*, *rel*⟩. The **scope** is the tuple of variables that take part, and **rel** is a relation that defines the values they can take. For two variables X₁ and X₂ with domain &#123;A, B&#125;, "the two values must differ" can be written as ⟨(X₁, X₂), [(A, B), (B, A)]⟩ or as ⟨(X₁, X₂), X₁ ≠ X₂⟩.
+A CSP has *three components*, written as (X, D, C):
+
+| Component | Meaning | Example: a timetable |
+| --- | --- | --- |
+| *X: variables* | The things that need values: X = &#123;X₁, X₂, ..., Xₙ&#125; | The classes |
+| *D: domains* | The possible values of each variable: D = &#123;D₁, D₂, ..., Dₙ&#125; | The time slots |
+| *C: constraints* | The rules about which values are allowed: C = &#123;C₁, C₂, ..., Cₘ&#125; | Two classes with the same teacher cannot be at the same time |
+
+Giving values to variables is called an *assignment*.
 
 | Term | Meaning |
 | --- | --- |
-| *Assignment* | Values given to some or all of the variables, such as &#123;X₁ = v₁, X₂ = v₂&#125; |
-| *Consistent assignment* | One that does not violate any constraint (also called a **legal** assignment) |
-| *Complete assignment* | One in which **every** variable has a value |
-| *Partial assignment* | One that gives values to only some of the variables |
-| *Solution* | A **consistent, complete** assignment |
-
-<Callout type="example">
-
-Everyday example: seating guests at a wedding. The variables are the guests, the domain of each is the set of tables, and the constraints say who must sit together and who must not.
-
-</Callout>
-
-### Why formulate a problem as a CSP
-
-1. CSPs are a **natural representation** for many problems, and a general CSP solver often beats a special-purpose search.
-2. CSP solvers can **quickly eliminate large parts of the search space**. Once a partial assignment violates a constraint, every extension of it can be discarded at once.
-3. The solver can see **why** an assignment fails, so it can focus on the variables that matter.
+| *Consistent assignment* | Does not break any constraint |
+| *Complete assignment* | Every variable has a value |
+| *Partial assignment* | Only some variables have values |
+| *Solution* | An assignment that is *both complete and consistent* |
 
 ## Example: map colouring
 
-Colour each region of Australia **red**, **green** or **blue** so that **no two neighbouring regions have the same colour**.
+Colour the map of Australia using *red, green and blue*. *Regions that share a border must have different colours.*
 
-| Component | Formulation |
+| Component | Map colouring |
 | --- | --- |
 | *Variables* | X = &#123;WA, NT, Q, NSW, V, SA, T&#125; |
 | *Domains* | Dᵢ = &#123;red, green, blue&#125; for every region |
-| *Constraints* | Neighbouring regions differ: C = &#123;SA ≠ WA, SA ≠ NT, SA ≠ Q, SA ≠ NSW, SA ≠ V, WA ≠ NT, NT ≠ Q, Q ≠ NSW, NSW ≠ V&#125; |
+| *Constraints* | C = &#123;SA ≠ WA, SA ≠ NT, SA ≠ Q, SA ≠ NSW, SA ≠ V, WA ≠ NT, NT ≠ Q, Q ≠ NSW, NSW ≠ V&#125; |
 
-There are many solutions, for example &#123;WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red&#125;.
+One solution is &#123;WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red&#125;.
 
-It helps to draw a CSP as a <Term id="constraint-graph">constraint graph</Term>: the **nodes** are variables and an **edge** joins any two variables that take part in a constraint. Tasmania (T) has no neighbours, so it is an independent subproblem.
+We can draw a CSP as a <Term id="constraint-graph">constraint graph</Term>. The *nodes* are variables. An *edge* joins two variables that have a constraint between them. T (Tasmania) has no edges, so it can have any colour.
 
 <CspFigure title="Map colouring as a CSP" problem="australia" algorithm="backtracking" choices={['australia', 'timetable', 'chain']} />
 
-The figure shows the power of constraints. Once SA = blue, none of its five neighbours can be blue. Without constraint reasoning, a search would consider 3⁵ = 243 assignments for those five; with it, only 2⁵ = 32, a reduction of 87%.
-
 ## Example: timetable scheduling
 
-Timetabling is one of the most common real-world CSPs. Here is a small one: schedule five classes, **AI**, **ML**, **DB**, **OS** and **CN**, into three time slots, **9**, **10** and **11**.
+Put five classes (AI, ML, DB, OS and CN) into three time slots (9, 10 and 11).
 
-| Component | Formulation |
+| Component | Timetable |
 | --- | --- |
-| *Variables* | X = &#123;AI, ML, DB, OS, CN&#125;: the start time of each class |
-| *Domains* | Dᵢ = &#123;9, 10, 11&#125; |
-| *Constraints* | Classes that share a teacher or a student group must be at **different times**: AI ≠ ML, AI ≠ DB, ML ≠ DB, ML ≠ OS, DB ≠ CN, OS ≠ CN |
-| | **Precedence**: the AI lecture must come before the OS lab: AI < OS |
-| | **Unary**: the ML teacher is busy at 9: ML ≠ 9 |
+| *Variables* | X = &#123;AI, ML, DB, OS, CN&#125; |
+| *Domains* | Dᵢ = &#123;9, 10, 11&#125; for every class |
+| *Same teacher or students* | AI ≠ ML, AI ≠ DB, ML ≠ DB, ML ≠ OS, DB ≠ CN, OS ≠ CN |
+| *Order* | AI must be before OS: AI < OS |
+| *Teacher not free* | ML cannot be at 9: ML ≠ 9 |
 
-### Worked example: solving the timetable
-
-1. **Node consistency** first: the unary constraint removes 9 from ML's domain, so D(ML) = &#123;10, 11&#125;.
-2. The precedence AI < OS means AI cannot be 11 (nothing is later) and OS cannot be 9. D(AI) = &#123;9, 10&#125;, D(OS) = &#123;10, 11&#125;.
-3. Assign **AI = 9**. Then ML ≠ 9 and DB ≠ 9.
-4. Assign **ML = 10**. Then DB ≠ 10, so **DB = 11**, and OS ≠ 10, so **OS = 11**.
-5. CN ≠ DB (11) and CN ≠ OS (11), so **CN = 9** or **10**. Choose **CN = 9**.
-
-A solution: **AI = 9, ML = 10, DB = 11, OS = 11, CN = 9**. Choose "Timetable scheduling" in the figure above to see backtracking search find it, or AC-3 shrink the domains.
-
-In a real timetable there are also **room** constraints (two classes in the same room must be at different times), **capacity** constraints (the room must hold the class) and **preferences**, such as "no class for this group after 4 pm", which are soft constraints.
+One solution is *AI = 9, ML = 10, DB = 11, OS = 11, CN = 9*. Choose "Timetable scheduling" in the figure above to see each step.
 
 ## Example: cryptarithmetic puzzles
 
-In a cryptarithmetic puzzle, each letter stands for a **distinct digit**, and the sum must be arithmetically correct. Leading letters cannot be zero.
+In a *cryptarithmetic puzzle*, each letter is a digit. We must find the digits that make the sum correct.
 
-### Formulation: TWO + TWO = FOUR
+### Worked example: TO + GO = OUT
 
-| Component | Formulation |
+| Component | TO + GO = OUT |
 | --- | --- |
-| *Variables* | The letters F, T, U, W, R, O, and the **carry digits** C₁₀, C₁₀₀, C₁₀₀₀ (auxiliary variables) |
-| *Domains* | &#123;0, 1, ..., 9&#125; for the letters; &#123;0, 1&#125; for the carries |
-| *Constraints* | **Alldiff**(F, T, U, W, R, O): all letters different |
-| | Units column: O + O = R + 10 · C₁₀ |
-| | Tens column: C₁₀ + W + W = U + 10 · C₁₀₀ |
-| | Hundreds column: C₁₀₀ + T + T = O + 10 · C₁₀₀₀ |
-| | Thousands column: C₁₀₀₀ = F |
-| | T ≠ 0 and F ≠ 0 |
+| *Variables* | X = &#123;T, O, G, U&#125; |
+| *Domains* | Dᵢ = &#123;0, 1, 2, ..., 9&#125; |
+| *Constraints* | Each letter is a *different* digit. A number cannot start with 0, so T, G and O are not 0. The sum must be correct. |
 
-These are **higher-order constraints**: each column constraint involves three or four variables, and Alldiff involves six. A CSP like this is drawn as a **constraint hypergraph**: square **hypernodes** stand for the n-ary constraints and connect to all the variables in them. One solution is **734 + 734 = 1468**.
+Solve it one column at a time:
 
-### Worked example: SEND + MORE = MONEY
+1. *Left column.* O is the carry from adding two digits. A carry is at most 1, and O is not 0. So *O = 1*.
+2. *Right column.* O + O = T, and 1 + 1 = 2. So *T = 2*, with no carry.
+3. *Middle column.* T + G must give a carry of 1, so 2 + G = U + 10. G must be 8 or 9.
+4. If G = 9, then U = 1. But O is already 1. So *G = 8* and *U = 0*.
 
-The variables are S, E, N, D, M, O, R, Y and the carries c₁ to c₄. Reasoning one column at a time, the constraints fix almost every letter without guessing.
+Check: *21 + 81 = 102*.
 
-| Step | Column | Deduction | Fixed |
+| T | O | G | U |
 | --- | --- | --- | --- |
-| 1 | 5 | M is a carry, and carries are at most 1. M ≠ 0. | M = 1 |
-| 2 | 4 | S + 1 + c₃ ≥ 10, so O is 0 or 1; O ≠ M | O = 0 |
-| 3 | 3 | E + c₂ = N + 10·c₃. If c₃ = 1 then N = 0 = O, impossible. So c₃ = 0, and S + 1 = 10 | S = 9 |
-| 4 | 3 | E + c₂ = N and N ≠ E, so c₂ = 1 | N = E + 1 |
-| 5 | 2 | N + R + c₁ = E + 10 gives R = 9 − c₁; R ≠ 9, so c₁ = 1 | R = 8 |
-| 6 | 1 | D + E = Y + 10 with Y ≥ 2, from digits 2 to 7; only E = 5 works | E = 5, N = 6, D = 7, Y = 2 |
+| 2 | 1 | 8 | 0 |
 
-The solution is **9567 + 1085 = 10652**. Step through each deduction below.
+<Expandable title="A harder puzzle: SEND + MORE = MONEY">
+
+The method is the same: solve one column at a time and use the carries. The answer is *9567 + 1085 = 10652*. Step through it below.
 
 <CryptarithmeticFigure />
 
-## Other examples of CSPs
-
-| Problem | Variables | Domains | Constraints |
-| --- | --- | --- | --- |
-| *n-queens* | Qᵢ: the row of the queen in column i | &#123;1, ..., n&#125; | No two queens in the same row or diagonal |
-| *Sudoku* | 81 squares | &#123;1, ..., 9&#125; (or the given digit) | 27 **Alldiff** constraints: one per row, column and 3 × 3 box |
-| *Job-shop scheduling* | The start time of each task, such as installing an axle or a wheel on a car | Integers (minutes) | **Precedence**: T₁ + d₁ ≤ T₂ (task 1, of duration d₁, ends before task 2 starts); **disjunctive**: two tasks that use the same tool do not overlap; a deadline for the whole job |
-| *Graph colouring and frequency assignment* | Nodes, or radio transmitters | Colours, or frequencies | Connected nodes, or nearby transmitters, differ |
-
-<Expandable title="The 4-queens problem as a CSP">
-
-Variables Q₁, Q₂, Q₃, Q₄ (one queen per column; the value is the row). Domains &#123;1, 2, 3, 4&#125;. For every pair i < j: Qᵢ ≠ Qⱼ (different rows) and |Qᵢ − Qⱼ| ≠ j − i (different diagonals). One solution is Q₁ = 2, Q₂ = 4, Q₃ = 1, Q₄ = 3.
-
 </Expandable>
 
-## Variations on the CSP formalism
+## Example: Sudoku
 
-### Kinds of variables
+| Component | Sudoku |
+| --- | --- |
+| *Variables* | The 81 cells |
+| *Domains* | &#123;1, 2, ..., 9&#125; for an empty cell. A filled cell has only one value. |
+| *Constraints* | No number repeats in a *row*, a *column* or a *3 × 3 square* |
 
-| Kind | Example | Notes |
+The rule "all these variables must be different" is called an *All-diff* constraint. Sudoku has 27 of them: 9 rows, 9 columns and 9 squares.
+
+## Types of constraints
+
+| Type | Number of variables | Example |
 | --- | --- | --- |
-| *Discrete, finite domains* | Map colouring, 8-queens, Sudoku | With n variables and domain size d, there are O(dⁿ) complete assignments |
-| *Discrete, infinite domains* | Job scheduling with integer start times and no deadline | Constraints must be written with a **constraint language** such as T₁ + d₁ ≤ T₂, not as tables |
-| *Continuous domains* | Scheduling observations on the Hubble Space Telescope | **Linear programming** solves linear constraints in polynomial time |
-
-### Kinds of constraints
-
-| Kind | Involves | Example |
-| --- | --- | --- |
-| *Unary constraint* | **One** variable; restricts its domain | SA ≠ green; ML ≠ 9 |
-| *Binary constraint* | **Two** variables | SA ≠ NSW; AI < OS |
-| *Higher-order constraint* | **Three or more** variables | O + O = R + 10 · C₁₀; "Y is between X and Z" |
-| *Global constraint* | An **arbitrary number** of variables | Alldiff(F, T, U, W, R, O); the Sudoku row constraints |
-| *Preference (soft) constraint* | Says which solutions are **preferred**; can be broken at a cost | "Prof. R prefers to teach in the morning" |
-
-A problem with preferences is a **constraint optimisation problem** (COP). Every finite-domain constraint can be reduced to binary constraints by adding **auxiliary variables**, so many solvers work only with binary CSPs.
-
-<Callout type="in-short">
-
-A CSP has variables X, domains D and constraints C. A solution is a consistent, complete assignment. Map colouring, timetabling and cryptarithmetic are classic examples. Constraints can be unary, binary, higher-order, global or soft.
-
-</Callout>
+| *Unary constraint* | *One* | ML ≠ 9 |
+| *Binary constraint* | *Two* | SA ≠ WA |
+| *Higher-order constraint* | *Three or more* | All-diff in Sudoku, or the sum of a column in a puzzle |
 
 ## Inference in CSPs: constraint propagation
 
-In ordinary search, an algorithm can only search. A CSP algorithm can also do a kind of inference called <Term id="constraint-propagation">constraint propagation</Term>: using the constraints to **reduce the number of legal values** for a variable, which in turn can reduce the legal values for another variable, and so on.
+<Callout type="definition" title="Inference in CSP">
 
-Propagation can be done **before** search, as preprocessing, or **interleaved** with search (see [backtracking search](./backtracking-search)). Sometimes it solves the whole problem with no search at all. The key idea is **local consistency**: if each variable is a node in the constraint graph, enforcing local consistency in each part of the graph removes inconsistent values throughout.
+*Inference* means using the constraints to find new information that *reduces the search space*. It removes values that can never be part of a solution.
 
-### Node consistency
+</Callout>
 
-A variable is **node-consistent** if all the values in its domain satisfy the variable's **unary constraints**.
+There are three main techniques:
 
-*Example:* in the Australia problem, if South Australians dislike green, the domain of SA starts as &#123;red, green, blue&#125;. Removing green makes SA node-consistent: D(SA) = &#123;red, blue&#125;.
-
-A network is node-consistent if every variable is node-consistent. Unary constraints can always be removed this way before search.
+| Technique | What it does |
+| --- | --- |
+| *Forward checking* | After a variable gets a value, removes the values that do not fit from the unassigned variables connected to it. See [backtracking search](./backtracking-search#forward-checking). |
+| *Arc consistency* | Makes sure that every value of a variable has a matching value in each connected variable |
+| <Term id="constraint-propagation">Constraint propagation</Term> | Spreads the effect of a constraint through the whole network, from one variable to the next |
 
 ### Arc consistency
 
 <Callout type="definition" title="Arc consistency">
 
-A variable Xᵢ is <Term id="arc-consistency">arc-consistent</Term> with respect to another variable Xⱼ if, for **every value** in Dᵢ, there is **some value** in Dⱼ that satisfies the binary constraint on the arc (Xᵢ, Xⱼ). A network is arc-consistent if every variable is arc-consistent with every other variable.
+X is <Term id="arc-consistency">arc-consistent</Term> with Y if, for *every value* of X, there is *at least one value* of Y that satisfies the constraint between them.
 
 </Callout>
 
-*Example:* the constraint Y = X², where X and Y are digits (0 to 9).
+If a value of X has no matching value in Y, we remove it.
 
-- To make X arc-consistent with Y, keep only values of X whose square is a digit: D(X) = **&#123;0, 1, 2, 3&#125;**.
-- To make Y arc-consistent with X, keep only values that are squares: D(Y) = **&#123;0, 1, 4, 9&#125;**.
+<Callout type="example">
 
-Arc consistency is **directional**: the arc (X, Y) is different from (Y, X), and both must be checked.
+The constraint is *X > Y*. The domains are X = &#123;1, 5, 11&#125; and Y = &#123;3, 8, 15&#125;.
+
+- X = 1 is not greater than any value of Y. Remove 1.
+- Y = 15 is not smaller than any value of X. Remove 15.
+
+Now X = &#123;5, 11&#125; and Y = &#123;3, 8&#125;. Every value has a match.
+
+</Callout>
+
+Removing a value from one variable can affect other variables. So we repeat the check until nothing changes.
 
 ### The AC-3 algorithm
 
-The most popular algorithm for arc consistency is **AC-3**.
+*AC-3* is the most common algorithm for arc consistency. An *arc* is one direction of a constraint between two variables. So each binary constraint gives two arcs.
+
+1. Put all arcs in a queue.
+2. Remove an arc (X, Y) from the queue.
+3. Remove each value of X that has no matching value in Y.
+4. If X has no values left, stop. The problem has *no solution*.
+5. If X lost some values, put the arcs from its other neighbours to X back in the queue.
+6. Repeat from step 2 until the queue is empty.
 
 <Pseudocode title="AC-3" code={ac3} />
 
-How it works:
-
-1. Put **every arc** (Xᵢ, Xⱼ) in a queue. Each binary constraint gives two arcs, one in each direction.
-2. Pop an arc (Xᵢ, Xⱼ) and **revise** Dᵢ: delete every value of Xᵢ that has no supporting value in Dⱼ.
-3. If Dᵢ is **unchanged**, move on to the next arc.
-4. If Dᵢ **became empty**, the CSP has **no solution**: return false.
-5. If Dᵢ **shrank**, add every arc (Xₖ, Xᵢ) back to the queue, for each neighbour Xₖ of Xᵢ other than Xⱼ, because Xₖ may have lost its support in Xᵢ.
-6. When the queue is empty, the network is arc-consistent. Return true.
+With c constraints and at most d values in each domain, AC-3 takes *O(c d³)* time.
 
 ### Worked example: AC-3 on X < Y < Z
 
-Three variables X, Y, Z, each with domain &#123;1, 2, 3&#125;, and the constraints **X < Y** and **Y < Z**. The queue starts with the four arcs (X, Y), (Y, X), (Y, Z), (Z, Y).
+Each variable starts with &#123;1, 2, 3&#125;. The constraints are X < Y and Y < Z.
 
-| Step | Arc | Values removed | Why | Domains afterwards | Arcs added |
-| --- | --- | --- | --- | --- | --- |
-| 1 | (X, Y) | 3 from X | No Y > 3 | X &#123;1, 2&#125;, Y &#123;1, 2, 3&#125;, Z &#123;1, 2, 3&#125; | none (Y is X's only neighbour) |
-| 2 | (Y, X) | 1 from Y | No X < 1 | Y &#123;2, 3&#125; | (Z, Y) is already queued |
-| 3 | (Y, Z) | 3 from Y | No Z > 3 | Y &#123;2&#125; | (X, Y) |
-| 4 | (Z, Y) | 1, 2 from Z | Z must exceed 2 | Z &#123;3&#125; | none |
-| 5 | (X, Y) | 2 from X | X must be below 2 | X &#123;1&#125; | none |
+| Step | Arc | Remove | Why | Domains now |
+| --- | --- | --- | --- | --- |
+| 1 | (X, Y) | 3 from X | No Y is greater than 3 | X &#123;1, 2&#125;, Y &#123;1, 2, 3&#125;, Z &#123;1, 2, 3&#125; |
+| 2 | (Y, X) | 1 from Y | No X is less than 1 | X &#123;1, 2&#125;, Y &#123;2, 3&#125;, Z &#123;1, 2, 3&#125; |
+| 3 | (Y, Z) | 3 from Y | No Z is greater than 3 | X &#123;1, 2&#125;, Y &#123;2&#125;, Z &#123;1, 2, 3&#125; |
+| 4 | (Z, Y) | 1 and 2 from Z | Z must be greater than 2 | X &#123;1, 2&#125;, Y &#123;2&#125;, Z &#123;3&#125; |
+| 5 | (X, Y) | 2 from X | X must be less than 2 | X &#123;1&#125;, Y &#123;2&#125;, Z &#123;3&#125; |
 
-AC-3 finishes with **X = 1, Y = 2, Z = 3**. Here constraint propagation alone solved the problem, with no search. Choose "X < Y < Z" and "AC-3 (arc consistency)" in the map-colouring figure to replay it.
+The answer is *X = 1, Y = 2, Z = 3*. AC-3 found it without any search. To see the steps, choose "X < Y < Z" and "AC-3 (arc consistency)" in the map figure.
 
-### Complexity of AC-3
+AC-3 does not always solve the problem. Often we must also use [backtracking search](./backtracking-search).
 
-Assume a CSP with n variables, each domain of size at most d, and c binary constraints (arcs).
+<Expandable title="Other kinds of consistency">
 
-- Each arc (Xₖ, Xᵢ) can be put back on the queue at most **d** times, because Xᵢ has at most d values to delete.
-- Checking one arc takes **O(d²)** time.
-- So AC-3 runs in **O(c · d³)** time in the worst case.
+- *Node consistency* checks one variable. Every value must satisfy its unary constraints. *Example:* remove 9 from the domain of ML.
+- *Arc consistency* checks two variables.
+- *Path consistency* checks three variables together.
+- *k-consistency* is the general form for k variables.
 
-### When arc consistency is not enough
-
-Arc consistency does not always help. In the Australia problem, **every** arc is already consistent at the start: for any colour of WA, NT can take one of the other two colours. AC-3 removes nothing. Try "AC-3" on Australia in the figure.
-
-Worse, suppose only **two colours**, red and blue, are allowed. Every arc is still consistent, yet the problem has **no solution**: WA, NT and SA all touch each other, and three mutually adjacent regions need three colours.
-
-### Path consistency
-
-**Path consistency** tightens binary constraints using **triples** of variables.
-
-A two-variable set &#123;Xᵢ, Xⱼ&#125; is path-consistent with respect to a third variable Xₘ if, for every assignment &#123;Xᵢ = a, Xⱼ = b&#125; consistent with the constraints on &#123;Xᵢ, Xⱼ&#125;, there is a value for Xₘ that satisfies the constraints on &#123;Xᵢ, Xₘ&#125; and &#123;Xₘ, Xⱼ&#125;.
-
-*Example:* Australia with two colours. Make &#123;WA, SA&#125; path-consistent with respect to NT. The only consistent assignments are &#123;WA = red, SA = blue&#125; and &#123;WA = blue, SA = red&#125;. In both, NT would have to differ from both red and blue, which is impossible. So both assignments are removed, and the solver finds there is **no solution**.
-
-### k-consistency
-
-A CSP is **k-consistent** if, for any set of k − 1 variables and any consistent assignment to them, a consistent value can always be found for any k-th variable.
-
-- **1-consistency** is node consistency.
-- **2-consistency** is arc consistency.
-- **3-consistency** is path consistency (for binary constraint networks).
-
-A CSP is **strongly k-consistent** if it is k-consistent, and also (k − 1)-consistent, and so on down to 1-consistent. If a CSP with n variables is strongly n-consistent, it can be solved **without backtracking**. But establishing n-consistency takes exponential time in the worst case, so in practice solvers usually stop at arc consistency, and sometimes path consistency.
-
-### Global constraints
-
-Global constraints involve many variables and have special-purpose inference algorithms.
-
-- **Alldiff:** if m variables take part, and together they have only n possible distinct values left with m > n, the constraint **cannot** be satisfied. *Example:* in Australia with two colours, Alldiff(WA, NT, SA) has 3 variables and 2 values, so it fails immediately. A simple algorithm: remove any variable with a single value, delete that value from the others, repeat; fail if a domain empties or there are more variables than values.
-- **Resource constraint (Atmost):** *example:* Atmost(10, P₁, P₂, P₃, P₄) says no more than 10 people are assigned to four tasks in total. If each domain is &#123;3, 4, 5, 6&#125;, the smallest total is 12, so the constraint cannot be met. If each domain is &#123;2, 3, 4, 5, 6&#125;, the values 5 and 6 can be removed from every domain.
-- **Bounds propagation:** for large integer domains, domains are stored as **lower and upper bounds**. *Example:* two flights F₁ and F₂ with capacities F₁ ∈ [0, 165] and F₂ ∈ [0, 385], and a constraint that together they carry 420 people: F₁ + F₂ = 420. Propagating the bounds gives **F₁ ∈ [35, 165]** and **F₂ ∈ [255, 385]**. A CSP is **bounds-consistent** if, for every variable X and for both its lower and upper bound, there is a value of every other variable that satisfies the constraints.
-
-### Example: Sudoku
-
-A Sudoku puzzle is a CSP with **81 variables**, one per square. Empty squares have domain &#123;1, ..., 9&#125;; filled squares have a single value. There are **27 Alldiff constraints**: one for each of the 9 rows, 9 columns and 9 boxes. Easy Sudoku puzzles can be solved by **AC-3 alone**; harder ones need more powerful inference (such as naked triples) or search.
-
-<Callout type="in-short">
-
-Constraint propagation shrinks domains before or during search. Node consistency handles unary constraints; arc consistency (AC-3, O(cd³)) handles binary ones; path consistency uses triples; k-consistency generalises them. Global constraints such as Alldiff, Atmost and bounds have their own fast checks.
-
-</Callout>
+</Expandable>
 
 ## Applications of CSPs
 
-| Area | Examples |
-| --- | --- |
-| *Scheduling* | Timetables for classes and exams, job-shop scheduling, airline crew scheduling |
-| *Resource allocation* | Assigning rooms, staff, machines or radio frequencies |
-| *Design and verification* | Circuit layout, hardware and software configuration checking |
-| *Puzzles and games* | Sudoku, crosswords, cryptarithmetic, n-queens |
-| *Language and vision* | Parsing sentences, labelling the lines in an image |
+- Timetable scheduling
+- Resource allocation, such as rooms, staff and machines
+- Checking circuit designs
+- Natural language processing, such as parsing sentences
 
 <KeyPoints>
 
-- A *CSP* has variables X, domains D and constraints C. States are *factored*: a set of variable values.
-- A *solution* is a *consistent*, *complete* assignment.
-- A *constraint graph* joins variables that share a constraint; higher-order constraints need a *hypergraph*.
-- Examples: *map colouring* (neighbours differ), *timetable scheduling* (shared teachers or students differ, precedence, unary limits), *cryptarithmetic* (Alldiff plus column constraints with carry variables), n-queens, Sudoku and job-shop scheduling.
-- Constraints are *unary*, *binary*, *higher-order*, *global* (such as Alldiff) or *soft* preferences.
-- *Constraint propagation* uses the constraints to shrink domains: *node*, *arc* and *path consistency*, and *k-consistency*.
-- *AC-3* revises arcs from a queue and re-queues the neighbours of any variable whose domain shrinks. It runs in O(cd³). An empty domain means no solution.
-- *Global constraints* (Alldiff, Atmost) and *bounds propagation* have special-purpose inference.
+- A *CSP* has *variables* (X), *domains* (D) and *constraints* (C).
+- A *solution* is a complete and consistent assignment.
+- A *constraint graph* shows variables as nodes and constraints as edges.
+- Examples: *map colouring*, *timetable scheduling*, *cryptarithmetic puzzles* and *Sudoku*.
+- Constraints can be *unary* (one variable), *binary* (two) or *higher-order* (three or more).
+- *Inference* reduces the search space. The techniques are *forward checking*, *arc consistency* and *constraint propagation*.
+- *AC-3* removes values that have no match, until nothing changes. If a domain becomes empty, there is no solution.
 
 </KeyPoints>
 

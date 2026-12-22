@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * The history of AI as a timeline of periods. Selecting a period shows its
-	 * main events. Periods follow the textbook, with recent milestones added.
+	 * main events. Periods follow the unit slides.
 	 */
 	import Figure from '#lib/viz/core/Figure.svelte';
 	import { ArrowLeft, ArrowRight } from '@lucide/svelte';
@@ -15,14 +15,12 @@
 
 	const eras: Era[] = [
 		{
-			years: '1943–1955',
-			name: 'Gestation',
+			years: '1940s–1950s',
+			name: 'The start of AI',
 			mood: 'rise',
 			events: [
-				'1943: McCulloch and Pitts propose a model of artificial neurons that can compute any logical function.',
-				'1949: Hebb gives a simple rule for updating connection strengths between neurons (Hebbian learning).',
-				'1950: Minsky and Edmonds build SNARC, the first neural network computer.',
-				'1950: Turing publishes “Computing Machinery and Intelligence”. It asks “Can machines think?” and proposes the Turing test, machine learning and reinforcement learning.'
+				'The first programmable computers are built.',
+				'1950: Alan Turing publishes “Computing Machinery and Intelligence”. He asks “Can machines think?” and proposes the Turing test.'
 			]
 		},
 		{
@@ -30,95 +28,41 @@
 			name: 'Birth of AI',
 			mood: 'rise',
 			events: [
-				'John McCarthy organises a two-month workshop at Dartmouth College.',
-				'The name “artificial intelligence” is adopted at this workshop.',
-				'Newell and Simon show the Logic Theorist, a program that proves theorems.'
+				'John McCarthy and others organise a summer workshop at Dartmouth College.',
+				'The term “artificial intelligence” is coined.'
 			]
 		},
 		{
-			years: '1952–1969',
-			name: 'Early enthusiasm',
-			mood: 'rise',
-			events: [
-				'Newell and Simon’s General Problem Solver imitates human problem solving.',
-				'Samuel’s checkers program learns to play better than its author.',
-				'1958: McCarthy defines the Lisp language and describes the Advice Taker.',
-				'Microworlds such as the blocks world are used to study vision and planning.',
-				'Rosenblatt’s perceptrons and the convergence theorem for their learning rule.'
-			]
-		},
-		{
-			years: '1966–1973',
-			name: 'A dose of reality',
+			years: '1960s–1970s',
+			name: 'Early success and problems',
 			mood: 'fall',
 			events: [
-				'Early machine translation fails because programs know nothing about the meaning of text.',
-				'Many problems are intractable: methods that work on microworlds hit a combinatorial explosion on real problems.',
-				'1969: Minsky and Papert show the limits of simple perceptrons, and neural network funding falls.',
-				'1973: the Lighthill report leads the British government to cut AI research funding.'
+				'ELIZA, an early chatbot, can hold simple conversations.',
+				'Shakey is one of the first robots that can reason about its environment.',
+				'Frank Rosenblatt builds the Mark 1 Perceptron, a computer based on a neural network.',
+				'Real intelligence is harder to build than people expected. Funding falls. These periods are called AI winters.'
 			]
 		},
 		{
-			years: '1969–1979',
-			name: 'Knowledge-based systems',
-			mood: 'rise',
-			events: [
-				'Programs use a lot of domain knowledge instead of general “weak methods”.',
-				'DENDRAL works out molecular structure from mass spectrometer data.',
-				'MYCIN diagnoses blood infections using about 450 rules and certainty factors.',
-				'These are the first expert systems.'
-			]
-		},
-		{
-			years: '1980–present',
-			name: 'AI becomes an industry',
+			years: '1980s–2000s',
+			name: 'New growth',
 			mood: 'steady',
 			events: [
-				'R1, the first successful commercial expert system, configures computer orders and saves its company millions each year.',
-				'Japan starts the Fifth Generation project, and other countries respond with their own programmes.',
-				'Many companies fail to deliver on big promises, which leads to the “AI winter”.'
+				'Expert systems are used in companies.',
+				'Neural networks and machine learning become popular.',
+				'1997: IBM’s Deep Blue beats the world chess champion, Garry Kasparov.'
 			]
 		},
 		{
-			years: '1986–present',
-			name: 'Return of neural networks',
+			years: '2010s–today',
+			name: 'Modern AI',
 			mood: 'rise',
 			events: [
-				'The back-propagation learning algorithm is reinvented and widely used.',
-				'Connectionist models compete with symbolic and logicist approaches.'
-			]
-		},
-		{
-			years: '1987–present',
-			name: 'AI adopts the scientific method',
-			mood: 'steady',
-			events: [
-				'Research builds on existing theory, with rigorous proofs and experiments on real data.',
-				'Hidden Markov models lead speech recognition.',
-				'Bayesian networks bring probability into reasoning under uncertainty.',
-				'1997: IBM’s Deep Blue beats world chess champion Garry Kasparov.'
-			]
-		},
-		{
-			years: '1995–present',
-			name: 'Intelligent agents',
-			mood: 'steady',
-			events: [
-				'Researchers look again at the “whole agent” problem.',
-				'Agents appear on the internet: search engines, recommender systems and website builders.',
-				'Subfields such as vision, planning and learning are combined inside agents.'
-			]
-		},
-		{
-			years: '2001–present',
-			name: 'Very large data sets',
-			mood: 'rise',
-			events: [
-				'With enough data, simple learning methods can beat clever algorithms on less data.',
-				'2011: IBM Watson beats champions at the quiz show Jeopardy!',
-				'2012 onwards: deep learning, more computing power and big data drive rapid progress in vision and speech.',
-				'2016: DeepMind’s AlphaGo beats Go champion Lee Sedol.',
-				'2022: generative AI chatbots such as ChatGPT reach the public. Multimodal models that join vision and language follow.'
+				'Faster computers, very large data sets and deep learning bring fast progress.',
+				'2011: IBM Watson wins the quiz show Jeopardy.',
+				'2016: DeepMind’s AlphaGo beats the Go champion, Lee Sedol.',
+				'2022: OpenAI releases ChatGPT. Generative AI becomes popular.',
+				'Multimodal AI can work with both images and language.'
 			]
 		}
 	];
@@ -130,7 +74,7 @@
 
 <Figure
 	title="History of AI"
-	summary="Ten periods in the history of AI, from the first neural models to modern deep learning. Select a period to see what happened."
+	summary="Five periods in the history of AI. Select a period to see what happened."
 >
 	{#snippet visual()}
 		<div class="wrap">

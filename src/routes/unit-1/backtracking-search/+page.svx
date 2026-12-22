@@ -6,325 +6,184 @@ id: t08
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
 	import QueensTreeFigure from './QueensTreeFigure.svelte';
-	import { backtracking, forwardChecking, minConflicts } from './pseudocode';
+	import { backtracking, forwardChecking } from './pseudocode';
 	import { quiz } from './quiz';
 </script>
 
 ## Searching for a CSP solution
 
-[Constraint propagation](./constraint-satisfaction) can shrink domains, and sometimes solves a CSP on its own. Usually it does not, and we must **search**. CSPs are solved by a specialised version of **depth-first search**.
-
-A naive search would treat a CSP like any other problem: a state is a partial assignment, and an action adds one assignment. With n variables and domain size d, the branching factor at the top is nd, at the next level (n − 1)d, and so on, giving **n! · dⁿ** leaves, even though there are only dⁿ possible complete assignments.
-
-The fix comes from three ideas in the lecture notes:
-
-1. We can build up to a solution by searching through the space of **partial assignments**.
-2. CSPs are **commutative**: the order in which we assign the variables does not matter, because eventually they all have to be assigned. So at each node we need only consider the values of **one** variable. This cuts the leaves to **dⁿ**.
-3. If a partial assignment **violates a constraint**, we can immediately reject every way of extending it.
+In a [constraint satisfaction problem](./constraint-satisfaction), we give each variable a value so that all constraints are satisfied. Backtracking search is the main way to do this.
 
 <Callout type="definition" title="Backtracking search">
 
-<Term id="backtracking-search">Backtracking search</Term> is a depth-first search that chooses values for **one variable at a time** and **backtracks** when a variable has no legal values left to assign.
+<Term id="backtracking-search">Backtracking search</Term> is a *depth-first search* for CSPs. It gives a value to *one variable at a time*. If a variable has no value that fits, it *goes back* (backtracks) and changes an earlier value.
 
 </Callout>
 
 <Callout type="example">
 
-Everyday example: filling in a crossword. You write in one word at a time. When a new word clashes with letters already written, you rub out the most recent word and try another.
+You fill in a crossword one word at a time. If a new word does not fit, you erase the last word and try another one.
 
 </Callout>
+
+It uses three ideas:
+
+1. We can build a solution step by step, using *partial assignments*.
+2. The *order* of the variables does not change the answer, because every variable must get a value in the end.
+3. If a partial assignment *breaks a constraint*, we can reject it immediately. Adding more values will not repair it.
 
 ## The backtracking algorithm
 
-<Pseudocode title="BACKTRACKING-SEARCH" code={backtracking} />
+1. If every variable has a value, return the solution.
+2. Choose a variable that has no value.
+3. Try a value from its domain.
+4. If the value satisfies the constraints, go to the next variable.
+5. If it does not, try the next value.
+6. If no value is left, *backtrack* to the previous variable.
 
-How it works:
+<Pseudocode title="Backtracking search" code={backtracking} />
 
-1. If every variable has a value, the assignment is a **solution**: return it.
-2. Otherwise, **SELECT-UNASSIGNED-VARIABLE** picks the next variable to assign.
-3. **ORDER-DOMAIN-VALUES** decides the order in which to try its values.
-4. For each value **consistent** with the current assignment, add it, run **INFERENCE** (optional, such as forward checking), and call BACKTRACK **recursively**.
-5. If the recursive call fails, **remove** the value (and any inferences) and try the next one.
-6. If no value works, return **failure**, so the caller backtracks to the previous variable.
-
-The search builds a **tree of partial assignments**. The root is the empty assignment &#123; &#125;. The children of a node are all the values of **one** unassigned variable, and search stops going down a branch as soon as the assignments on the path violate a constraint.
-
-The plain algorithm needs no domain-specific knowledge: it only needs SELECT-UNASSIGNED-VARIABLE, ORDER-DOMAIN-VALUES and INFERENCE, which work on **any** CSP. These are where the speed-ups in the rest of this page come from.
-
-### Worked example: colouring Australia
-
-Variables in the fixed order WA, NT, SA, Q, NSW, V, T, with colours tried in the order red, green, blue.
-
-| Step | Variable | Values rejected | Value chosen | Why |
-| --- | --- | --- | --- | --- |
-| 1 | WA | none | red | No constraints yet |
-| 2 | NT | red (WA) | green | NT ≠ WA |
-| 3 | SA | red (WA), green (NT) | blue | SA borders WA and NT |
-| 4 | Q | none | red | Q borders NT (green) and SA (blue) |
-| 5 | NSW | red (Q) | green | NSW borders Q (red) and SA (blue) |
-| 6 | V | none | red | V borders SA (blue) and NSW (green) |
-| 7 | T | none | red | Tasmania has no neighbours |
-
-The solution is **WA = red, NT = green, SA = blue, Q = red, NSW = green, V = red, T = red**, found without any backtracking. This is a lucky ordering. The next example shows what happens when the search runs into dead ends.
+The search makes a *tree of partial assignments*. The root is the empty assignment &#123; &#125;. The children of a node are the possible values of one variable.
 
 ### Worked example: 4-queens
 
-Place four queens on a 4 × 4 board so that no two attack each other. Variable Qᵢ is the row of the queen in column i, with domain &#123;1, 2, 3, 4&#125;. The constraints are Qᵢ ≠ Qⱼ (not in the same row) and |Qᵢ − Qⱼ| ≠ |i − j| (not on the same diagonal).
+Place 4 queens on a 4 × 4 board so that *no queen attacks another*.
 
-1. **Q1 = 1**. Then Q2 = 1 and Q2 = 2 are attacked, so **Q2 = 3**.
-2. Every value of Q3 is attacked by Q1 or Q2: a **dead end**. Backtrack to Q2.
-3. **Q2 = 4**. Then **Q3 = 2** is the only safe value, but every value of Q4 is attacked: dead end.
-4. Q3 has no other value, and neither does Q2. Backtrack all the way to Q1.
-5. **Q1 = 2**, **Q2 = 4**, **Q3 = 1**, **Q4 = 3**: a solution.
+| Component | 4-queens |
+| --- | --- |
+| *Variables* | Q1, Q2, Q3 and Q4, one for each column |
+| *Domains* | &#123;1, 2, 3, 4&#125;, the row of the queen |
+| *Constraints* | No two queens in the same row or on the same diagonal |
+
+| Step | What happens |
+| --- | --- |
+| 1 | Set Q1 = 1. |
+| 2 | Q2 cannot be 1 or 2. Set Q2 = 3. |
+| 3 | Q3 has no safe row. This is a *dead end*, so *backtrack* to Q2. |
+| 4 | Set Q2 = 4. Then set Q3 = 2. |
+| 5 | Q4 has no safe row. Q3 and Q2 have no other safe rows. Backtrack to Q1. |
+| 6 | Set Q1 = 2, Q2 = 4, Q3 = 1 and Q4 = 3. *This is a solution.* |
 
 <QueensTreeFigure title="The search tree for 4-queens" mode="bt" />
 
-Plain backtracking tries **26** values to reach the solution. Keep this number in mind: forward checking, later on this page, cuts it to 8.
-
 ### Problems with plain backtracking
 
-Plain backtracking only checks a constraint when **all** of its variables are assigned. So it can miss a failure that is already certain.
+Plain backtracking finds some failures too late.
 
-<Callout type="example">
+*Example:* in Sudoku, an empty cell may already have *no possible number*. Plain backtracking does not notice this. It continues to fill other cells and finds the problem only when it reaches that cell. All the work in between is wasted.
 
-In Sudoku, suppose the assignments so far leave one empty square with **no possible value**: every digit already appears in its row, column or box. Plain backtracking does not notice. It keeps assigning other squares, and only finds the problem when it finally tries to fill that square. All the work in between is wasted.
+We can improve it in three ways:
 
-</Callout>
-
-Plain backtracking also has three other weaknesses, each fixed by a section below:
-
-| Weakness | Fix |
+| Question | Method |
 | --- | --- |
-| It picks variables and values in a fixed order | [Variable and value ordering](#variable-and-value-ordering) |
-| It cannot see a failure until it happens | [Interleaving search and inference](#interleaving-search-and-inference) |
-| On failure, it always goes back to the most recent variable, even if that variable is not to blame | [Intelligent backtracking](#intelligent-backtracking-looking-backward) |
+| Which variable should we choose next? | [MRV heuristic](#variable-and-value-ordering) |
+| Can we find failures early? | [Forward checking](#forward-checking) |
+| Where should we go back to? | [Back-jumping](#back-jumping) |
 
 ## Variable and value ordering
 
-The choice of which variable to assign next can **vary from branch to branch**. Under V1 = a we might assign V4 next, while under V1 = b we might assign V5. This **dynamically** chosen order has a huge effect on performance.
+The order of the variables does not change the answer, but it has a *very large effect on speed*.
 
 ### Minimum-remaining-values heuristic
 
-<Callout type="definition" title="Minimum-remaining-values (MRV)">
+<Callout type="definition" title="Minimum remaining values (MRV)">
 
-The <Term id="mrv">minimum-remaining-values</Term> heuristic chooses the variable with the **fewest legal values** left. It is also called the **most constrained variable** or **fail-first** heuristic.
-
-</Callout>
-
-*Example:* after WA = red and NT = green, SA has only **one** value left, blue. MRV assigns SA next rather than Q, which still has three.
-
-Why it helps:
-
-- If a variable has **no** legal values left, MRV picks it at once and the failure is found **immediately**, before time is spent on other variables.
-- If a variable has only **one** value left, that value is forced, so its consequences should be propagated straight away.
-- MRV tends to make the tree **skinny at the top**, so more variables get values with fewer nodes searched.
-
-### Degree heuristic
-
-MRV does not help with the **first** variable: in Australia every region starts with three colours.
-
-<Callout type="definition" title="Degree heuristic">
-
-The **degree heuristic** chooses the variable involved in the **largest number of constraints** on other unassigned variables. It is used as a **tie-breaker** for MRV.
+The <Term id="mrv">MRV</Term> heuristic chooses the variable with the *fewest possible values left*.
 
 </Callout>
 
-*Example:* SA has degree 5, the highest. T has degree 0. NT, Q and NSW have degree 3, and WA and V have degree 2. Choosing SA first, then always choosing by MRV and degree, solves the Australia problem **without any backtracking**.
+*Example:* in map colouring, WA = red and NT = green. SA touches both, so only blue is left for SA. MRV chooses SA next.
 
-### Least-constraining-value heuristic
+This helps because we find failures *early*. If a variable has only one value left, we must use it anyway.
 
-Once a variable is chosen, the algorithm must decide the **order** to try its values.
+### Other ordering heuristics
 
-<Callout type="definition" title="Least-constraining value (LCV)">
+- *Degree heuristic*: if two variables have the same number of values left, choose the one with the *most constraints* on other unassigned variables. *Example:* start with SA, because it touches five regions.
+- <Term id="lcv">Least-constraining value (LCV)</Term>: after choosing a variable, first try the value that *leaves the most choices* for its neighbours.
 
-The <Term id="lcv">least-constraining-value</Term> heuristic prefers the value that **rules out the fewest choices** for the neighbouring variables in the constraint graph.
-
-</Callout>
-
-*Example:* with WA = red and NT = green, we choose a value for Q. **Blue** would remove SA's last value, while **red** leaves SA with blue. LCV prefers **red**.
-
-<Callout type="remember">
-
-**Variable order is fail-first; value order is fail-last.** We only need **one** solution, so it makes sense to try the most likely value first. But every variable has to be assigned eventually, so choosing the variable most likely to fail first prunes the most of the tree. If we wanted **all** solutions, value ordering would not matter.
-
-</Callout>
-
-Choose "Minimum remaining values (MRV)" or "MRV, then degree heuristic" and "Least-constraining value" below, and compare the number of values tried and backtracks.
+Change the settings below. Compare the number of values tried.
 
 <CspFigure title="Ordering heuristics in backtracking search" problem="australia" algorithm="backtracking" variableOrder="mrv-degree" valueOrder="lcv" choices={['australia', 'queens8', 'timetable']} />
 
-## Interleaving search and inference
-
-AC-3 can run **before** search. It can also run **during** search: every time a variable gets a value, we can infer new domain reductions on its neighbours. This is constraint propagation as **looking ahead** at the variables not yet assigned, to detect obvious failures early.
-
-Propagation has to be applied at potentially **every node** of the search tree, so it must be **cheap**. If it is slow, it can slow the search down.
-
-### Forward checking
+## Forward checking
 
 <Callout type="definition" title="Forward checking">
 
-<Term id="forward-checking">Forward checking</Term>: whenever a variable X is assigned, for each **unassigned** variable Y connected to X by a constraint, delete from Y's domain any value that is **inconsistent** with the value chosen for X.
+<Term id="forward-checking">Forward checking</Term> looks ahead. When a variable gets a value, it *removes the values that do not fit* from the unassigned variables connected to it.
 
 </Callout>
 
-In the lecture notes, forward checking checks each constraint that has **exactly one** unassigned variable left. If a domain becomes empty, this is a **domain wipe-out (DWO)**, and the algorithm backtracks at once.
+If a variable has *no values left*, this is called a *domain wipe-out* (DWO). The search backtracks immediately.
 
-<Pseudocode title="Forward checking (FC)" code={forwardChecking} />
+When the search backtracks, it must *put back* the values that it removed.
 
-After a backtrack, the values pruned by that assignment must be **restored**. This needs some bookkeeping: we must remember which values were pruned by which assignment.
+<Pseudocode title="Forward checking" code={forwardChecking} />
 
-### Worked example: forward checking on Australia
+### Worked example: forward checking on 4-queens
 
-Assign WA = red, then Q = green, then V = blue. The table shows the domains after each step.
-
-| | WA | NT | Q | NSW | V | SA | T |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| *Initial domains* | R G B | R G B | R G B | R G B | R G B | R G B | R G B |
-| *After WA = red* | **R** | G B | R G B | R G B | R G B | G B | R G B |
-| *After Q = green* | **R** | B | **G** | R B | R G B | B | R G B |
-| *After V = blue* | **R** | B | **G** | R | **B** | *empty* | R G B |
-
-1. **WA = red** removes red from its neighbours NT and SA.
-2. **Q = green** removes green from NT, SA and NSW. NT and SA each have **one** value left, blue. MRV would choose one of them next.
-3. **V = blue** removes blue from NSW and SA. SA now has **no legal values**: a domain wipe-out. The assignment &#123;WA = red, Q = green, V = blue&#125; is inconsistent, and the algorithm backtracks immediately, without ever trying a value for SA.
-
-### Forward checking on 4-queens
-
-The lecture notes trace forward checking on 4-queens.
-
-| Step | Assignment | Domains afterwards | Result |
+| Step | Assign | Values left | Result |
 | --- | --- | --- | --- |
 | 1 | Q1 = 1 | Q2 &#123;3, 4&#125;, Q3 &#123;2, 4&#125;, Q4 &#123;2, 3&#125; | Continue |
-| 2 | Q2 = 3 | Q3 empty | DWO: try Q2 = 4 |
+| 2 | Q2 = 3 | Q3 &#123; &#125; | *DWO*. Try Q2 = 4. |
 | 3 | Q2 = 4 | Q3 &#123;2&#125;, Q4 &#123;3&#125; | Continue |
-| 4 | Q3 = 2 | Q4 empty | DWO: no values left, back to Q1 |
+| 4 | Q3 = 2 | Q4 &#123; &#125; | *DWO*. Backtrack to Q1. |
 | 5 | Q1 = 2 | Q2 &#123;4&#125;, Q3 &#123;1, 3&#125;, Q4 &#123;1, 3, 4&#125; | Continue |
 | 6 | Q2 = 4 | Q3 &#123;1&#125;, Q4 &#123;1, 3&#125; | Continue |
 | 7 | Q3 = 1 | Q4 &#123;3&#125; | Continue |
-| 8 | Q4 = 3 | | Solution |
+| 8 | Q4 = 3 | | *Solution* |
 
-Choose "Backtracking with forward checking" to watch the crosses appear on the board. Only **8** values are tried, against 26 for plain backtracking.
+Forward checking tries only *8* values. Plain backtracking tries *26*.
 
 <QueensTreeFigure title="Forward checking on 4-queens" mode="fc" />
 
-Forward checking also gives the **MRV** heuristic for free: the current domains are always up to date, so finding the variable with the fewest values is easy.
+### How much faster is it?
 
-<Callout type="in-short">
+- Forward checking is often about *100 times* faster than plain backtracking.
+- Forward checking with MRV is often about *10,000 times* faster.
 
-From the lecture notes: forward checking is often about **100 times faster** than plain backtracking, and forward checking with MRV often about **10,000 times faster**. On some problems the speed-up is so large that a problem that could not be solved becomes solvable.
+They work well together. Forward checking already keeps the values left for each variable, so MRV is easy to use.
 
-</Callout>
+### Stronger checking with arc consistency
 
-### Maintaining arc consistency (MAC)
+Forward checking looks only at the neighbours of the variable that was just assigned. We can also run *arc consistency* (AC-3) after each assignment. This finds more failures, because it also checks the neighbours of the neighbours. It is called *maintaining arc consistency* (MAC).
 
-Forward checking detects many inconsistencies, but not all. It makes the current variable arc-consistent, but does not look further ahead.
+*Example:* after WA = red and Q = green, both NT and SA have only blue left. But NT and SA touch each other, so they cannot both be blue. Arc consistency finds this problem. Forward checking does not.
 
-*Example:* after WA = red and Q = green, both NT and SA are left with only blue. They are neighbours, so they cannot both be blue. Forward checking does **not** notice, because it only checks arcs from the variable just assigned.
+Checking takes time too. If the checks are too slow, the whole search becomes slower.
 
-<Callout type="definition" title="Maintaining arc consistency (MAC)">
+## Back-jumping
 
-After a variable Xᵢ is assigned, MAC calls **AC-3**, but starts with only the arcs (Xⱼ, Xᵢ) for the unassigned neighbours Xⱼ of Xᵢ. From there AC-3 **propagates** as usual: if a domain shrinks, the arcs into that variable are added to the queue.
+Plain backtracking always goes back to the *most recent* variable. But that variable may not be the cause of the failure.
 
-</Callout>
+<Callout type="definition" title="Back-jumping">
 
-MAC is **strictly more powerful** than forward checking. Forward checking does the same as the first step of MAC, but does not propagate further. In the example above, MAC finds that NT and SA cannot both be blue, and backtracks at once.
-
-## Intelligent backtracking: looking backward
-
-### Chronological backtracking
-
-When a branch fails, plain BACKTRACK goes back to the **most recent** variable and tries a different value for it. This is called **chronological backtracking**. Trying another value for that variable is often useless.
-
-*Example:* use the fixed order Q, NSW, V, T, SA, WA, NT, and suppose the partial assignment is &#123;Q = red, NSW = green, V = blue, T = red&#125;. Now SA has no value: red is taken by Q, green by NSW and blue by V. Chronological backtracking goes back to **T** and tries a new colour for Tasmania. But T has nothing to do with the failure.
-
-### Backjumping and conflict sets
-
-A more intelligent approach goes back to a variable that **caused** the failure.
-
-<Callout type="definition" title="Conflict set and backjumping">
-
-The **conflict set** of a variable X is the set of **earlier-assigned** variables that are connected to X by constraints and that ruled out values of X. <Term id="backjumping">Backjumping</Term> goes back to the **most recent** variable in the conflict set.
+The *conflict set* of a variable is the set of earlier variables that caused its failure. <Term id="backjumping">Back-jumping</Term> goes back to the *most recent variable in the conflict set*.
 
 </Callout>
 
-In the example, the conflict set of SA is **&#123;Q, NSW, V&#125;**. Backjumping jumps over T straight to **V**, the most recent variable in the set. The conflict set is easy to keep: when a value is rejected, add the variable that ruled it out.
+*Example:* colour the map in the order Q, NSW, V, T, SA.
 
-<Callout type="example">
+1. Set Q = red, NSW = green, V = blue and T = red.
+2. SA touches Q, NSW and V. So SA has no colour left.
+3. Plain backtracking goes back to *T* and changes its colour. This does not help, because T does not touch SA.
+4. The conflict set of SA is &#123;Q, NSW, V&#125;. Back-jumping skips T and goes back to *V*.
 
-From the lecture notes: a constraint C(X, Y, Z) requires X ≠ Y and Z > 3, and another requires W to be even. After X = 1, Y = 1 and W = 10, every value of Z fails, because C can only be checked once Z has a value, and X = Y breaks it. Chronological backtracking goes back to W and tries W = 12, 14 and so on, up to 98, all of which fail again. But **X and Y** are the source of the failure, so the search should jump back to **Y**.
-
-</Callout>
-
-Simple backjumping is **redundant** in a search that uses forward checking: every branch pruned by backjumping is also pruned by forward checking. Forward checking would have removed red, green and blue from SA's domain before the search ever reached it.
-
-### Conflict-directed backjumping
-
-Simple backjumping only notices a failure when **every** value of a variable is ruled out by an assignment. Sometimes a variable fails because of what happens **further down** the tree.
-
-*Example:* order WA, NSW, T, NT, Q, V, SA, and the partial assignment &#123;WA = red, NSW = red&#125;. This is already a dead end: with WA and NSW both red, the remaining regions NT, Q, V and SA cannot be coloured. But no single variable shows the problem at once. The search tries T = red, then NT, Q and V, and **SA** fails.
-
-| Step | What happens | Conflict set |
-| --- | --- | --- |
-| 1 | SA fails | conf(SA) = **&#123;WA, NT, Q&#125;** |
-| 2 | Jump back to **Q**, the most recent. Q absorbs SA's set, minus Q itself | conf(Q) = &#123;NT, NSW&#125; ∪ &#123;WA, NT, Q&#125; − &#123;Q&#125; = **&#123;WA, NT, NSW&#125;** |
-| 3 | No other value of Q works, so jump to **NT** | conf(NT) = &#123;WA&#125; ∪ &#123;WA, NT, NSW&#125; − &#123;NT&#125; = **&#123;WA, NSW&#125;** |
-| 4 | Jump to **NSW**, skipping T | The real cause, WA and NSW both red, is reached |
-
-<Callout type="definition" title="Conflict-directed backjumping">
-
-When a variable Xⱼ fails, let Xᵢ be the most recent variable in conf(Xⱼ). Jump back to Xᵢ and set
-
-**conf(Xᵢ) ← conf(Xᵢ) ∪ conf(Xⱼ) − &#123;Xᵢ&#125;**
-
-The conflict set now says which earlier variables are to blame for **everything** below Xᵢ, not only for Xᵢ's own values.
-
-</Callout>
-
-Choose "Conflict-directed backjumping" below and step through 8-queens to see the jumps.
-
-<CspFigure title="Conflict-directed backjumping" problem="queens8" algorithm="backtracking" jumping="backjumping" choices={['australia', 'queens4', 'queens8', 'timetable']} />
-
-### Constraint learning
-
-When the search reaches a contradiction, the conflict set says which variables are to blame. **Constraint learning** records the smallest set of those assignments as a new constraint, called a **no-good**, so the same mistake is never made again in another branch. *Example:* &#123;WA = red, NSW = red&#125; is a no-good for Australia.
-
-## Comparing the methods
-
-| Method | When it checks | What it saves | Cost per node |
-| --- | --- | --- | --- |
-| *Plain backtracking* | Only when every variable of a constraint is assigned | Rejects a partial assignment as soon as it breaks a constraint | Very low |
-| *MRV and degree* | When choosing the next variable | Finds failures early; keeps the tree narrow at the top | Low |
-| *LCV* | When ordering values | Leaves the most room for the rest of the search | Low |
-| *Forward checking* | After each assignment, on neighbours | Detects domain wipe-out before trying a doomed variable | Low |
-| *MAC* | After each assignment, propagating through the graph | Detects more failures than forward checking | Higher |
-| *Backjumping* | On failure | Skips variables that are not to blame | Low |
-| *Conflict-directed backjumping* | On failure, with merged conflict sets | Jumps straight to the real cause of a dead end | Low |
-
-<Expandable title="Local search: min-conflicts">
-
-Local search for CSPs starts with a **complete** assignment that may break constraints, and changes **one variable at a time**. The **min-conflicts** heuristic picks a conflicted variable at random and gives it the value that breaks the **fewest** constraints.
-
-<Pseudocode title="MIN-CONFLICTS" code={minConflicts} />
-
-Min-conflicts is surprisingly effective. It solves even the **million-queens** problem in about 50 steps on average after the initial assignment. It also suits problems that change over time, such as an airline schedule after bad weather, because it repairs the current assignment instead of starting again.
-
-</Expandable>
+*Conflict-directed back-jumping* is an improved version. When it jumps back, it also passes the conflict set to the earlier variable. So it can jump back again to the real cause.
 
 <KeyPoints>
 
-- *Backtracking search* is depth-first search that assigns **one variable at a time** and backtracks when a variable has no legal value. Commutativity cuts the leaves from n! · dⁿ to dⁿ.
-- *MRV* (fail-first) picks the variable with the fewest legal values; the *degree heuristic* breaks ties by choosing the variable in the most constraints.
-- *LCV* (fail-last) tries first the value that rules out the fewest choices for neighbours.
-- *Forward checking* deletes inconsistent values from the neighbours of each newly assigned variable and backtracks on a *domain wipe-out*. It is often about 100 times faster than plain backtracking.
-- *MAC* runs AC-3 after each assignment and catches failures that forward checking misses.
-- *Chronological backtracking* goes back to the most recent variable; *backjumping* goes to the most recent variable in the *conflict set*.
-- *Conflict-directed backjumping* merges conflict sets as it jumps: conf(Xᵢ) ← conf(Xᵢ) ∪ conf(Xⱼ) − &#123;Xᵢ&#125;.
-- *Constraint learning* records no-goods so the same failure is not repeated.
+- *Backtracking search* is a depth-first search that gives a value to one variable at a time. It goes back when no value fits.
+- Plain backtracking finds some failures too late.
+- *MRV* chooses the variable with the fewest values left.
+- *LCV* tries the value that leaves the most choices for the neighbours.
+- *Forward checking* removes values that do not fit from the connected variables. If a variable has no values left, this is a *domain wipe-out* and the search backtracks.
+- Forward checking is often about 100 times faster than plain backtracking. With MRV, it is often about 10,000 times faster.
+- *Arc consistency* finds more failures than forward checking.
+- *Back-jumping* goes back to the variable that caused the failure, using the *conflict set*.
 
 </KeyPoints>
 

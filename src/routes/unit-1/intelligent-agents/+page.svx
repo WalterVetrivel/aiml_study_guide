@@ -6,13 +6,12 @@ id: t02
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import AgentLoopFigure from './AgentLoopFigure.svelte';
 	import VacuumWorldFigure from './VacuumWorldFigure.svelte';
 	import AgentTypesFigure from './AgentTypesFigure.svelte';
-	import { tableDriven, reflexVacuum, simpleReflex, modelBased } from './pseudocode';
+	import { reflexVacuum } from './pseudocode';
 	import { quiz } from './quiz';
 </script>
 
@@ -20,38 +19,32 @@ id: t02
 
 <Callout type="definition" title="Agent">
 
-An <Term id="agent">agent</Term> is anything that can be viewed as **perceiving** its **environment** through **sensors** and **acting** upon that environment through **actuators**.
+An <Term id="agent">agent</Term> is anything that *perceives* its *environment* through *sensors* and *acts* on that environment through *actuators*.
 
 </Callout>
-
-- A **human agent** has eyes and ears as sensors, and hands, legs and a voice as actuators.
-- A **robotic agent** has cameras and range finders as sensors, and motors as actuators.
-- A **software agent** receives keystrokes, file contents and network packets, and acts by displaying output, writing files and sending packets.
-
-<AgentLoopFigure />
-
-The textbook uses a few exact terms for what an agent sees and does.
-
-| Term | Meaning |
-| --- | --- |
-| <Term id="percept">Percept</Term> | The agent's perceptual inputs at **one instant** |
-| *Percept sequence* | The **complete history** of everything the agent has ever perceived |
-| <Term id="agent-function">Agent function</Term> | A mathematical description of behaviour: it **maps any percept sequence to an action** |
-| *Agent program* | The **concrete implementation** of the agent function, running on a physical system |
-
-The agent function is abstract: you could write it as a very large table. The agent program is real code that runs on the agent's hardware. An agent's choice of action at any moment can depend on the **entire percept sequence** so far, but not on anything it has not perceived.
 
 <Callout type="example">
 
-Everyday example: a thermostat perceives the room temperature (percept), and switches the heater on or off (action). Its agent function is "if colder than 20 °C, heater on; otherwise heater off".
+You are an agent. Your eyes and ears are sensors. Your hands and legs are actuators.
 
 </Callout>
 
+<AgentLoopFigure />
+
+| Term | Meaning |
+| --- | --- |
+| <Term id="percept">Percept</Term> | What the agent senses at *one moment* |
+| *Percept sequence* | *Everything* the agent has sensed so far |
+| <Term id="agent-function">Agent function</Term> | A mathematical description that *maps any percept sequence to an action* |
+| *Agent program* | The real code that *implements* the agent function. It runs on a physical system. |
+
+The agent function is the idea. The agent program is the code.
+
 ## The vacuum-cleaner world
 
-The textbook's simplest example has **two squares**, A and B. A robot vacuum perceives **which square it is in** and **whether there is dirt** there. It can move **Left**, move **Right**, **Suck** up the dirt, or do nothing.
+This is a small example with *two squares*, A and B. A robot vacuum cleaner can sense *which square it is in* and *whether the square is dirty*. It can move *Left*, move *Right* or *Suck* up the dirt.
 
-A partial table of one simple agent function:
+Part of its agent function:
 
 | Percept sequence | Action |
 | --- | --- |
@@ -61,293 +54,192 @@ A partial table of one simple agent function:
 | [B, Dirty] | Suck |
 | [A, Clean], [A, Clean] | Right |
 | [A, Clean], [A, Dirty] | Suck |
-| ... | ... |
 
-The rule is: *if the current square is dirty, suck; otherwise move to the other square*. As an agent program:
+The rule is simple: if the square is dirty, suck. If it is clean, move to the other square.
 
-<Pseudocode title="Reflex vacuum agent" code={reflexVacuum} />
-
-Step through it below. Change where the dirt is, or add a penalty for each move, and watch the score.
+<Pseudocode title="Vacuum agent program" code={reflexVacuum} />
 
 <VacuumWorldFigure />
 
-<Callout type="in-short">
-
-An agent maps its percept sequence to actions. The agent function is the mathematical mapping; the agent program is the code that implements it. The vacuum world is the standard small example.
-
-</Callout>
-
 ## Good behaviour: rationality
 
-A **rational agent** is one that **does the right thing**. To decide what "right" means, we look at the **consequences** of the agent's behaviour. The agent's actions move the environment through a sequence of states. If that sequence is desirable, the agent has performed well.
+A *rational agent* is an agent that *does the right thing*. How do we know what the right thing is? We use a performance measure.
 
 <Callout type="definition" title="Performance measure">
 
-A <Term id="performance-measure">performance measure</Term> evaluates **any given sequence of environment states**. It captures what we want to happen.
+A <Term id="performance-measure">performance measure</Term> gives a score to the results of the agent's actions. A high score means the agent did well.
 
 </Callout>
 
-Design the performance measure according to **what you want in the environment**, not according to how you think the agent should behave.
+Choose the performance measure carefully.
 
-<Callout type="example">
-
-Suppose we reward the vacuum agent for the *amount of dirt cleaned up*. A clever agent could clean, dump the dirt back on the floor, and clean it again. A better measure rewards a **clean floor**: for example +1 point for each clean square at each time step, perhaps with a penalty for electricity used and noise.
-
-</Callout>
+- *Bad measure:* one point for each piece of dirt cleaned. The agent can cheat. It can clean the dirt, drop it on the floor and clean it again.
+- *Good measure:* one point for each *clean square* at each time step. We can also take away points for using power and making noise.
 
 ### What rationality depends on
 
-What is rational at any given time depends on **four things**.
+What is rational at any time depends on *four things*:
 
-1. The **performance measure** that defines the criterion of success.
-2. The agent's **prior knowledge** of the environment.
-3. The **actions** the agent can perform.
-4. The agent's **percept sequence** to date.
+1. The *performance measure*.
+2. What the agent *already knows* about the environment (prior knowledge).
+3. The *actions* the agent can do.
+4. The *percept sequence* so far.
 
 <Callout type="definition" title="Rational agent">
 
-For each possible percept sequence, a <Term id="rational-agent">rational agent</Term> should select an action that is **expected to maximise its performance measure**, given the evidence provided by the percept sequence and whatever built-in knowledge the agent has.
+For each possible percept sequence, a <Term id="rational-agent">rational agent</Term> selects an action that is *expected to maximise its performance measure*, given its percept sequence and its built-in knowledge.
 
 </Callout>
 
+A rational agent does not know the future. It chooses the action that is *expected* to be best.
+
 ### Worked example: is the vacuum agent rational?
 
-The reflex vacuum agent is rational *under these assumptions*:
+It depends on the performance measure.
 
-- The performance measure gives **+1 point for each clean square** at each time step, over 1000 time steps.
-- The **geography** is known in advance, but the dirt and the agent's starting square are not.
-- The only actions are Left, Right and Suck.
-- The agent **correctly perceives** its location and whether that square is dirty.
+- *It is rational* if it gets one point for each clean square at each time step, it knows the layout of the squares, and its sensors are correct.
+- *It is not rational* if it also loses a point for each move. After both squares are clean, it keeps moving left and right and loses points. A better agent would stop, and check again only sometimes.
 
-Under these conditions no other agent scores higher in expectation. But the *same* agent becomes **irrational** if each movement costs a point. Once both squares are clean, it keeps moving back and forth and loses points. A better agent would **do nothing** once it is sure both squares are clean. Try this in the figure above with "−1 for each move".
-
-### Omniscience, learning and autonomy
-
-- **Rationality is not omniscience.** An omniscient agent knows the actual outcome of its actions. A rational agent maximises **expected** performance from what it knows. *Example:* you look both ways and cross the road, and a cargo door falls from a passing plane. Crossing was still rational.
-- **Information gathering.** Doing actions to change future percepts, such as looking before crossing, is an important part of rationality. **Exploration** of an unknown environment is one kind of information gathering.
-- **Learning.** A rational agent should learn as much as possible from what it perceives. Its prior knowledge can be changed by experience.
-- **Autonomy.** An agent that relies only on its designer's prior knowledge, and not on its own percepts, **lacks autonomy**. A rational agent should be autonomous: it should learn to make up for partial or incorrect prior knowledge.
+Try this in the figure above. Add a penalty for each move and watch the score.
 
 <Callout type="in-short">
 
-A rational agent picks the action expected to maximise the performance measure, given its percepts and prior knowledge. Rational does not mean all-knowing. Rational agents gather information, learn and become autonomous.
+A rational agent chooses the action expected to give the best score. The same agent can be rational with one performance measure and not rational with another.
 
 </Callout>
 
 ## Specifying the task environment: PEAS
 
-Before designing an agent, specify its <Term id="task-environment">task environment</Term> as fully as possible. The textbook groups it under the acronym <Term id="peas">PEAS</Term>.
+The <Term id="task-environment">task environment</Term> is the problem that the agent must solve. We describe it with four parts, called <Term id="peas">PEAS</Term>:
 
-| Letter | Stands for | Question to ask |
+| Letter | Part | Question to ask |
 | --- | --- | --- |
-| *P* | Performance measure | How do we judge success? |
-| *E* | Environment | Where does the agent work, and what is around it? |
-| *A* | Actuators | What can the agent do to change things? |
-| *S* | Sensors | What can the agent perceive? |
+| *P* | Performance measure | How do we measure success? |
+| *E* | Environment | Where does the agent work? |
+| *A* | Actuators | What does it use to act? |
+| *S* | Sensors | What does it use to sense? |
 
 ### Worked example: an automated taxi
 
-| | Automated taxi driver |
+| Part | Automated taxi (self-driving car) |
 | --- | --- |
-| *Performance measure* | Safe, fast, legal, comfortable trip; maximise profits |
+| *Performance measure* | Safe, fast, legal, comfortable trip; maximum profit |
 | *Environment* | Roads, other traffic, pedestrians, customers |
 | *Actuators* | Steering, accelerator, brake, signal, horn, display |
-| *Sensors* | Cameras, sonar, speedometer, GPS, odometer, accelerometer, engine sensors, keyboard |
-
-Notice that the goals in the performance measure **conflict**: the fastest trip is not always the safest or the cheapest. The agent must make trade-offs.
+| *Sensors* | Cameras, sonar, speedometer, GPS, odometer, engine sensors, keyboard |
 
 ### More PEAS examples
 
 | Agent | Performance measure | Environment | Actuators | Sensors |
 | --- | --- | --- | --- | --- |
-| *Medical diagnosis system* | Healthy patient, reduced costs | Patient, hospital, staff | Display of questions, tests, diagnoses, treatments, referrals | Keyboard entry of symptoms, findings, patient's answers |
-| *Satellite image analysis* | Correct image categorisation | Downlink from orbiting satellite | Display of scene categorisation | Colour pixel arrays |
-| *Part-picking robot* | Percentage of parts in correct bins | Conveyor belt with parts; bins | Jointed arm and hand | Camera, joint angle sensors |
-| *Refinery controller* | Purity, yield, safety | Refinery, operators | Valves, pumps, heaters, displays | Temperature, pressure, chemical sensors |
-| *Interactive English tutor* | Student's score on test | Set of students, testing agency | Display of exercises, suggestions, corrections | Keyboard entry |
-| *Vacuum cleaner* | Clean squares per time step, low power use | Two squares, dirt | Wheels (Left, Right), suction | Location sensor, dirt sensor |
+| *Medical diagnosis system* | Healthy patient, low cost | Patient, hospital, staff | Display of questions, tests and treatments | Keyboard entry of symptoms and answers |
+| *Satellite image analysis* | Correct image category | Images sent from a satellite | Display of the category | Colour pixel arrays |
+| *Part-picking robot* | Percentage of parts in the correct bins | Conveyor belt with parts, bins | Jointed arm and hand | Camera, joint angle sensors |
+| *Refinery controller* | Purity, yield, safety | Refinery, operators | Valves, pumps, heaters, displays | Temperature, pressure and chemical sensors |
+| *English tutor* | Student's test score | Students, testing agency | Display of exercises and corrections | Keyboard entry |
 
 <Callout type="remember">
 
-In an exam, draw PEAS as a four-row table with the agent's name at the top. Give at least three items in each row, and say why the performance measure items conflict when they do.
+In an exam, write PEAS as a table with four rows. Give at least three items in each row when you can.
 
 </Callout>
 
 ## Properties of task environments
 
-Task environments vary along **seven dimensions**. They decide which agent design is appropriate.
-
-| Dimension | One end | Other end |
+| Property | Meaning | Example |
 | --- | --- | --- |
-| *Observability* | **Fully observable**: sensors give the complete relevant state at each point in time. *Example:* chess. | **Partially observable**: noisy or missing sensor data. *Example:* the vacuum agent cannot see dirt in the other square. If there are no sensors at all, the environment is *unobservable*. |
-| *Number of agents* | **Single agent**: *example:* solving a crossword. | **Multi-agent**: *example:* chess is **competitive**; taxi drivers avoiding collisions is partly **cooperative**. |
-| *Determinism* | **Deterministic**: the next state is completely determined by the current state and the action. *Example:* the 8-puzzle. | **Stochastic**: outcomes are uncertain, with probabilities. *Example:* taxi driving (tyres burst, traffic is unpredictable). An environment is *uncertain* if it is not fully observable or not deterministic. |
-| *Episodes* | **Episodic**: experience is divided into independent episodes; each decision does not affect the next. *Example:* spotting defective parts on an assembly line. | **Sequential**: the current decision can affect all future decisions. *Example:* chess and taxi driving. |
-| *Change while deciding* | **Static**: the environment does not change while the agent thinks. *Example:* crossword puzzles. | **Dynamic**: it keeps changing. *Example:* taxi driving. **Semi-dynamic**: the environment does not change but the score does, as in chess played with a clock. |
-| *State, time, percepts and actions* | **Discrete**: a finite number of distinct states and actions. *Example:* chess. | **Continuous**: values sweep through a range. *Example:* the taxi's speed and position. |
-| *Agent's knowledge* | **Known**: the outcomes (or outcome probabilities) of all actions are given. | **Unknown**: the agent must learn how the environment works. |
+| *Fully observable* | The sensors show the complete state | Chess |
+| *Partially observable* | Some information is missing or wrong | Taxi driving |
+| *Single agent* | The agent acts alone | Crossword puzzle |
+| *Multi-agent* | Other agents also act. They can *compete* or *cooperate*. | Chess (compete) |
+| *Deterministic* | The next state depends only on the current state and the action | Chess |
+| *Stochastic* | The next state is not certain | Taxi driving |
+| *Episodic* | Each decision is separate. It does not affect the next one. | Checking parts for defects |
+| *Sequential* | Each decision can affect later decisions | Chess |
+| *Static* | The environment does not change while the agent thinks | Crossword puzzle |
+| *Dynamic* | The environment changes while the agent thinks | Taxi driving |
+| *Discrete* | A limited number of states and actions | Chess |
+| *Continuous* | Values change smoothly over a range | Speed of a taxi |
+| *Known* | The agent knows what its actions will do | A game with known rules |
+| *Unknown* | The agent must learn what its actions do | A new game without the rules |
 
-The **hardest** case is partially observable, multi-agent, stochastic, sequential, dynamic, continuous and unknown. Taxi driving is hard in all of these ways except that the driver mostly knows how the car and the road work.
+If the environment does not change but the *score* changes with time, it is *semi-dynamic*. *Example:* chess with a clock.
 
 ### Examples of task environments
 
-| Task environment | Observable | Agents | Deterministic | Episodic | Static | Discrete |
+| Environment | Observable | Agents | Deterministic | Episodic | Static | Discrete |
 | --- | --- | --- | --- | --- | --- | --- |
 | *Crossword puzzle* | Fully | Single | Deterministic | Sequential | Static | Discrete |
 | *Chess with a clock* | Fully | Multi | Deterministic | Sequential | Semi | Discrete |
-| *Poker* | Partially | Multi | Stochastic | Sequential | Static | Discrete |
-| *Backgammon* | Fully | Multi | Stochastic | Sequential | Static | Discrete |
 | *Taxi driving* | Partially | Multi | Stochastic | Sequential | Dynamic | Continuous |
-| *Medical diagnosis* | Partially | Single | Stochastic | Sequential | Dynamic | Continuous |
-| *Image analysis* | Fully | Single | Deterministic | Episodic | Semi | Continuous |
 | *Part-picking robot* | Partially | Single | Stochastic | Episodic | Dynamic | Continuous |
-| *Refinery controller* | Partially | Single | Stochastic | Sequential | Dynamic | Continuous |
-| *English tutor* | Partially | Multi | Stochastic | Sequential | Dynamic | Discrete |
 
-### Worked example: classify taxi driving
-
-1. *Partially observable.* The driver cannot see what other drivers are thinking or what is round the corner.
-2. *Multi-agent.* Other drivers and pedestrians are agents too.
-3. *Stochastic.* Traffic cannot be predicted exactly, and tyres can burst.
-4. *Sequential.* A turn taken now affects where the taxi can go later.
-5. *Dynamic.* Other cars keep moving while the driver decides.
-6. *Continuous.* Speed, location and steering angle take any value in a range.
-7. *Known.* The driver knows how the car's controls work, though not the traffic.
-
-<Callout type="in-short">
-
-Describe an environment along seven dimensions: observable, agents, deterministic, episodic, static, discrete, known. Real problems like taxi driving sit at the hard end of almost every one.
-
-</Callout>
-
-## The structure of agents
-
-The job of AI is to design the **agent program** that implements the agent function. The program runs on some computing device with physical sensors and actuators, called the **architecture**.
-
-<Callout type="definition" title="Agent">
-
-**agent = architecture + program**
-
-</Callout>
-
-The agent program takes the **current percept** as input. The agent function takes the **entire percept history**. If the program needs the history, it must remember it.
-
-### Table-driven agents
-
-The most direct program keeps the whole percept sequence and looks up the action in a table.
-
-<Pseudocode title="Table-driven agent" code={tableDriven} />
-
-This approach is **doomed to fail**. If there are |P| possible percepts and the agent lives for T time steps, the table needs one entry for every possible percept sequence:
-
-```math
-\sum_{t=1}^{T} |P|^t \ \text{entries}
-```
-
-*Example:* a table for chess would have at least 10<sup>150</sup> entries, while the observable universe has fewer than 10<sup>80</sup> atoms. No agent could store it, no designer could fill it, and no agent could learn all of it. The challenge for AI is to write **small programs** that produce rational behaviour, as a square-root routine replaces a huge table of square roots.
+Taxi driving is one of the hardest environments. The easiest is fully observable, single agent, deterministic, episodic, static and discrete.
 
 ## Types of agent programs
 
-The textbook describes **four basic kinds** of agent program, and shows how any of them can be turned into a **learning agent**. Choose each type in the figure to see its parts.
+An agent has two parts: *agent = architecture + program*. The *architecture* is the machine with its sensors and actuators. The *program* chooses the actions.
+
+There are four basic types of agent program. A fifth type, the learning agent, can improve any of them.
 
 <AgentTypesFigure />
 
 ### Simple reflex agents
 
-A simple reflex agent selects actions based on the **current percept only**, ignoring the percept history. It uses **condition-action rules** (also called if-then rules or productions), such as *if car-in-front-is-braking then initiate-braking*.
+These agents use only the *current percept*. They follow *condition-action rules* (if-then rules).
 
-<Pseudocode title="Simple reflex agent" code={simpleReflex} />
+*Example:* if the car in front is braking, then brake.
 
-- It works **only if the correct decision can be made from the current percept**, that is, if the environment is **fully observable**.
-- Even a little unobservability causes trouble. A vacuum agent without a location sensor that perceives only [Clean] could move Left for ever if it starts in A. **Infinite loops** like this can sometimes be escaped by **randomising** the action.
+They work well only when the environment is *fully observable*.
 
 ### Model-based reflex agents
 
-To handle **partial observability**, the agent keeps track of the part of the world it cannot see now. It maintains an **internal state** that depends on the percept history.
+These agents *remember* the parts of the world they cannot see now. This memory is called the *internal state*. They update it with a *model*: knowledge of how the world works.
 
-Updating the state needs two kinds of knowledge, together called a **model** of the world:
-
-1. A **transition model**: how the world evolves on its own, and how the agent's own actions change it. *Example:* when the agent turns the steering wheel clockwise, the car turns right.
-2. A **sensor model**: how the state of the world shows up in the agent's percepts. *Example:* when the car in front brakes, red lights appear in the camera image.
-
-<Pseudocode title="Model-based reflex agent" code={modelBased} />
+*Example:* a self-driving car remembers a car that is now in its blind spot.
 
 ### Goal-based agents
 
-Knowing the current state is not always enough. At a junction, a taxi can turn left, right or go straight on. The right choice depends on **where the taxi is trying to go**. A goal-based agent combines its model with **goal information** that describes desirable situations.
+These agents have a *goal*. They think about the future: "If I do this, will I reach my goal?" They use *search* and *planning* to find the actions.
 
-- It asks *"What will happen if I do action A?"* and *"Will that make me reach my goal?"*
-- **Search** and **planning** are the parts of AI that find action sequences to reach goals. This is the topic of the rest of this unit.
-- It is **more flexible** than a reflex agent: to go somewhere new, change the goal, not the rules.
+*Example:* a taxi chooses its turns based on the destination.
 
 ### Utility-based agents
 
-Goals alone give a crude, binary distinction between "happy" and "unhappy" states. Many action sequences get the taxi to its destination, but some are quicker, safer, more reliable or cheaper.
+Many routes can reach the same goal, but some are faster, safer or cheaper. A <Term id="utility-function">utility function</Term> gives each state a number that shows *how good* it is. The agent chooses the action with the *highest expected utility*.
 
-<Callout type="definition" title="Utility function">
-
-A <Term id="utility-function">utility function</Term> is an internalisation of the performance measure: it gives each state a number that measures **how desirable** it is. A rational utility-based agent chooses the action that **maximises expected utility**.
-
-</Callout>
-
-Utility helps in two cases where goals are not enough:
-
-1. When goals **conflict**, such as speed and safety, the utility function gives the right **trade-off**.
-2. When the agent has several goals, **none of which can be achieved with certainty**, utility weighs the likelihood of success against the importance of each goal.
+This helps when goals conflict, such as speed and safety.
 
 ### Learning agents
 
-Turing suggested building learning machines and then teaching them, rather than programming every behaviour by hand. A learning agent can operate in **initially unknown** environments and become **more competent** than its initial knowledge allows. It has four conceptual parts.
+These agents *improve with experience*. They have four parts:
 
-| Component | Role |
+| Part | What it does |
 | --- | --- |
-| *Performance element* | Selects external actions. This is the whole agent in the earlier designs. |
-| *Critic* | Tells the learning element **how well the agent is doing**, compared with a fixed **performance standard**. |
-| *Learning element* | Makes **improvements** to the performance element, using the critic's feedback. |
-| *Problem generator* | Suggests **exploratory** actions that lead to new, informative experiences, even if they are not the best in the short term. |
-
-<Callout type="example">
-
-The taxi makes a quick left turn across three lanes. The critic observes the shocked words of other drivers. From this, the learning element forms a rule saying this was a bad action, and the performance element is modified. The problem generator might suggest trying the brakes on a different road surface to learn how they behave.
-
-</Callout>
+| *Performance element* | Chooses the actions |
+| *Critic* | Tells the agent how well it is doing |
+| *Learning element* | Uses the critic's feedback to make improvements |
+| *Problem generator* | Suggests new actions to try |
 
 ### Comparison of agent types
 
-| Agent type | Chooses using | Memory of the past | Handles partial observability | Example |
-| --- | --- | --- | --- | --- |
-| *Simple reflex* | Condition-action rules on the current percept | No | No | Vacuum agent, thermostat |
-| *Model-based reflex* | Rules on an internal state | Yes | Yes | Car tracking a vehicle in its blind spot |
-| *Goal-based* | Search and planning towards goals | Yes | Yes | Route-planning taxi |
-| *Utility-based* | Maximising expected utility | Yes | Yes | Taxi trading off speed, safety and cost |
-| *Learning* | Any of the above, improved by feedback | Yes | Yes | Spam filter that learns from your corrections |
-
-<Expandable title="How agents represent the world">
-
-Agent components can represent states in three increasingly expressive ways.
-
-- **Atomic**: each state is a single block with no internal structure, such as the name of a city. Search and game-playing use this.
-- **Factored**: a state is a set of variables or attributes, each with a value, such as fuel level, GPS position and oil warning light. Constraint satisfaction, propositional logic and Bayesian networks use this.
-- **Structured**: a state contains objects and the relationships between them, such as "a truck is reversing into the driveway, and a cow is blocking it". First-order logic uses this.
-
-</Expandable>
-
-<Callout type="in-short">
-
-Simple reflex agents react to the current percept. Model-based agents add an internal state. Goal-based agents plan towards goals. Utility-based agents maximise expected utility. Any of them can become a learning agent with a critic, a learning element and a problem generator.
-
-</Callout>
+| Agent type | How it chooses an action | Example |
+| --- | --- | --- |
+| *Simple reflex* | If-then rules on the current percept | Vacuum agent |
+| *Model-based reflex* | If-then rules and memory | Car that remembers a hidden vehicle |
+| *Goal-based* | Actions that reach the goal | Route planner |
+| *Utility-based* | The highest expected utility | Taxi that balances time, safety and cost |
+| *Learning* | Improves from feedback | Spam filter that learns from your corrections |
 
 <KeyPoints>
 
-- An *agent* perceives its environment through *sensors* and acts on it through *actuators*. Agent = architecture + program.
-- The *agent function* maps every percept sequence to an action; the *agent program* implements it.
-- A *rational agent* chooses the action expected to maximise its *performance measure*, given its percept sequence and built-in knowledge. Rationality depends on the performance measure, prior knowledge, available actions and percept sequence.
-- Rational is not omniscient. Rational agents gather information, learn and act autonomously.
-- Specify a task environment with *PEAS*: Performance measure, Environment, Actuators, Sensors.
-- Environments are fully or partially observable, single or multi-agent, deterministic or stochastic, episodic or sequential, static or dynamic, discrete or continuous, and known or unknown.
-- A table-driven agent needs an impossibly large table, so we write small agent programs instead.
-- Five agent types: *simple reflex*, *model-based reflex*, *goal-based*, *utility-based* and *learning* agents.
+- An *agent* perceives its environment through *sensors* and acts on it through *actuators*.
+- The *agent function* maps percept sequences to actions. The *agent program* is the code that implements it.
+- A *rational agent* selects the action expected to maximise its *performance measure*.
+- Rationality depends on the performance measure, prior knowledge, possible actions and percept sequence.
+- *PEAS* means Performance measure, Environment, Actuators and Sensors.
+- Environments can be fully or partially observable, single or multi-agent, deterministic or stochastic, episodic or sequential, static or dynamic, discrete or continuous, and known or unknown.
+- The five agent types are *simple reflex*, *model-based reflex*, *goal-based*, *utility-based* and *learning* agents.
 
 </KeyPoints>
 

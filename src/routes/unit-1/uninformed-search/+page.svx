@@ -6,13 +6,12 @@ id: t04
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import GridSearchFigure from '#lib/engines/search/GridSearchFigure.svelte';
-	import { bfs, ucs, dfs, dls, ids } from './pseudocode';
+	import { bfs, dfs, dls } from './pseudocode';
 	import { slidesGraph, exampleTree, sibiuBucharest } from './graphs';
 	import { quiz } from './quiz';
 </script>
@@ -21,90 +20,71 @@ id: t04
 
 <Callout type="definition" title="Uninformed search">
 
-<Term id="uninformed-search">Uninformed search</Term>, also called **blind search**, uses **no additional information** about states beyond what the problem definition gives. It can only **generate successors** and **tell a goal state from a non-goal state**.
+<Term id="uninformed-search">Uninformed search</Term> uses *no extra information* about the states. It knows only what the problem definition gives. It is also called *blind search*.
 
 </Callout>
 
-All uninformed strategies use the same graph-search skeleton from [problem-solving agents](./problem-solving-agents#searching-for-solutions). They differ only in **the order in which nodes are expanded**, that is, in the kind of queue used for the <Term id="frontier">frontier</Term>.
+It can do only two things: generate the successors of a state, and check if a state is the goal.
 
-| Strategy | Expands first | Frontier |
-| --- | --- | --- |
-| *Breadth-first search (BFS)* | The **shallowest** node | FIFO queue |
-| *Uniform-cost search (UCS)* | The node with the **lowest path cost** g(n) | Priority queue ordered by g(n) |
-| *Depth-first search (DFS)* | The **deepest** node | LIFO stack |
-| *Depth-limited search (DLS)* | The deepest node, but **no deeper than a limit l** | LIFO stack |
-| *Iterative deepening search (IDS)* | DLS with l = 0, 1, 2, ... | LIFO stack |
-| *Bidirectional search* | Shallowest nodes, **from both ends** | Two FIFO queues |
+All uninformed algorithms use the same search steps. The difference is *the order in which they expand nodes*. The nodes waiting to be expanded are called the <Term id="frontier">frontier</Term>.
 
-Strategies that know whether one non-goal state is "more promising" than another are **informed** or **heuristic** strategies. They are on the next page.
-
-<Callout type="remember">
-
-Every algorithm is judged on four criteria: **completeness**, **optimality**, **time complexity** and **space complexity**. Complexity uses b (branching factor), d (depth of the shallowest goal) and m (maximum depth).
-
-</Callout>
+This page explains breadth-first, depth-first and depth-limited search in detail. Then it explains three other strategies in brief.
 
 ## Breadth-first search
 
-<Callout type="definition" title="Breadth-first search">
+<Callout type="definition" title="Breadth-first search (BFS)">
 
-<Term id="bfs">Breadth-first search</Term> expands the **root first**, then **all successors of the root**, then all their successors, and so on. All nodes at depth d are expanded before any node at depth d + 1. It uses a **FIFO queue** for the frontier.
+<Term id="bfs">Breadth-first search</Term> expands *all nodes at the current level* before it moves to the next level. It uses a *FIFO queue* (first in, first out).
 
 </Callout>
 
-Because new nodes go to the **back** of the queue and old nodes come off the **front**, the shallowest unexpanded node is always expanded next.
+<Callout type="example">
+
+You lose your keys. You first check all the places near you. Then you check places a little farther away, and so on.
+
+</Callout>
 
 ### Algorithm
 
-<Pseudocode title="Breadth-first search" code={bfs} note="The goal test is applied when a node is generated, not when it is expanded. This early test saves a whole layer of work." />
-
-In words:
-
-1. Put the initial node on a FIFO queue. If it is a goal, stop.
-2. If the queue is empty, return failure.
-3. Remove the node at the **front** of the queue and add its state to the explored set.
-4. Generate each child. If the child's state is new (not explored and not on the frontier), test it: if it is a goal, return the solution; otherwise add it to the **back** of the queue.
-5. Go to step 2.
+<Pseudocode title="Breadth-first search" code={bfs} />
 
 ### Worked example 1: a directed graph
 
-This is the graph from the class slides. The start is node 0 and the goal is node 3. Successors are taken **in the order given**: node 0's successors are 5 then 2.
+Start at node 0. The goal is node 3. Node 0 has two successors, 5 and 2, in that order.
 
-| Step | Remove from queue | Goal? | New children added | Queue afterwards | Visited |
-| --- | --- | --- | --- | --- | --- |
-| 0 | | | 0 | [0] | 0 |
-| 1 | 0 | No | 5, 2 | [5, 2] | 0, 5, 2 |
-| 2 | 5 | No | 4 | [2, 4] | 0, 5, 2, 4 |
-| 3 | 2 | No | 3 (4 is already visited) | [4, 3] | 0, 5, 2, 4, 3 |
-| 4 | 4 | No | 1 (2 is already visited) | [3, 1] | ..., 1 |
-| 5 | 3 | **Yes** | | | |
+| Step | Remove from queue | Is it the goal? | Add to queue | Queue now |
+| --- | --- | --- | --- | --- |
+| 1 | | | 0 | [0] |
+| 2 | 0 | No | 5, 2 | [5, 2] |
+| 3 | 5 | No | 4 | [2, 4] |
+| 4 | 2 | No | 3 (4 is already visited) | [4, 3] |
+| 5 | 4 | No | 1 (2 is already visited) | [3, 1] |
+| 6 | 3 | *Yes* | | |
 
-The solution is **0 → 2 → 3**, the path with the fewest steps. With the early goal test of the textbook's algorithm, the search stops at step 3, as soon as 3 is *generated*. The figure below uses the early test.
+The solution is *0 → 2 → 3*.
+
+The figure below checks for the goal a little earlier, when a node is added to the queue. So it stops sooner, but the solution is the same.
 
 <GraphSearchFigure title="BFS and DFS on the class example" map={slidesGraph} start="0" goal="3" algorithm="bfs" choices={['bfs', 'dfs']} showCosts={false} pickStart={false} />
 
 ### Worked example 2: a tree, level by level
 
-Search the tree below from S for the goal K. BFS visits the tree **level by level, left to right**:
+Search from S to K. BFS visits each level from left to right:
 
-**S → A → B → C → D → G → H → E → F → I → K**
+*S → A → B → C → D → G → H → E → F → I → K*
 
-<GraphSearchFigure title="BFS, DFS, DLS and IDS on a tree" map={exampleTree} start="S" goal="K" algorithm="bfs" choices={['bfs', 'dfs', 'dls', 'ids']} showCosts={false} pickStart={false} />
-
-<Callout type="draw">
-
-Draw the tree and number the nodes in the order BFS visits them. Next to it, write the queue after each step: [S], [A, B], [B, C, D], [C, D, G, H], and so on.
-
-</Callout>
+<GraphSearchFigure title="BFS, DFS and DLS on a tree" map={exampleTree} start="S" goal="K" algorithm="bfs" choices={['bfs', 'dfs', 'dls']} showCosts={false} pickStart={false} />
 
 ### Properties of BFS
 
-| Criterion | BFS |
+Here, b is the branching factor and d is the depth of the nearest goal.
+
+| Property | BFS |
 | --- | --- |
-| *Complete?* | **Yes**, if the shallowest goal is at a finite depth d and the branching factor b is finite |
-| *Optimal?* | **Yes**, if the path cost is a non-decreasing function of depth, for example when **all actions cost the same**. Otherwise the shallowest goal need not be the cheapest. |
-| *Time* | **O(b<sup>d</sup>)**. The root has b children, each has b children, and so on: b + b² + ... + b<sup>d</sup> nodes. With the goal test on expansion, it is O(b<sup>d+1</sup>). On an explicit graph, O(V + E). |
-| *Space* | **O(b<sup>d</sup>)**. Every generated node stays in memory: O(b<sup>d−1</sup>) in the explored set and O(b<sup>d</sup>) on the frontier. |
+| *Complete?* | *Yes*, if b is finite. It always finds a solution if one exists. |
+| *Optimal?* | *Yes, if all actions have the same cost*. It finds the solution with the fewest steps. |
+| *Time* | *O(b<sup>d</sup>)*. For a graph with V vertices and E edges, it is O(V + E). |
+| *Space* | *O(b<sup>d</sup>)*, because it keeps every node in memory |
 
 <Formula label="Nodes generated by BFS" reading="b plus b squared plus and so on up to b to the d, which is of order b to the d.">
 
@@ -114,329 +94,199 @@ b + b^2 + b^3 + \cdots + b^d = O(b^d)
 
 </Formula>
 
-The textbook shows how bad exponential growth is, for b = 10, one million nodes per second and 1000 bytes per node.
-
-| Depth | Nodes | Time | Memory |
-| --- | --- | --- | --- |
-| 2 | 110 | 0.11 milliseconds | 107 kilobytes |
-| 4 | 11,110 | 11 milliseconds | 10.6 megabytes |
-| 6 | 10⁶ | 1.1 seconds | 1 gigabyte |
-| 8 | 10⁸ | 2 minutes | 103 gigabytes |
-| 10 | 10¹⁰ | 3 hours | 10 terabytes |
-| 12 | 10¹² | 13 days | 1 petabyte |
-| 14 | 10¹⁴ | 3.5 years | 99 petabytes |
-| 16 | 10¹⁶ | 350 years | 10 exabytes |
-
-Two lessons follow. **Memory is a bigger problem than time** for BFS. And exponential-complexity problems **cannot be solved by uninformed methods** except for the smallest instances.
+If the goal is checked only when a node is removed from the queue, the time is O(b<sup>d+1</sup>).
 
 ### Advantages and disadvantages of BFS
 
 | Advantages | Disadvantages |
 | --- | --- |
-| Always finds a solution if one exists (complete) | Needs a lot of memory: every level must be stored before the next |
-| Finds the solution with the **fewest steps** | Slow when the goal is far from the root |
-| Optimal when all step costs are equal | Wasteful in deep search spaces, since it explores every node at each level |
-| Simple to understand and implement with a FIFO queue | Not optimal when step costs differ |
-
-<Callout type="in-short">
-
-BFS expands the shallowest node first using a FIFO queue. It is complete and optimal for equal step costs, but its time and space are both O(b<sup>d</sup>), and memory runs out first.
-
-</Callout>
-
-## Uniform-cost search
-
-When step costs differ, BFS is not optimal. <Term id="ucs">Uniform-cost search</Term> fixes this.
-
-<Callout type="definition" title="Uniform-cost search">
-
-Uniform-cost search expands the node n with the **lowest path cost g(n)**. The frontier is a **priority queue ordered by g**.
-
-</Callout>
-
-It differs from BFS in two important ways.
-
-1. The **goal test is applied when a node is selected for expansion**, not when it is generated. The first goal node generated might be on a costly path.
-2. A test is added in case a **better path** is found to a node already on the frontier. The cheaper node replaces the old one.
-
-When every step cost is equal, UCS behaves like BFS. It is the same idea as **Dijkstra's algorithm**, stopped at the goal.
-
-### Algorithm
-
-<Pseudocode title="Uniform-cost search" code={ucs} />
-
-### Worked example: Sibiu to Bucharest
-
-The textbook's example uses part of the Romania map. Get from **Sibiu** to **Bucharest** at the lowest total distance.
-
-| Step | Expand (g) | Frontier afterwards (g) | Note |
-| --- | --- | --- | --- |
-| 0 | | Sibiu (0) | |
-| 1 | Sibiu (0) | Rimnicu Vilcea (80), Fagaras (99) | |
-| 2 | Rimnicu Vilcea (80) | Fagaras (99), Pitesti (80 + 97 = 177) | |
-| 3 | Fagaras (99) | Pitesti (177), Bucharest (99 + 211 = 310) | Bucharest is **generated**, but not tested yet |
-| 4 | Pitesti (177) | Bucharest (177 + 101 = **278**) | A cheaper path to Bucharest **replaces** the entry with cost 310 |
-| 5 | Bucharest (278) | | Bucharest is **selected** for expansion: goal test succeeds |
-
-The solution is **Sibiu → Rimnicu Vilcea → Pitesti → Bucharest**, cost **278**. If the goal were tested when generated, the search would have stopped at step 3 with the worse path through Fagaras, cost 310.
-
-<GraphSearchFigure title="Uniform-cost search from Sibiu" map={sibiuBucharest} start="Sibiu" goal="Bucharest" algorithm="ucs" choices={['ucs', 'bfs']} pickStart={false} />
-
-Compare with BFS in the same figure. BFS returns the path through Fagaras because it has **fewer steps**, even though it is **longer** in kilometres.
-
-### Properties of UCS
-
-Let C* be the cost of the optimal solution, and assume every action costs at least some small positive constant ε.
-
-| Criterion | Uniform-cost search |
-| --- | --- |
-| *Complete?* | **Yes**, if every step cost is at least ε > 0. With a zero-cost loop (such as a NoOp action) it could get stuck in an infinite loop. |
-| *Optimal?* | **Yes**. Nodes are expanded in order of their optimal path cost, so the first goal selected for expansion is optimal. |
-| *Time* | **O(b<sup>1 + ⌊C*/ε⌋</sup>)**, which can be much greater than b<sup>d</sup>, because UCS can explore large trees of small steps before paths with large, useful steps |
-| *Space* | **O(b<sup>1 + ⌊C*/ε⌋</sup>)** |
-
-<Formula label="Time and space of uniform-cost search" reading="b to the power one plus the floor of C star over epsilon.">
-
-```math
-O\left(b^{\,1 + \lfloor C^*/\varepsilon \rfloor}\right)
-```
-
-</Formula>
-
-<Callout type="in-short">
-
-Uniform-cost search expands the lowest-cost node g(n) first, tests for the goal on expansion and replaces frontier nodes when a cheaper path appears. It is complete and optimal for positive step costs.
-
-</Callout>
+| Always finds a solution if one exists | Needs a lot of memory |
+| Finds the solution with the fewest steps | Slow when the goal is far from the root |
+| Easy to understand and implement | Must explore every node at each level |
 
 ## Depth-first search
 
-<Callout type="definition" title="Depth-first search">
+<Callout type="definition" title="Depth-first search (DFS)">
 
-<Term id="dfs">Depth-first search</Term> always expands the **deepest** node in the current frontier. The search goes straight to the deepest level of the tree, where nodes have no successors. Then it **backs up** to the next deepest node that still has unexplored successors. It uses a **LIFO stack**.
+<Term id="dfs">Depth-first search</Term> follows *one path to its deepest node* before it tries the next path. It uses a *stack* (last in, first out).
 
 </Callout>
 
-DFS is often written as a **recursive** function that calls itself on each child in turn; the call stack then plays the role of the LIFO frontier. Going back up to try the next child is called **backtracking**.
+When DFS reaches a dead end, it goes back to the last node that has unvisited successors. This is called *backtracking*.
+
+<Callout type="example">
+
+In a maze, you follow one path until it ends. Then you go back to the last turning and try another path.
+
+</Callout>
 
 ### Algorithm
 
-<Pseudocode title="Depth-first search (graph search)" code={dfs} note="Children are pushed last to first, so the first child is on top of the stack and is expanded next." />
+<Pseudocode title="Depth-first search" code={dfs} />
 
-In words:
-
-1. Push the initial node onto a stack.
-2. If the stack is empty, return failure.
-3. Pop the node on **top** of the stack. If it is a goal, return the solution. If its state was already explored, go to step 2.
-4. Mark it explored and push its unexplored children, so the **first child ends up on top**.
-5. Go to step 2.
+DFS is often written as a *recursive* function.
 
 ### Worked example 1: the directed graph
 
-Use the same graph as for BFS: start 0, goal 3.
+Use the same graph. Start at node 0. The goal is node 3.
 
-| Step | Pop | Goal? | Push (first child on top) | Stack afterwards (top first) |
-| --- | --- | --- | --- | --- |
-| 0 | | | 0 | [0] |
-| 1 | 0 | No | 5, 2 | [5, 2] |
-| 2 | 5 | No | 4 | [4, 2] |
-| 3 | 4 | No | 1, 2 | [1, 2, 2] |
-| 4 | 1 | No | none: dead end, so **backtrack** | [2, 2] |
-| 5 | 2 | No | 3 (4 is explored) | [3, 2] |
-| 6 | 3 | **Yes** | | |
+| Step | Visit | What happens |
+| --- | --- | --- |
+| 1 | 0 | Not the goal. Go to its first successor, 5. |
+| 2 | 5 | Not the goal. Go to 4. |
+| 3 | 4 | Not the goal. Its successors are 1 and 2. Go to 1. |
+| 4 | 1 | Not the goal. It has no unvisited successors, so *backtrack* to 4. |
+| 5 | 2 | Not the goal. 4 is already visited, so go to 3. |
+| 6 | 3 | *This is the goal.* |
 
-The solution is **0 → 5 → 4 → 2 → 3**. DFS found a goal quickly, but its path has **four** steps, while BFS found a path with two. DFS is **not optimal**. Try it with "Depth-first search" in the first figure above.
+The solution is *0 → 5 → 4 → 2 → 3*. It has 4 steps. BFS found a solution with only 2 steps. So DFS does *not* always find the shortest path.
 
 ### Worked example 2: the tree
 
-In the tree from S to K, DFS follows the leftmost branch to the bottom before trying anything else:
+DFS follows the left branch to the bottom first:
 
-**S → A → C → E → F → D → B → G → I → H → K**
+*S → A → C → E → F → D → B → G → I → H → K*
 
-After E it backtracks to C and tries F; after F it backtracks to A and tries D; and so on. Choose "Depth-first search" in the tree figure above to step through it.
+Choose "Depth-first search" in the tree figure above to see each step.
 
 ### Properties of DFS
 
-| Criterion | DFS |
-| --- | --- |
-| *Complete?* | The **graph-search** version is complete in **finite** state spaces. The **tree-search** version is **not**: it can loop for ever, for example Arad → Sibiu → Arad → Sibiu. Neither is complete in **infinite** state spaces, where it can go down an infinite path. |
-| *Optimal?* | **No**. It may find a deep goal when a shallower, cheaper one exists in another branch. |
-| *Time* | **O(b<sup>m</sup>)**, where m is the maximum depth. m can be much larger than d, or infinite. |
-| *Space* | **O(bm)**. Tree-search DFS only stores **a single path** from the root to a leaf, plus the unexpanded siblings of each node on the path. This is its great advantage. |
+Here, m is the maximum depth of the tree.
 
-With b = 10 and d = 16, the textbook finds that DFS needs about **156 kilobytes**, while BFS needs about **10 exabytes**: seven trillion times less memory. A variant called **backtracking search** uses even less, O(m), by generating only one successor at a time.
+| Property | DFS |
+| --- | --- |
+| *Complete?* | *Only if the state space is finite* and visited nodes are remembered. If not, it can go on for ever. |
+| *Optimal?* | *No*. It may find a deep goal before a nearer one. |
+| *Time* | *O(b<sup>m</sup>)*. For a graph, it is O(V + E). |
+| *Space* | *O(bm)*. It stores only one path and the unexpanded nodes next to it. |
+
+Low memory is the main advantage of DFS. For b = 10 and a solution at depth 16, DFS needs about *156 kilobytes*. BFS needs about *10 exabytes*.
 
 ### Advantages and disadvantages of DFS
 
 | Advantages | Disadvantages |
 | --- | --- |
-| Very **little memory**: one path plus siblings | Can go down an **infinite path** or loop and never return |
-| May find a solution **quickly** if it picks the right branch | **Not optimal**: may return a long path |
-| Natural to write recursively | Not complete in infinite state spaces |
+| Needs very little memory | Can get stuck in an *infinite loop* |
+| Can be faster than BFS if it takes the right path first | Can go very deep into the wrong path |
+| Easy to write with recursion | Does not always find the shortest path |
 
-<Callout type="in-short">
+## BFS versus DFS
 
-DFS expands the deepest node using a LIFO stack and backtracks at dead ends. It needs only O(bm) memory, but it is neither complete (in infinite spaces) nor optimal.
-
-</Callout>
+| | BFS | DFS |
+| --- | --- | --- |
+| *Data structure* | Queue (FIFO) | Stack (LIFO) |
+| *Order* | Level by level | One path at a time, to the bottom |
+| *Better when* | The goal is *near* the start | The goal is *far* from the start |
+| *Memory* | High, O(b<sup>d</sup>) | Low, O(bm) |
+| *Time on a graph* | O(V + E) | O(V + E) |
+| *Infinite loops* | Does not get trapped | Can get trapped |
+| *Shortest path* | Yes, if all steps cost the same | Not always |
 
 ## Depth-limited search
 
-The failure of DFS in infinite state spaces can be fixed by giving it a **depth limit**.
+DFS can go down an infinite path. Depth-limited search solves this problem.
 
-<Callout type="definition" title="Depth-limited search">
+<Callout type="definition" title="Depth-limited search (DLS)">
 
-<Term id="dls">Depth-limited search</Term> is depth-first search with a predetermined **depth limit l**. Nodes at depth l are treated as if they have **no successors**.
+<Term id="dls">Depth-limited search</Term> is DFS with a *depth limit l*. It does not go deeper than l.
 
 </Callout>
 
-The limit can come from **knowledge of the problem**.
+We choose the limit using what we know about the problem.
 
 <Callout type="example">
 
-The Romania map has 20 cities. So if a solution exists, it has length at most **19**, and l = 19 is a safe limit. Looking more closely, any city can be reached from any other in at most **9** steps. This number is the **diameter** of the state space, and gives a better limit.
+You want a route between two cities in Tamil Nadu. If the map has 30 cities, no useful route needs more than 29 steps. So 29 is a safe limit.
 
 </Callout>
 
 ### Algorithm
 
-DLS can return **two kinds of failure**.
-
-- **failure**: there is no solution at all.
-- **cutoff**: there is no solution **within the depth limit**, but one might exist deeper.
-
 <Pseudocode title="Depth-limited search" code={dls} />
 
-### Worked example: the tree with l = 2 and l = 3
+It can end in three ways:
 
-Search the tree for K, which is at depth 3.
+- *Solution*: the goal is found.
+- *Failure*: there is no solution.
+- *Cutoff*: there is no solution within the limit, but there may be one deeper.
 
-*Limit l = 2:*
-
-| Step | Pop | Depth | What happens |
-| --- | --- | --- | --- |
-| 1 | S | 0 | Expand: push A, B |
-| 2 | A | 1 | Expand: push C, D |
-| 3 | C | 2 | At the limit: **not expanded** (cutoff) |
-| 4 | D | 2 | At the limit: cutoff |
-| 5 | B | 1 | Expand: push G, H |
-| 6 | G | 2 | Cutoff |
-| 7 | H | 2 | Cutoff |
-| 8 | | | Stack empty: return **cutoff** |
-
-The goal K is at depth 3, below the limit, so DLS with l = 2 **misses it** and reports cutoff.
-
-*Limit l = 3:* the search continues past C, D, G and H to depth 3. It pops S, A, C, E, F, D, B, G, I, H and then **K**, and returns S → B → H → K.
-
-Try both limits with "Depth-limited search" in the tree figure above.
+*Example:* in the tree above, the goal K is at depth 3. With l = 2, the search returns *cutoff*. With l = 3, it finds K. Try both limits in the tree figure.
 
 ### Properties of DLS
 
-| Criterion | Depth-limited search |
+| Property | DLS |
 | --- | --- |
-| *Complete?* | **No**, if l < d: the shallowest goal is beyond the limit. |
-| *Optimal?* | **No**, if l > d: like DFS, it may return a deeper goal first. |
-| *Time* | **O(b<sup>l</sup>)** |
-| *Space* | **O(bl)** |
+| *Complete?* | *No*. It misses the goal if l is smaller than d. |
+| *Optimal?* | *No* |
+| *Time* | *O(b<sup>l</sup>)* |
+| *Space* | *O(bl)* |
 
-Depth-first search is the special case of DLS with l = ∞.
+## Other uninformed strategies
 
-<Callout type="in-short">
+### Uniform-cost search
 
-Depth-limited search is DFS that stops at depth l. It cannot loop for ever, but it is incomplete if l is too small and non-optimal if l is too large. It returns cutoff or failure.
+<Term id="ucs">Uniform-cost search</Term> expands the node with the *lowest path cost g(n)*. It uses a *priority queue*. It is useful when the steps have different costs.
 
-</Callout>
+*Example:* go from Sibiu to Bucharest with the lowest distance.
 
-## Iterative deepening depth-first search
+| Step | Expand (cost) | Frontier (cost) |
+| --- | --- | --- |
+| 1 | Sibiu (0) | Rimnicu Vilcea (80), Fagaras (99) |
+| 2 | Rimnicu Vilcea (80) | Fagaras (99), Pitesti (177) |
+| 3 | Fagaras (99) | Pitesti (177), Bucharest (310) |
+| 4 | Pitesti (177) | Bucharest (*278*). This path is cheaper, so it replaces 310. |
+| 5 | Bucharest (278) | Goal reached |
 
-<Term id="ids">Iterative deepening search</Term> finds the best depth limit by **trying them all**: it runs depth-limited search with l = 0, then 1, then 2, and so on, until a goal is found.
+The solution is *Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*, with cost *278*.
 
-<Pseudocode title="Iterative deepening search" code={ids} />
+The search does not stop at step 3, when Bucharest is first added. It stops only when Bucharest is *selected to be expanded*. This is why it finds the cheaper path.
 
-It **combines the benefits** of DFS and BFS.
+<GraphSearchFigure title="Uniform-cost search from Sibiu" map={sibiuBucharest} start="Sibiu" goal="Bucharest" algorithm="ucs" choices={['ucs', 'bfs']} pickStart={false} />
 
-- Like DFS, its memory is modest: **O(bd)**.
-- Like BFS, it is **complete** when b is finite and **optimal** when the path cost is a non-decreasing function of depth.
+### Iterative deepening search
 
-It looks wasteful to generate the top levels again and again. But in a tree with the same branching factor at each level, **most nodes are in the bottom level**, so the repeats cost little. The nodes at depth d are generated once, those at depth d − 1 twice, and so on up to the root's children, d times.
+<Term id="ids">Iterative deepening search</Term> runs depth-limited search again and again. The limit starts at 0 and increases by 1 each time: 0, 1, 2, 3 and so on. It stops when the goal is found.
 
-<Formula label="Nodes generated by iterative deepening" reading="d times b, plus d minus 1 times b squared, and so on, plus 1 times b to the d, which is of order b to the d.">
+It has the benefits of both BFS and DFS:
 
-```math
-N(\text{IDS}) = (d)b + (d-1)b^2 + \cdots + (1)b^d = O(b^d)
-```
+- Like BFS, it is *complete*, and it is optimal when all steps cost the same.
+- Like DFS, it needs *little memory*.
 
-</Formula>
+It is the best uninformed method when the search space is large and we do not know the depth of the solution.
 
-*Example:* for b = 10 and d = 5, IDS generates 123,450 nodes, and BFS generates 111,110. That is only about 11% more.
+### Bidirectional search
 
-<Callout type="remember">
-
-Iterative deepening is the **preferred uninformed method** when the search space is large and the depth of the solution is not known.
-
-</Callout>
-
-## Bidirectional search
-
-Bidirectional search runs **two simultaneous searches**: one **forward** from the initial state and one **backward** from the goal. It stops when the two frontiers **meet**.
-
-- The motivation: b<sup>d/2</sup> + b<sup>d/2</sup> is much less than b<sup>d</sup>. For b = 10 and d = 6, BFS generates over a million nodes; bidirectional search generates about 2,220.
-- The goal test is replaced by a check whether the two frontiers **intersect**.
-- Time and space are **O(b<sup>d/2</sup>)**. Space is its main weakness, since one frontier must be kept in memory to check for the meeting.
-- It needs a way to search **backward**: the **predecessors** of a state must be computable. This is easy when actions are reversible, as on a road map, and hard when the goal is an abstract description such as "no queen attacks another".
-
-<GraphSearchFigure title="Uninformed strategies compared on the Romania map" algorithm="bfs" choices={['bfs', 'ucs', 'dfs', 'dls', 'ids', 'bidirectional']} />
+This runs *two searches at the same time*. One goes forward from the start and one goes backward from the goal. The search stops when they meet. Two small searches are much faster than one large search. But it works only if we can search backward from the goal.
 
 ## Comparing uninformed search strategies
 
-| Criterion | Breadth-first | Uniform-cost | Depth-first | Depth-limited | Iterative deepening | Bidirectional |
+| | Breadth-first | Uniform-cost | Depth-first | Depth-limited | Iterative deepening | Bidirectional |
 | --- | --- | --- | --- | --- | --- | --- |
 | *Complete?* | Yes ᵃ | Yes ᵃ ᵇ | No | No | Yes ᵃ | Yes ᵃ ᵈ |
 | *Time* | O(b<sup>d</sup>) | O(b<sup>1+⌊C*/ε⌋</sup>) | O(b<sup>m</sup>) | O(b<sup>l</sup>) | O(b<sup>d</sup>) | O(b<sup>d/2</sup>) |
 | *Space* | O(b<sup>d</sup>) | O(b<sup>1+⌊C*/ε⌋</sup>) | O(bm) | O(bl) | O(bd) | O(b<sup>d/2</sup>) |
 | *Optimal?* | Yes ᶜ | Yes | No | No | Yes ᶜ | Yes ᶜ ᵈ |
 
-Notes: **a** complete if b is finite; **b** complete if every step cost ≥ ε for some positive ε; **c** optimal if all step costs are identical; **d** if both directions use breadth-first search. The table is for tree-search versions.
+- *a*: if b is finite.
+- *b*: if every step costs at least a small positive amount ε.
+- *c*: if all steps cost the same.
+- *d*: if both searches use BFS.
 
-### BFS versus DFS
+C* is the cost of the optimal solution. The table is for tree search, which does not remember visited nodes. This is why DFS is "No" for complete.
 
-| | BFS | DFS |
-| --- | --- | --- |
-| *Data structure* | Queue (FIFO) | Stack (LIFO) |
-| *Order* | Level by level | Branch by branch, backtracking at dead ends |
-| *Best when* | The goal is **close** to the start | The goal is **far** from the start, or there are many goals |
-| *Memory* | High: O(b<sup>d</sup>) | Low: O(bm) |
-| *Complete?* | Yes (finite b) | No (infinite paths and loops) |
-| *Optimal?* | Yes, for equal step costs | No |
-| *Infinite loops* | Cannot get trapped | Can get trapped without an explored set or depth limit |
-| *On an explicit graph* | O(V + E) | O(V + E) |
-
-Try the algorithms on a grid below. Click cells to add walls, then compare how many cells each one expands.
+Click cells in the grid to add walls. Then compare the algorithms.
 
 <GridSearchFigure title="Uninformed search on a grid" algorithm="bfs" choices={['bfs', 'ucs', 'dfs', 'ids']} />
 
-<Expandable title="Informed versus uninformed search">
-
-| Parameter | Informed search | Uninformed search |
-| --- | --- | --- |
-| *Also known as* | Heuristic search | Blind search |
-| *Uses knowledge* | Yes, a heuristic estimate of the cost to the goal | No, only the problem definition |
-| *Speed* | Usually finds a solution more quickly | Slower |
-| *Direction* | Guided towards the goal | No guidance |
-| *Cost* | Lower search cost | Higher search cost |
-| *Examples* | Greedy best-first, A*, IDA*, RBFS, SMA* | BFS, UCS, DFS, DLS, IDS, bidirectional |
-
-</Expandable>
-
 <KeyPoints>
 
-- *Uninformed* (blind) search uses only the problem definition. Strategies differ in which frontier node they expand next.
-- *BFS* expands the shallowest node with a FIFO queue. Complete; optimal for equal step costs; time and space O(b<sup>d</sup>). Memory is the main problem.
-- *Uniform-cost search* expands the lowest g(n) with a priority queue, tests the goal on expansion and replaces costlier frontier nodes. Complete and optimal for step costs ≥ ε > 0.
-- *DFS* expands the deepest node with a LIFO stack and backtracks. Space O(bm); time O(b<sup>m</sup>); not optimal; not complete in infinite spaces.
-- *Depth-limited search* is DFS with limit l. It returns failure or cutoff; incomplete if l < d; time O(b<sup>l</sup>), space O(bl).
-- *Iterative deepening* runs DLS with l = 0, 1, 2, ... It is complete, optimal for equal costs, O(b<sup>d</sup>) time and O(bd) space: the preferred uninformed method.
-- *Bidirectional search* meets in the middle in O(b<sup>d/2</sup>) but needs predecessors and lots of memory.
+- *Uninformed search* (blind search) uses only the problem definition.
+- *BFS* goes level by level with a *FIFO queue*. It is complete, and optimal when all steps cost the same. It needs a lot of memory: O(b<sup>d</sup>).
+- *DFS* goes deep first with a *stack* and *backtracks* at dead ends. It needs little memory, O(bm), but it is not optimal and can loop for ever.
+- *DLS* is DFS with a depth limit l. It returns a solution, failure or cutoff.
+- *Uniform-cost search* expands the node with the lowest path cost g(n). It is optimal.
+- *Iterative deepening* repeats DLS with limits 0, 1, 2 and so on.
+- *Bidirectional search* searches from the start and from the goal at the same time.
 
 </KeyPoints>
 

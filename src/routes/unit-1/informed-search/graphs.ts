@@ -1,25 +1,86 @@
 import type { GraphMap } from '#lib/engines/search';
 
 /**
- * A small weighted graph where greedy best-first search returns a costlier
- * path (cost 9) than A* (cost 8). The heuristic is admissible and consistent.
+ * The greedy best-first example from the unit notes. Greedy search returns
+ * P, C, U, S (cost 11); the cheapest path is P, R, E, S (cost 10). The notes'
+ * heuristic overestimates at R and E, so A* is not offered on this graph.
  */
-export const smallGraph: GraphMap = {
+export const greedyGraph: GraphMap = {
 	nodes: {
-		S: [40, 160],
-		A: [170, 60],
-		B: [170, 260],
-		C: [330, 160],
-		G: [470, 160]
+		P: [80, 130],
+		R: [220, 40],
+		C: [290, 170],
+		E: [420, 120],
+		S: [500, 220],
+		A: [40, 270],
+		U: [350, 290],
+		M: [170, 330],
+		N: [430, 370],
+		L: [250, 420]
 	},
 	edges: [
-		['S', 'A', 1],
-		['S', 'B', 4],
-		['A', 'B', 2],
-		['A', 'C', 5],
-		['A', 'G', 12],
-		['B', 'C', 2],
-		['C', 'G', 3]
+		['P', 'A', 4],
+		['P', 'C', 4],
+		['P', 'R', 4],
+		['R', 'E', 5],
+		['C', 'R', 2],
+		['C', 'M', 6],
+		['C', 'U', 3],
+		['E', 'U', 5],
+		['E', 'S', 1],
+		['A', 'M', 3],
+		['U', 'S', 4],
+		['U', 'N', 5],
+		['M', 'U', 5],
+		['M', 'L', 2],
+		['L', 'N', 5],
+		['N', 'S', 6]
 	],
-	h: { S: 7, A: 6, B: 4, C: 2, G: 0 }
+	h: { P: 10, A: 11, C: 6, R: 8, M: 9, U: 4, E: 3, L: 9, N: 6, S: 0 },
+	directed: true,
+	ordered: true
+};
+
+/** The A* example from the unit notes. The cheapest path is S, A, D, F, G (cost 23). */
+export const astarGraph: GraphMap = {
+	nodes: {
+		S: [290, 40],
+		A: [70, 90],
+		B: [250, 140],
+		C: [430, 120],
+		D: [170, 220],
+		E: [520, 200],
+		F: [380, 260],
+		H: [40, 280],
+		I: [230, 330],
+		G: [550, 330],
+		J: [140, 430],
+		K: [370, 430]
+	},
+	edges: [
+		['S', 'A', 4],
+		['S', 'B', 10],
+		['S', 'C', 11],
+		['A', 'B', 8],
+		['A', 'D', 5],
+		['B', 'D', 15],
+		['C', 'D', 8],
+		['C', 'E', 20],
+		['C', 'F', 2],
+		['D', 'H', 16],
+		['D', 'I', 20],
+		['D', 'F', 1],
+		['F', 'G', 13],
+		['E', 'G', 19],
+		['H', 'I', 1],
+		['H', 'J', 2],
+		['I', 'J', 5],
+		['I', 'K', 13],
+		['I', 'G', 5],
+		['J', 'K', 7],
+		['K', 'G', 16]
+	],
+	h: { S: 7, A: 8, B: 6, C: 5, D: 5, E: 3, F: 3, G: 0, H: 7, I: 4, J: 5, K: 3 },
+	directed: true,
+	ordered: true
 };
