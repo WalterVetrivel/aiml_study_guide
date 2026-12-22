@@ -1,0 +1,216 @@
+---
+id: t36
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import CombineFigure from './CombineFigure.svelte';
+	import VotersFigure from './VotersFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Ensemble learning
+
+An important decision is often made by a group, not by one person. For example, three doctors discuss a difficult case. Machine learning can use the same idea.
+
+<Callout type="definition" title="Ensemble learning">
+
+<Term id="ensemble">Ensemble learning</Term> *combines several models* to get a better prediction than one model alone. Each model in the group is a <Term id="base-learner">base learner</Term>.
+
+</Callout>
+
+An ensemble helps only if the base learners are *different*. If all of them make the same mistakes, the group makes those mistakes too.
+
+### Two types of ensemble
+
+| | Parallel ensemble | Sequential ensemble |
+| --- | --- | --- |
+| *Training* | The learners are trained *at the same time* | The learners are trained *one after another* |
+| *Relation* | They are *independent* | Each one *depends* on the previous one |
+| *Idea* | Averaging reduces the error | New learners correct old mistakes |
+| *Example* | Bagging, random forest | Boosting, AdaBoost |
+
+## Voting
+
+<Term id="voting">Voting</Term> is the *simplest way to combine classifiers*. We take a *weighted sum* of the outputs of the learners. It is also called a *linear opinion pool*.
+
+```math
+y_i = \sum_{j=1}^{L} w_j \, d_{ji} \qquad \text{with } w_j \ge 0 \text{ and } \sum_{j=1}^{L} w_j = 1
+```
+
+- L is the number of learners.
+- d with index ji is the vote of learner j for class i.
+- w with index j is the *weight* of learner j.
+
+In *simple voting*, all the learners have the same weight, 1/L. The result is the average.
+
+### Types of voting
+
+- *Plurality voting:* the class with the *most votes* wins.
+- *Majority voting:* with two classes, the winner has *more than half* of the votes.
+- *Weighted voting:* better or more certain learners get a *larger weight*.
+- *For regression:* take the average, the weighted average or the median of the outputs.
+
+### Combination rules
+
+There are other ways to combine the outputs:
+
+| Rule | How it works | Property |
+| --- | --- | --- |
+| *Sum* | Average of the outputs | The most common in practice |
+| *Weighted sum* | Average with weights | Trusts some learners more |
+| *Median* | The middle output | *Robust to outliers* |
+| *Minimum* | The smallest output | *Pessimistic* |
+| *Maximum* | The largest output | *Optimistic* |
+| *Product* | Multiply the outputs | Each learner has a *veto*: one 0 makes the result 0 |
+
+### Worked example: combining three learners
+
+Three learners give their outputs for three classes. Choose the class with the largest result.
+
+| | Class 1 | Class 2 | Class 3 |
+| --- | --- | --- | --- |
+| Learner 1 | 0.2 | 0.5 | 0.3 |
+| Learner 2 | 0.0 | 0.6 | 0.4 |
+| Learner 3 | 0.4 | 0.4 | 0.2 |
+| *Sum (average)* | 0.2 | *0.5* | 0.3 |
+| *Median* | 0.2 | *0.5* | 0.3 |
+| *Minimum* | 0.0 | *0.4* | 0.2 |
+| *Maximum* | 0.4 | *0.6* | 0.4 |
+| *Product* | 0.0 | *0.12* | 0.024 |
+
+All the rules choose *Class 2*. In the product rule, Learner 2 gives 0 to Class 1, so Class 1 cannot win. After some rules, the results do not add up to 1.
+
+*Weighted sum:* let the weights be 0.5, 0.3 and 0.2. For Class 2, the result is 0.5 × 0.5 + 0.3 × 0.6 + 0.2 × 0.4 = *0.51*.
+
+<CombineFigure />
+
+### Why voting works
+
+Let each learner be *independent* and correct with probability p. If p is more than 1/2, the accuracy of the majority vote *increases with the number of learners*.
+
+*Example:* three learners are each correct 70% of the time. The majority is correct if all three are correct, or exactly two are correct:
+
+```math
+0.7^3 + 3 \times 0.7^2 \times 0.3 = 0.343 + 0.441 = 0.784
+```
+
+The group is correct 78.4% of the time, better than 70%.
+
+<VotersFigure />
+
+### Bias and variance of the average
+
+For independent learners with the same distribution:
+
+```math
+E[y] = E[d_j] \qquad \mathrm{Var}(y) = \frac{1}{L} \, \mathrm{Var}(d_j)
+```
+
+- The expected value is the same, so the *bias does not change*.
+- The *variance is divided by L*, so the error goes down.
+
+If the learners are positively correlated, the variance decreases less. If they are *negatively correlated*, it decreases even more. So we vote over models with *low bias and high variance*.
+
+### Bayesian combination
+
+Voting is similar to a Bayesian method. Each model M has a probability, and this is its weight:
+
+```math
+P(C_i \mid x) = \sum_{\text{all models } M_j} P(C_i \mid x, M_j) \, P(M_j)
+```
+
+We cannot use all possible models. We choose a few models with a high probability.
+
+## Bagging
+
+<Callout type="definition" title="Bagging">
+
+<Term id="bagging">Bagging</Term> means *bootstrap aggregating*. It trains the same type of learner on *slightly different training sets*, and combines them by *voting*.
+
+</Callout>
+
+1. The training set has N examples. Make L <Term id="bootstrap">bootstrap samples</Term>. For each one, draw N examples at random *with replacement*.
+2. Train one base learner on each sample.
+3. To predict, take the *vote* (classification) or the *average or median* (regression).
+
+Some examples appear more than once in a sample, and others do not appear at all.
+
+### Stable and unstable algorithms
+
+An algorithm is <Term id="unstable-learner">unstable</Term> if a *small change in the training set* causes a *large change in the model*. Bagging needs unstable algorithms, because they give different learners.
+
+| Unstable: bagging helps | Stable: bagging helps little |
+| --- | --- |
+| Decision trees | Nearest neighbour |
+| Multilayer perceptrons | |
+| Condensed nearest neighbour | |
+
+If the training set is very large, use smaller samples. Otherwise, the samples are too similar.
+
+The [random forest](/unit-4/random-forests) is bagging with decision trees and random features.
+
+## Stacking
+
+<Callout type="definition" title="Stacking">
+
+In <Term id="stacking">stacking</Term>, *another model learns how to combine* the base learners. It is called the <Term id="meta-model">meta-model</Term>, or level 1 model.
+
+</Callout>
+
+### How stacking works
+
+1. Split the training data into *K folds*.
+2. Train a base model on K − 1 folds, and *predict the remaining fold*. Repeat for each fold.
+3. Do the same for the other base models.
+4. Use all these predictions as the *features of a new training set*.
+5. Train the *meta-model* on the new training set.
+6. Train each base model again on the whole training set.
+7. For a new example, give the predictions of the base models to the meta-model. It makes the *final prediction*.
+
+The folds are important. The meta-model must learn from predictions on data that the base models *did not see*.
+
+*Example:* the base models are a decision tree, an SVM and KNN. The meta-model is a logistic regression. For one student, the base models predict pass, fail and pass. The meta-model has learned that the SVM is usually right for such cases, and predicts fail.
+
+<Callout type="draw">
+
+Draw the training data at the top, with arrows to three boxes: Tree, SVM and KNN. Join their predictions in one box, "new training set". Draw an arrow to "meta-model", and then to "final prediction".
+
+</Callout>
+
+## Differences between bagging, boosting and stacking
+
+| Aspect | Bagging | Boosting | Stacking |
+| --- | --- | --- | --- |
+| *Base learners* | Same type | Same type | *Different types* |
+| *Training* | Parallel | Sequential | Parallel, then the meta-model |
+| *Data* | Bootstrap samples | More weight on mistakes | K folds |
+| *Combination* | Vote or average | *Weighted vote* | *Learned by a meta-model* |
+| *Main effect* | Reduces the variance | Reduces mainly the bias | Uses the strengths of each model |
+| *Example* | Random forest | [AdaBoost](/unit-5/boosting) | Tree, SVM and KNN with logistic regression |
+
+## Advantages and disadvantages
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Higher *accuracy* than one model | Needs *more time and memory* |
+| Less *overfitting* (bagging) | *Harder to interpret* |
+| More *stable* predictions | More choices to make |
+
+*Applications:* credit risk, medical diagnosis, fraud detection and weather forecasting.
+
+<KeyPoints>
+
+- *Ensemble learning* combines several different base learners.
+- *Parallel* ensembles train independent learners. *Sequential* ensembles train each learner after the previous one.
+- *Voting* takes a weighted sum of the outputs. Other rules are median, minimum, maximum and product.
+- Averaging L independent learners keeps the bias and *divides the variance by L*.
+- *Bagging* trains unstable learners on bootstrap samples and takes a vote.
+- *Stacking* trains a *meta-model* on the predictions of different base models.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

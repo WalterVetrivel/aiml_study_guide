@@ -1,0 +1,183 @@
+---
+id: t40
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import EmFigure from './EmFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Gaussian mixture model
+
+A box contains lemons and apples. We know the weight of each fruit, but not its type. The weights make *two hills*: one near 90 g and one near 155 g. One bell curve cannot describe this data, but *two bell curves together* can.
+
+<Callout type="definition" title="Gaussian mixture model">
+
+A <Term id="gmm">Gaussian mixture model (GMM)</Term> describes data as a *weighted sum of several Gaussian distributions*. Each Gaussian is one *component*, or cluster.
+
+</Callout>
+
+```math
+p(x) = \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x \mid \mu_k, \Sigma_k)
+```
+
+| Symbol | Name | Meaning |
+| --- | --- | --- |
+| K | Number of components | How many Gaussians |
+| $`\pi_k`$ | <Term id="mixing-coefficient">Mixing coefficient</Term> | The share of component k in the data |
+| $`\mu_k`$ | Mean | The centre of component k |
+| $`\Sigma_k`$ | Covariance | The size and shape of component k |
+
+The mixing coefficients are between 0 and 1, and they *add up to 1*.
+
+### How the model makes a point
+
+A GMM is a *generative model*. It describes how the data could be made:
+
+1. *Choose a component* at random. Component k has probability $`\pi_k`$.
+2. *Take a point* from the Gaussian of this component.
+
+We see only the point x. We do not see which component made it. This hidden information is a <Term id="latent-variable">latent variable</Term>, written z.
+
+*Example:* first choose the type of fruit, lemon or apple. Then the weight comes from the Gaussian of this type. We see the weight, and the type is hidden.
+
+### Density estimation
+
+A GMM can also be used as a *density estimator*: it learns the shape of the distribution of the data. With *enough components*, it can come very close to almost any smooth distribution.
+
+## Learning the parameters
+
+We want the parameters that make the data *most probable*. So we maximise the log likelihood:
+
+```math
+\ln p(X) = \sum_{n=1}^{N} \ln \left( \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x_n \mid \mu_k, \Sigma_k) \right)
+```
+
+For one Gaussian, there is a simple formula. For a mixture, there is *no simple formula*, because the sum is inside the logarithm.
+
+It is a circular problem:
+
+- If we knew the *component of each point*, we could calculate the means and variances.
+- If we knew the *means and variances*, we could find the component of each point.
+
+The EM algorithm solves this. It starts with a guess and improves both parts in turn.
+
+## Expectation-maximisation
+
+<Callout type="definition" title="EM algorithm">
+
+<Term id="em-algorithm">Expectation-maximisation (EM)</Term> finds the parameters of a model with *hidden variables*. It repeats two steps, the *E-step* and the *M-step*, until the likelihood stops changing.
+
+</Callout>
+
+### Algorithm steps
+
+1. *Start:* choose the means, covariances and mixing coefficients. K-means is often used for the start.
+2. *E-step (expectation):* for each point, calculate the *probability of each component*.
+3. *M-step (maximisation):* use these probabilities to *calculate the parameters again*.
+4. Calculate the log likelihood. If it changes very little, *stop*. Otherwise, repeat from step 2.
+
+### E-step
+
+The <Term id="responsibility">responsibility</Term> of component k for point n is the probability that this component made the point. It comes from Bayes' rule:
+
+```math
+\gamma_{nk} = \frac{\pi_k \, \mathcal{N}(x_n \mid \mu_k, \Sigma_k)}{\sum_{j=1}^{K} \pi_j \, \mathcal{N}(x_n \mid \mu_j, \Sigma_j)}
+```
+
+For each point, the responsibilities *add up to 1*.
+
+### M-step
+
+Let $`N_k`$ be the sum of the responsibilities of component k. It is the *number of points* that belong to the component, including parts of points.
+
+```math
+\mu_k = \frac{1}{N_k} \sum_{n=1}^{N} \gamma_{nk} \, x_n \qquad \pi_k = \frac{N_k}{N}
+```
+
+```math
+\Sigma_k = \frac{1}{N_k} \sum_{n=1}^{N} \gamma_{nk} \, (x_n - \mu_k)(x_n - \mu_k)^T
+```
+
+These are the usual mean and covariance, but each point counts with its *responsibility as a weight*.
+
+### Worked example: one round of EM
+
+The data is 3, 4 and 5. There are two components with means 2 and 6. Both have variance 1 and mixing coefficient 0.5.
+
+*E-step for x = 3.* The factor 0.5 and the constant of the Gaussian are the same for both components, so they cancel.
+
+- Component 1: the distance is 1, so the value is e to the power −1/2 = 0.6065.
+- Component 2: the distance is 3, so the value is e to the power −9/2 = 0.0111.
+- Responsibility of component 1: 0.6065 ÷ (0.6065 + 0.0111) = *0.98*
+- Responsibility of component 2: 1 − 0.98 = *0.02*
+
+| Point | Component 1 | Component 2 |
+| --- | --- | --- |
+| 3 | 0.98 | 0.02 |
+| 4 | 0.50 | 0.50 |
+| 5 | 0.02 | 0.98 |
+| *Sum* | 1.50 | 1.50 |
+
+The point 4 is exactly in the middle, so it belongs *half* to each component.
+
+*M-step for component 1:*
+
+- Mean: (0.98 × 3 + 0.50 × 4 + 0.02 × 5) ÷ 1.50 = 5.04 ÷ 1.50 = *3.36*
+- Mixing coefficient: 1.50 ÷ 3 = *0.5*
+
+In the same way, the new mean of component 2 is *4.64*. The means move from 2 and 6 towards the data.
+
+<EmFigure />
+
+### Properties of EM
+
+- The likelihood *never goes down* from one round to the next.
+- EM can stop at a *local maximum*. So try several starts.
+
+## Problems in learning a GMM
+
+- *Singularities:* a component can shrink to *one single point*. Its variance goes to 0, and the likelihood goes to infinity. To solve this, start the component again or set a smallest variance.
+- *Identifiability:* the names of the components have no meaning. If we exchange component 1 and component 2, the model is the same.
+- *Non-convex:* the likelihood has *many local maxima*, so the result depends on the start.
+
+## Differences between k-means and GMM
+
+| Aspect | [K-means](/unit-5/k-means) | GMM with EM |
+| --- | --- | --- |
+| *Assignment* | *Hard:* each point is in one cluster | *Soft:* a probability for each cluster |
+| *Cluster shape* | Round, similar size | Can be *long* (ellipse) and of different sizes |
+| *What it learns* | Centroids | Means, covariances and mixing coefficients |
+| *Goal* | Smallest squared distance | Largest likelihood |
+| *Speed* | Faster | Slower |
+
+K-means is similar to a GMM where all the components have the *same small, round shape*.
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Gives *probabilities*, not only labels | We must *choose K* |
+| Clusters can have *different shapes* | Can stop at a *local maximum* |
+| Can estimate the *density* of the data | *Slower* than k-means |
+| | Needs enough data for the covariances |
+
+*Applications:* speaker recognition, separating the background in a video, customer groups and anomaly detection.
+
+<KeyPoints>
+
+- A *GMM* is a weighted sum of Gaussians. The mixing coefficients add up to 1.
+- The component of each point is hidden. It is a *latent variable*.
+- *EM* finds the parameters by repeating the E-step and the M-step.
+- *E-step:* calculate the *responsibilities*, the probability of each component for each point.
+- *M-step:* calculate the means, covariances and mixing coefficients again.
+- The likelihood never goes down, but EM can stop at a *local maximum*.
+- K-means gives *hard* clusters. A GMM gives *soft* clusters.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

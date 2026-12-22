@@ -1345,6 +1345,197 @@ export const glossary: GlossaryTerm[] = [
 		definition:
 			'A method that explains one prediction by fitting a simple model near that example.',
 		taught: '/unit-4/interpretability#lime'
+	},
+	{
+		id: 'base-learner',
+		term: 'Base learner',
+		definition: 'One of the models that are combined in an ensemble.',
+		example: 'One decision tree in a random forest.',
+		taught: '/unit-5/ensemble-learning#ensemble-learning'
+	},
+	{
+		id: 'voting',
+		term: 'Voting',
+		definition: 'Combining the outputs of several learners with a (weighted) sum.',
+		example: 'Three trees predict A, A and B. The answer is A.',
+		taught: '/unit-5/ensemble-learning#voting'
+	},
+	{
+		id: 'bagging',
+		term: 'Bagging',
+		definition:
+			'Bootstrap aggregating: training the same type of learner on different bootstrap samples and taking a vote.',
+		example: 'Random forest.',
+		taught: '/unit-5/ensemble-learning#bagging'
+	},
+	{
+		id: 'unstable-learner',
+		term: 'Unstable algorithm',
+		definition:
+			'A learning algorithm whose model changes a lot when the training set changes a little.',
+		example: 'Decision trees.',
+		taught: '/unit-5/ensemble-learning#stable-and-unstable-algorithms'
+	},
+	{
+		id: 'stacking',
+		term: 'Stacking',
+		definition: 'An ensemble in which another model learns how to combine the base models.',
+		taught: '/unit-5/ensemble-learning#stacking'
+	},
+	{
+		id: 'meta-model',
+		term: 'Meta-model',
+		definition: 'The model in stacking that learns from the predictions of the base models.',
+		example: 'Logistic regression over a tree, an SVM and KNN.',
+		taught: '/unit-5/ensemble-learning#stacking'
+	},
+	{
+		id: 'boosting',
+		term: 'Boosting',
+		definition:
+			'Training learners in sequence, where each one works on the mistakes of the previous ones.',
+		example: 'AdaBoost.',
+		taught: '/unit-5/boosting#boosting'
+	},
+	{
+		id: 'weak-learner',
+		term: 'Weak learner',
+		definition: 'A learner with an error probability less than 1/2, a little better than guessing.',
+		example: 'A tree with one split.',
+		taught: '/unit-5/boosting#weak-and-strong-learners'
+	},
+	{
+		id: 'strong-learner',
+		term: 'Strong learner',
+		definition: 'A learner whose error probability can be made as small as we want.',
+		taught: '/unit-5/boosting#weak-and-strong-learners'
+	},
+	{
+		id: 'decision-stump',
+		term: 'Decision stump',
+		definition: 'A decision tree with only one split.',
+		example: 'Predict + if x is less than 2.5.',
+		taught: '/unit-5/boosting#weak-and-strong-learners'
+	},
+	{
+		id: 'adaboost',
+		term: 'AdaBoost',
+		definition:
+			'Adaptive boosting: it uses the same training set again and gives more weight to the examples that were wrong.',
+		taught: '/unit-5/boosting#adaboost'
+	},
+	{
+		id: 'boosting-margin',
+		term: 'Margin (boosting)',
+		definition: 'The total vote for the correct class minus the largest vote for another class.',
+		taught: '/unit-5/boosting#why-adaboost-works'
+	},
+	{
+		id: 'k-means',
+		term: 'K-means',
+		definition:
+			'A clustering algorithm that puts each point in the cluster with the nearest of K centroids.',
+		taught: '/unit-5/k-means#k-means-clustering'
+	},
+	{
+		id: 'reconstruction-error',
+		term: 'Reconstruction error',
+		definition: 'The sum of the squared distances from each point to its nearest centroid.',
+		taught: '/unit-5/k-means#reconstruction-error'
+	},
+	{
+		id: 'leader-cluster',
+		term: 'Leader cluster algorithm',
+		definition:
+			'A clustering method that makes a new centroid when a point is far from all the existing ones.',
+		taught: '/unit-5/k-means#choosing-the-starting-centroids'
+	},
+	{
+		id: 'elbow-method',
+		term: 'Elbow method',
+		definition: 'Choosing the number of clusters where the curve of the error bends.',
+		taught: '/unit-5/k-means#choosing-k'
+	},
+	{
+		id: 'vector-quantisation',
+		term: 'Vector quantisation',
+		definition: 'Replacing each data point with the nearest value from a small set.',
+		example: 'Showing an image with only 256 colours.',
+		taught: '/unit-5/k-means#application-colour-quantisation'
+	},
+	{
+		id: 'instance-based-learning',
+		term: 'Instance-based learning',
+		definition: 'Learning by storing the training examples and comparing new examples with them.',
+		example: 'K-nearest neighbours.',
+		taught: '/unit-5/k-nearest-neighbours#instance-based-learning'
+	},
+	{
+		id: 'knn',
+		term: 'K-nearest neighbours (KNN)',
+		definition:
+			'An algorithm that gives a new point the most common class of its K closest training examples.',
+		taught: '/unit-5/k-nearest-neighbours#k-nearest-neighbours'
+	},
+	{
+		id: 'lazy-learner',
+		term: 'Lazy learner',
+		definition:
+			'An algorithm that only stores the data in training and does the work at prediction time.',
+		example: 'KNN.',
+		taught: '/unit-5/k-nearest-neighbours#lazy-learning'
+	},
+	{
+		id: 'euclidean-distance',
+		term: 'Euclidean distance',
+		definition: 'The straight-line distance between two points.',
+		example: 'From (1, 2) to (4, 6) it is 5.',
+		taught: '/unit-5/k-nearest-neighbours#distance-measures'
+	},
+	{
+		id: 'manhattan-distance',
+		term: 'Manhattan distance',
+		definition: 'The sum of the absolute differences between two points.',
+		example: 'From (1, 2) to (4, 6) it is 7.',
+		taught: '/unit-5/k-nearest-neighbours#distance-measures'
+	},
+	{
+		id: 'hamming-distance',
+		term: 'Hamming distance',
+		definition: 'The number of features that are different between two examples.',
+		taught: '/unit-5/k-nearest-neighbours#distance-measures'
+	},
+	{
+		id: 'gmm',
+		term: 'Gaussian mixture model (GMM)',
+		definition: 'A model that describes data as a weighted sum of several Gaussian distributions.',
+		taught: '/unit-5/gaussian-mixture-models#gaussian-mixture-model'
+	},
+	{
+		id: 'mixing-coefficient',
+		term: 'Mixing coefficient',
+		definition: 'The share of one component in a mixture. All of them add up to 1.',
+		taught: '/unit-5/gaussian-mixture-models#gaussian-mixture-model'
+	},
+	{
+		id: 'latent-variable',
+		term: 'Latent variable',
+		definition: 'A hidden variable that we cannot see in the data.',
+		example: 'The type of fruit, when we know only the weight.',
+		taught: '/unit-5/gaussian-mixture-models#how-the-model-makes-a-point'
+	},
+	{
+		id: 'em-algorithm',
+		term: 'Expectation-maximisation (EM)',
+		definition:
+			'An algorithm for models with hidden variables. It repeats the E-step and the M-step.',
+		taught: '/unit-5/gaussian-mixture-models#expectation-maximisation'
+	},
+	{
+		id: 'responsibility',
+		term: 'Responsibility',
+		definition: 'The probability that a component of a mixture made a given point.',
+		taught: '/unit-5/gaussian-mixture-models#e-step'
 	}
 ];
 

@@ -1,0 +1,164 @@
+---
+id: t38
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import PaletteFigure from './PaletteFigure.svelte';
+	import KMeansFigure from '#lib/engines/ml/KMeansFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Unsupervised learning
+
+In supervised learning, a teacher gives the correct answers. In <Term id="unsupervised-learning">unsupervised learning</Term>, there are *no answers*. The algorithm must find patterns by itself.
+
+| Supervised learning | Unsupervised learning |
+| --- | --- |
+| Uses *labelled* data | Uses *unlabelled* data |
+| Has *feedback*: predictions are compared with labels | Has *no feedback* |
+| Predicts a class or a number | Finds groups and structure |
+| Decision tree, logistic regression, SVM | K-means, hierarchical clustering, Apriori |
+
+<Callout type="definition" title="Clustering">
+
+<Term id="clustering">Clustering</Term> divides unlabelled data into *groups*, called clusters. The points in one cluster are *similar to each other*, and different from the points in other clusters.
+
+</Callout>
+
+*Example:* a shop groups its customers by their age and spending. Nobody tells the shop the correct groups.
+
+## K-means clustering
+
+<Callout type="definition" title="K-means">
+
+<Term id="k-means">K-means</Term> divides the data into *K separate clusters*. Each point belongs to the cluster with the *nearest centre*. We choose the number K before we start.
+
+</Callout>
+
+The centre of a cluster is its <Term id="centroid">centroid</Term>: the *mean* of all its points.
+
+### Algorithm steps
+
+1. *Choose K*, the number of clusters.
+2. *Choose K starting centroids*, for example K random data points.
+3. *Assign:* give each point to its *nearest centroid*.
+4. *Update:* move each centroid to the *mean of its points*.
+5. Repeat steps 3 and 4 until the assignments *do not change*.
+
+<KMeansFigure />
+
+### Reconstruction error
+
+K-means tries to make this error as small as possible:
+
+```math
+E = \sum_{t} \lVert x^t - m_{i(t)} \rVert^2
+```
+
+Here, x is a data point and m is its nearest centroid. We square the distance of each point to its centroid, and add all of them. This is the <Term id="reconstruction-error">reconstruction error</Term>. It is also called the *sum of squared errors (SSE)*.
+
+The error *never goes up* in steps 3 and 4. So the algorithm always stops. But it can stop at a *local minimum*, not the best result.
+
+### Worked example: six numbers
+
+The data is 2, 3, 4, 10, 11, 12, and K = 2. The starting centroids are 2 and 3.
+
+| Round | Centroids | Cluster 1 | Cluster 2 | New centroids |
+| --- | --- | --- | --- | --- |
+| 1 | 2 and 3 | 2 | 3, 4, 10, 11, 12 | 2 and 8 |
+| 2 | 2 and 8 | 2, 3, 4 | 10, 11, 12 | 3 and 11 |
+| 3 | 3 and 11 | 2, 3, 4 | 10, 11, 12 | 3 and 11 |
+
+*Round 1:* the mean of 3, 4, 10, 11 and 12 is 40 ÷ 5 = 8.
+
+*Round 2:* 4 is now closer to 2 (distance 2) than to 8 (distance 4), so it moves to Cluster 1.
+
+*Round 3:* nothing changes, so we stop. The clusters are *2, 3, 4* and *10, 11, 12*.
+
+*Final error:* 1 + 0 + 1 + 1 + 0 + 1 = *4*.
+
+<Callout type="remember">
+
+Make one row for each round, with the centroids, the clusters and the new centroids. Write clearly why you stop: the assignments are the same as in the previous round.
+
+</Callout>
+
+## Choosing the starting centroids
+
+The final clusters depend on the start. There are several methods:
+
+- *Random points:* choose K data points at random.
+- *Mean with small changes:* find the mean of all the data, and add small random vectors to it.
+- *Principal component:* divide the range of the first principal component into K equal parts. Use the mean of the points in each part.
+
+In practice, run the algorithm *several times* with different starts. Keep the result with the smallest error.
+
+<Term id="leader-cluster">Leader cluster algorithm</Term>: this method *adds centroids when it needs them*. If a new point is *far from all the centroids*, it becomes a new centroid. We can also delete empty clusters.
+
+## Choosing K
+
+The error always becomes smaller when K increases. With one cluster for each point, the error is 0, but this is not useful.
+
+In the <Term id="elbow-method">elbow method</Term>, we plot the error for different values of K. We choose the K where the curve *bends*, like an elbow. After it, more clusters help only a little.
+
+*Example:* for the six numbers above, the smallest errors are:
+
+| K | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| *Error* | 100 | 4 | 2.5 | 1 |
+
+The error falls a lot from K = 1 to K = 2, and only a little after that. We choose *K = 2*.
+
+## Application: colour quantisation
+
+An image can use 24 bits for each pixel. This gives about *16 million colours*. A simple screen has 8 bits for each pixel, and can show only *256 colours*. Which 256 colours are the best?
+
+Fixed, equally spaced colours are a waste. A picture of the sea has many shades of blue and maybe no red. K-means chooses the colours that *the image really uses*. Each pixel is a point, and each centroid is one colour in the palette.
+
+<Callout type="definition" title="Vector quantisation">
+
+<Term id="vector-quantisation">Vector quantisation</Term> replaces each data point with the *nearest value from a small set*. It maps a continuous space to a discrete space.
+
+</Callout>
+
+- The centroids are called *reference vectors*, *codebook vectors* or code words.
+- *Encoding:* replace each pixel with the *index* of its nearest colour.
+- *Decoding:* replace each index with its colour.
+
+This is also *compression*. The image needs 8 bits for each pixel, not 24, plus a small space for the palette.
+
+<PaletteFigure />
+
+## Link to expectation-maximisation
+
+The two steps of K-means are a simple form of the *expectation-maximisation (EM)* algorithm. Assigning the points is like the E-step. Moving the centroids is like the M-step. In K-means, a point belongs to *exactly one* cluster. In a [Gaussian mixture model](/unit-5/gaussian-mixture-models), it can belong partly to several.
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| *Simple* and easy to understand | We must *choose K* |
+| *Fast*, also on large data | Depends on the *starting centroids* |
+| Always stops | Can stop at a *local minimum* |
+| Useful for compression | *Sensitive to outliers* and to the scale of the features |
+| | Works best with *round clusters* of similar size |
+
+*Applications:* customer groups, image compression, document grouping and anomaly detection.
+
+<KeyPoints>
+
+- *Unsupervised learning* finds patterns in data without labels.
+- *K-means* divides data into K clusters. Each point belongs to the *nearest centroid*.
+- It repeats two steps: *assign* the points and *update* the centroids.
+- The *reconstruction error* is the sum of the squared distances to the centroids. It never goes up.
+- The result depends on the *starting centroids*, so run it several times.
+- The *elbow method* helps to choose K.
+- *Colour quantisation* uses the centroids as a small palette of colours.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />
