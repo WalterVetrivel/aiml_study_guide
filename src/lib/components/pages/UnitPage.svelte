@@ -202,4 +202,11 @@
 			justify-self: start;
 		}
 	}
+
+	/* Long words such as "representation" must fit on the smallest phones */
+	@media (max-width: 399px) {
+		h1 {
+			font-size: var(--text-section);
+		}
+	}
 </style>
