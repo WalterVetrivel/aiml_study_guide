@@ -1,0 +1,147 @@
+---
+id: t25
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Expandable from '#lib/components/content/Expandable.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import PenaltyFigure from './PenaltyFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Regularisation
+
+A model with many features or very large weights can fit the *noise* in the training data. This is <Term id="overfitting">overfitting</Term>. Regularisation keeps the weights small.
+
+<Callout type="definition" title="Regularisation">
+
+<Term id="regularisation">Regularisation</Term> adds a *penalty for large weights* to the cost function. This makes the model simpler and reduces overfitting.
+
+</Callout>
+
+*Cost = error on the data + λ × size of the weights*
+
+The number <Term id="lambda">λ (lambda)</Term> controls the strength of the penalty:
+
+| λ | Effect |
+| --- | --- |
+| *λ = 0* | No penalty. This is ordinary least squares. |
+| *Small λ* | Weights become a little smaller |
+| *Good λ* | Less overfitting, and better results on new data |
+| *Very large λ* | Weights are almost 0. The model is too simple (*underfitting*). |
+
+We do not learn λ from the training data. We choose it with *cross-validation*.
+
+*Example:* a student packs a bag for a trip. With no limit, they take everything, also things they do not need. With a weight limit, they take only what is useful. Regularisation is the weight limit of the model.
+
+## Ridge regression
+
+<Term id="ridge">Ridge regression</Term> uses the *L2 penalty*: the sum of the *squares* of the weights.
+
+<Formula label="Ridge cost (L2)" reading="The sum of squared errors, plus lambda times the sum of the squared weights.">
+
+```math
+J(w) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{d} w_j^2
+```
+
+</Formula>
+
+- It makes *all weights smaller*, but it does not make them exactly 0.
+- It works well when *features are related to each other* (multicollinearity).
+- It has a closed-form solution: w = (XᵀX + λI)⁻¹Xᵀy. Adding λI also makes the inverse possible when XᵀX is singular.
+
+## Lasso regression
+
+<Term id="lasso">Lasso regression</Term> uses the *L1 penalty*: the sum of the *absolute values* of the weights.
+
+<Formula label="Lasso cost (L1)" reading="The sum of squared errors, plus lambda times the sum of the absolute values of the weights.">
+
+```math
+J(w) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{d} \lvert w_j \rvert
+```
+
+</Formula>
+
+- It can make some weights *exactly 0*. This is called *sparsity*.
+- A feature with weight 0 is removed from the model. So lasso also does *feature selection*.
+- It has no closed-form solution. We find the weights with repeated steps.
+
+<Callout type="remember">
+
+*Lasso can remove features. Ridge only makes their weights smaller.* The intercept w₀ is usually not penalised.
+
+</Callout>
+
+### Worked example: one weight
+
+We use the experience and salary data from the [linear regression](/unit-4/linear-regression) page. There, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. For one feature, the slopes are:
+
+- Least squares: w₁ = 6 ÷ 10
+- Ridge: w₁ = 6 ÷ (10 + λ)
+- Lasso: w₁ = (6 − λ/2) ÷ 10, and 0 if this is negative
+
+| λ | Ridge slope | Lasso slope |
+| --- | --- | --- |
+| 0 | 0.6 | 0.6 |
+| 2 | 0.5 | 0.5 |
+| 10 | 0.3 | 0.1 |
+| 12 | 0.27 | *0* |
+
+Ridge divides by a larger number, so the slope becomes smaller but never 0. Lasso subtracts, so it reaches 0 at λ = 12.
+
+### Many weights
+
+In the figure, only features 1 and 2 are really useful. The other four are noise. Increase λ and see which weights go to 0.
+
+<PenaltyFigure />
+
+## Differences between ridge and lasso
+
+| Aspect | Ridge | Lasso |
+| --- | --- | --- |
+| *Penalty* | L2: sum of squared weights | L1: sum of absolute weights |
+| *Weights* | Small, but not 0 | Some are *exactly 0* |
+| *Feature selection* | No | Yes |
+| *Closed-form solution* | Yes | No |
+| *Good when* | Most features are useful, or features are related | Only a few features are useful |
+
+<Expandable title="Why lasso gives exact zeros">
+
+We can think of the penalty as a *limit* on the weights. For two weights, the ridge limit has the shape of a *circle*, and the lasso limit has the shape of a *diamond* with corners on the axes.
+
+The best weights are where the rings of the error first touch this shape. They often touch the diamond at a *corner*. At a corner, one weight is 0. A circle has no corners, so this almost never happens with ridge.
+
+</Expandable>
+
+<Expandable title="Elastic net">
+
+*Elastic net* uses both penalties together. It is useful when there are many features and some of them are related to each other.
+
+</Expandable>
+
+## Regularisation and bias-variance
+
+When λ increases:
+
+- *Bias goes up*, because the model is simpler.
+- *Variance goes down*, because the model changes less with a new sample.
+
+A good λ gives the lowest total error on new data. Remember to *scale the features* first. If we do not, a feature with large numbers gets a small weight and a small penalty, which is not fair.
+
+<KeyPoints>
+
+- *Regularisation* adds a penalty for large weights to reduce overfitting.
+- *λ* controls the strength of the penalty. We choose it with cross-validation.
+- *Ridge (L2)* penalises squared weights. The weights become small but not 0.
+- *Lasso (L1)* penalises absolute weights. Some weights become exactly 0, so it selects features.
+- Ridge has a closed-form solution: *w = (XᵀX + λI)⁻¹Xᵀy*.
+- A larger λ gives more bias and less variance.
+- *Scale the features* before you use ridge or lasso.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

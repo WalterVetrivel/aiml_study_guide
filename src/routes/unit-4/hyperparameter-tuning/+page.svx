@@ -1,0 +1,147 @@
+---
+id: t34
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import SearchFigure from './SearchFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Hyperparameters
+
+<Callout type="definition" title="Hyperparameter">
+
+A <Term id="hyperparameter">hyperparameter</Term> is a setting that is *not learned from the training data*. We *choose it before training*.
+
+</Callout>
+
+*Example:* when you bake a cake, the oven temperature and the time are settings that you choose before you start. The cake cannot choose them. Hyperparameters are the settings of the learning algorithm.
+
+| | Parameters | Hyperparameters |
+| --- | --- | --- |
+| *Set by* | The *algorithm*, during training | *Us*, before training |
+| *Example* | Weights of linear regression | Learning rate |
+| *Example* | Split points of a tree | Maximum depth of the tree |
+
+### Common hyperparameters
+
+| Model | Hyperparameters |
+| --- | --- |
+| *KNN* | Number of neighbours K |
+| *Decision tree* | Maximum depth, minimum samples in a node |
+| *Random forest* | Number of trees, number of features at each split |
+| *SVM* | C and gamma, type of kernel |
+| *Ridge and lasso* | λ |
+| *Gradient descent* | Learning rate, batch size, number of epochs |
+
+<Callout type="definition" title="Hyperparameter tuning">
+
+<Term id="hyperparameter-tuning">Hyperparameter tuning</Term> is the process of *finding the best values* for the hyperparameters.
+
+</Callout>
+
+### Importance of tuning
+
+- It *improves the accuracy* of the model.
+- It *controls overfitting*. For example, a tree that is too deep overfits, and a tree that is too shallow underfits.
+- It can *reduce the training time*.
+
+## Validation set
+
+How do we compare two settings? We need data that the model did not train on. But we must *not* use the test set, because then the test result would no longer be fair. So we use a third set.
+
+| Set | Use |
+| --- | --- |
+| *Training set* | Learn the *parameters* |
+| <Term id="validation-set">Validation set</Term> | Choose the *hyperparameters* |
+| *Test set* | *Final check*, only once |
+
+With little data, use *K-fold cross-validation* on the training data instead of one validation set.
+
+### Steps of tuning
+
+1. Choose the hyperparameters and the *values to try*.
+2. Choose a *search method*, such as grid search.
+3. For each combination, train the model and get its *validation score* (or its cross-validation average).
+4. Choose the combination with the *best score*.
+5. Train the final model with these values on the training and validation data together.
+6. Check it *once* on the test set.
+
+## Tuning methods
+
+### Grid search
+
+<Term id="grid-search">Grid search</Term> tries *all possible combinations* of the given values.
+
+*Example:* tune a boosted tree model.
+
+- Depth: 3, 5 or 7
+- Learning rate: 0.01 or 0.1
+- Total combinations = 3 × 2 = *6*
+
+| Validation accuracy | Depth 3 | Depth 5 | Depth 7 |
+| --- | --- | --- | --- |
+| *Learning rate 0.01* | 78% | 82% | 80% |
+| *Learning rate 0.1* | 84% | *89%* | 85% |
+
+The best combination is *depth 5 and learning rate 0.1*.
+
+With 5-fold cross-validation, each combination is trained 5 times. So the total is 6 × 5 = *30 training runs*.
+
+- *Advantage:* it checks every combination. It is good for small search spaces.
+- *Disadvantage:* it is *slow*. With 4 hyperparameters and 5 values each, there are 5 × 5 × 5 × 5 = 625 combinations.
+
+### Random search
+
+<Term id="random-search">Random search</Term> tries *random combinations*. We decide how many, for example 20.
+
+- *Advantage:* it is efficient for *large search spaces*, and it often finds good values faster.
+- *Disadvantage:* it may miss the best combination, because it does not check everything.
+
+*Why random search can win:* often only one or two hyperparameters are really important. With 9 trials, a 3 × 3 grid tests only *3 different values* of each one. Random search tests *9 different values* of each one.
+
+Compare the two methods in the figure. Here the learning rate is much more important than the depth.
+
+<SearchFigure />
+
+### Bayesian optimisation
+
+<Term id="bayesian-optimisation">Bayesian optimisation</Term> *learns from the earlier trials*.
+
+1. Try a few combinations.
+2. Build a *probability model* that predicts the score of new combinations.
+3. Use it to choose the *most promising point* to try next.
+4. Update the model and repeat.
+
+It usually needs *fewer trials* than grid or random search. It is useful when each training run is slow.
+
+### Early stopping
+
+<Term id="early-stopping">Early stopping</Term> is for models that train in many steps, such as neural networks. We watch the *validation error*. When it *starts to increase*, we stop. This chooses the number of epochs and *prevents overfitting*.
+
+### Comparison of the methods
+
+| Method | How it chooses | Speed | Good for |
+| --- | --- | --- | --- |
+| *Grid search* | All combinations | Slow | Few hyperparameters |
+| *Random search* | Random combinations | Faster | Large search spaces |
+| *Bayesian optimisation* | Learns from earlier trials | Fewest trials | Models that are slow to train |
+| *Early stopping* | Stops when the validation error rises | Saves time | Iterative models |
+
+<KeyPoints>
+
+- *Parameters* are learned from the data. *Hyperparameters* are chosen before training.
+- Examples: K in KNN, depth of a tree, C and gamma in SVM, and the learning rate.
+- Use a *validation set* or cross-validation to compare settings. Keep the test set for the final check.
+- *Grid search* tries all combinations: 3 depths × 2 learning rates = 6.
+- *Random search* tries random combinations and is good for large search spaces.
+- *Bayesian optimisation* uses earlier results to choose the next trial.
+- *Early stopping* stops the training when the validation error starts to rise.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

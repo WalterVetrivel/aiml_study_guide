@@ -1,0 +1,133 @@
+---
+id: t31
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import ForestFigure from './ForestFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Random forest
+
+One decision tree easily overfits. If the data changes a little, the tree can change a lot. A random forest solves this by asking *many trees* and joining their answers.
+
+<Callout type="definition" title="Random forest">
+
+A <Term id="random-forest">random forest</Term> is an *ensemble of decision trees*. It uses *bootstrap aggregation (bagging)* and *feature randomness* to make the trees different from each other.
+
+</Callout>
+
+*Example:* you want to know if a film is good. One friend's opinion may be strange. If you ask 100 people and take the majority, the answer is more reliable. But the people must think *independently*. If they all copy one person, asking 100 people does not help.
+
+### Two sources of randomness
+
+| | How it works | Effect |
+| --- | --- | --- |
+| *Bagging* | Each tree gets its own <Term id="bootstrap">bootstrap sample</Term>: rows chosen at random *with replacement* | The trees see different data |
+| *Feature randomness* | At *each split*, the tree can choose only from a *random subset of the features* | The trees ask different questions |
+
+Without feature randomness, one strong feature would be at the top of every tree. All the trees would be similar.
+
+*Common subset size:* for d features, use about *√d* for classification and *d/3* for regression. With 16 features, each split looks at 4.
+
+## Algorithm steps
+
+1. Make *many bootstrap samples* from the training data. Each has the same size as the original.
+2. *Train one decision tree* on each sample.
+3. At each split, choose a *random subset of features*, and take the best split from them.
+4. *Combine the predictions* of all the trees:
+   - Classification: *majority voting*
+   - Regression: *average*
+
+<Callout type="draw">
+
+Draw the training data at the top. Draw arrows to three bootstrap samples, and a tree under each one. Join the outputs of the trees in a box, "majority vote or average", with an arrow to the final prediction.
+
+</Callout>
+
+### Worked example: bootstrap sample
+
+The training data has 5 rows: A, B, C, D, E. We choose 5 times, and put the row back each time.
+
+- Sample 1: A, C, C, E, A. Rows B and D are *not* chosen.
+- Sample 2: B, D, D, A, E. Row C is not chosen.
+- Sample 3: C, B, E, B, C. Rows A and D are not chosen.
+
+Each tree learns from a slightly different dataset.
+
+### Worked example: majority vote
+
+A forest has 5 trees. For a new email, they predict:
+
+| Tree 1 | Tree 2 | Tree 3 | Tree 4 | Tree 5 |
+| --- | --- | --- | --- | --- |
+| Spam | Not spam | Spam | Spam | Not spam |
+
+Spam has 3 votes and Not spam has 2. The forest predicts *Spam*.
+
+*For regression*, the trees might predict 50, 54 and 52. The forest predicts the average, *52*.
+
+### One tree and many trees
+
+The figure shows students who pass or fail. With one tree, the boundary has sharp corners and changes a lot when you change the seed. With many trees, it is smoother and more stable.
+
+<ForestFigure />
+
+## Key concepts
+
+### Variance reduction
+
+A single deep tree has *low bias and high variance*. The average of many different trees keeps the low bias and *reduces the variance*. So a random forest overfits less than one tree. Adding more trees does not cause overfitting, but it takes more time.
+
+### Out-of-bag error
+
+A bootstrap sample leaves out some rows. On average, about *37%* of the rows (about one third) are not used by a given tree. They are its *out-of-bag (OOB)* rows.
+
+We can test each tree on its own OOB rows, because the tree has never seen them. The <Term id="oob-error">out-of-bag error</Term> is the error on these rows. It is a *validation score for free*, without a separate validation set.
+
+### Feature importance
+
+A forest can tell which features are useful. Each time a feature splits a node, the *impurity* (Gini index or entropy) goes down. We add these reductions over all the trees. A larger total means a more important feature.
+
+*Example:* in a model for diabetes, the glucose level may have the highest importance, and then BMI and age.
+
+## Differences between a decision tree and a random forest
+
+| Aspect | Decision tree | Random forest |
+| --- | --- | --- |
+| *Number of trees* | One | Many, such as 100 |
+| *Overfitting* | High risk | Lower risk |
+| *Accuracy* | Usually lower | Usually higher |
+| *Interpretation* | Easy: you can read the rules | Hard: there are too many trees |
+| *Speed and memory* | Fast and small | Slower and larger |
+| *Small change in data* | Can change a lot | Stable |
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Handles *non-linear* relationships | *Harder to interpret* than one tree |
+| *Reduces overfitting* | Needs *more computation and memory* |
+| Works with *many features* | Prediction is slower |
+| *Robust to noise* | |
+| Estimates *feature importance* | |
+
+*Applications:* fraud detection, disease classification, recommendation systems and image classification.
+
+<KeyPoints>
+
+- A *random forest* is an ensemble of decision trees.
+- It uses *bagging* (bootstrap samples) and *feature randomness* (a random subset of features at each split).
+- Classification uses *majority voting*. Regression uses the *average*.
+- Joining many trees *reduces the variance*.
+- The *out-of-bag error* uses the rows that a tree did not see, about 37% of the data.
+- *Feature importance* is measured by the total reduction in impurity.
+- A forest is usually more accurate than one tree, but harder to interpret.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />

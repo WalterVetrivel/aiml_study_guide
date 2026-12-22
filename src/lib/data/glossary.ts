@@ -1010,6 +1010,341 @@ export const glossary: GlossaryTerm[] = [
 		definition: 'A bowl-shaped function, in which every local minimum is also the global minimum.',
 		example: 'The cost of linear regression.',
 		taught: '/unit-3/gradient-descent#local-minima-and-saddle-points'
+	},
+	{
+		id: 'linear-regression',
+		term: 'Linear regression',
+		definition: 'A model that predicts a number with a weighted sum of the features.',
+		example: 'Salary = 2.2 + 0.6 × years of experience.',
+		taught: '/unit-4/linear-regression#linear-regression'
+	},
+	{
+		id: 'multicollinearity',
+		term: 'Multicollinearity',
+		definition:
+			'A strong relationship between two or more features, which makes the weights of a linear model unreliable.',
+		example: 'Area in square feet and area in square metres.',
+		taught: '/unit-4/linear-regression#single-and-multiple-variables'
+	},
+	{
+		id: 'least-squares',
+		term: 'Least squares',
+		definition: 'The method that chooses the weights with the smallest sum of squared errors.',
+		taught: '/unit-4/linear-regression#least-squares'
+	},
+	{
+		id: 'regularisation',
+		term: 'Regularisation',
+		definition: 'Adding a penalty for large weights to the cost, to reduce overfitting.',
+		example: 'Ridge and lasso.',
+		taught: '/unit-4/regularisation#regularisation'
+	},
+	{
+		id: 'lambda',
+		term: 'Lambda (λ)',
+		definition: 'The number that controls the strength of the penalty in regularisation.',
+		example: 'λ = 0 means no penalty.',
+		taught: '/unit-4/regularisation#regularisation'
+	},
+	{
+		id: 'ridge',
+		term: 'Ridge regression',
+		definition: 'Linear regression with an L2 penalty: the sum of the squared weights.',
+		taught: '/unit-4/regularisation#ridge-regression'
+	},
+	{
+		id: 'lasso',
+		term: 'Lasso regression',
+		definition:
+			'Linear regression with an L1 penalty: the sum of the absolute weights. It can make some weights exactly 0.',
+		taught: '/unit-4/regularisation#lasso-regression'
+	},
+	{
+		id: 'bayesian-linear-regression',
+		term: 'Bayesian linear regression',
+		definition:
+			'Linear regression that gives a probability distribution for the weights and for each prediction.',
+		taught: '/unit-4/bayesian-linear-regression#bayesian-linear-regression'
+	},
+	{
+		id: 'discriminant-function',
+		term: 'Discriminant function',
+		definition:
+			'A function that gives a score to a class. The class with the highest score is chosen.',
+		example: 'g(x) = x₁ + 2x₂ − 6.',
+		taught: '/unit-4/logistic-regression#discriminant-function'
+	},
+	{
+		id: 'logistic-regression',
+		term: 'Logistic regression',
+		definition:
+			'A classification model that gives the probability of a class with the sigmoid function.',
+		example: 'The probability that a student passes, from the hours of study.',
+		taught: '/unit-4/logistic-regression#logistic-regression'
+	},
+	{
+		id: 'sigmoid',
+		term: 'Sigmoid function',
+		definition: 'An S-shaped function that changes any number into a value from 0 to 1.',
+		example: 'σ(0) = 0.5.',
+		taught: '/unit-4/logistic-regression#sigmoid-function'
+	},
+	{
+		id: 'cross-entropy',
+		term: 'Binary cross-entropy',
+		definition:
+			'The loss of logistic regression. It is large when the model is sure and wrong. Also called log loss.',
+		taught: '/unit-4/logistic-regression#loss-function'
+	},
+	{
+		id: 'one-vs-rest',
+		term: 'One-vs-Rest (OvR)',
+		definition:
+			'A way to classify many classes by training one classifier for each class against all the others.',
+		taught: '/unit-4/logistic-regression#more-than-two-classes'
+	},
+	{
+		id: 'softmax',
+		term: 'Softmax',
+		definition: 'A function that changes a list of scores into probabilities that add up to 1.',
+		example: 'Scores 2, 1 and 0 become 0.67, 0.24 and 0.09.',
+		taught: '/unit-4/logistic-regression#more-than-two-classes'
+	},
+	{
+		id: 'naive-bayes',
+		term: 'Naive Bayes',
+		definition:
+			'A classifier that uses Bayes’ theorem and assumes that the features are independent given the class.',
+		example: 'Spam filtering by words.',
+		taught: '/unit-4/naive-bayes#naive-bayes-classifier'
+	},
+	{
+		id: 'laplace-smoothing',
+		term: 'Laplace smoothing',
+		definition: 'Adding 1 to every count so that no probability is zero.',
+		example: '0/5 becomes 1/8 for a feature with 3 values.',
+		taught: '/unit-4/naive-bayes#zero-probability-problem'
+	},
+	{
+		id: 'svm',
+		term: 'Support vector machine (SVM)',
+		definition:
+			'A classifier that finds the hyperplane with the maximum margin between two classes.',
+		taught: '/unit-4/support-vector-machines#support-vector-machine'
+	},
+	{
+		id: 'margin',
+		term: 'Margin',
+		definition:
+			'The width of the empty space between the two classes around the hyperplane of an SVM.',
+		example: 'Margin = 2 ÷ the length of w.',
+		taught: '/unit-4/support-vector-machines#key-terms'
+	},
+	{
+		id: 'support-vector',
+		term: 'Support vector',
+		definition:
+			'A training point closest to the hyperplane of an SVM. These points decide its position.',
+		taught: '/unit-4/support-vector-machines#key-terms'
+	},
+	{
+		id: 'slack-variable',
+		term: 'Slack variable',
+		definition:
+			'A number that shows how far a point is inside the margin or on the wrong side in a soft margin SVM.',
+		taught: '/unit-4/support-vector-machines#soft-margin-svm'
+	},
+	{
+		id: 'kernel',
+		term: 'Kernel',
+		definition:
+			'A function that gives the dot product of two points in a higher-dimensional space without calculating the new features.',
+		example: 'The RBF kernel.',
+		taught: '/unit-4/support-vector-machines#kernel-trick'
+	},
+	{
+		id: 'decision-tree',
+		term: 'Decision tree',
+		definition:
+			'A model that asks a series of questions about the features and ends in a leaf with the prediction.',
+		example: 'If the outlook is overcast, play tennis.',
+		taught: '/unit-4/decision-trees#decision-tree'
+	},
+	{
+		id: 'information-gain',
+		term: 'Information gain',
+		definition: 'The entropy before a split minus the average entropy after it.',
+		example: 'Outlook has a gain of 0.247 in the tennis data.',
+		taught: '/unit-4/decision-trees#information-gain'
+	},
+	{
+		id: 'gini',
+		term: 'Gini index',
+		definition:
+			'A measure of how mixed the classes in a group are: 1 minus the sum of the squared class shares.',
+		example: 'A pure group has a Gini index of 0.',
+		taught: '/unit-4/decision-trees#gini-index'
+	},
+	{
+		id: 'pruning',
+		term: 'Pruning',
+		definition: 'Making a decision tree smaller, to reduce overfitting.',
+		taught: '/unit-4/decision-trees#stopping-and-pruning'
+	},
+	{
+		id: 'random-forest',
+		term: 'Random forest',
+		definition:
+			'An ensemble of decision trees that uses bootstrap samples and a random subset of features at each split.',
+		taught: '/unit-4/random-forests#random-forest'
+	},
+	{
+		id: 'bootstrap',
+		term: 'Bootstrap sample',
+		definition: 'A sample of the training data made by choosing rows at random with replacement.',
+		example: 'From A, B, C we may get A, C, C.',
+		taught: '/unit-4/random-forests#two-sources-of-randomness'
+	},
+	{
+		id: 'oob-error',
+		term: 'Out-of-bag error',
+		definition:
+			'The error of a forest, measured on the rows that each tree did not see in training.',
+		taught: '/unit-4/random-forests#out-of-bag-error'
+	},
+	{
+		id: 'underfitting',
+		term: 'Underfitting',
+		definition:
+			'When a model is too simple to learn the pattern, so its error is high on both training and test data.',
+		example: 'A straight line for curved data.',
+		taught: '/unit-4/overfitting-cross-validation#underfitting-good-fit-and-overfitting'
+	},
+	{
+		id: 'confusion-matrix',
+		term: 'Confusion matrix',
+		definition:
+			'A table that counts true positives, false positives, false negatives and true negatives.',
+		taught: '/unit-4/evaluation-metrics#confusion-matrix'
+	},
+	{
+		id: 'precision',
+		term: 'Precision',
+		definition: 'Of the examples predicted as positive, the share that are really positive.',
+		example: '40 of 50 emails marked as spam are spam: 0.8.',
+		taught: '/unit-4/evaluation-metrics#classification-metrics'
+	},
+	{
+		id: 'recall',
+		term: 'Recall',
+		definition:
+			'Of the examples that are really positive, the share that the model found. Also called sensitivity.',
+		example: '40 of 60 spam emails are found: 0.67.',
+		taught: '/unit-4/evaluation-metrics#classification-metrics'
+	},
+	{
+		id: 'f1-score',
+		term: 'F1-score',
+		definition: 'The harmonic mean of precision and recall.',
+		taught: '/unit-4/evaluation-metrics#classification-metrics'
+	},
+	{
+		id: 'roc-curve',
+		term: 'ROC curve',
+		definition:
+			'A curve of the true positive rate against the false positive rate for all thresholds.',
+		taught: '/unit-4/evaluation-metrics#threshold-and-roc-curve'
+	},
+	{
+		id: 'auc',
+		term: 'AUC',
+		definition: 'The area under the ROC curve. 1 is perfect and 0.5 is no better than guessing.',
+		taught: '/unit-4/evaluation-metrics#threshold-and-roc-curve'
+	},
+	{
+		id: 'hyperparameter',
+		term: 'Hyperparameter',
+		definition: 'A setting of a learning algorithm that we choose before training.',
+		example: 'K in KNN, or the depth of a tree.',
+		taught: '/unit-4/hyperparameter-tuning#hyperparameters'
+	},
+	{
+		id: 'hyperparameter-tuning',
+		term: 'Hyperparameter tuning',
+		definition: 'Finding the best values for the hyperparameters.',
+		taught: '/unit-4/hyperparameter-tuning#hyperparameters'
+	},
+	{
+		id: 'validation-set',
+		term: 'Validation set',
+		definition:
+			'Data used to compare models and choose hyperparameters. It is separate from the test set.',
+		taught: '/unit-4/hyperparameter-tuning#validation-set'
+	},
+	{
+		id: 'grid-search',
+		term: 'Grid search',
+		definition: 'Trying all possible combinations of the given hyperparameter values.',
+		example: '3 depths × 2 learning rates = 6 trials.',
+		taught: '/unit-4/hyperparameter-tuning#grid-search'
+	},
+	{
+		id: 'random-search',
+		term: 'Random search',
+		definition: 'Trying random combinations of hyperparameter values.',
+		taught: '/unit-4/hyperparameter-tuning#random-search'
+	},
+	{
+		id: 'bayesian-optimisation',
+		term: 'Bayesian optimisation',
+		definition: 'A tuning method that uses the results of earlier trials to choose the next one.',
+		taught: '/unit-4/hyperparameter-tuning#bayesian-optimisation'
+	},
+	{
+		id: 'early-stopping',
+		term: 'Early stopping',
+		definition: 'Stopping the training when the validation error starts to rise.',
+		taught: '/unit-4/hyperparameter-tuning#early-stopping'
+	},
+	{
+		id: 'interpretability',
+		term: 'Interpretability',
+		definition: 'How well a human can understand, explain and trust the predictions of a model.',
+		example: 'The rules of a decision tree.',
+		taught: '/unit-4/interpretability#interpretability'
+	},
+	{
+		id: 'black-box',
+		term: 'Black-box model',
+		definition: 'A model whose reasons are hard to understand.',
+		example: 'A deep neural network.',
+		taught: '/unit-4/interpretability#interpretable-and-black-box-models'
+	},
+	{
+		id: 'feature-importance',
+		term: 'Feature importance',
+		definition: 'A score that shows how much a model uses each feature.',
+		taught: '/unit-4/interpretability#feature-importance'
+	},
+	{
+		id: 'pdp',
+		term: 'Partial dependence plot (PDP)',
+		definition: 'A curve that shows how the average prediction changes when one feature changes.',
+		taught: '/unit-4/interpretability#partial-dependence-plot-pdp'
+	},
+	{
+		id: 'shap',
+		term: 'SHAP values',
+		definition: 'Numbers that show how much each feature adds to one prediction.',
+		example: 'Glucose adds +1.60 to the risk score.',
+		taught: '/unit-4/interpretability#shap-values'
+	},
+	{
+		id: 'lime',
+		term: 'LIME',
+		definition:
+			'A method that explains one prediction by fitting a simple model near that example.',
+		taught: '/unit-4/interpretability#lime'
 	}
 ];
 

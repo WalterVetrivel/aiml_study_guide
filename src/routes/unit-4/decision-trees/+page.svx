@@ -1,0 +1,188 @@
+---
+id: t30
+---
+
+<script>
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import Formula from '#lib/components/content/Formula.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Quiz from '#lib/components/quiz/Quiz.svelte';
+	import DecisionTreeFigure from '#lib/engines/ml/DecisionTreeFigure.svelte';
+	import { quiz } from './quiz';
+</script>
+
+## Decision tree
+
+<Callout type="definition" title="Decision tree">
+
+A <Term id="decision-tree">decision tree</Term> is a *tree-based model* that splits the data by asking questions about the *features*. Each split tries to make the groups as *pure* as possible.
+
+</Callout>
+
+*Pure* means that all the examples in a group have the *same class*.
+
+*Example:* a doctor asks one question after another. "Do you have a fever? Do you have a cough?" Each answer leads to the next question, and finally to a decision. A decision tree works in the same way.
+
+### Key concepts
+
+| Part | Meaning |
+| --- | --- |
+| *Root node* | The start of the tree, with the first question |
+| *Internal node* | A question about one feature |
+| *Branch* | One answer to the question |
+| *Leaf node* | The final class or output |
+
+Trees can use *categorical* features (Outlook = Sunny) and *numerical* features (Age > 30). They can do classification and regression.
+
+### Building a tree
+
+1. Start with all the training examples at the *root*.
+2. Give each feature a *score* for how well it separates the classes.
+3. *Split* on the best feature. Make one branch for each answer.
+4. *Repeat* for each branch with the examples that reach it.
+5. *Stop* when the node is pure or another stopping rule is met. Make it a leaf with the *majority class*.
+
+The algorithm is *greedy*. It takes the best split now and never goes back. So the final tree may not be the best possible tree.
+
+## Splitting criteria
+
+### Entropy
+
+<Formula label="Entropy" reading="Add minus p log p over all classes. The logarithm has base 2.">
+
+```math
+Entropy = -\sum_{i} p_i \log_2 (p_i)
+```
+
+</Formula>
+
+<Term id="entropy">Entropy</Term> measures how *mixed* a group is. Here pᵢ is the share of class i.
+
+- All examples in one class: entropy = *0* (pure)
+- Two classes, half and half: entropy = *1* (most mixed)
+
+### Information gain
+
+<Term id="information-gain">Information gain</Term> is the *entropy before the split minus the average entropy after the split*. Each group counts by its size.
+
+```math
+Gain = Entropy(S) - \sum_{v} \frac{\lvert S_v \rvert}{\lvert S \rvert} \, Entropy(S_v)
+```
+
+We choose the feature with the *highest* information gain.
+
+### Gini index
+
+<Formula label="Gini index" reading="One minus the sum of the squared class shares.">
+
+```math
+Gini = 1 - \sum_{i} p_i^2
+```
+
+</Formula>
+
+The <Term id="gini">Gini index</Term> also measures how mixed a group is. It is 0 for a pure group and 0.5 for two equal classes. It is faster, because it needs no logarithm. We want a *low* Gini index after the split.
+
+### Gain ratio
+
+Information gain prefers features with *many values*. For example, a student's ID number gives a perfect split, but it is useless for new students. The *gain ratio* corrects this. It divides the information gain by the *split information*, which is large when a feature has many values.
+
+| Algorithm | Criterion | Splits |
+| --- | --- | --- |
+| *ID3* | Information gain | One branch for each value |
+| *C4.5* | Gain ratio | One branch for each value; also numerical features |
+| *CART* | Gini index | Always *two* branches; also regression |
+
+## Worked example: play tennis
+
+We use the 14 days from the [naive Bayes](/unit-4/naive-bayes) page: 9 Yes and 5 No. Which feature should be at the root?
+
+*Step 1. Entropy of all the days:*
+
+Entropy = −(9/14) log₂(9/14) − (5/14) log₂(5/14) = *0.940*
+
+*Step 2. Split by Outlook:*
+
+| Outlook | Yes | No | Entropy |
+| --- | --- | --- | --- |
+| Sunny | 2 | 3 | 0.971 |
+| Overcast | 4 | 0 | 0 |
+| Rain | 3 | 2 | 0.971 |
+
+Average entropy = (5/14) × 0.971 + (4/14) × 0 + (5/14) × 0.971 = *0.694*
+
+*Step 3. Information gain:*
+
+Gain(Outlook) = 0.940 − 0.694 = about *0.247* (from the exact values)
+
+*Step 4. Do the same for the other features:*
+
+| Feature | Information gain |
+| --- | --- |
+| *Outlook* | *0.247* |
+| Humidity | 0.152 |
+| Wind | 0.048 |
+| Temperature | 0.029 |
+
+*Outlook* has the highest gain, so it is the root. The Overcast branch is pure, so it becomes a leaf: Yes. We repeat the steps for Sunny and Rain.
+
+*Gini index of all the days:* 1 − (9/14)² − (5/14)² = *0.459*
+
+Go through the steps in the figure. You can also choose C4.5 or CART.
+
+<DecisionTreeFigure title="Building the play tennis tree" />
+
+### Rules from the tree
+
+Each path from the root to a leaf is a rule:
+
+- If Outlook = Overcast, then *Yes*.
+- If Outlook = Sunny and Humidity = High, then *No*.
+- If Outlook = Sunny and Humidity = Normal, then *Yes*.
+- If Outlook = Rain and Wind = Weak, then *Yes*.
+- If Outlook = Rain and Wind = Strong, then *No*.
+
+These rules are easy to read, so decision trees are easy to *interpret*.
+
+## Stopping and pruning
+
+A tree that grows until every leaf is pure often *overfits*. It learns the noise in the training data.
+
+*Stopping criteria:*
+
+- The *maximum depth* is reached.
+- The node has *too few samples*.
+- The node is *pure*.
+
+<Term id="pruning">Pruning</Term> makes the tree smaller:
+
+| Pre-pruning | Post-pruning |
+| --- | --- |
+| Stop the tree *early*, while it grows | Grow the *full tree*, then cut branches that do not help on validation data |
+| Fast | Slower, but usually more accurate |
+
+## Advantages, disadvantages and applications
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Easy to *understand and draw* | Easily *overfits* |
+| *Selects features* by itself | *Unstable*: a small change in the data can give a very different tree |
+| Handles *non-linear* relationships | *Greedy*: may not find the best tree |
+| Needs no feature scaling | Splits are parallel to the axes |
+
+*Applications:* customer churn prediction (who will leave), medical diagnosis and credit scoring.
+
+<KeyPoints>
+
+- A *decision tree* has a root node, internal nodes, branches and leaf nodes.
+- *Entropy* is 0 for a pure group and 1 for two equal classes.
+- *Information gain* is the entropy before the split minus the average entropy after it. Choose the highest.
+- *Gini index = 1 − Σp²*. A lower value is better.
+- *ID3* uses information gain, *C4.5* uses gain ratio and *CART* uses the Gini index.
+- In the tennis example, *Outlook* is the root, with gain 0.247.
+- Stop early (*pre-pruning*) or cut branches later (*post-pruning*) to reduce overfitting.
+
+</KeyPoints>
+
+<Quiz questions={quiz} />
