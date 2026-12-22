@@ -259,7 +259,7 @@
 			{#each types as x (x.id)}
 				<button
 					type="button"
-					class="choice"
+					class="btn"
 					aria-pressed={selected === x.id}
 					onclick={() => (selected = x.id)}
 				>
@@ -374,59 +374,55 @@
 
 	.agent {
 		fill: none;
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--edge);
+		stroke-width: 2;
 	}
 
 	.env {
-		fill: var(--accent);
-		stroke: var(--ink);
-		stroke-width: 3;
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	.region {
-		font-weight: 900;
-		font-size: 14px;
+		font-weight: 600;
+		font-size: 15px;
 		fill: var(--ink);
-		text-transform: uppercase;
-	}
-
-	.env + .region {
-		fill: var(--on-block);
 	}
 
 	.box rect {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.box.knowledge rect {
-		fill: var(--surface-muted);
+		fill: var(--note);
 	}
 
 	.box.io rect {
-		fill: var(--ink);
+		fill: var(--blue-strong);
+		stroke: var(--blue-strong);
 	}
 
 	.box text {
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
 	.box.io text {
-		fill: var(--paper);
+		fill: var(--on-strong);
 	}
 
 	.edge {
 		fill: none;
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 2;
 	}
 
 	.head {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.edge-label {
@@ -442,30 +438,8 @@
 		margin-bottom: var(--space-4);
 	}
 
-	.choice {
-		padding: var(--space-2) var(--space-3);
-		border: var(--border);
-		background: var(--surface);
-		color: var(--ink);
-		font: inherit;
-		font-weight: 700;
-		text-align: left;
-		cursor: pointer;
-		transition: transform var(--dur-press) var(--ease);
-	}
-
-	.choice:hover {
-		transform: translate(-1px, -1px);
-		box-shadow: var(--shadow-button);
-	}
-
-	.choice[aria-pressed='true'] {
-		background: var(--accent);
-		color: var(--on-block);
-	}
-
 	.detail .name {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: var(--text-sub);
 		margin-bottom: var(--space-2);
 	}
@@ -478,7 +452,7 @@
 	}
 
 	dt {
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	dd {

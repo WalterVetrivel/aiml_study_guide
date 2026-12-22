@@ -127,7 +127,9 @@
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		width: min(100%, 220px);
 		margin: 0 auto;
-		border: var(--border);
+		overflow: hidden;
+		border: var(--border-control);
+		border-radius: var(--radius);
 	}
 
 	.sq {
@@ -140,7 +142,7 @@
 	}
 
 	.sq.dark {
-		background: var(--surface-muted);
+		background: var(--green-tint);
 	}
 
 	.queen {
@@ -148,12 +150,12 @@
 	}
 
 	.queen.bad {
-		color: var(--ink-muted);
+		color: var(--incorrect);
 		text-decoration: line-through;
 	}
 
 	.x {
-		color: var(--ink-muted);
+		color: var(--incorrect);
 		font-size: 0.7em;
 	}
 
@@ -164,8 +166,8 @@
 	.labels span {
 		padding-block: 2px;
 		border-top: var(--border);
-		font-size: var(--text-sm);
-		font-weight: 800;
+		font-size: var(--text-small);
+		font-weight: 600;
 		text-align: center;
 	}
 

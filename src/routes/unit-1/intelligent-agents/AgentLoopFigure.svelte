@@ -46,7 +46,7 @@
 			{#each agents as x (x.id)}
 				<button
 					type="button"
-					class="choice"
+					class="btn"
 					aria-pressed={selected === x.id}
 					onclick={() => (selected = x.id)}
 				>
@@ -75,7 +75,7 @@
 			<rect class="agent" x="10" y="10" width="330" height="230" />
 			<text class="region" x="24" y="226">{a.name}</text>
 			<rect class="env" x="420" y="10" width="170" height="230" />
-			<text class="region on" x="505" y="130" text-anchor="middle">Environment</text>
+			<text class="region" x="505" y="130" text-anchor="middle">Environment</text>
 
 			<rect class="box io" x="180" y="30" width="140" height="44" />
 			<text class="lbl light" x="250" y="57" text-anchor="middle">Sensors</text>
@@ -131,45 +131,41 @@
 
 	.agent {
 		fill: none;
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--edge);
+		stroke-width: 2;
 	}
 
 	.env {
-		fill: var(--accent);
-		stroke: var(--ink);
-		stroke-width: 3;
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	.region {
-		font-weight: 900;
-		font-size: 14px;
+		font-weight: 600;
+		font-size: 15px;
 		fill: var(--ink);
-		text-transform: uppercase;
-	}
-
-	.region.on {
-		fill: var(--on-block);
 	}
 
 	.box {
-		fill: var(--surface-muted);
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		fill: var(--surface);
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.box.io {
-		fill: var(--ink);
+		fill: var(--blue-strong);
+		stroke: var(--blue-strong);
 	}
 
 	.lbl {
 		font-size: 13px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
 	.lbl.light {
-		fill: var(--paper);
+		fill: var(--on-strong);
 	}
 
 	.sub {
@@ -179,17 +175,17 @@
 
 	.edge {
 		fill: none;
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 2;
 	}
 
 	.head {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.edge-label {
 		font-size: 11px;
-		font-weight: 700;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
@@ -200,22 +196,6 @@
 		margin-bottom: var(--space-4);
 	}
 
-	.choice {
-		padding: var(--space-2) var(--space-3);
-		border: var(--border);
-		background: var(--surface);
-		color: var(--ink);
-		font: inherit;
-		font-weight: 700;
-		text-align: left;
-		cursor: pointer;
-	}
-
-	.choice[aria-pressed='true'] {
-		background: var(--accent);
-		color: var(--on-block);
-	}
-
 	dl {
 		display: grid;
 		grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
@@ -224,7 +204,7 @@
 	}
 
 	dt {
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	dd {

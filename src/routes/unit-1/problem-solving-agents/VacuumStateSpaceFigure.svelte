@@ -135,7 +135,7 @@
 			{#each states as s (s.id)}
 				<button
 					type="button"
-					class="choice"
+					class="btn icon-only"
 					aria-pressed={selected === s.id}
 					aria-label={describe(s)}
 					onclick={() => (selected = s.id)}
@@ -200,41 +200,46 @@
 	}
 
 	.edge.active {
-		stroke: var(--ink);
-		stroke-width: 4;
+		stroke: var(--blue-ink);
+		stroke-width: 3.5;
 	}
 
 	.head {
-		fill: var(--ink);
+		fill: var(--ink-muted);
 	}
 
 	.elabel {
 		font-size: 12px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
 	.frame {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.goal .frame {
-		stroke-width: 5;
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 4;
 	}
 
 	.succ .frame {
-		fill: var(--surface-muted);
+		fill: var(--blue-tint);
+		stroke: var(--blue-ink);
 		stroke-dasharray: 6 3;
 	}
 
 	.selected .frame {
-		fill: var(--accent);
+		fill: var(--blue-strong);
+		stroke: var(--ink);
+		stroke-width: 4;
 	}
 
 	.mid {
-		stroke: var(--ink);
+		stroke: var(--ink-muted);
 		stroke-width: 1.5;
 	}
 
@@ -246,14 +251,18 @@
 		fill: var(--ink);
 	}
 
+	.selected .mid {
+		stroke: var(--on-strong);
+	}
+
 	.selected .dirt,
 	.selected .bot {
-		fill: var(--on-block);
+		fill: var(--on-strong);
 	}
 
 	.num {
 		font-size: 12px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
@@ -263,22 +272,6 @@
 		justify-content: center;
 		gap: var(--space-2);
 		margin-top: var(--space-3);
-	}
-
-	.choice {
-		min-width: 44px;
-		min-height: 44px;
-		border: var(--border);
-		background: var(--surface);
-		color: var(--ink);
-		font: inherit;
-		font-weight: 800;
-		cursor: pointer;
-	}
-
-	.choice[aria-pressed='true'] {
-		background: var(--accent);
-		color: var(--on-block);
 	}
 
 	ul {

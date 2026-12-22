@@ -36,20 +36,22 @@
 	label {
 		display: flex;
 		justify-content: space-between;
-		font-weight: 700;
+		font-weight: 600;
 		font-size: var(--text-small);
 	}
 
 	output {
 		font-variant-numeric: tabular-nums;
 		padding: 0 var(--space-2);
-		border: var(--border-small);
+		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 
 	input[type='range'] {
 		width: 100%;
-		accent-color: var(--ink);
+		accent-color: var(--blue-ink);
+		cursor: pointer;
 		height: 28px;
 	}
 </style>

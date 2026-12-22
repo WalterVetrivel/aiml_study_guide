@@ -184,11 +184,11 @@
 <style>
 	.scores caption {
 		text-align: left;
-		font-weight: 700;
+		font-weight: 600;
 		padding-bottom: 0.25rem;
 	}
 	.best td {
-		font-weight: 800;
+		font-weight: 600;
 		background: var(--surface-muted);
 	}
 	.here td {

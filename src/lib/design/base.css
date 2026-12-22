@@ -159,6 +159,10 @@ figure {
 	margin: 0;
 }
 
+svg text {
+	fill: var(--ink);
+}
+
 /* Long-form content written in Markdown */
 .prose {
 	max-width: var(--measure);
@@ -244,13 +248,13 @@ figure {
 		box-shadow var(--dur-hover) var(--ease);
 }
 
-.btn:hover {
+.btn:hover:not([disabled]) {
 	background: var(--button-hover);
 	color: var(--ink);
 	box-shadow: var(--shadow-button-hover);
 }
 
-.btn:active {
+.btn:active:not([disabled]) {
 	background: var(--button-active);
 	box-shadow: var(--shadow-pressed);
 	transform: scale(0.96);
@@ -268,11 +272,11 @@ figure {
 	color: var(--on-strong);
 }
 
-.btn.primary:hover {
+.btn.primary:hover:not([disabled]) {
 	background: var(--button-main-hover);
 }
 
-.btn.primary:active {
+.btn.primary:active:not([disabled]) {
 	background: var(--button-main-active);
 	box-shadow: var(--shadow-pressed);
 }

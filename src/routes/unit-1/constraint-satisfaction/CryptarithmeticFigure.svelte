@@ -168,7 +168,7 @@
 		width: max-content;
 		margin: 0 auto var(--space-4);
 		font-family: var(--font-mono);
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.row {
@@ -179,7 +179,7 @@
 	}
 
 	.row.total {
-		border-top: var(--border);
+		border-top: 2px solid var(--ink-muted);
 		padding-top: 4px;
 	}
 
@@ -192,7 +192,8 @@
 		display: grid;
 		place-items: center;
 		height: 48px;
-		border: var(--border-small);
+		border: var(--border-control);
+		border-radius: var(--radius);
 		background: var(--surface);
 		font-size: 1.5rem;
 	}
@@ -203,12 +204,12 @@
 	}
 
 	.d.digit {
-		background: var(--accent);
-		color: var(--on-block);
+		border-color: var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.d.hot {
-		outline: 3px dashed var(--ink);
+		outline: 3px dashed var(--blue-ink);
 		outline-offset: 2px;
 	}
 
@@ -220,7 +221,7 @@
 	}
 
 	.carry.hot {
-		color: var(--ink);
+		color: var(--blue-ink);
 		text-decoration: underline;
 	}
 

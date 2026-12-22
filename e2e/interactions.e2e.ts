@@ -119,3 +119,33 @@ test.describe('quiz', () => {
 		await expect(quiz.getByText('Not quite')).toBeVisible();
 	});
 });
+
+test.describe('unit folders on the home page', () => {
+	test('a folder shows its topics, and the title above them opens the unit', async ({ page }) => {
+		await open(page, '/');
+		await expect(page.getByRole('tab', { name: 'Unit 1' })).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
+		await page.getByRole('tab', { name: 'Unit 4' }).click();
+		const topics = page.getByRole('tabpanel');
+		await expect(topics).toHaveCount(1);
+		await expect(topics.getByText('Support vector machines')).toBeVisible();
+		await topics.getByRole('link', { name: 'Unit 4: Supervised learning' }).click();
+		await expect(page).toHaveURL(/unit-4$/);
+	});
+
+	test('the arrow keys move between folders', async ({ page }) => {
+		await open(page, '/');
+		await page.getByRole('tab', { name: 'Unit 1' }).focus();
+		await page.keyboard.press('ArrowRight');
+		await expect(page.getByRole('tab', { name: 'Unit 2' })).toBeFocused();
+		await page.keyboard.press('End');
+		await expect(page.getByRole('tab', { name: 'Unit 5' })).toHaveAttribute(
+			'aria-selected',
+			'true'
+		);
+		await page.keyboard.press('Tab');
+		await expect(page.getByRole('link', { name: 'Unit 5: Ensemble' })).toBeFocused();
+	});
+});

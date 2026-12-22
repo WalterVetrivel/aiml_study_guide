@@ -198,19 +198,19 @@
 
 	.square {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.sq-name {
-		font-weight: 900;
+		font-weight: 600;
 		font-size: 20px;
 		fill: var(--ink);
 	}
 
 	.state {
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
@@ -219,9 +219,9 @@
 	}
 
 	.robot circle:not(.eye) {
-		fill: var(--accent);
+		fill: var(--blue-strong);
 		stroke: var(--ink);
-		stroke-width: 3;
+		stroke-width: 2;
 	}
 
 	.robot rect {
@@ -229,12 +229,12 @@
 	}
 
 	.robot .eye {
-		fill: var(--ink);
+		fill: var(--on-strong);
 	}
 
 	.time {
 		font-size: 13px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 </style>

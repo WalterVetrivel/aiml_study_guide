@@ -187,18 +187,18 @@
 
 	.jug {
 		fill: none;
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2.5;
 	}
 
 	.water {
-		fill: var(--unit-3);
+		fill: var(--seq-high);
 		transition: all var(--dur-step) var(--ease);
 	}
 
 	.jname {
 		font-size: 12px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 

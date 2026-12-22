@@ -170,39 +170,40 @@
 		width: 36px;
 		height: 36px;
 		flex: 0 0 auto;
-		border: var(--border-small);
+		border: var(--border);
+		border-radius: 2px;
 		background: var(--surface);
 		color: var(--ink);
-		font-weight: 900;
+		font-weight: 600;
 		cursor: pointer;
 		padding: 0;
 	}
 
 	.cell.wall {
-		background: var(--ink);
+		border-color: var(--edge);
+		background: var(--edge);
 	}
 
 	.cell.frontier {
-		background: var(--accent);
-		color: var(--on-block);
-		border-width: 3px;
+		border: 2px dashed var(--blue-ink);
+		background: var(--blue-tint);
 	}
 
 	.cell.current {
-		background: var(--ink);
-		color: var(--paper);
-		outline: 3px solid var(--accent);
-		outline-offset: -6px;
+		border: 2px solid var(--ink);
+		background: var(--blue-strong);
+		color: var(--on-strong);
 	}
 
 	.cell.explored {
-		background: var(--surface-muted);
+		border-color: var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.cell.path {
-		background: var(--unit-4);
-		color: var(--on-block);
-		border-width: 3px;
+		border: 2px solid var(--ink);
+		background: var(--green-strong);
+		color: var(--on-strong);
 	}
 
 	.legend {
@@ -222,38 +223,34 @@
 
 	.key {
 		display: inline-block;
-		width: 14px;
-		height: 14px;
-		border: var(--border-small);
+		width: 16px;
+		height: 16px;
+		border: 1px solid var(--ink-muted);
+		border-radius: 2px;
 		background: var(--surface);
 	}
 
-	.key.wall,
-	.key.current {
-		background: var(--ink);
+	.key.wall {
+		background: var(--edge);
 	}
 
 	.key.current {
-		outline: 2px solid var(--accent);
-		outline-offset: -5px;
+		border: 2px solid var(--ink);
+		background: var(--blue-strong);
 	}
 
 	.key.frontier {
-		background: var(--accent);
+		border: 2px dashed var(--blue-ink);
+		background: var(--blue-tint);
 	}
 
 	.key.explored {
-		background: var(--surface-muted);
+		border-color: var(--green-ink);
+		background: var(--green-tint);
 	}
 
 	.key.path {
-		background: var(--unit-4);
-	}
-
-	.caption {
-		padding: var(--space-2) var(--space-3);
-		border: var(--border);
-		background: var(--surface);
-		font-size: var(--text-small);
+		border: 2px solid var(--ink);
+		background: var(--green-strong);
 	}
 </style>

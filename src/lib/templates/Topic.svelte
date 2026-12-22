@@ -86,6 +86,7 @@
 		padding: var(--space-5);
 		margin-bottom: var(--space-5);
 		border: var(--border);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -114,6 +115,7 @@
 		top: calc(var(--topbar-height) + var(--space-4));
 		max-height: calc(100dvh - var(--topbar-height) - var(--space-6));
 		overflow-y: auto;
+		scrollbar-width: thin;
 		padding: var(--space-1);
 	}
 

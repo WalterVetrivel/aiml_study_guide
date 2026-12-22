@@ -182,6 +182,10 @@
 		gap: var(--space-2) var(--space-4);
 		margin-top: var(--space-2);
 		font-size: var(--text-small);
-		font-weight: 700;
+		font-weight: 600;
+	}
+
+	.dash {
+		color: var(--incorrect);
 	}
 </style>

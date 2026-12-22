@@ -86,6 +86,15 @@
 	--folder-sheet: #fffefa;
 	--folder-ink: #10201b;
 
+	/* The paper landscape on the home page, from back to front */
+	--sky: #d3e7f3;
+	--sun: #fdfefb;
+	--hill-1: #b0d0e0;
+	--hill-2: #88b8a9;
+	--hill-3: #86b65c;
+	--hill-4: #4f8a30;
+	--bark: #5b4632;
+
 	/* Borders, corners and shadows */
 	--border-thick: 1px;
 	--border-thin: 1px;
@@ -176,6 +185,14 @@
 	--button-hover: linear-gradient(#2f3731, #293d1f);
 	--button-active: #232a25;
 	--top-edge: #ffffff17;
+
+	--sky: #15242e;
+	--sun: #cdd6d3;
+	--hill-1: #1c3a4b;
+	--hill-2: #214a45;
+	--hill-3: #2c5226;
+	--hill-4: #1c3a14;
+	--bark: #8a6f55;
 
 	--tip: #eef3ea;
 	--tip-ink: #1d2822;
