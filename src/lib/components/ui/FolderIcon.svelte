@@ -50,7 +50,7 @@
 	path {
 		transform-box: fill-box;
 		transform-origin: bottom;
-		transition: transform var(--dur-step) var(--ease);
+		transition: transform var(--dur-play) var(--spring);
 	}
 
 	.open .front {
@@ -59,6 +59,14 @@
 
 	.open .sheet {
 		transform: translateY(-9px);
+	}
+
+	:global(:is(a, button):hover) > .folder:not(.open) .front {
+		transform: skewX(calc(-9deg * var(--move))) scaleY(calc(1 - 0.16 * var(--move)));
+	}
+
+	:global(:is(a, button):hover) > .folder:not(.open) .sheet {
+		transform: translateY(calc(-9px * var(--move)));
 	}
 
 	text {

@@ -1,6 +1,7 @@
 @import './fonts.css';
 @import './tokens.css';
 @import './code.css';
+@import './motion.css';
 @import '../viz/charts/charts.css';
 
 *,
@@ -128,8 +129,8 @@ hr {
 }
 
 ::selection {
-	background: var(--highlight);
-	color: var(--on-block);
+	background: var(--blue-strong);
+	color: var(--on-strong);
 }
 
 /* SvelteKit's route announcer, for screen readers only */
@@ -257,18 +258,14 @@ svg text {
 .btn:active:not([disabled]) {
 	background: var(--button-active);
 	box-shadow: var(--shadow-pressed);
-	transform: scale(0.96);
+	transform: scale(calc(1 - 0.04 * var(--move)));
 	transition-duration: var(--dur-press);
 }
 
 .btn.primary {
-	--top-edge: #ffffff33;
 	border-color: var(--button-main-edge);
 	background: var(--button-main);
-	/* Custom properties are resolved where they are set, so repeat the shadow here */
-	box-shadow:
-		inset 0 1px 0 var(--top-edge),
-		0 1px 2px #1d382817;
+	box-shadow: var(--shadow-button-main);
 	color: var(--on-strong);
 }
 

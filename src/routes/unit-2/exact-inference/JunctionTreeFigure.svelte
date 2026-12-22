@@ -169,12 +169,14 @@
 	.clique,
 	.sep {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.clique.root {
-		fill: var(--accent);
+		fill: var(--blue-strong);
+		stroke: var(--ink);
+		stroke-width: 4;
 	}
 
 	.sep {
@@ -183,30 +185,32 @@
 
 	text {
 		font-size: 15px;
-		font-weight: 800;
+		font-weight: 600;
 		fill: var(--ink);
 	}
 
 	text.on {
-		fill: var(--on-block);
+		fill: var(--on-strong);
 	}
 
 	.edge,
 	.message {
-		stroke: var(--ink);
-		stroke-width: 2.5;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.edge.added {
-		stroke-width: 5;
+		stroke: var(--blue-ink);
+		stroke-width: 4;
 		stroke-dasharray: 9 6;
 	}
 
 	.message {
+		stroke: var(--blue-ink);
 		stroke-width: 4;
 	}
 
 	.head {
-		fill: var(--ink);
+		fill: var(--blue-ink);
 	}
 </style>

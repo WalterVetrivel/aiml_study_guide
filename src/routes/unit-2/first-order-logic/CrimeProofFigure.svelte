@@ -15,7 +15,7 @@
 			label: n.label.slice(0, n.label.indexOf('(')),
 			note: n.label.slice(n.label.indexOf('(')),
 			shape: 'box',
-			state: s.proved === n.id ? 'frontier' : s.known.includes(n.id) ? 'explored' : 'pruned'
+			state: s.proved === n.id ? 'current' : s.known.includes(n.id) ? 'explored' : 'pending'
 		}))
 	);
 </script>

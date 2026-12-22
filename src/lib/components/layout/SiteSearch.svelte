@@ -259,7 +259,7 @@
 	}
 
 	.search::backdrop {
-		background: rgb(0 0 0 / 0.5);
+		background: var(--backdrop);
 	}
 
 	.bar {

@@ -69,7 +69,7 @@
 		display: flex;
 		justify-content: space-between;
 		gap: var(--space-3);
-		font-weight: 800;
+		font-weight: 600;
 		margin-bottom: var(--space-1);
 	}
 
@@ -78,6 +78,7 @@
 		width: 100%;
 		height: 2.5rem;
 		border: var(--border);
+		border-radius: 2px;
 	}
 
 	.track {
@@ -89,6 +90,6 @@
 	}
 
 	.fill.post {
-		fill: var(--accent);
+		fill: var(--series-1);
 	}
 </style>

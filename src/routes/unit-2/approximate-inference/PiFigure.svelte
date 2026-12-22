@@ -74,23 +74,23 @@
 
 	.square {
 		fill: var(--surface);
-		stroke: var(--ink);
-		stroke-width: 3;
+		stroke: var(--ink-muted);
+		stroke-width: 2;
 	}
 
 	.quarter {
-		fill: var(--surface-muted);
-		stroke: var(--ink);
-		stroke-width: 3;
+		fill: var(--green-tint);
+		stroke: var(--green-ink);
+		stroke-width: 2;
 	}
 
 	circle {
-		fill: var(--ink);
+		fill: var(--green-strong);
 	}
 
 	.cross {
 		fill: none;
-		stroke: var(--ink);
-		stroke-width: 1.2;
+		stroke: var(--incorrect);
+		stroke-width: 1.3;
 	}
 </style>
