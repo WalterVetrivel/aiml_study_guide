@@ -29,7 +29,6 @@
 
 <style>
 	.expandable {
-		overflow: hidden;
 		border: var(--border);
 		border-radius: var(--radius);
 		background: var(--surface);
@@ -43,6 +42,7 @@
 		min-height: 44px;
 		padding: var(--space-2) var(--space-4);
 		border: 0;
+		border-radius: 3px;
 		background: var(--surface-muted);
 		color: var(--ink);
 		font: inherit;
@@ -66,6 +66,7 @@
 	}
 
 	.open button {
+		border-radius: 3px 3px 0 0;
 		border-bottom: var(--border);
 	}
 
