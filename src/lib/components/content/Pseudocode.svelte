@@ -85,29 +85,28 @@
 
 <style>
 	.pseudo {
-		margin: 0;
+		overflow: hidden;
 		border: var(--border);
-		background: var(--surface);
+		border-radius: var(--radius);
+		background: var(--terminal);
+		color: var(--terminal-ink);
 		box-shadow: var(--shadow-card);
 	}
 
 	figcaption {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2);
+		gap: var(--space-1) var(--space-2);
 		padding: var(--space-2) var(--space-4);
 		border-bottom: var(--border);
-		font-weight: 800;
+		background: var(--surface-muted);
+		color: var(--ink);
+		font-weight: 600;
 	}
 
 	.tag {
-		padding: 0 var(--space-2);
-		border: var(--border-small);
 		background: var(--accent);
-		color: var(--on-block);
-		font-size: var(--text-small);
-		font-variant-caps: all-small-caps;
-		letter-spacing: 0.03em;
 	}
 
 	ol {
@@ -120,8 +119,13 @@
 		counter-reset: none;
 	}
 
+	ol:focus-visible {
+		outline-color: var(--terminal-ink);
+		outline-offset: -3px;
+	}
+
 	li::marker {
-		color: var(--ink-muted);
+		color: var(--terminal-muted);
 		font-size: 0.8em;
 	}
 
@@ -131,6 +135,7 @@
 		font-family: inherit;
 		background: none;
 		border: 0;
+		color: inherit;
 	}
 
 	.l1 {
@@ -159,19 +164,19 @@
 	}
 
 	b {
-		font-weight: 800;
+		color: var(--code-keyword);
+		font-weight: 600;
 	}
 
 	.comment {
-		color: var(--ink-muted);
-		font-style: italic;
+		color: var(--terminal-muted);
 	}
 
 	.note {
 		margin: 0;
 		padding: var(--space-2) var(--space-4);
-		border-top: var(--border-small);
+		border-top: 1px solid var(--terminal-line);
 		font-size: var(--text-small);
-		color: var(--ink-muted);
+		color: var(--terminal-muted);
 	}
 </style>

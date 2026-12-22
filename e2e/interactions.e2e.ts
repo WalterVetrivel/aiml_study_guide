@@ -1,0 +1,121 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const open = (page: Page, path: string) => page.goto(path, { waitUntil: 'networkidle' });
+
+test.describe('keyword tooltip', () => {
+	const parts = (page: Page) => {
+		const word = page.locator('.prose .term .trigger').first();
+		return { word, tip: page.locator('.prose .term .tip').first() };
+	};
+
+	test('shows the definition on hover and hides it on leave', async ({ page }) => {
+		await open(page, '/styleguide');
+		const { word, tip } = parts(page);
+		await word.hover();
+		await expect(tip).toBeVisible();
+		await expect(tip.getByRole('link')).toHaveCount(0);
+		// The mouse can move into the tooltip without closing it
+		await tip.hover();
+		await expect(tip).toBeVisible();
+		await page.mouse.move(0, 0);
+		await expect(tip).toBeHidden();
+	});
+
+	test('works with the keyboard and closes with Escape', async ({ page }) => {
+		await open(page, '/styleguide');
+		const { word, tip } = parts(page);
+		await page.keyboard.press('Tab');
+		await word.focus();
+		await expect(tip).toBeVisible();
+		await page.keyboard.press('Enter');
+		await expect(word).toHaveAttribute('aria-expanded', 'true');
+		await page.keyboard.press('Tab');
+		await expect(tip.getByRole('link')).toBeFocused();
+		await page.keyboard.press('Escape');
+		await expect(tip).toBeHidden();
+		await expect(word).toBeFocused();
+	});
+
+	test('stays open after a click until a click outside', async ({ page }) => {
+		await open(page, '/styleguide');
+		const { word, tip } = parts(page);
+		await word.click();
+		await page.mouse.move(0, 0);
+		await expect(tip.getByRole('link', { name: 'Learn more' })).toBeVisible();
+		await page.locator('h1').click();
+		await expect(tip).toBeHidden();
+	});
+
+	test('stays on the screen on a small phone, clear of the top bar', async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 700 });
+		await open(page, '/unit-1/uninformed-search');
+		const words = page.locator('.prose .term');
+		for (let i = 0; i < (await words.count()); i++) {
+			const word = words.nth(i).locator('.trigger');
+			if (!(await word.isVisible())) continue;
+			// To the top of the screen, where the tooltip has no room above the word
+			await word.evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+			await word.click();
+			const box = await words.nth(i).locator('.tip').boundingBox();
+			const bar = await page.locator('header.topbar').boundingBox();
+			expect(box!.x).toBeGreaterThanOrEqual(0);
+			expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+			expect(box!.y).toBeGreaterThanOrEqual(bar!.height);
+			await page.keyboard.press('Escape');
+		}
+	});
+});
+
+test.describe('quiz', () => {
+	test('every question type can be answered with the keyboard', async ({ page }) => {
+		await open(page, '/styleguide');
+		const quiz = page.getByRole('region', { name: 'Quiz' });
+		const press = async (name: string) => {
+			await quiz.getByRole('button', { name }).focus();
+			await page.keyboard.press('Enter');
+		};
+
+		// One answer
+		await quiz.getByRole('radio', { name: 'A stack' }).focus();
+		await page.keyboard.press('ArrowDown');
+		await expect(quiz.getByRole('radio', { name: 'A queue (first in' })).toBeChecked();
+		await press('Check answer');
+		await expect(quiz.getByText('Correct', { exact: true })).toBeVisible();
+		await press('Next question');
+
+		// Several answers
+		for (const name of ['Key points', 'A quiz', 'Textbook references']) {
+			await quiz.getByRole('checkbox', { name }).focus();
+			await page.keyboard.press('Space');
+		}
+		await press('Check answer');
+		await expect(quiz.getByText('Correct', { exact: true })).toBeVisible();
+		await press('Next question');
+
+		// A number
+		await quiz.getByLabel('Your answer').focus();
+		await page.keyboard.type('12');
+		await press('Check answer');
+		await expect(quiz.getByText('Correct', { exact: true })).toBeVisible();
+		await press('Next question');
+
+		// Steps in order: they start reversed
+		await press('Move "Remove the oldest node from the frontier" up');
+		await press('Move "Remove the oldest node from the frontier" up');
+		await press('Move "Check if it is the goal" up');
+		await press('Check answer');
+		await expect(quiz.getByText('Correct', { exact: true })).toBeVisible();
+		await press('See my score');
+		await expect(quiz.getByText('You scored 4 out of 4.')).toBeVisible();
+	});
+
+	test('a wrong choice is marked beside the right one', async ({ page }) => {
+		await open(page, '/styleguide');
+		const quiz = page.getByRole('region', { name: 'Quiz' });
+		await quiz.getByRole('radio', { name: 'A stack' }).click();
+		await quiz.getByRole('button', { name: 'Check answer' }).click();
+		await expect(quiz.locator('.option.wrong')).toContainText('A stack');
+		await expect(quiz.locator('.option.right')).toContainText('A queue');
+		await expect(quiz.getByText('Not quite')).toBeVisible();
+	});
+});

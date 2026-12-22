@@ -27,28 +27,31 @@
 	.head {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-1);
-		font-weight: 800;
-		font-variant-caps: all-small-caps;
-		letter-spacing: 0.05em;
-		font-size: 1rem;
+		gap: var(--space-2);
+		font-weight: 600;
+	}
+
+	.head :global(svg) {
+		color: var(--accent-ink);
 	}
 
 	ul {
 		list-style: none;
 		margin: var(--space-1) 0 0;
-		padding: 0;
+		padding: 0 0 0 var(--space-5);
 		display: grid;
 		gap: var(--space-1);
 	}
 
 	li {
 		display: grid;
-		border-left: var(--border);
-		padding-left: var(--space-3);
 	}
 
 	.book {
-		font-weight: 700;
+		font-weight: 500;
+	}
+
+	.where {
+		color: var(--ink-muted);
 	}
 </style>
