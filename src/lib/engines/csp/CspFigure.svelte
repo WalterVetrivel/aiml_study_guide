@@ -343,7 +343,7 @@
 	}
 
 	.edge.arc {
-		stroke: var(--blue-ink);
+		stroke: var(--second-ink);
 		stroke-width: 6;
 	}
 
@@ -362,20 +362,20 @@
 
 	.var.red circle,
 	.chip.red rect {
-		fill: var(--incorrect-tint);
-		stroke: var(--incorrect);
+		fill: var(--map-red-tint);
+		stroke: var(--map-red-ink);
 	}
 
 	.var.green circle,
 	.chip.green rect {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--map-green-tint);
+		stroke: var(--map-green-ink);
 	}
 
 	.var.blue circle,
 	.chip.blue rect {
-		fill: var(--blue-tint);
-		stroke: var(--blue-ink);
+		fill: var(--map-blue-tint);
+		stroke: var(--map-blue-ink);
 	}
 
 	.var.current circle {
@@ -390,8 +390,8 @@
 	}
 
 	.var.assigned circle {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 	}
 
 	.vval {
@@ -450,11 +450,11 @@
 	}
 
 	.sq.dark {
-		background: var(--green-tint);
+		background: var(--first-tint);
 	}
 
 	.sq.current {
-		box-shadow: inset 0 0 0 3px var(--blue-ink);
+		box-shadow: inset 0 0 0 3px var(--second-ink);
 	}
 
 	.queen {

@@ -50,6 +50,6 @@
 	.example {
 		padding: var(--space-3);
 		border: var(--border-small);
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 </style>

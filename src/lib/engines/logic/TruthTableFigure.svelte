@@ -139,7 +139,7 @@
 	}
 
 	.tt tr.model td {
-		background: var(--green-tint);
+		background: var(--first-tint);
 	}
 
 	.field {

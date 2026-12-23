@@ -30,7 +30,7 @@
 	}
 
 	select:hover {
-		background: var(--green-tint);
+		background: var(--first-tint);
 	}
 
 	select {

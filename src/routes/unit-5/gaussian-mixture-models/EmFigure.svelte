@@ -107,7 +107,7 @@
 	}
 
 	.one {
-		stroke: var(--green-strong);
+		stroke: var(--first-strong);
 	}
 
 	.two {

@@ -200,7 +200,7 @@
 	}
 
 	.edge.active {
-		stroke: var(--blue-ink);
+		stroke: var(--second-ink);
 		stroke-width: 3.5;
 	}
 
@@ -221,19 +221,19 @@
 	}
 
 	.goal .frame {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 4;
 	}
 
 	.succ .frame {
-		fill: var(--blue-tint);
-		stroke: var(--blue-ink);
+		fill: var(--second-tint);
+		stroke: var(--second-ink);
 		stroke-dasharray: 6 3;
 	}
 
 	.selected .frame {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 4;
 	}

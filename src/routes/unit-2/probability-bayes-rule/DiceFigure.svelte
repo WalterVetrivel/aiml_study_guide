@@ -105,7 +105,7 @@
 	}
 
 	.dice tbody td.win {
-		background: var(--green-strong);
+		background: var(--first-strong);
 		color: var(--on-strong);
 		font-weight: 600;
 	}

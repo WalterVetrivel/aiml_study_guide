@@ -154,8 +154,8 @@
 	}
 
 	.sq.plus {
-		border-color: var(--green-strong);
-		background: var(--green-strong);
+		border-color: var(--first-strong);
+		background: var(--first-strong);
 		color: var(--on-strong);
 	}
 
@@ -165,7 +165,7 @@
 	}
 
 	.sq.start {
-		border: 3px solid var(--blue-ink);
+		border: 3px solid var(--second-ink);
 	}
 
 	.coord {

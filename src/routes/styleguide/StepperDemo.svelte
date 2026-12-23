@@ -139,14 +139,14 @@
 	}
 
 	.node.frontier circle {
-		fill: var(--blue-tint);
-		stroke: var(--blue-ink);
+		fill: var(--second-tint);
+		stroke: var(--second-ink);
 		stroke-width: 2.5;
 		stroke-dasharray: 5 3;
 	}
 
 	.node.current circle {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 4;
 	}
@@ -156,8 +156,8 @@
 	}
 
 	.node.explored circle {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
@@ -168,7 +168,7 @@
 
 	.tick {
 		fill: none;
-		stroke: var(--green-ink);
+		stroke: var(--first-ink);
 		stroke-width: 3;
 	}
 
@@ -191,9 +191,9 @@
 		place-items: center;
 		width: 36px;
 		height: 36px;
-		border: 2px dashed var(--blue-ink);
+		border: 2px dashed var(--second-ink);
 		border-radius: var(--radius);
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 
 	.empty {

@@ -50,7 +50,7 @@
 
 	input[type='range'] {
 		width: 100%;
-		accent-color: var(--blue-ink);
+		accent-color: var(--second-ink);
 		cursor: pointer;
 		height: 28px;
 	}

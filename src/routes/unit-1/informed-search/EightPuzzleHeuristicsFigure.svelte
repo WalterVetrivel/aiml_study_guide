@@ -213,7 +213,7 @@
 
 	button.cell:not([disabled]) {
 		cursor: pointer;
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 
 	button.cell[disabled] {

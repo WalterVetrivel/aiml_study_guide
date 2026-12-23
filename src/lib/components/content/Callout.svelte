@@ -89,17 +89,17 @@
 	}
 
 	.definition {
-		--box: var(--green-tint);
-		--box-icon: var(--green-ink);
+		--box: var(--first-tint);
+		--box-icon: var(--first-ink);
 	}
 
 	.example {
-		--box: var(--blue-tint);
-		--box-icon: var(--blue-ink);
+		--box: var(--second-tint);
+		--box-icon: var(--second-ink);
 	}
 
 	.remember {
 		--box: var(--note);
-		--box-icon: var(--green-ink);
+		--box-icon: var(--first-ink);
 	}
 </style>

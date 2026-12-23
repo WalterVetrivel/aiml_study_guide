@@ -299,13 +299,13 @@
 	}
 
 	.bn-node.observed circle {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
 	.bn-node.query circle {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 4;
 	}

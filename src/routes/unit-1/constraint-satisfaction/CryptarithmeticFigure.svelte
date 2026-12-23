@@ -204,12 +204,12 @@
 	}
 
 	.d.digit {
-		border-color: var(--green-ink);
-		background: var(--green-tint);
+		border-color: var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.d.hot {
-		outline: 3px dashed var(--blue-ink);
+		outline: 3px dashed var(--second-ink);
 		outline-offset: 2px;
 	}
 
@@ -221,7 +221,7 @@
 	}
 
 	.carry.hot {
-		color: var(--blue-ink);
+		color: var(--second-ink);
 		text-decoration: underline;
 	}
 

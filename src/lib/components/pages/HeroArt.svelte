@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * Home page illustration: a search tree growing in a paper-cut landscape, with
-	 * the path from the start S to the goal G in blue. Decorative only.
+	 * the path from the start S to the goal G in the second colour. Decorative only.
 	 */
 	import { hills } from './hills';
 
@@ -111,7 +111,7 @@
 
 	.node .ring {
 		fill: none;
-		stroke: var(--green-ink);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
@@ -121,11 +121,11 @@
 	}
 
 	.node.on circle:not(.ring) {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 	}
 
 	.node.on .ring {
-		stroke: var(--blue-tint);
+		stroke: var(--second-tint);
 	}
 
 	.node.on text {

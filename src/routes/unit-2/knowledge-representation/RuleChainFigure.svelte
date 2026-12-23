@@ -106,8 +106,8 @@
 	}
 
 	.fact.known {
-		border: 1px solid var(--green-ink);
-		background: var(--green-tint);
+		border: 1px solid var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.rule.fires {

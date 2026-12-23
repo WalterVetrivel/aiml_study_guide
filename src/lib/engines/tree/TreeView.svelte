@@ -152,7 +152,7 @@
 	}
 
 	.edge.path {
-		stroke: var(--green-ink);
+		stroke: var(--first-ink);
 		stroke-width: 5;
 	}
 
@@ -201,8 +201,8 @@
 	.node.frontier :global(circle),
 	.node.frontier :global(rect),
 	.node.frontier :global(path) {
-		fill: var(--blue-tint);
-		stroke: var(--blue-ink);
+		fill: var(--second-tint);
+		stroke: var(--second-ink);
 		stroke-width: 2.5;
 		stroke-dasharray: 5 3;
 	}
@@ -210,7 +210,7 @@
 	.node.current :global(circle),
 	.node.current :global(rect),
 	.node.current :global(path) {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 4;
 	}
@@ -223,15 +223,15 @@
 	.node.explored :global(circle),
 	.node.explored :global(rect),
 	.node.explored :global(path) {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
 	.node.path :global(circle),
 	.node.path :global(rect),
 	.node.path :global(path) {
-		fill: var(--green-strong);
+		fill: var(--first-strong);
 		stroke: var(--ink);
 		stroke-width: 3;
 	}

@@ -113,7 +113,7 @@
 	}
 
 	button.cell:not([disabled]):hover {
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 
 	.val {

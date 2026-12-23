@@ -180,14 +180,14 @@
 	}
 
 	.concept.on ellipse {
-		fill: var(--green-strong);
+		fill: var(--first-strong);
 		stroke: var(--ink);
 		stroke-width: 3;
 	}
 
 	.prop.on ellipse {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
@@ -212,7 +212,7 @@
 	}
 
 	.edge.on {
-		stroke: var(--green-ink);
+		stroke: var(--first-ink);
 		stroke-width: 4;
 	}
 

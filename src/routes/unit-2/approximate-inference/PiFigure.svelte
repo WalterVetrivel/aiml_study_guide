@@ -79,13 +79,13 @@
 	}
 
 	.quarter {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
 	circle {
-		fill: var(--green-strong);
+		fill: var(--first-strong);
 	}
 
 	.cross {

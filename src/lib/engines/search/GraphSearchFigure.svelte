@@ -340,7 +340,7 @@
 	}
 
 	.road.on-path {
-		stroke: var(--green-ink);
+		stroke: var(--first-ink);
 		stroke-width: 6;
 	}
 
@@ -367,29 +367,29 @@
 
 	.city.frontier circle,
 	.city.frontier rect {
-		fill: var(--blue-tint);
-		stroke: var(--blue-ink);
+		fill: var(--second-tint);
+		stroke: var(--second-ink);
 		stroke-width: 2.5;
 		stroke-dasharray: 5 3;
 	}
 
 	.city.current circle,
 	.city.current rect {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 4;
 	}
 
 	.city.explored circle,
 	.city.explored rect {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
 	.city.path circle,
 	.city.path rect {
-		fill: var(--green-strong);
+		fill: var(--first-strong);
 		stroke: var(--ink);
 		stroke-width: 3;
 	}
@@ -406,7 +406,7 @@
 
 	.tick {
 		fill: none;
-		stroke: var(--green-ink);
+		stroke: var(--first-ink);
 		stroke-width: 2.5;
 	}
 
@@ -447,22 +447,22 @@
 
 	.key.current {
 		border: 2px solid var(--ink);
-		background: var(--blue-strong);
+		background: var(--second-strong);
 	}
 
 	.key.frontier {
-		border: 2px dashed var(--blue-ink);
-		background: var(--blue-tint);
+		border: 2px dashed var(--second-ink);
+		background: var(--second-tint);
 	}
 
 	.key.explored {
-		border-color: var(--green-ink);
-		background: var(--green-tint);
+		border-color: var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.key.path {
 		border: 2px solid var(--ink);
-		background: var(--green-strong);
+		background: var(--first-strong);
 	}
 
 	.frontier .label {

@@ -342,8 +342,8 @@
 	}
 
 	li.active a {
-		border-color: var(--blue-ink);
-		background: var(--blue-tint);
+		border-color: var(--second-ink);
+		background: var(--second-tint);
 	}
 
 	.icon {
@@ -353,14 +353,14 @@
 		height: 32px;
 		flex: none;
 		border-radius: var(--radius);
-		background: var(--green-tint);
-		color: var(--green-ink);
+		background: var(--first-tint);
+		color: var(--first-ink);
 	}
 
 	.icon.section,
 	.icon.page {
-		background: var(--blue-tint);
-		color: var(--blue-ink);
+		background: var(--second-tint);
+		color: var(--second-ink);
 	}
 
 	.text {
