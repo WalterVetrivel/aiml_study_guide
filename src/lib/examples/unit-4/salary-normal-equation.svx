@@ -1,0 +1,44 @@
+---
+title: 'Salaries with the normal equation'
+topic: t24
+section: 'worked-example-salaries-with-the-normal-equation'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Find the line for the experience and salary data again. This time, use the normal equation w = (XᵀX)⁻¹Xᵀy.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+X has a column of 1s and a column with the years of experience. For a 2 × 2 matrix, the inverse needs only the *determinant*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. X has the rows (1, 1), (1, 2), (1, 3), (1, 4) and (1, 5), and y = (2, 4, 5, 4, 5). So:
+
+```math
+X^T X = \begin{bmatrix} 5 & 15 \\ 15 & 55 \end{bmatrix}, \quad X^T y = \begin{bmatrix} 20 \\ 66 \end{bmatrix}
+```
+
+2. The determinant is 5 × 55 − 15 × 15 = 50.
+3. Multiply the inverse by Xᵀy:
+
+```math
+w = \frac{1}{50} \begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix} \begin{bmatrix} 20 \\ 66 \end{bmatrix} = \frac{1}{50} \begin{bmatrix} 110 \\ 30 \end{bmatrix} = \begin{bmatrix} 2.2 \\ 0.6 \end{bmatrix}
+```
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*w₀ = 2.2* and *w₁ = 0.6*, the same line as before.
+
+</ExamplePart>

@@ -9,6 +9,11 @@ id: t39
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import KnnFigure from './KnnFigure.svelte';
 	import { href } from '#lib/paths';
+	import DistancesExample from '#lib/examples/unit-5/distances.svx';
+	import Classify44Example from '#lib/examples/unit-5/classify-4-4.svx';
+	import Classify33Example from '#lib/examples/unit-5/classify-3-3.svx';
+	import KnnRegressionExample from '#lib/examples/unit-5/knn-regression.svx';
+	import Revision from '#lib/revision/unit-5/k-nearest-neighbours.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -32,11 +37,13 @@ An instance-based learner has three parts. The *concept description (CD)* is the
 
 ### Instance-based algorithms
 
-- K-nearest neighbours (KNN)
-- Self-organising map (SOM)
-- Learning vector quantisation (LVQ)
-- Locally weighted learning (LWL)
-- Case-based reasoning
+| Algorithm | Main idea |
+| --- | --- |
+| *K-nearest neighbours (KNN)* | Gives a new example the most common class among its K closest stored examples |
+| *Self-organising map (SOM)* | A neural network that puts similar examples close together on a two-dimensional map |
+| *Learning vector quantisation (LVQ)* | Stores a small set of labelled example vectors, and adjusts them during training |
+| *Locally weighted learning (LWL)* | Builds a small model for each new example. Nearby examples count more. |
+| *Case-based reasoning* | Finds a similar past case, and adapts its solution |
 
 ## K-nearest neighbours
 
@@ -48,7 +55,7 @@ You move to a new town and want to know if a street is quiet. You ask the people
 
 </Callout>
 
-*For regression*, KNN predicts the *average* value of the K neighbours. If the three nearest houses cost 40, 44 and 48 lakh, the prediction is 44 lakh.
+*For regression*, KNN predicts the *average* value of the K neighbours.
 
 ### Lazy learning
 
@@ -74,33 +81,29 @@ KNN is a <Term id="lazy-learner">lazy learner</Term>. It does *almost nothing in
 \text{Euclidean} = \sqrt{\sum_{i} (x_i - y_i)^2} \qquad \text{Manhattan} = \sum_{i} \lvert x_i - y_i \rvert
 ```
 
-*Example:* the points are (1, 2) and (4, 6). The differences are 3 and 4.
+### Worked example: three distances
 
-- Euclidean: √(9 + 16) = √25 = *5*
-- Manhattan: 3 + 4 = *7*
-
-*Hamming example:* (red, small, round) and (red, large, round) differ in one feature. The distance is *1*.
+<DistancesExample />
 
 ### Feature scaling
 
 A feature with large numbers controls the distance. If one feature is income (thousands) and another is age (tens), the age has almost no effect. So *scale the features* to a similar range first.
 
-## Worked example: classify a new point
+## Worked example: classify the point (4, 4)
 
-Classify the point (3, 3) with the Euclidean distance.
+<Classify44Example />
 
-| Training point | Class | Distance to (3, 3) | Order |
-| --- | --- | --- | --- |
-| (2, 3) | A | √(1 + 0) = 1.00 | 1 |
-| (4, 4) | B | √(1 + 1) = 1.41 | 2 |
-| (3, 5) | A | √(0 + 4) = 2.00 | 3 |
-| (6, 3) | B | √(9 + 0) = 3.00 | 4 |
-| (6, 7) | B | √(9 + 16) = 5.00 | 5 |
+## Worked example: classify the point (3, 3)
 
-- *K = 3:* the neighbours are A, B and A. The answer is *A*.
-- *K = 5:* the neighbours are A, B, A, B and B. The answer is *B*.
+<Classify33Example />
 
-The same point gets a *different class when K changes*. So the choice of K is important.
+## Worked example: regression
+
+<KnnRegressionExample />
+
+## Effect of K
+
+Move the new point in the figure and change K. See how the answer changes.
 
 <KnnFigure />
 
@@ -147,6 +150,7 @@ The names are similar, but the algorithms are different.
 | *Task* | Classification or regression | Clustering |
 | *Data* | Labelled | Unlabelled |
 | *Meaning of K* | Number of *neighbours* | Number of *clusters* |
+| *A new point* | Gets the most common class of its neighbours | Goes to the cluster with the nearest centroid |
 | *Training* | Only stores the data | Repeats until the centroids stop moving |
 
 ## Advantages, disadvantages and applications
@@ -164,13 +168,7 @@ With many features, all the points are far from each other, so "nearest" means l
 
 <KeyPoints>
 
-- *Instance-based learning* stores the examples and compares new examples with them.
-- Its three parts are the *similarity function*, the *classification function* and the *concept description updater*.
-- *KNN* finds the K nearest training points and takes the most common class.
-- It calculates the distance to *every* training point. It is a *lazy learner*.
-- Common distances are *Euclidean*, *Manhattan* and *Hamming*.
-- A *small K* is unstable. A *large K* gives a smoother boundary, but it can underfit.
-- Choose the K with the smallest error on validation data.
+<Revision />
 
 </KeyPoints>
 

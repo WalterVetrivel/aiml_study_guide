@@ -1,0 +1,15 @@
+- *Data preprocessing* cleans, transforms and organises raw data.
+- The six steps are *collection, cleaning, integration, transformation, reduction* and *splitting*.
+- Fill missing values with the *mean, median* or *mode*. The median is safer when there are outliers.
+- A value is an *outlier* if it is below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR.
+- *Normalisation* gives values from 0 to 1. *Standardisation* gives mean 0 and standard deviation 1.
+- Use *one-hot encoding* for categories with no order.
+- *Feature engineering* selects, transforms and creates features.
+- Feature selection methods are *filter, wrapper* and *embedded*.
+- Find the scaling values from the *training set only*.
+
+### Formulas to remember
+
+- Normalisation: *x′ = (x − min) ÷ (max − min)*
+- Standardisation: *z = (x − μ) ÷ σ*
+- *IQR = Q3 − Q1*

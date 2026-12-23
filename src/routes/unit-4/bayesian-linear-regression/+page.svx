@@ -10,6 +10,8 @@ id: t26
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import UncertaintyFigure from './UncertaintyFigure.svelte';
 	import { href } from '#lib/paths';
+	import BayesOneWeightExample from '#lib/examples/unit-4/bayes-one-weight.svx';
+	import Revision from '#lib/revision/unit-4/bayesian-linear-regression.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -30,7 +32,16 @@ Ordinary linear regression gives *one value* for each weight. This is called a *
 | *Weights* | One best value | A distribution |
 | *Prediction* | One number | A mean and a variance |
 | *Prior knowledge* | Not used | Used through the prior |
-| *Small datasets* | Can overfit | Works well |
+| *Uncertainty* | Not shown directly | Shown for every prediction |
+| *Small datasets* | Can overfit | Works well, because the prior adds information |
+| *Large datasets* | Works well | Gives almost the same result as least squares |
+| *Computation* | Low | Higher |
+
+### Reasons to use a distribution
+
+Data is limited and noisy, so *several lines* may fit it almost equally well. A single value hides this. A distribution shows which weights are likely and which are not.
+
+The model is less sure when there is little data, or when the new input is far from the training data. As more data arrives, the distribution becomes *narrower*.
 
 ## Prior, likelihood and posterior
 
@@ -57,7 +68,7 @@ The prior and the likelihood are both Gaussian, so the *posterior is also Gaussi
 </Formula>
 
 - *σ²* is the variance of the noise in the data.
-- *σ_w²* is the variance of the prior.
+- $`\sigma_w^2`$ is the variance of the prior.
 
 ### Steps of Bayesian linear regression
 
@@ -90,26 +101,18 @@ Add points in the figure. The band becomes narrower where there is data. Far fro
 
 ## Worked example: one weight
 
-To keep the numbers small, we use a model with one weight and no intercept: y = wx.
-
-*Given:* two points, (1, 2) and (2, 3). The noise variance is σ² = 1 and the prior variance is σ_w² = 1.
-
-1. Σx² = 1² + 2² = 5 and Σxy = 1 × 2 + 2 × 3 = 8.
-2. Posterior variance: 1 ÷ (5 + 1) = 1/6 = *0.17*
-3. Posterior mean: 8 × 1/6 = *1.33*
-4. For a new input x = 3, the mean of the prediction is 3 × 1.33 = *4*.
-5. The variance of the prediction is 3² × 1/6 + 1 = *2.5*. The standard deviation is √2.5 = 1.58.
-
-Least squares gives w = 8 ÷ 5 = 1.6. The Bayesian answer, 1.33, is closer to 0, because the prior says that the weights are near 0. With more data, the two answers become almost the same.
+<BayesOneWeightExample />
 
 ## Relation to ridge regression
 
 With a Gaussian prior, the posterior mean is *the same as the ridge solution* with
 
-*λ = σ² ÷ σ_w²*
+```math
+\lambda = \frac{\sigma^2}{\sigma_w^2}
+```
 
-- A *narrow prior* (small σ_w²) means a strong belief that the weights are near 0. This is a large λ.
-- A *wide prior* (large σ_w²) means a small λ. The answer is close to least squares.
+- A *narrow prior* (small $`\sigma_w^2`$) means a strong belief that the weights are near 0. This is a large λ.
+- A *wide prior* (large $`\sigma_w^2`$) means a small λ. The answer is close to least squares.
 
 In the example, λ = 1 ÷ 1 = 1, and the ridge formula gives 8 ÷ (5 + 1) = 1.33, the same value.
 
@@ -130,13 +133,7 @@ In the example, λ = 1 ÷ 1 = 1, and the ridge formula gives 8 ÷ (5 + 1) = 1.33
 
 <KeyPoints>
 
-- *Bayesian linear regression* gives a distribution for the weights, not a point estimate.
-- *Posterior ∝ likelihood × prior*.
-- With a Gaussian prior and Gaussian noise, the posterior is Gaussian.
-- The prediction has a *mean* xᵀμ and a *variance* xᵀΣx + σ².
-- The uncertainty is smaller near the data and with more data.
-- The posterior mean is the same as *ridge regression* with λ = σ² ÷ σ_w².
-- It works well with small datasets, but it needs more computation.
+<Revision />
 
 </KeyPoints>
 

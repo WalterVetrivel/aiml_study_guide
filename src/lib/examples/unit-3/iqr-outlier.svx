@@ -1,0 +1,44 @@
+---
+title: 'Finding an outlier'
+topic: t21
+section: 'worked-example-an-outlier'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The marks of seven students are 12, 14, 15, 16, 18, 19 and 45. Is any mark an outlier? Use the IQR.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Put the values in order. Find the median, and then the medians of the lower half (*Q1*) and the upper half (*Q3*).
+2. IQR = Q3 − Q1.
+3. A value is an outlier if it is below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The values are in order. The middle value is the median, 16.
+2. The lower half is 12, 14, 15. So Q1 = 14.
+3. The upper half is 18, 19, 45. So Q3 = 19.
+4. IQR = 19 − 14 = 5.
+5. Lower limit = 14 − 1.5 × 5 = 6.5.
+6. Upper limit = 19 + 1.5 × 5 = 26.5.
+7. No mark is below 6.5. One mark, 45, is above 26.5.
+
+</ExamplePart>
+
+<PlotFigure title="The marks and the two limits" summary="The dashed lines are the limits, 6.5 and 26.5. Only 45 is outside them." points={[{ x: 1, y: 12 }, { x: 2, y: 14 }, { x: 3, y: 15 }, { x: 4, y: 16 }, { x: 5, y: 18 }, { x: 6, y: 19 }, { x: 7, y: 45, series: 1 }]} lines={[{ points: [[0, 6.5], [8, 6.5]], reference: true }, { points: [[0, 26.5], [8, 26.5]], reference: true }]} legend={[{ label: 'Inside the limits' }, { label: 'Outlier' }]} xDomain={[0, 8]} yDomain={[0, 50]} xLabel="Student" yLabel="Mark" />
+
+<ExamplePart kind="answer">
+
+*45 is an outlier.* Check it before you remove it. It may be a typing mistake, or it may be a real mark.
+
+</ExamplePart>

@@ -1,0 +1,45 @@
+---
+title: 'Belief propagation in a chain'
+topic: t14
+section: 'worked-example-w--s--f'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+In the network W → S → F, we observe a *fever* (F = 1). What is the probability of sickness? The values are P(W = 1) = 0.3, P(S = 1 | W = 1) = 0.4, P(S = 1 | W = 0) = 0.1, P(F = 1 | S = 1) = 0.8 and P(F = 1 | S = 0) = 0.05.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+S receives one message from W and one message from F. *Multiply* the two messages. Then *normalise* the result.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Message from W.* Add the cases for the weather: 0.4 × 0.3 + 0.1 × 0.7 = 0.19 for S = 1. For S = 0, it is 1 − 0.19 = 0.81.
+2. *Message from F.* This is P(F = 1 | S): 0.8 for S = 1 and 0.05 for S = 0.
+3. *Belief update.* Multiply the messages, and divide by the total.
+
+| | S = 1 | S = 0 |
+| --- | --- | --- |
+| Message from W | 0.19 | 0.81 |
+| Message from F | 0.8 | 0.05 |
+| Product | 0.152 | 0.0405 |
+| Divide by 0.152 + 0.0405 = 0.1925 | *0.79* | *0.21* |
+
+</ExamplePart>
+
+<BayesNetFigure title="Belief propagation in a chain" network="fever" method="propagation" query="S" evidence={{ F: 'true' }} />
+
+<ExamplePart kind="answer">
+
+P(S = 1 | F = 1) = *0.79*. The fever raises the probability of sickness from 0.19 to 0.79.
+
+</ExamplePart>

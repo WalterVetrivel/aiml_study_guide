@@ -73,5 +73,33 @@ export const quiz: QuizQuestion[] = [
 		answer: 0,
 		explanation: 'Feature extraction gets new features from existing ones.',
 		section: '#feature-engineering'
+	},
+	{
+		id: 't21-q9',
+		type: 'numeric',
+		prompt: 'Q1 = 14 and Q3 = 19. Above which value is a data point an outlier?',
+		answer: 26.5,
+		explanation: 'IQR = 5. The upper limit is 19 + 1.5 × 5 = 26.5.',
+		section: '#worked-example-an-outlier'
+	},
+	{
+		id: 't21-q10',
+		type: 'single',
+		prompt:
+			'Temperatures were recorded every hour, and one reading is missing. Which method fits best?',
+		options: ['Delete the column', 'Mode', 'Interpolation', 'One-hot encoding'],
+		answer: 2,
+		explanation:
+			'The data is in time order, so we can estimate the value from the readings before and after it.',
+		section: '#methods-for-missing-values'
+	},
+	{
+		id: 't21-q11',
+		type: 'numeric',
+		prompt:
+			'The ages 20, 35, 30, 40 and 50 have mean 35 and standard deviation 10. What is the standardised value of 50?',
+		answer: 1.5,
+		explanation: 'z = (50 − 35) ÷ 10 = 1.5.',
+		section: '#worked-example-filling-and-scaling'
 	}
 ];

@@ -1,0 +1,41 @@
+---
+title: 'The parts of a learning problem'
+topic: t16
+section: 'worked-example-a-spam-filter'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A spam filter learns to find spam. What are its task T, performance measure P and experience E?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use Mitchell's definition. Ask three questions:
+
+- *Task (T)*: what must the program do?
+- *Performance measure (P)*: how do we measure success?
+- *Experience (E)*: what does the program learn from?
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Part | For the spam filter |
+| --- | --- |
+| *T* | Classify emails as spam or not spam |
+| *P* | The percentage of emails that are classified correctly |
+| *E* | A set of emails that people have already labelled |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The spam filter *learns* if its percentage of correct emails (P) at classifying emails (T) improves when it sees more labelled emails (E).
+
+</ExamplePart>

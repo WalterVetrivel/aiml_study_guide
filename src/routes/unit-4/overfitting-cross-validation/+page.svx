@@ -9,6 +9,10 @@ id: t32
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import OverfittingFigure from './OverfittingFigure.svelte';
 	import KFoldFigure from './KFoldFigure.svelte';
+	import Kfold084Example from '#lib/examples/unit-4/kfold-084.svx';
+	import Kfold82Example from '#lib/examples/unit-4/kfold-82.svx';
+	import ChooseDepthExample from '#lib/examples/unit-4/choose-depth.svx';
+	import Revision from '#lib/revision/unit-4/overfitting-cross-validation.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -32,6 +36,10 @@ We want a model that works well on *new, unseen data*. This is called <Term id="
 | *Training error* | High | Low | Very low |
 | *Test error* | High | Low | *High* |
 | *Bias and variance* | High bias | Balanced | High variance |
+| *Example* | A straight line for curved data | A smooth curve that follows the trend | A curve that passes through every point |
+| *What to do* | Use a more complex model or better features | Keep the model | Add data, regularise or use a simpler model |
+
+*Bias* is the error of a model that is too simple. *Variance* is the error of a model that is too sensitive to the training data. When a model becomes more complex, its bias falls and its variance rises. So choose the complexity with the lowest *validation* error, not the lowest training error.
 
 The figure fits a polynomial to 10 training points. Increase the degree. The training error always goes down, but the test error goes up again.
 
@@ -63,7 +71,8 @@ The figure fits a polynomial to 10 training points. Increase the degree. The tra
 | *Early stopping* | Stops training when the validation error starts to rise |
 | *Dropout* | Turns off random neurons while a neural network trains |
 | *Ensemble methods* | Join many models, as in bagging and random forests |
-| *Cross-validation* | Shows overfitting, and helps us choose a model that does not overfit |
+
+Cross-validation *detects* overfitting. It helps us to choose a better model, but it does not change the model itself.
 
 ## Cross-validation
 
@@ -88,21 +97,25 @@ This is the most common method.
 3. *Repeat K times*. Each fold is the test fold once.
 4. Take the *average* of the K results.
 
-*Example with K = 5:*
-
-| Round | Test fold | Training folds | Accuracy |
-| --- | --- | --- | --- |
-| 1 | Fold 1 | 2, 3, 4, 5 | 80% |
-| 2 | Fold 2 | 1, 3, 4, 5 | 85% |
-| 3 | Fold 3 | 1, 2, 4, 5 | 90% |
-| 4 | Fold 4 | 1, 2, 3, 5 | 75% |
-| 5 | Fold 5 | 1, 2, 3, 4 | 80% |
-
-Final accuracy = (80 + 85 + 90 + 75 + 80) ÷ 5 = *82%*
-
 <KFoldFigure />
 
 *Every example is used for both training and testing*, but never in the same round. Common values are K = 5 and K = 10.
+
+| Aspect | Hold-out | K-fold |
+| --- | --- | --- |
+| *Splits and trained models* | One | K |
+| *Data used for testing* | Only the test part | Every sample is tested once |
+| *Reliability* | Depends on one split | Better, because it is an average |
+| *Computation* | Low | About K times higher |
+| *Suitable for* | Large datasets | Small and medium datasets |
+
+### Worked example: average of five folds
+
+<Kfold084Example />
+
+### Worked example: folds and rounds
+
+<Kfold82Example />
 
 ### Stratified K-fold
 
@@ -140,15 +153,29 @@ For data in time order, such as daily sales, we must *not shuffle*. We train on 
 | *Uses all the data* for training and testing | LOOCV is very slow for large datasets |
 | Useful for *small datasets* and for choosing a model | Needs care with time series |
 
+### Limitations of cross-validation
+
+- Do not use ordinary K-fold for *time-ordered data*, because the model would train on the future.
+- If the *same person or object* is in several folds, the score is too good.
+- Do the *scaling and feature selection* again inside each training part. Otherwise, information leaks from the test fold.
+- Do not use the tuning folds for the *final score*. Keep a separate test set.
+
+## Model selection with cross-validation
+
+Cross-validation helps us to choose between models, or between values of a hyperparameter:
+
+1. Keep a *test set* aside.
+2. Run *K-fold cross-validation* on the rest of the data for each model.
+3. Choose the model with the *best average score*.
+4. Train it again on all the data except the test set, and *test it once*.
+
+### Worked example: choosing the depth of a tree
+
+<ChooseDepthExample />
+
 <KeyPoints>
 
-- *Overfitting*: low training error and high test error. The model learned the noise.
-- *Underfitting*: high training error and high test error. The model is too simple.
-- Reduce overfitting with *more data, regularisation, pruning, early stopping, dropout, feature selection* and *ensembles*.
-- *K-fold*: train on K − 1 folds, test on 1 fold, repeat K times and take the average.
-- *Stratified K-fold* keeps the class proportions in each fold.
-- *LOOCV* is K-fold with K equal to the number of samples.
-- For *time series*, train on the past and test on the future.
+<Revision />
 
 </KeyPoints>
 

@@ -1,0 +1,46 @@
+---
+title: 'Finding the evidence first'
+topic: t12
+section: 'worked-example-an-email-with-offer'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BayesRuleFigure from '#lib/engines/bayes/BayesRuleFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+40% of emails are spam. The word "offer" is in 50% of spam emails and in 5% of other emails. An email has the word "offer". What is the probability that it is spam?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+P(offer) is not given. Find it by adding the two cases:
+
+```math
+P(B) = P(B \mid A) \, P(A) + P(B \mid \neg A) \, P(\neg A)
+```
+
+Then use Bayes' rule.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. P(spam) = 0.4, so P(not spam) = 1 − 0.4 = 0.6.
+2. "offer" in spam: 0.5 × 0.4 = 0.2.
+3. "offer" in other emails: 0.05 × 0.6 = 0.03.
+4. P(offer) = 0.2 + 0.03 = 0.23.
+5. P(spam | offer) = 0.2 ÷ 0.23 = 0.87.
+
+</ExamplePart>
+
+<BayesRuleFigure />
+
+<ExamplePart kind="answer">
+
+P(spam | offer) = *0.87*. The word "offer" raises the probability of spam from 0.40 to 0.87.
+
+</ExamplePart>

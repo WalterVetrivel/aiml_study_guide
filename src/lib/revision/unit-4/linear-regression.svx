@@ -1,0 +1,16 @@
+- *Linear regression* fits ŷ = w₀ + w₁x₁ + ... to the data.
+- One feature gives a *line*, two give a *plane*, and more give a *hyperplane*.
+- *Least squares* makes the *sum of squared errors* as small as possible.
+- The *normal equation* gives the best weights directly, without repeated steps.
+- Use *gradient descent* when there are many features or a lot of data.
+- The assumptions are a linear relationship, independent errors, constant variance, normal errors and little multicollinearity.
+
+### Formulas to remember
+
+- Model: *ŷ = w₀ + w₁x₁ + w₂x₂ + ...*
+- Slope: *w₁ = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)²*
+- Intercept: *w₀ = ȳ − w₁x̄*
+- *SSE = Σ(y − ŷ)²*
+- *R² = 1 − SSE ÷ Σ(y − ȳ)²*
+- Normal equation: *w = (XᵀX)⁻¹Xᵀy*
+- Gradients: *Σ(ŷ − y) ÷ n* for w₀, and *Σ(ŷ − y)x ÷ n* for w₁

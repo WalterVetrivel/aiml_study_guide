@@ -1,0 +1,50 @@
+---
+title: 'Proof by resolution'
+topic: t11
+section: 'worked-example-tom-by-resolution'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import ResolutionFigure from '#lib/engines/logic/ResolutionFigure.svelte';
+	import { tomKb } from '#lib/engines/logic/proof';
+</script>
+
+<ExamplePart kind="question">
+
+Prove `Animal(Tom)` by *resolution*. Use the knowledge base from the Tom example.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Assume that the goal is *false*. Write everything as clauses. Then combine clauses that contain opposite statements. If nothing is left, the assumption was wrong, so the goal is true.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Replace x with Tom, and change each → to ¬ and ∨.
+
+| Clause | Statement | From |
+| --- | --- | --- |
+| C1 | `¬Cat(Tom) ∨ Mammal(Tom)` | Rule 1 |
+| C2 | `¬Mammal(Tom) ∨ Animal(Tom)` | Rule 2 |
+| C3 | `Cat(Tom)` | Fact |
+| C4 | `¬Animal(Tom)` | The goal, made false |
+
+2. Combine C2 and C4. `Animal(Tom)` and its opposite cancel. This leaves C5: `¬Mammal(Tom)`.
+3. Combine C1 and C5. `Mammal(Tom)` cancels. This leaves C6: `¬Cat(Tom)`.
+4. Combine C3 and C6. `Cat(Tom)` cancels. Nothing is left. This is the *empty clause*.
+
+</ExamplePart>
+
+<ResolutionFigure title="Proof by resolution: Tom is an animal" kb={tomKb} query="Animal(Tom)" />
+
+The figure writes → as ⇒.
+
+<ExamplePart kind="answer">
+
+The empty clause is a contradiction. So `¬Animal(Tom)` is false, and *`Animal(Tom)` is true*.
+
+</ExamplePart>

@@ -1,0 +1,55 @@
+---
+title: 'Three rounds of AdaBoost'
+topic: t37
+section: 'worked-example-three-rounds'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BoostFigure from '#lib/engines/ml/BoostFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+There are ten examples, x = 0 to 9, in two classes. No single split can separate them. Run three rounds of AdaBoost with decision stumps. Then find the class of x = 4.
+
+| x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| *Class* | + | + | + | − | − | − | + | + | + | − |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+In each round, choose the stump with the *smallest weighted error*. Find ε, β and the vote. Then change the weights, and normalise. At the end, add the votes for each class.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Round 1.* Each weight is 0.1. The best stump predicts + if x is less than 2.5. It is wrong for 6, 7 and 8.
+   - ε = 0.1 + 0.1 + 0.1 = 0.3
+   - β = 0.3 ÷ 0.7 = 0.429
+   - Vote = ln(1 ÷ 0.429) = 0.847
+   - New weights: 0.071 for a correct example and 0.167 for a wrong one
+2. *Round 2.* The best stump predicts + if x is less than 8.5. It is wrong for 3, 4 and 5.
+   - ε = 3 × 0.0714 = 0.214
+   - β = 0.214 ÷ 0.786 = 0.273
+   - Vote = ln(1 ÷ 0.273) = 1.299
+3. *Round 3.* The best stump predicts + if x is more than 5.5. It is wrong for 0, 1, 2 and 9.
+   - ε = 0.182
+   - β = 0.182 ÷ 0.818 = 0.222
+   - Vote = ln(1 ÷ 0.222) = 1.504
+4. *Final vote for x = 4.* Stump 1 says −, stump 2 says + and stump 3 says −.
+   - Total for +: 1.299
+   - Total for −: 0.847 + 1.504 = 2.351
+
+</ExamplePart>
+
+<BoostFigure />
+
+<ExamplePart kind="answer">
+
+The answer for x = 4 is *−*, which is correct. Each stump makes at least three mistakes, but the three together make *no mistakes*.
+
+</ExamplePart>

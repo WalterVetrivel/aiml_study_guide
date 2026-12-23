@@ -1,0 +1,15 @@
+- A *linear classifier* separates classes with a line, a plane or a hyperplane.
+- A *discriminant function* gives a score to each class. The highest score wins.
+- For two classes: g(x) > 0 gives class +1 and g(x) < 0 gives class −1.
+- *Logistic regression* uses the *sigmoid* function to give a probability.
+- The decision rule is: class 1 if P ≥ 0.5. The boundary is where *wᵀx + b = 0*.
+- The loss is *binary cross-entropy*, and we minimise it with gradient descent.
+- For many classes, use *One-vs-Rest* or *softmax*.
+
+### Formulas to remember
+
+- Discriminant: *g(x) = wᵀx + b*
+- Distance from the boundary: *|g(x)| ÷ ‖w‖*
+- Sigmoid: *σ(z) = 1 ÷ (1 + e⁻ᶻ)*
+- Loss of one example: *−ln(P)* for class 1, and *−ln(1 − P)* for class 0
+- Softmax: *eᶻ of the class ÷ the total of eᶻ over all classes*

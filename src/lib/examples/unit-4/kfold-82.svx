@@ -1,0 +1,41 @@
+---
+title: 'Folds and rounds'
+topic: t32
+section: 'worked-example-folds-and-rounds'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+In 5-fold cross-validation, the accuracies are 80%, 85%, 90%, 75% and 80%. Which folds are used in each round? What is the final accuracy?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+In each round, a different fold is the test fold. The other four folds are used for training. Then take the average.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Round | Test fold | Training folds | Accuracy |
+| --- | --- | --- | --- |
+| 1 | Fold 1 | 2, 3, 4, 5 | 80% |
+| 2 | Fold 2 | 1, 3, 4, 5 | 85% |
+| 3 | Fold 3 | 1, 2, 4, 5 | 90% |
+| 4 | Fold 4 | 1, 2, 3, 5 | 75% |
+| 5 | Fold 5 | 1, 2, 3, 4 | 80% |
+
+Average = (80 + 85 + 90 + 75 + 80) ÷ 5 = 410 ÷ 5 = 82.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The final accuracy is *82%*. Every example is tested exactly once.
+
+</ExamplePart>

@@ -1,0 +1,52 @@
+---
+title: 'One epoch of SGD'
+topic: t23
+section: 'worked-example-one-epoch-of-sgd'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Fit the model ŷ = wx to the examples (2, 6), (1, 3) and (3, 9) with SGD. Start from w = 1 with a learning rate of 0.1. Do one epoch.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+SGD updates the weight after *every example*. For one example, the loss is ½(ŷ − y)². For each example:
+
+1. Predict ŷ = wx.
+2. Find the gradient, (ŷ − y) × x.
+3. Update w ← w − 0.1 × gradient.
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+Put ŷ = wx in the loss: L = ½(wx − y)². By the chain rule, the derivative with respect to w is:
+
+dL/dw = (wx − y) × x = (ŷ − y) × x
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Example (x, y) | w | ŷ = wx | Gradient (ŷ − y) × x | New w |
+| --- | --- | --- | --- | --- |
+| (2, 6) | 1 | 2 | (2 − 6) × 2 = −8 | 1 + 0.8 = 1.8 |
+| (1, 3) | 1.8 | 1.8 | (1.8 − 3) × 1 = −1.2 | 1.8 + 0.12 = 1.92 |
+| (3, 9) | 1.92 | 5.76 | (5.76 − 9) × 3 = −9.72 | 1.92 + 0.972 = 2.892 |
+
+</ExamplePart>
+
+<PlotFigure title="The weight after each example" summary="Each example moves the weight closer to the true value, 3, which is the dashed line." points={[{ x: 0, y: 1, label: 'Start' }, { x: 1, y: 1.8, label: '(2, 6)' }, { x: 2, y: 1.92, label: '(1, 3)' }, { x: 3, y: 2.892 }]} lines={[{ points: [[0, 3], [3.5, 3]], reference: true }, { points: [[0, 1], [1, 1.8], [2, 1.92], [3, 2.892]] }]} xDomain={[0, 3.5]} yDomain={[0, 3.5]} xLabel="Examples used" yLabel="Weight w" below={['Start', '(1, 3)']} />
+
+<ExamplePart kind="answer">
+
+After one epoch, *w = 2.892*. This is close to the true value, 3, because every example gave one update. Batch gradient descent makes *only one* update in the same epoch.
+
+</ExamplePart>

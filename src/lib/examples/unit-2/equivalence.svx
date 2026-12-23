@@ -1,0 +1,38 @@
+---
+title: 'Logical equivalence'
+topic: t10
+section: 'worked-example-s--t--s--t'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Show that *S → T ≡ ¬S ∨ T*.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Build one truth table with both statements. They are equivalent if their columns are the same in *every row*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| S | T | S → T | ¬S | ¬S ∨ T | Same? |
+| --- | --- | --- | --- | --- | --- |
+| T | T | *T* | F | *T* | Yes |
+| T | F | *F* | F | *F* | Yes |
+| F | T | *T* | T | *T* | Yes |
+| F | F | *T* | T | *T* | Yes |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The two columns are the same, so *S → T ≡ ¬S ∨ T*. We can always replace → with ¬ and ∨.
+
+</ExamplePart>

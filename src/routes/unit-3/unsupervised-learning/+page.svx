@@ -9,6 +9,9 @@ id: t19
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PcaFigure from './PcaFigure.svelte';
 	import { href } from '#lib/paths';
+	import FiveTransactionsExample from '#lib/examples/unit-3/five-transactions.svx';
+	import EightBasketsExample from '#lib/examples/unit-3/eight-baskets.svx';
+	import Revision from '#lib/revision/unit-3/unsupervised-learning.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -95,7 +98,10 @@ Turn the line in the figure. Find the direction that keeps the most variance.
 4. Keep the *k eigenvectors with the largest eigenvalues*.
 5. *Project* the data onto them.
 
-Other methods are *t-SNE*, which draws high-dimensional data in 2D, and *autoencoders*, which are neural networks.
+### Other methods
+
+- *t-SNE* (t-distributed stochastic neighbour embedding) places similar points close together in two or three dimensions, so that we can plot data with many features.
+- *Autoencoders* are neural networks. They compress the data into a small code and then rebuild it.
 
 ## Association rule learning
 
@@ -107,38 +113,31 @@ Other methods are *t-SNE*, which draws high-dimensional data in 2D, and *autoenc
 
 *Example:* *market basket analysis*. "If a customer buys bread, they are likely to buy butter." The shop can put these items near each other.
 
-Two numbers tell us how good a rule X → Y is:
+Three numbers tell us how useful a rule X → Y is:
 
-- <Term id="support">Support</Term> = the share of all baskets that have *both X and Y*
-- <Term id="confidence">Confidence</Term> = of the baskets that have X, the share that *also have Y*
+| Measure | Formula | Meaning |
+| --- | --- | --- |
+| <Term id="support">Support</Term> | $`P(X, Y)`$ | How often *both X and Y* are bought together |
+| <Term id="confidence">Confidence</Term> | $`P(Y \mid X) = \frac{P(X, Y)}{P(X)}`$ | How often Y is bought *when X is bought* |
+| *Lift* | $`\frac{P(Y \mid X)}{P(Y)}`$ | More than 1: X makes Y more likely. Less than 1: X makes Y less likely. |
 
-### Worked example: bread and butter
+### Worked example: five transactions
 
-A shop has 8 baskets:
+<FiveTransactionsExample />
 
-| Basket | Items |
-| --- | --- |
-| 1 | bread, milk |
-| 2 | bread, butter, eggs, milk |
-| 3 | butter, eggs, milk |
-| 4 | bread, butter, milk |
-| 5 | bread, butter, eggs |
-| 6 | bread, butter, milk |
-| 7 | bread, eggs |
-| 8 | butter, milk |
+### Worked example: eight baskets
 
-For the rule *bread → butter*:
-
-- Bread and butter are together in baskets 2, 4, 5 and 6. Support = 4 ÷ 8 = *0.5*
-- Bread is in 6 baskets, and 4 of them also have butter. Confidence = 4 ÷ 6 = *0.67*
-
-So 67% of the customers who bought bread also bought butter.
+<EightBasketsExample />
 
 ### Apriori algorithm
 
 The <Term id="apriori">Apriori algorithm</Term> first finds the *frequent itemsets*. These are sets of items whose support is at least a chosen minimum. Then it makes rules from them.
 
 It uses one idea to save time: *if a set is not frequent, no larger set that contains it can be frequent*. So it does not check those larger sets.
+
+### Eclat algorithm
+
+The *Eclat algorithm* finds the same frequent itemsets. For each item, it stores the *list of transactions* that contain the item. To count a pair of items, it finds the transactions that are in both lists. This is often faster.
 
 ## Anomaly detection
 
@@ -153,6 +152,15 @@ It uses one idea to save time: *if a set is not frequent, no larger set that con
 - *Fraud detection:* a card is always used in Salem for small amounts. One day it is used in another country for a very large amount.
 - *Manufacturing:* finding defective products.
 - *Cybersecurity:* unusual traffic in a network.
+
+## Differences between unsupervised and supervised learning
+
+| Aspect | Unsupervised learning | Supervised learning |
+| --- | --- | --- |
+| *Data* | Unlabelled | Labelled (input and output pairs) |
+| *Goal* | Find hidden patterns or structures | Predict outputs for given inputs |
+| *Examples* | Clustering, anomaly detection, PCA | Classification, regression |
+| *Evaluation* | Difficult, because there is no correct answer | Uses accuracy, MAE, MSE and other metrics |
 
 ## Advantages and challenges
 
@@ -173,14 +181,7 @@ It uses one idea to save time: *if a set is not frequent, no larger set that con
 
 <KeyPoints>
 
-- *Unsupervised learning* finds patterns in unlabelled data.
-- The four types are *clustering, dimensionality reduction, association rule learning* and *anomaly detection*.
-- *Clustering*: K-means, hierarchical clustering and DBSCAN.
-- *PCA* keeps the directions with the *largest variance*.
-- *Support* is the share of baskets with both items. *Confidence* is the share of baskets with X that also have Y.
-- *Apriori* finds frequent itemsets and then makes rules.
-- *Anomaly detection* finds outliers, such as fraud.
-- The main challenge is evaluation, because there are no labels.
+<Revision />
 
 </KeyPoints>
 

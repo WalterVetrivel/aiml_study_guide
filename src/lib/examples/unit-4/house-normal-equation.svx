@@ -1,0 +1,67 @@
+---
+title: 'House prices with two features'
+topic: t24
+section: 'worked-example-house-prices'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Fit a model that predicts the price of a house from its size and its number of bedrooms. Then predict the price of a house of 2,500 sq. ft. with 3 bedrooms.
+
+| Size x₁ (1,000 sq. ft.) | Bedrooms x₂ | Price y (lakhs of rupees) |
+| --- | --- | --- |
+| 1 | 1 | 35 |
+| 2 | 1 | 45 |
+| 2 | 2 | 50 |
+| 3 | 2 | 60 |
+| 3 | 3 | 65 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Write the data as a matrix X and a vector y. The first column of X is all 1s, for the intercept. Then solve the *normal equation*:
+
+(XᵀX) w = Xᵀy
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Write X and y, and multiply.
+
+```math
+X = \begin{bmatrix} 1 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 2 & 2 \\ 1 & 3 & 2 \\ 1 & 3 & 3 \end{bmatrix}, \quad X^T X = \begin{bmatrix} 5 & 11 & 9 \\ 11 & 27 & 22 \\ 9 & 22 & 19 \end{bmatrix}, \quad X^T y = \begin{bmatrix} 255 \\ 600 \\ 495 \end{bmatrix}
+```
+
+2. The normal equation gives three equations:
+   - 5w₀ + 11w₁ + 9w₂ = 255
+   - 11w₀ + 27w₁ + 22w₂ = 600
+   - 9w₀ + 22w₁ + 19w₂ = 495
+3. Remove w₀. Five times the second equation minus 11 times the first gives 14w₁ + 11w₂ = 195.
+4. Five times the third equation minus 9 times the first gives 11w₁ + 14w₂ = 180.
+5. Solve these two equations: 14 × 195 − 11 × 180 = 750, and 14 × 14 − 11 × 11 = 75. So w₁ = 750 ÷ 75 = 10.
+6. Then 11w₂ = 195 − 14 × 10 = 55, so w₂ = 5.
+7. From the first equation: 5w₀ = 255 − 11 × 10 − 9 × 5 = 100, so w₀ = 20.
+8. For the new house: ŷ = 20 + 10 × 2.5 + 5 × 3 = 60.
+
+</ExamplePart>
+
+<BarsFigure title="Parts of the predicted price" summary="The prediction adds the intercept and one part for each feature. The total is 60 lakhs." digits={0} unit=" lakhs" bars={[{ label: 'Intercept', value: 20 }, { label: 'Size: 10 × 2.5', value: 25 }, { label: 'Bedrooms: 5 × 3', value: 15 }, { label: 'Predicted price', value: 60, highlight: true }]} />
+
+<ExamplePart kind="check">
+
+Use the third equation: 9 × 20 + 22 × 10 + 19 × 5 = 180 + 220 + 95 = 495.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The model is *ŷ = 20 + 10x₁ + 5x₂*. The house costs about *60 lakhs of rupees*. For the same number of bedrooms, each extra 1,000 sq. ft. adds 10 lakhs.
+
+</ExamplePart>

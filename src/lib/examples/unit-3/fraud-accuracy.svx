@@ -1,0 +1,38 @@
+---
+title: 'High accuracy that misleads'
+topic: t18
+section: 'worked-example-when-accuracy-misleads'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+In a bank, 990 of 1000 transactions are normal and 10 are fraud. A model always says "normal". Find its accuracy and its recall for fraud.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Fraud is the positive class. The model never says "fraud", so TP = 0 and FP = 0.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. All 10 fraud transactions are missed, so FN = 10. The 990 normal transactions are correct, so TN = 990.
+2. Accuracy = (0 + 990) ÷ 1000 = 0.99.
+3. Recall = 0 ÷ (0 + 10) = 0.
+
+</ExamplePart>
+
+<BarsFigure title="Accuracy hides the problem" summary="The model is almost always correct, but it never finds fraud." max={1} bars={[{ label: 'Accuracy', value: 0.99 }, { label: 'Recall for fraud', value: 0, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+The accuracy is *99%*, but the recall is *0*. The model finds no fraud, so it is useless. For *imbalanced* data, use precision, recall and F1-score.
+
+</ExamplePart>

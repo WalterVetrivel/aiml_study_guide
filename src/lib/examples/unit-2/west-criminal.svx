@@ -1,0 +1,53 @@
+---
+title: 'Colonel West is a criminal'
+topic: t11
+section: 'worked-example-colonel-west-is-a-criminal'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import CrimeProofFigure from '#lib/engines/logic/CrimeProofFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All of its missiles were sold to it by Colonel West, who is American. *Prove that Colonel West is a criminal.*
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Write the sentences in first-order logic. Then use *forward chaining*: start with the facts, and apply the rules until you reach the goal.
+
+The variables in the rules mean "for all". Nono has some missile, so give it a name, *M1*.
+
+| No. | English | First-order logic |
+| --- | --- | --- |
+| 1 | It is a crime for an American to sell weapons to hostile nations | `American(x) ∧ Weapon(y) ∧ Sells(x, y, z) ∧ Hostile(z) → Criminal(x)` |
+| 2 | Nono has some missiles | `Owns(Nono, M1)` and `Missile(M1)` |
+| 3 | West sold all of Nono's missiles to it | `Missile(x) ∧ Owns(Nono, x) → Sells(West, x, Nono)` |
+| 4 | Missiles are weapons | `Missile(x) → Weapon(x)` |
+| 5 | An enemy of America is hostile | `Enemy(x, America) → Hostile(x)` |
+| 6 | Nono is an enemy of America | `Enemy(Nono, America)` |
+| 7 | West is American | `American(West)` |
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Rule | Facts used | Substitution | New fact |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | `Missile(M1)` | x = M1 | `Weapon(M1)` |
+| 2 | 3 | `Missile(M1)` and `Owns(Nono, M1)` | x = M1 | `Sells(West, M1, Nono)` |
+| 3 | 5 | `Enemy(Nono, America)` | x = Nono | `Hostile(Nono)` |
+| 4 | 1 | `American(West)` and the three new facts | x = West, y = M1, z = Nono | *`Criminal(West)`* |
+
+</ExamplePart>
+
+<CrimeProofFigure />
+
+<ExamplePart kind="answer">
+
+All four conditions of rule 1 are true. So `Criminal(West)` is true, and *Colonel West is a criminal*.
+
+</ExamplePart>

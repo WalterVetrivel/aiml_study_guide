@@ -1,0 +1,58 @@
+---
+title: 'Ridge and lasso with one weight'
+topic: t25
+section: 'worked-example-one-weight'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	
+	const ridge = sample((lambda) => 6 / (10 + lambda), 0, 20);
+</script>
+
+<ExamplePart kind="question">
+
+For the experience and salary data, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. Find the slope with ridge and with lasso for λ = 0, 2, 10 and 12.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For one feature, the slopes are:
+
+- Least squares: w₁ = 6 ÷ 10
+- Ridge: w₁ = 6 ÷ (10 + λ)
+- Lasso: w₁ = (6 − λ/2) ÷ 10, and 0 if this is negative
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+Use the centred data, so that only the slope w is left. The error part of the cost has the derivative −2 × 6 + 2 × 10w.
+
+1. *Ridge* adds λw², with the derivative 2λw. Set the total to zero: −12 + 20w + 2λw = 0. So w = 6 ÷ (10 + λ).
+2. *Lasso* adds λ|w|. For w > 0, its derivative is λ. Set the total to zero: −12 + 20w + λ = 0. So w = (6 − λ/2) ÷ 10.
+3. If the lasso result is negative, the best slope is 0.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| λ | Ridge slope | Lasso slope |
+| --- | --- | --- |
+| 0 | 6 ÷ 10 = 0.6 | 6 ÷ 10 = 0.6 |
+| 2 | 6 ÷ 12 = 0.5 | (6 − 1) ÷ 10 = 0.5 |
+| 10 | 6 ÷ 20 = 0.3 | (6 − 5) ÷ 10 = 0.1 |
+| 12 | 6 ÷ 22 = 0.27 | (6 − 6) ÷ 10 = 0 |
+
+</ExamplePart>
+
+<PlotFigure title="The slope for different values of λ" summary="The lasso line reaches 0 at λ = 12. The ridge curve comes closer to 0, but it does not reach it." lines={[{ points: ridge }, { points: [[0, 0.6], [12, 0], [20, 0]], series: 1 }]} legend={[{ label: 'Ridge', kind: 'line' }, { label: 'Lasso', kind: 'line' }]} xDomain={[0, 20]} yDomain={[0, 0.7]} xLabel="λ" yLabel="Slope" />
+
+<ExamplePart kind="answer">
+
+Ridge divides by a larger number, so the slope becomes *smaller but never 0*. Lasso subtracts, so the slope becomes *exactly 0* at λ = 12.
+
+</ExamplePart>

@@ -7,7 +7,8 @@ id: t35
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import ExplainFigure from './ExplainFigure.svelte';
+	import OnePatientExample from '#lib/examples/unit-4/one-patient.svx';
+	import Revision from '#lib/revision/unit-4/interpretability.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -40,14 +41,16 @@ It is most important in *healthcare, finance, law* and *autonomous systems*.
 
 ## Interpretable and black-box models
 
-| Model | Interpretability |
-| --- | --- |
-| Linear regression, logistic regression | *High* |
-| Decision tree | *High* |
-| Naive Bayes | *Medium* |
-| Random forest, gradient boosting | *Low* |
-| SVM | *Low* (with a non-linear kernel) |
-| Neural network | *Very low* |
+| Model | Interpretability | Reason |
+| --- | --- | --- |
+| *Linear regression* | *High* | Each weight shows the effect of one feature |
+| *Logistic regression* | *High* | Each weight shows how a feature changes the odds of a class |
+| *Decision tree* | *High* | We can read the path to a leaf as a rule |
+| *Naive Bayes* | *Medium* | We can look at the probability from each feature |
+| *SVM* | *Low* | With a non-linear kernel, the boundary is hard to describe |
+| *Random forest* | *Low* | The result comes from the votes of many trees |
+| *Gradient boosting* | *Low* | The result is a sum of many small trees |
+| *Neural network* | *Very low* | It has many layers and a very large number of weights |
 
 A model that is hard to understand is called a <Term id="black-box">black box</Term>. We see the input and the output, but not the reason.
 
@@ -115,20 +118,7 @@ A *positive* value pushes the prediction up. A *negative* value pushes it down.
 
 ### Worked example: one patient
 
-We use the diabetes model above. For a linear model with independent features, the SHAP value is simple: *weight × (patient's value − average value)*.
-
-| Feature | Average | Patient | Weight | SHAP value |
-| --- | --- | --- | --- | --- |
-| Glucose | 120 | 160 | 0.04 | 0.04 × 40 = *+1.60* |
-| BMI | 30 | 35 | 0.05 | 0.05 × 5 = *+0.25* |
-| Age | 40 | 50 | 0.02 | 0.02 × 10 = *+0.20* |
-
-1. For the average patient: z = −8 + 4.8 + 1.5 + 0.8 = −0.9. The probability is 0.29.
-2. For this patient: z = −0.9 + 1.60 + 0.25 + 0.20 = *1.15*. The probability is *0.76*.
-
-*Explanation:* the risk is high mainly because of the *glucose level*. Change the values in the figure and see how the explanation changes.
-
-<ExplainFigure />
+<OnePatientExample />
 
 ### LIME
 
@@ -151,14 +141,7 @@ LIME means *Local Interpretable Model-agnostic Explanations*. "Model-agnostic" m
 
 <KeyPoints>
 
-- *Interpretability* is how well a human can understand, explain and trust a model.
-- *High:* linear and logistic regression, decision trees. *Low:* random forests, SVM. *Very low:* neural networks.
-- *Model-based* methods use the model itself: coefficients and decision paths.
-- *Post-hoc* methods explain a trained model: feature importance, PDP, SHAP and LIME.
-- *Global* explanations are for the whole model. *Local* explanations are for one prediction.
-- *SHAP* shows how much each feature adds to a prediction.
-- *LIME* fits a simple model near one example.
-- There is often a *trade-off* between accuracy and interpretability.
+<Revision />
 
 </KeyPoints>
 

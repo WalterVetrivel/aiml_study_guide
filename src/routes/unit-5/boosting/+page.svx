@@ -7,8 +7,11 @@ id: t37
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import BoostFigure from './BoostFigure.svelte';
 	import { href } from '#lib/paths';
+	import AdaboostFirstUpdateExample from '#lib/examples/unit-5/adaboost-first-update.svx';
+	import VoteSizesExample from '#lib/examples/unit-5/vote-sizes.svx';
+	import AdaboostThreeRoundsExample from '#lib/examples/unit-5/adaboost-three-rounds.svx';
+	import Revision from '#lib/revision/unit-5/boosting.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -87,35 +90,26 @@ Some books use half of this value and call it α (alpha). The final answer is th
 
 </Callout>
 
+### AdaBoost.M1
+
+There are many versions of AdaBoost. *AdaBoost.M1* is the original one, and the steps above describe it. In this version, the weight of an example is the *probability that it is drawn* for the training sample of the next learner.
+
+- β is less than 1. So the probability of a correct example goes down. After normalising, the probability of a wrong example goes *up*.
+- The base learners must be *simple*. Otherwise, the next sample would have only a few outliers and noisy examples, repeated many times.
+- *Decision stumps* are common. They have some bias, but the decrease in variance is larger.
+- A linear discriminant has low variance, so AdaBoost does not improve it.
+
+### Worked example: one update
+
+<AdaboostFirstUpdateExample />
+
+### Worked example: error and vote
+
+<VoteSizesExample />
+
 ### Worked example: three rounds
 
-There are ten examples, x = 0 to 9, in two classes. No single split can separate them.
-
-| x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| *Class* | + | + | + | − | − | − | + | + | + | − |
-
-*Round 1.* Each weight is 0.1. The best stump predicts + if x is less than 2.5. It is wrong for 6, 7 and 8.
-
-- ε = 0.1 + 0.1 + 0.1 = *0.3*
-- β = 0.3 ÷ 0.7 = *0.429*
-- Vote = log(1/0.429) = *0.847*
-- Correct examples: 0.1 × 0.429 = 0.0429. Wrong examples stay at 0.1.
-- The sum is 7 × 0.0429 + 3 × 0.1 = 0.6. After dividing by 0.6, the weights are *0.071* (correct) and *0.167* (wrong).
-
-*Rounds 2 and 3* work in the same way:
-
-| Round | Stump predicts + if | Wrong examples | Error ε | β | Vote |
-| --- | --- | --- | --- | --- | --- |
-| 1 | x is less than 2.5 | 6, 7, 8 | 0.300 | 0.429 | 0.847 |
-| 2 | x is less than 8.5 | 3, 4, 5 | 0.214 | 0.273 | 1.299 |
-| 3 | x is more than 5.5 | 0, 1, 2, 9 | 0.182 | 0.222 | 1.504 |
-
-*Final vote for x = 4:* stump 1 says −, stump 2 says + and stump 3 says −. The total for + is 1.299. The total for − is 0.847 + 1.504 = 2.351. The answer is *−*, which is correct.
-
-Each stump makes at least three mistakes, but the three together make *no mistakes*.
-
-<BoostFigure />
+<AdaboostThreeRoundsExample />
 
 <Callout type="remember">
 
@@ -149,17 +143,16 @@ The training error can reach 0, and the margin can still grow in the next rounds
 | Few settings to choose | Training *cannot be parallel* |
 | Often *high accuracy* | Harder to interpret than one tree |
 
-*Applications:* face detection, spam filtering, customer loss prediction and medical diagnosis.
+*Applications:*
+
+- *Face detection:* many simple features together find faces in an image.
+- *Credit scoring:* customer details show if a loan is risky.
+- *Search ranking:* the most relevant results come first.
+- *Medical diagnosis* and *spam filtering*.
 
 <KeyPoints>
 
-- *Boosting* trains learners in sequence. Each one works on the mistakes of the previous ones.
-- A *weak learner* has an error less than 1/2. Boosting makes a *strong learner* from weak learners.
-- The original algorithm uses three learners and needs a very large training set.
-- *AdaBoost* uses the same training set again, with *new weights* after each round.
-- Correct examples are multiplied by *β = ε / (1 − ε)*, and then all the weights are normalised.
-- The vote of a learner is *log(1/β)*. A smaller error gives a larger vote.
-- AdaBoost works because it *increases the margin*.
+<Revision />
 
 </KeyPoints>
 

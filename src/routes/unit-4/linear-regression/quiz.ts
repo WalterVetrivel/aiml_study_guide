@@ -88,5 +88,30 @@ export const quiz: QuizQuestion[] = [
 		answer: 3,
 		explanation: 'It means constant variance of the errors.',
 		section: '#assumptions-of-linear-regression'
+	},
+	{
+		id: 't24-q9',
+		type: 'numeric',
+		prompt:
+			'The line is ŷ = 33.8 + 7.4x, where x is the hours of study. What are the predicted marks for 6 hours?',
+		answer: 78.2,
+		tolerance: 0.01,
+		explanation: '33.8 + 7.4 × 6 = 33.8 + 44.4 = 78.2.',
+		section: '#worked-example-hours-of-study-and-marks'
+	},
+	{
+		id: 't24-q10',
+		type: 'single',
+		prompt: 'A model is ŷ = 20 + 10x₁ + 5x₂. What does the weight 5 mean?',
+		options: [
+			'The price is 5 when all inputs are 0',
+			'ŷ increases by 5 when x₁ increases by 1',
+			'ŷ increases by 5 when x₂ increases by 1 and x₁ stays the same',
+			'5% of the variation is explained'
+		],
+		answer: 2,
+		explanation:
+			'Each weight shows the change in y for its own feature, when the other features do not change.',
+		section: '#single-and-multiple-variables'
 	}
 ];

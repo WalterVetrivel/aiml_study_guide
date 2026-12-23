@@ -96,5 +96,43 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'Resolution is a proof by contradiction. If the negated goal leads to the empty clause, the goal is true.',
 		section: '#resolution'
+	},
+	{
+		id: 't11-q9',
+		type: 'single',
+		prompt: 'Which formula means “Every student takes at least one course”?',
+		options: [
+			'∀x (Student(x) → ∃y (Course(y) ∧ Takes(x, y)))',
+			'∃x (Student(x) ∧ ∀y Takes(x, y))',
+			'∀x (Student(x) ∧ Course(x))',
+			'∃y ∀x (Student(x) ∧ Course(y))'
+		],
+		answer: 0,
+		explanation: '“Every” needs ∀ with →. “At least one” needs ∃ with ∧.',
+		section: '#worked-example-four-english-sentences'
+	},
+	{
+		id: 't11-q10',
+		type: 'single',
+		prompt: 'What does “first-order logic is semi-decidable” mean?',
+		options: [
+			'Half of all statements are true',
+			'A statement that follows can be proved, but no algorithm can always tell us that a statement does not follow',
+			'It uses only two quantifiers',
+			'It can handle probabilities'
+		],
+		answer: 1,
+		explanation:
+			'There is a proof for every statement that follows. When a statement does not follow, the search may never stop.',
+		section: '#limitations-of-first-order-logic'
+	},
+	{
+		id: 't11-q11',
+		type: 'multiple',
+		prompt: 'Which of these are in first-order logic but not in propositional logic?',
+		options: ['Quantifiers', 'Connectives', 'Variables for objects', 'Truth values'],
+		answer: [0, 2],
+		explanation: 'Both logics have connectives, and in both a statement is true or false.',
+		section: '#propositional-logic-versus-first-order-logic'
 	}
 ];

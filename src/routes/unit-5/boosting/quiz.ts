@@ -95,5 +95,83 @@ export const quiz: QuizQuestion[] = [
 		answer: [1, 0, 3, 2],
 		explanation: 'The new weights are ready for the next learner after normalising.',
 		section: '#algorithm-steps'
+	},
+	{
+		id: 't37-q9',
+		type: 'numeric',
+		prompt:
+			'Ten examples have the weight 0.1 each. A learner classifies 3 of them wrongly. What is its error ε?',
+		answer: 0.3,
+		explanation: 'ε is the total weight of the wrong examples: 3 × 0.1 = 0.3.',
+		section: '#worked-example-one-update'
+	},
+	{
+		id: 't37-q10',
+		type: 'numeric',
+		prompt:
+			'In AdaBoost, a learner has β = 0.25. What is its vote, ln(1 ÷ β)? Give two decimal places.',
+		answer: 1.39,
+		tolerance: 0.01,
+		explanation: 'ln(1 ÷ 0.25) = ln 4 = 1.39.',
+		section: '#worked-example-error-and-vote'
+	},
+	{
+		id: 't37-q11',
+		type: 'single',
+		prompt: 'An AdaBoost learner has an error of 0.5. What is its vote?',
+		options: ['0', '0.5', '1', '2'],
+		answer: 0,
+		explanation: 'β = 1, and ln 1 = 0. The learner is only guessing, so it has no vote.',
+		section: '#worked-example-error-and-vote'
+	},
+	{
+		id: 't37-q12',
+		type: 'numeric',
+		prompt:
+			'After an AdaBoost update, the weights are 0.0429 for each of 7 examples and 0.1 for each of 3 examples. The total is 0.6. What is the normalised weight of one of the 3 examples? Give two decimal places.',
+		answer: 0.17,
+		tolerance: 0.01,
+		explanation: '0.1 ÷ 0.6 = 0.17.',
+		section: '#worked-example-one-update'
+	},
+	{
+		id: 't37-q13',
+		type: 'single',
+		prompt:
+			'Three stumps vote on an example. Two say −, with votes 0.85 and 1.50. One says +, with a vote of 1.30. What is the final class?',
+		options: ['+', '−', 'It is a tie', 'We cannot know'],
+		answer: 1,
+		explanation: 'The total for − is 0.85 + 1.50 = 2.35, and the total for + is 1.30.',
+		section: '#worked-example-three-rounds'
+	},
+	{
+		id: 't37-q14',
+		type: 'single',
+		prompt: 'Why is AdaBoost sensitive to noisy labels?',
+		options: [
+			'It ignores hard examples',
+			'It uses only one learner',
+			'Wrong labels get larger and larger weights',
+			'It needs scaled features'
+		],
+		answer: 2,
+		explanation:
+			'An example with a wrong label is misclassified again and again, so its weight becomes very large.',
+		section: '#advantages-disadvantages-and-applications'
+	},
+	{
+		id: 't37-q15',
+		type: 'single',
+		prompt: 'Why does AdaBoost work well?',
+		options: [
+			'It increases the margin',
+			'It uses deep trees',
+			'It trains the learners in parallel',
+			'It removes difficult examples'
+		],
+		answer: 0,
+		explanation:
+			'With a larger margin, the examples are better separated, and an error is less likely.',
+		section: '#why-adaboost-works'
 	}
 ];

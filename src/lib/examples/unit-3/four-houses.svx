@@ -1,0 +1,63 @@
+---
+title: 'Four house prices'
+topic: t18
+section: 'worked-example-four-house-prices'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A model predicts the prices of four houses, in lakhs of rupees. Find the MAE, MSE, RMSE and R².
+
+| House | Actual price y | Predicted price ŷ |
+| --- | --- | --- |
+| 1 | 50 | 52 |
+| 2 | 60 | 57 |
+| 3 | 70 | 71 |
+| 4 | 80 | 78 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the error y − ŷ for each house. Then use the formulas. Here n = 4 is the number of houses, and ȳ is the mean of the actual prices.
+
+- MAE = total of the error sizes ÷ n
+- MSE = total of the squared errors ÷ n
+- RMSE = √MSE
+- R² = 1 − (total of the squared errors) ÷ (total of (y − ȳ)²)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Fill in the table of errors.
+
+| y | ŷ | Error y − ŷ | Size of error | Squared error |
+| --- | --- | --- | --- | --- |
+| 50 | 52 | −2 | 2 | 4 |
+| 60 | 57 | 3 | 3 | 9 |
+| 70 | 71 | −1 | 1 | 1 |
+| 80 | 78 | 2 | 2 | 4 |
+| *Total* | | | *8* | *18* |
+
+2. MAE = 8 ÷ 4 = 2.
+3. MSE = 18 ÷ 4 = 4.5.
+4. RMSE = √4.5 = 2.12.
+5. The mean price is ȳ = (50 + 60 + 70 + 80) ÷ 4 = 65.
+6. Total of (y − ȳ)² = (−15)² + (−5)² + 5² + 15² = 500.
+7. R² = 1 − 18 ÷ 500 = 0.964.
+
+</ExamplePart>
+
+<PlotFigure title="Actual and predicted prices" summary="A point on the dashed line is a perfect prediction. The points are close to the line, so the errors are small." points={[{ x: 50, y: 52 }, { x: 60, y: 57 }, { x: 70, y: 71 }, { x: 80, y: 78 }]} lines={[{ points: [[45, 45], [85, 85]], reference: true }]} xDomain={[45, 85]} yDomain={[45, 85]} xLabel="Actual price (lakhs)" yLabel="Predicted price (lakhs)" />
+
+<ExamplePart kind="answer">
+
+MAE = *2*, MSE = *4.5*, RMSE = *2.12* and R² = *0.964*. The predictions are wrong by about 2 lakhs, and the model explains about 96% of the variation in price.
+
+</ExamplePart>

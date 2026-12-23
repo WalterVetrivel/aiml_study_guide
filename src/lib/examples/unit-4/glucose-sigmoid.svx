@@ -1,0 +1,52 @@
+---
+title: 'Glucose level and diabetes'
+topic: t27
+section: 'worked-example-glucose-level'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	import { sigmoid } from '#lib/engines/ml';
+	
+	const curve = sample((x) => sigmoid(0.05 * x - 6), 40, 200);
+</script>
+
+<ExamplePart kind="question">
+
+A model predicts diabetes with z = 0.05 × glucose − 6. Find the prediction for glucose levels of 100, 120 and 140. Then find the loss for the patient with 140, if the patient is diabetic and if not. The numbers are only for illustration, and not for medical use.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Find z for each patient.
+2. Use the sigmoid: P = σ(z) = 1 ÷ (1 + e⁻ᶻ).
+3. If P ≥ 0.5, choose class 1 (diabetic).
+4. The loss is −ln(P) for class 1, and −ln(1 − P) for class 0.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Glucose | z = 0.05 × glucose − 6 | P = σ(z) | Prediction |
+| --- | --- | --- | --- |
+| 100 | 5 − 6 = −1 | 1 ÷ (1 + 2.718) = 0.269 | Not diabetic |
+| 120 | 6 − 6 = 0 | 1 ÷ (1 + 1) = 0.500 | On the boundary |
+| 140 | 7 − 6 = 1 | 1 ÷ (1 + 0.368) = 0.731 | Diabetic |
+
+For the patient with 140:
+
+1. If the patient is diabetic (y = 1), the loss is −ln(0.731) = 0.313.
+2. If the patient is not diabetic (y = 0), the loss is −ln(1 − 0.731) = −ln(0.269) = 1.313.
+
+</ExamplePart>
+
+<PlotFigure title="The probability of diabetes" summary="The dashed line is the limit, P = 0.5. The curve crosses it at a glucose level of 120." points={[{ x: 100, y: 0.269 }, { x: 120, y: 0.5 }, { x: 140, y: 0.731 }]} lines={[{ points: curve }, { points: [[40, 0.5], [200, 0.5]], reference: true }]} xDomain={[40, 200]} yDomain={[0, 1]} xLabel="Glucose (mg/dL)" yLabel="P(diabetic)" />
+
+<ExamplePart kind="answer">
+
+The probabilities are *0.269*, *0.500* and *0.731*. The decision boundary is at a glucose level of 120. A wrong prediction gets a *higher loss* (1.313) than a correct one (0.313).
+
+</ExamplePart>

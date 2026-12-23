@@ -1,0 +1,43 @@
+---
+title: 'Laplace smoothing'
+topic: t28
+section: 'worked-example-laplace-smoothing'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+In the play tennis data, Outlook is never Overcast on a No day. What is P(Overcast | No) without smoothing and with Laplace smoothing?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Add 1 to the count. Add k, the number of values of the feature, to the class total:
+
+P(value | class) = (count + 1) ÷ (class total + k)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. There are 5 No days, and Overcast occurs on none of them. Without smoothing: 0 ÷ 5 = 0.
+2. Outlook has 3 values (Sunny, Overcast, Rain), so k = 3.
+3. With smoothing: (0 + 1) ÷ (5 + 3) = 1 ÷ 8 = 0.125.
+
+</ExamplePart>
+
+<ExamplePart kind="check">
+
+The smoothed values for No are Sunny 4/8, Overcast 1/8 and Rain 3/8. They add up to 1.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The probability changes from *0* to *0.125*. It is small, but it no longer makes the whole product zero.
+
+</ExamplePart>

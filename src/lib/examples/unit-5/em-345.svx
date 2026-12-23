@@ -1,0 +1,49 @@
+---
+title: 'One round of EM on three points'
+topic: t40
+section: 'worked-example-three-points'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The data is 3, 4 and 5. There are two components with means 2 and 6. Both have variance 1 and mixing coefficient 0.5. Do the E-step. Then find the new means and mixing coefficients.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+The variances and mixing coefficients are equal, so only e to the power −(distance)²/2 is left in the responsibilities.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *E-step for x = 3.* The distances to the two means are 1 and 3.
+   - Component 1: e to the power −1/2 = 0.6065
+   - Component 2: e to the power −9/2 = 0.0111
+   - Responsibility of component 1: 0.6065 ÷ (0.6065 + 0.0111) = 0.98
+   - Responsibility of component 2: 1 − 0.98 = 0.02
+2. Do the same for 4 and 5.
+
+| Point | Component 1 | Component 2 |
+| --- | --- | --- |
+| 3 | 0.98 | 0.02 |
+| 4 | 0.50 | 0.50 |
+| 5 | 0.02 | 0.98 |
+| *Sum* | 1.50 | 1.50 |
+
+3. *New mean of component 1:* (0.98 × 3 + 0.50 × 4 + 0.02 × 5) ÷ 1.50 = 5.04 ÷ 1.50 = 3.36.
+4. *New mean of component 2:* (0.02 × 3 + 0.50 × 4 + 0.98 × 5) ÷ 1.50 = 6.96 ÷ 1.50 = 4.64.
+5. *New mixing coefficients:* 1.50 ÷ 3 = 0.5 for each component.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The new means are *3.36* and *4.64*, and the mixing coefficients stay *0.5*. The means move from 2 and 6 towards the data. The point 4 is exactly in the middle, so it belongs half to each component.
+
+</ExamplePart>

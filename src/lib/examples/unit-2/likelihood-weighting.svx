@@ -1,0 +1,56 @@
+---
+title: 'Likelihood weighting'
+topic: t15
+section: 'worked-example-likelihood-weighting'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Estimate P(Rain = true | Sprinkler = true, WetGrass = true) from 10 weighted samples. Cloudy and Rain are sampled:
+
+| Cloudy | Rain | Number of samples |
+| --- | --- | --- |
+| true | true | 4 |
+| true | false | 1 |
+| false | true | 1 |
+| false | false | 4 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+*Fix* the evidence: Sprinkler = true and WetGrass = true. Give each sample a *weight*. The weight is the probability of the evidence, given its parents:
+
+w = P(Sprinkler = true | Cloudy) × P(WetGrass = true | Sprinkler = true, Rain)
+
+Then add the weights, not the number of samples.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Cloudy | Rain | Weight of each sample | Number | Total weight |
+| --- | --- | --- | --- | --- |
+| true | true | 0.10 × 0.99 = 0.099 | 4 | 0.396 |
+| true | false | 0.10 × 0.90 = 0.090 | 1 | 0.090 |
+| false | true | 0.50 × 0.99 = 0.495 | 1 | 0.495 |
+| false | false | 0.50 × 0.90 = 0.450 | 4 | 1.800 |
+
+1. Total weight with Rain = true: 0.396 + 0.495 = 0.891.
+2. Total weight with Rain = false: 0.090 + 1.800 = 1.890.
+3. Normalise: 0.891 ÷ (0.891 + 1.890) = 0.891 ÷ 2.781 = 0.32.
+
+</ExamplePart>
+
+<BayesNetFigure title="Likelihood weighting in the sprinkler network" network="sprinkler" method="likelihood" />
+
+<ExamplePart kind="answer">
+
+P(Rain = true | Sprinkler = true, WetGrass = true) ≈ *0.32*. The exact value is also 0.32. *No samples were wasted.*
+
+</ExamplePart>

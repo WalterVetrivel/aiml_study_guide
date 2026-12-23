@@ -1,0 +1,48 @@
+---
+title: 'The complete play tennis tree'
+topic: t30
+section: 'worked-example-the-complete-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import DecisionTreeFigure from '#lib/engines/ml/DecisionTreeFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Outlook is the root of the play tennis tree. Complete the Sunny and Rain branches. What does the tree predict for a sunny day with high humidity?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use *only the days that reach the branch*. Find the information gain of the other features again, and choose the highest.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Sunny branch.* It has 2 Yes and 3 No, so its entropy is 0.971. The gains are:
+
+| Feature | Gain in the Sunny branch |
+| --- | --- |
+| *Humidity* | *0.971* |
+| Temperature | 0.571 |
+| Wind | 0.020 |
+
+2. Choose Humidity. All 3 days with High humidity are No, and both days with Normal humidity are Yes. So both groups are pure.
+3. *Rain branch.* It has 3 Yes and 2 No, so its entropy is also 0.971. The gain of Wind is 0.971, the highest possible value.
+4. Choose Wind. All 3 days with Weak wind are Yes, and both days with Strong wind are No. So both groups are pure.
+5. All the leaves are pure, so stop.
+6. For the new day, follow Outlook = Sunny and then Humidity = High.
+
+</ExamplePart>
+
+<DecisionTreeFigure title="Building the play tennis tree" />
+
+<ExamplePart kind="answer">
+
+The tree predicts *No*. Go through the steps in the figure. You can also choose C4.5 or CART.
+
+</ExamplePart>

@@ -1,0 +1,59 @@
+---
+title: 'English sentences in first-order logic'
+topic: t11
+section: 'worked-example-four-english-sentences'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Write these sentences in first-order logic:
+
+1. Every teacher who teaches AI is an expert in Machine Learning.
+2. Some students in the class have taken both AI and Data Science courses.
+3. Every student must take at least one course.
+4. If a professor teaches a course, then the professor is an expert in that subject.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Choose the *predicates*.
+2. Choose the *quantifier*. "Every" and "all" need ∀. "Some" and "at least one" need ∃.
+3. Use *→ with ∀* and *∧ with ∃*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+*Sentence 1.* "Every" needs ∀. The condition is "x is a teacher and x teaches AI".
+
+`∀x (Teacher(x) ∧ Teaches(x, AI) → Expert(x, ML))`
+
+*Sentence 2.* "Some" needs ∃. Join all the facts about the student with ∧.
+
+`∃x (Student(x) ∧ InClass(x) ∧ Taken(x, AI) ∧ Taken(x, DS))`
+
+*Sentence 3.* "Every student" needs ∀. "At least one course" needs ∃ inside it.
+
+`∀x (Student(x) → ∃y (Course(y) ∧ Takes(x, y)))`
+
+*Sentence 4.* The rule is about every professor x and every course y. SubjectOf(y) is a *function* that gives the subject of the course.
+
+`∀x ∀y (Professor(x) ∧ Course(y) ∧ Teaches(x, y) → Expert(x, SubjectOf(y)))`
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+| Sentence | Quantifiers | Main connective |
+| --- | --- | --- |
+| 1 | ∀x | → |
+| 2 | ∃x | ∧ |
+| 3 | ∀x ∃y | → outside, ∧ inside |
+| 4 | ∀x ∀y | → |
+
+</ExamplePart>

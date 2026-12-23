@@ -1,0 +1,37 @@
+---
+title: 'Another discriminant'
+topic: t27
+section: 'worked-example-a-linear-discriminant'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Let g(x) = x₁ + 2x₂ − 6. Classify the points (4, 2) and (1, 1).
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Put each point into g(x). A positive value means class +1, and a negative value means class −1.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. For (4, 2): g = 4 + 2 × 2 − 6 = 2. This is more than 0.
+2. For (1, 1): g = 1 + 2 × 1 − 6 = −3. This is less than 0.
+
+</ExamplePart>
+
+<PlotFigure title="The boundary x₁ + 2x₂ − 6 = 0" summary="Points above the line are in class +1. Points below it are in class −1." points={[{ x: 4, y: 2, label: '(4, 2)' }, { x: 1, y: 1, series: 1, label: '(1, 1)' }]} lines={[{ points: [[0, 3], [6, 0]], reference: true }]} legend={[{ label: 'Class +1' }, { label: 'Class −1' }]} xDomain={[0, 6]} yDomain={[0, 4]} xLabel="x₁" yLabel="x₂" />
+
+<ExamplePart kind="answer">
+
+(4, 2) is in class *+1*, and (1, 1) is in class *−1*.
+
+</ExamplePart>

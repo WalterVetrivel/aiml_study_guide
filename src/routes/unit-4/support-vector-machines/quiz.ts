@@ -98,5 +98,20 @@ export const quiz: QuizQuestion[] = [
 		answer: 3,
 		explanation: 'The kernel gives the dot product directly.',
 		section: '#kernel-trick'
+	},
+	{
+		id: 't29-q9',
+		type: 'single',
+		prompt: 'Which statement about SVM and logistic regression is true?',
+		options: [
+			'Both give probabilities directly',
+			'Only the support vectors decide the SVM boundary',
+			'Logistic regression finds the widest margin',
+			'SVM cannot make non-linear boundaries'
+		],
+		answer: 1,
+		explanation:
+			'The SVM boundary depends only on the support vectors. Logistic regression uses all the training points.',
+		section: '#differences-between-svm-and-logistic-regression'
 	}
 ];

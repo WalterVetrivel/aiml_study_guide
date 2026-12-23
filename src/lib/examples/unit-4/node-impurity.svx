@@ -1,0 +1,49 @@
+---
+title: 'Entropy and Gini index of a node'
+topic: t30
+section: 'worked-example-impurity-of-a-node'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	
+	const part = (p) => (p > 0 ? -p * Math.log2(p) : 0);
+	const entropy = sample((p) => part(p) + part(1 - p), 0, 1);
+	const gini = sample((p) => 1 - p * p - (1 - p) ** 2, 0, 1);
+</script>
+
+<ExamplePart kind="question">
+
+A node has 6 Yes samples and 2 No samples. Find its entropy and its Gini index.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the share pᵢ of each class. Then use:
+
+- Entropy = −Σ pᵢ log₂ pᵢ
+- Gini index = 1 − Σ pᵢ²
+
+On a calculator, log₂ p = ln p ÷ ln 2.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. There are 8 samples. The shares are p₁ = 6 ÷ 8 = 0.75 and p₂ = 2 ÷ 8 = 0.25.
+2. log₂ 0.75 = −0.415 and log₂ 0.25 = −2.
+3. Entropy = −(0.75 × (−0.415) + 0.25 × (−2)) = 0.311 + 0.5 = 0.811.
+4. Gini index = 1 − (0.75² + 0.25²) = 1 − (0.5625 + 0.0625) = 0.375.
+
+</ExamplePart>
+
+<PlotFigure title="Entropy and Gini index for two classes" summary="Both are 0 for a pure node, and largest when the classes are equal. The points show the node with p = 0.75." points={[{ x: 0.75, y: 0.811 }, { x: 0.75, y: 0.375, series: 1 }]} lines={[{ points: entropy }, { points: gini, series: 1 }]} legend={[{ label: 'Entropy' }, { label: 'Gini index' }]} xDomain={[0, 1]} yDomain={[0, 1]} xLabel="Share of Yes samples, p" yLabel="Impurity" />
+
+<ExamplePart kind="answer">
+
+The entropy is *0.811* and the Gini index is *0.375*. The node is mixed, but it is not as mixed as a node with equal classes, which has the values 1 and 0.5.
+
+</ExamplePart>

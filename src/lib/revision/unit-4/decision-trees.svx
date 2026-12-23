@@ -1,0 +1,14 @@
+- A *decision tree* has a root node, internal nodes, branches and leaf nodes.
+- *Entropy* is 0 for a pure group and 1 for two equal classes.
+- *Information gain* is the entropy before the split minus the average entropy after it. Choose the highest.
+- The *Gini index* is 0 for a pure group. A lower value is better.
+- *ID3* uses information gain, *C4.5* uses gain ratio and *CART* uses the Gini index.
+- In the tennis example, *Outlook* is the root, with gain 0.247.
+- Stop early (*pre-pruning*) or cut branches later (*post-pruning*) to reduce overfitting.
+
+### Formulas to remember
+
+- Entropy = *−Σ p log₂ p*
+- Information gain = *entropy before − weighted average entropy after*
+- Gini index = *1 − Σp²*
+- Gain ratio = *information gain ÷ split information*

@@ -1,0 +1,55 @@
+---
+title: 'SHAP values for one patient'
+topic: t35
+section: 'worked-example-one-patient'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import ExplainFigure from '#lib/engines/ml/ExplainFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A linear model of the risk of diabetes is z = −8 + 0.04 × glucose + 0.05 × BMI + 0.02 × age. The average patient has glucose 120, BMI 30 and age 40. A new patient has glucose 160, BMI 35 and age 50. Explain the prediction with SHAP values. The numbers are made up for this page.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For a linear model with independent features, the SHAP value of a feature is:
+
+*weight × (patient's value − average value)*
+
+Prediction = average prediction + all the SHAP values. Then P = σ(z) = 1 ÷ (1 + e⁻ᶻ).
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Average patient: z = −8 + 0.04 × 120 + 0.05 × 30 + 0.02 × 40 = −8 + 4.8 + 1.5 + 0.8 = −0.9. The probability is 0.29.
+2. Find the SHAP value of each feature.
+
+| Feature | Average | Patient | Weight | SHAP value |
+| --- | --- | --- | --- | --- |
+| Glucose | 120 | 160 | 0.04 | 0.04 × 40 = *+1.60* |
+| BMI | 30 | 35 | 0.05 | 0.05 × 5 = *+0.25* |
+| Age | 40 | 50 | 0.02 | 0.02 × 10 = *+0.20* |
+
+3. This patient: z = −0.9 + 1.60 + 0.25 + 0.20 = 1.15. The probability is 0.76.
+
+</ExamplePart>
+
+<ExplainFigure />
+
+<ExamplePart kind="check">
+
+Put the values into the model: −8 + 6.4 + 1.75 + 1.0 = 1.15.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The risk goes up from *0.29* to *0.76*, mainly because of the *glucose level*. Change the values in the figure and see how the explanation changes.
+
+</ExamplePart>

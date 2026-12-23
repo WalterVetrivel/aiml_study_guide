@@ -1,0 +1,59 @@
+---
+title: 'Hours studied and marks'
+topic: t22
+section: 'worked-example-hours-and-marks'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The table shows the hours studied by five students and their marks. Find the covariance and the correlation.
+
+| Hours x | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Marks y | 42 | 50 | 50 | 68 | 70 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+```math
+\text{Cov}(x, y) = \frac{1}{N} \sum_{i=1}^{N} (x_i - \bar{x})(y_i - \bar{y}), \qquad r = \frac{\text{Cov}(x, y)}{\sigma_x \, \sigma_y}
+```
+
+Here x̄ and ȳ are the means, and σ is the standard deviation of each variable.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The means are x̄ = 15 ÷ 5 = 3 and ȳ = 280 ÷ 5 = 56.
+2. Find the products.
+
+| x | y | x − 3 | y − 56 | Product |
+| --- | --- | --- | --- | --- |
+| 1 | 42 | −2 | −14 | 28 |
+| 2 | 50 | −1 | −6 | 6 |
+| 3 | 50 | 0 | −6 | 0 |
+| 4 | 68 | 1 | 12 | 12 |
+| 5 | 70 | 2 | 14 | 28 |
+| *Total* | | | | *74* |
+
+3. Covariance = 74 ÷ 5 = 14.8.
+4. Variance of x = (4 + 1 + 0 + 1 + 4) ÷ 5 = 2.
+5. Variance of y = (196 + 36 + 36 + 144 + 196) ÷ 5 = 121.6.
+6. r = 14.8 ÷ √(2 × 121.6) = 14.8 ÷ 15.59 = 0.949.
+
+</ExamplePart>
+
+<PlotFigure title="Hours studied and marks" summary="The points go up from left to right, so the correlation is positive." points={[{ x: 1, y: 42 }, { x: 2, y: 50 }, { x: 3, y: 50 }, { x: 4, y: 68 }, { x: 5, y: 70 }]} xDomain={[0, 6]} yDomain={[35, 75]} xLabel="Hours studied" yLabel="Marks" />
+
+<ExamplePart kind="answer">
+
+The covariance is *14.8* and the correlation is *0.949*. This is close to +1, so the marks increase strongly with the hours studied.
+
+</ExamplePart>

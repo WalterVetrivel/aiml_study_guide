@@ -1,0 +1,68 @@
+---
+title: 'One round of EM on four points'
+topic: t40
+section: 'worked-example-four-points'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	
+	const hill = (x, mean, variance) =>
+		Math.exp(-((x - mean) ** 2) / (2 * variance)) / Math.sqrt(2 * Math.PI * variance);
+	const before = sample((x) => 0.5 * hill(x, 1, 1) + 0.5 * hill(x, 5, 1), -2, 8);
+	const after = sample((x) => 0.62 * hill(x, 1.8, 0.57) + 0.38 * hill(x, 4.3, 0.94), -2, 8);
+</script>
+
+<ExamplePart kind="question">
+
+The data points are 1, 2, 3 and 5. Fit a mixture of two Gaussians. Start with the means μ₁ = 1 and μ₂ = 5, both variances equal to 1, and both mixing coefficients equal to 0.5. Do one round of EM.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. *E-step:* find the responsibility of each component for each point. The mixing coefficients and variances are equal, so they cancel. Only e to the power −(x − μ)²/2 is left.
+2. *M-step:* use the responsibilities as weights to find the new means, variances and mixing coefficients.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *E-step for x = 2.*
+
+```math
+\gamma_1 = \frac{e^{-(2-1)^2/2}}{e^{-(2-1)^2/2} + e^{-(2-5)^2/2}} = \frac{0.6065}{0.6065 + 0.0111} = 0.982
+```
+
+2. Do the same for the other points.
+
+| x | Component 1 | Component 2 |
+| --- | --- | --- |
+| 1 | 1.000 | 0.000 |
+| 2 | 0.982 | 0.018 |
+| 3 | 0.500 | 0.500 |
+| 5 | 0.000 | 1.000 |
+| *Total Nₖ* | *2.482* | *1.518* |
+
+3. *New mean of component 1:* (1.000 × 1 + 0.982 × 2 + 0.500 × 3 + 0.000 × 5) ÷ 2.482 = 4.466 ÷ 2.482 = 1.80.
+4. *New mean of component 2:* (0.018 × 2 + 0.500 × 3 + 1.000 × 5) ÷ 1.518 = 4.30, from the exact values.
+5. *New mixing coefficients:* 2.482 ÷ 4 = 0.62 and 1.518 ÷ 4 = 0.38.
+6. *New variances:* the weighted averages of (x − new mean)² are 0.57 and 0.94.
+
+| Parameter | Component 1 | Component 2 |
+| --- | --- | --- |
+| Mean | 1 → 1.80 | 5 → 4.30 |
+| Variance | 1 → 0.57 | 1 → 0.94 |
+| Mixing coefficient | 0.5 → 0.62 | 0.5 → 0.38 |
+
+</ExamplePart>
+
+<PlotFigure title="The mixture before and after one round" summary="The solid curve is the mixture after one round. It fits the four points better than the dashed curve, which is the start. The points are on the horizontal axis." points={[{ x: 1, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 0 }, { x: 5, y: 0 }]} lines={[{ points: before, reference: true }, { points: after }]} xDomain={[-2, 8]} yDomain={[0, 0.4]} xLabel="x" yLabel="Density p(x)" />
+
+<ExamplePart kind="answer">
+
+After one round, the means are *1.80* and *4.30*. The point 3 is in the middle, so it belongs *half* to each component. The log likelihood rises from *−8.236 to −6.769*, and to −6.745 after the next round. We repeat until it stops changing.
+
+</ExamplePart>

@@ -91,5 +91,42 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		explanation: 'High variance goes with overfitting.',
 		section: '#bias-and-variance'
+	},
+	{
+		id: 't22-q9',
+		type: 'single',
+		prompt: 'The correlation of hours and marks is 0.949. What does it mean?',
+		options: [
+			'Marks increase strongly with hours',
+			'Marks decrease when hours increase',
+			'There is no relationship',
+			'94.9% of the students passed'
+		],
+		answer: 0,
+		explanation: 'A value close to +1 means that both increase together.',
+		section: '#covariance-and-correlation'
+	},
+	{
+		id: 't22-q10',
+		type: 'numeric',
+		prompt:
+			'The covariance of x and y is 6. The standard deviations are 2 and 4. What is the correlation?',
+		answer: 0.75,
+		explanation: 'r = 6 ÷ (2 × 4) = 0.75.',
+		section: '#covariance-and-correlation'
+	},
+	{
+		id: 't22-q11',
+		type: 'single',
+		prompt: 'Ice cream sales and drowning accidents both increase in summer. What can we say?',
+		options: [
+			'Ice cream causes drowning',
+			'Drowning causes ice cream sales',
+			'They have a negative correlation',
+			'They are correlated, but neither one causes the other'
+		],
+		answer: 3,
+		explanation: 'Correlation does not prove a cause. Hot weather explains both.',
+		section: '#covariance-and-correlation'
 	}
 ];

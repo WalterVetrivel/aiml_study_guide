@@ -1,0 +1,45 @@
+---
+title: 'Bootstrap samples of six examples'
+topic: t36
+section: 'worked-example-bootstrap-samples'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The training set has six examples, A to F. The table shows three bootstrap samples. Which examples are repeated, and which are left out?
+
+| Sample | Drawn examples |
+| --- | --- |
+| 1 | A, B, B, D, F, F |
+| 2 | A, A, C, D, E, E |
+| 3 | B, C, C, C, D, E |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+A bootstrap sample has the *same size* as the training set. We draw *with replacement*, so an example can be drawn more than once, or not at all.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Sample | Repeated | Left out |
+| --- | --- | --- |
+| 1 | B, F | C, E |
+| 2 | A, E | B, F |
+| 3 | C | A, F |
+
+For a large training set of N examples, one example is never drawn with probability (1 − 1/N)ᴺ. This is about 0.368.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The left-out examples are *C and E*, *B and F*, and *A and F*. In a large sample, about *63%* of the examples appear, and about *37%* are left out. We can use these *out-of-bag* examples to test the learner.
+
+</ExamplePart>

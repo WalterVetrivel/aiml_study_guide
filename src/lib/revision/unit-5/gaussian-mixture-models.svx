@@ -1,0 +1,14 @@
+- A *GMM* is a weighted sum of Gaussians. The mixing coefficients add up to 1.
+- The component of each point is hidden. It is a *latent variable*.
+- *EM* finds the parameters by repeating the E-step and the M-step.
+- *E-step:* calculate the *responsibilities*, the probability of each component for each point.
+- *M-step:* calculate the means, covariances and mixing coefficients again.
+- The likelihood never goes down, but EM can stop at a *local maximum*.
+- K-means gives *hard* clusters. A GMM gives *soft* clusters.
+
+### Formulas to remember
+
+- Mixture: *p(x) = π₁N(x | μ₁, Σ₁) + π₂N(x | μ₂, Σ₂) + ...*
+- Responsibility: *π × N for the component ÷ the total of π × N*
+- New mean: *Σγx ÷ Nₖ*, where Nₖ is the sum of the responsibilities
+- New mixing coefficient: *Nₖ ÷ N*

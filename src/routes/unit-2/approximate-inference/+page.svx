@@ -7,10 +7,14 @@ id: t15
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
-	import PiFigure from './PiFigure.svelte';
+	import EstimatePiExample from '#lib/examples/unit-2/estimate-pi.svx';
+	import OneSampleExample from '#lib/examples/unit-2/one-sample.svx';
+	import DirectEstimateExample from '#lib/examples/unit-2/direct-estimate.svx';
+	import RejectionExample from '#lib/examples/unit-2/rejection.svx';
+	import LikelihoodWeightingExample from '#lib/examples/unit-2/likelihood-weighting.svx';
+	import GibbsExample from '#lib/examples/unit-2/gibbs.svx';
+	import Revision from '#lib/revision/unit-2/approximate-inference.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -50,13 +54,9 @@ The steps are:
 2. *Generate random samples*.
 3. *Compute the estimate*: usually, count or average the samples.
 
-### Example: estimating π
+### Worked example: estimating π
 
-Put random points in a square of side 1. Draw a quarter circle of radius 1 inside it. The area of the quarter circle is π/4. So:
-
-π ≈ 4 × (points inside the quarter circle ÷ total points)
-
-<PiFigure />
+<EstimatePiExample />
 
 ## Direct sampling
 
@@ -82,37 +82,38 @@ The prior is P(Cloudy = true) = 0.5.
 
 ### Worked example: one sample
 
-The order is Cloudy, Sprinkler, Rain, WetGrass.
+<OneSampleExample />
 
-| Step | Sample from | (true, false) | Suppose we get |
-| --- | --- | --- | --- |
-| 1 | P(Cloudy) | (0.5, 0.5) | *true* |
-| 2 | P(Sprinkler &#124; Cloudy = true) | (0.1, 0.9) | *false* |
-| 3 | P(Rain &#124; Cloudy = true) | (0.8, 0.2) | *true* |
-| 4 | P(WetGrass &#124; Sprinkler = false, Rain = true) | (0.9, 0.1) | *true* |
+### Worked example: estimating P(Rain)
 
-The sample is *[true, false, true, true]*. The probability of getting this sample is 0.5 × 0.9 × 0.8 × 0.9 = *0.324*. So we expect about 32.4% of all samples to be this one.
+<DirectEstimateExample />
 
-### Finding the estimate
+## Rejection sampling
 
-Count the samples that match, and divide by the total.
+*Rejection sampling* finds a conditional probability P(X | e):
 
-<Callout type="example">
+1. Generate samples by direct sampling.
+2. *Reject* every sample that does not match the evidence.
+3. Count how often each value of X appears in the samples that are left.
 
-We generate 1000 samples. Rain is true in 511 of them. So the estimate is P(Rain = true) ≈ 511 ÷ 1000 = *0.511*. The exact value is 0.5.
+Its weakness is that it *wastes many samples*. When there is a lot of evidence, almost all the samples are rejected.
 
-</Callout>
+### Worked example: rejection sampling
 
-<Expandable title="Sampling when there is evidence">
+<RejectionExample />
 
-The textbook gives two simple methods:
+## Likelihood weighting
 
-- *Rejection sampling*: generate samples as above, but throw away those that do not match the evidence. It wastes many samples when the evidence is rare.
-- *Likelihood weighting*: fix the evidence variables to their observed values. Give each sample a weight that shows how likely the evidence is in that sample.
+*Likelihood weighting* does not waste any samples:
 
-You can try both in the figure below.
+1. *Fix* the evidence variables to their observed values.
+2. Sample only the other variables.
+3. Give each sample a *weight*: the product of the probabilities of the evidence, given its parents.
+4. Add the weights for each value of X, and normalise.
 
-</Expandable>
+### Worked example: likelihood weighting
+
+<LikelihoodWeightingExample />
 
 ## Markov chain Monte Carlo (MCMC)
 
@@ -137,23 +138,16 @@ In a Bayesian network, step 3 needs only the variable's *Markov blanket*: its pa
 
 ### Worked example: P(Rain | Sprinkler = true, WetGrass = true)
 
-The order in each state is [Cloudy, Sprinkler, Rain, WetGrass]. Sprinkler and WetGrass always stay true.
+<GibbsExample />
 
-| Step | What happens | State |
+## Comparing the sampling methods
+
+| Method | How it uses the evidence | Main weakness |
 | --- | --- | --- |
-| Start | Cloudy and Rain get random values: true and false | [true, *true*, false, *true*] |
-| 1 | Sample Cloudy, given Sprinkler = true and Rain = false. Suppose we get false. | [false, *true*, false, *true*] |
-| 2 | Sample Rain, given Cloudy = false, Sprinkler = true and WetGrass = true. Suppose we get true. | [false, *true*, true, *true*] |
-| ... | Repeat many times | |
-
-Suppose we visit 80 states. Rain is true in *20* of them and false in *60*. Now normalise:
-
-- P(Rain = true) ≈ 20 ÷ 80 = *0.25*
-- P(Rain = false) ≈ 60 ÷ 80 = *0.75*
-
-The exact value for Rain = true is 0.32. With more samples, the estimate comes closer to it. Change the number of samples in the figure to see this.
-
-<BayesNetFigure title="Sampling in the sprinkler network" network="sprinkler" method="gibbs" />
+| *Direct sampling* | It uses no evidence | Cannot answer conditional queries by itself |
+| *Rejection sampling* | Rejects samples that do not match | Wastes most samples when there is much evidence |
+| *Likelihood weighting* | Fixes the evidence and gives each sample a weight | Many samples have very small weights when there is much evidence |
+| *Gibbs sampling* | Fixes the evidence and changes one variable at a time | Each sample is close to the last one, so it may need many steps |
 
 ## Variational inference
 
@@ -222,14 +216,7 @@ LBP *does not always converge*. This means that the messages may never settle to
 
 <KeyPoints>
 
-- *Approximate inference* gives an estimate with much less computation than exact inference.
-- *Monte Carlo methods* use random samples. More samples give a better estimate.
-- *Direct sampling* samples each variable in order, with parents before children.
-- *MCMC* changes the last sample a little to get the next one.
-- *Gibbs sampling* is an MCMC method. It fixes the evidence and samples one variable at a time.
-- *Variational inference* finds a simple distribution close to the true posterior by optimising the *ELBO*.
-- *Mean-field approximation* assumes that all variables are independent.
-- *Loopy belief propagation* works on networks with loops, but it may not converge.
+<Revision />
 
 </KeyPoints>
 

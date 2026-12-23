@@ -9,9 +9,16 @@ id: t23
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import LearningRateFigure from './LearningRateFigure.svelte';
+	import LearningRateFigure from '#lib/engines/ml/LearningRateFigure.svelte';
 	import DescentPathsFigure from './DescentPathsFigure.svelte';
-	import { sgd } from './pseudocode';
+	import { python, sgd } from './pseudocode';
+	import CodeBlock from '#lib/components/content/CodeBlock.svelte';
+	import DescentTo4Example from '#lib/examples/unit-3/descent-to-4.svx';
+	import DescentCostOneExample from '#lib/examples/unit-3/descent-cost-one.svx';
+	import DescentTo3Example from '#lib/examples/unit-3/descent-to-3.svx';
+	import UpdatesPerEpochExample from '#lib/examples/unit-3/updates-per-epoch.svx';
+	import SgdEpochExample from '#lib/examples/unit-3/sgd-epoch.svx';
+	import Revision from '#lib/revision/unit-3/gradient-descent.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -35,6 +42,8 @@ For the line y = mx + c, the cost function is the mean squared error:
 J(m, c) = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - (m x_i + c) \right)^2
 ```
 
+Some books divide by 2n instead of n. This makes the derivative simpler, and the best m and c stay the same.
+
 *Hypothesis:* y = mx + c. *Parameters:* m and c. *Goal:* make J(m, c) as small as possible.
 
 ## Gradient descent
@@ -44,6 +53,8 @@ J(m, c) = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - (m x_i + c) \right)^2
 <Term id="gradient-descent">Gradient descent</Term> is an *iterative optimisation algorithm* that finds a *minimum of a function*. In each step it moves the parameters in the direction of the *negative gradient*.
 
 </Callout>
+
+Augustin-Louis Cauchy proposed gradient descent in 1847. It is used to train linear regression, logistic regression, support vector machines and neural networks.
 
 *Example:* you are on a hill in thick fog and want to reach the bottom. You cannot see far. So you feel the slope under your feet and take a step *downhill*. You repeat this until the ground is flat.
 
@@ -69,17 +80,32 @@ w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
 
 Near the bottom the slope is smaller, so the steps become smaller by themselves.
 
-### Worked example: three steps
+### Stopping criteria
 
-Let the cost function be J(w) = (w − 3)². Its lowest point is at w = 3. The gradient is 2(w − 3). Start at w = 0 with α = 0.1.
+Gradient descent stops when one of these conditions is met:
 
-| Step | w | Gradient 2(w − 3) | New w = w − 0.1 × gradient | New cost |
-| --- | --- | --- | --- | --- |
-| 1 | 0 | −6 | 0.6 | 5.76 |
-| 2 | 0.6 | −4.8 | 1.08 | 3.69 |
-| 3 | 1.08 | −3.84 | 1.464 | 2.36 |
+- The gradient is *close to zero*.
+- The cost changes by less than a small fixed value.
+- The *maximum number of iterations* (or epochs) is reached.
+- The error on the validation set stops decreasing. This is called *early stopping*.
 
-The weight moves towards 3, and the cost goes down from 9 to 2.36.
+### Worked example: three steps towards 4
+
+<DescentTo4Example />
+
+### Worked example: a minimum cost of 1
+
+<DescentCostOneExample />
+
+### Worked example: three steps towards 3
+
+<DescentTo3Example />
+
+### Gradient descent for large datasets
+
+Linear regression has a direct formula for the best weights. But it must solve a large matrix equation, which is slow when there are many features. Gradient descent needs only the gradient.
+
+It also works for models with *no direct formula*, such as neural networks. With mini-batches, the whole dataset does not have to fit in memory.
 
 ## Learning rate
 
@@ -91,7 +117,9 @@ The <Term id="learning-rate">learning rate (α)</Term> controls the *size of eac
 | *Good* | Reaches the minimum in few steps |
 | *Too large* | Jumps over the minimum (*overshooting*). It may move from side to side or go further and further away (*diverge*). |
 
-Try the learning rates 0.02, 0.3, 0.95 and 1.05 in the figure.
+Values such as 0.1, 0.01 and 0.001 are often tried first. Scaling the features also helps gradient descent to converge faster.
+
+The figure uses J(w) = (w − 3)². Try the learning rates 0.02, 0.3, 0.95 and 1.05 in the figure.
 
 <LearningRateFigure />
 
@@ -109,11 +137,17 @@ The types differ in *how many training examples* they use for *one update*. An <
 | --- | --- | --- | --- |
 | *Examples for one update* | All | One | A small group, such as 32 |
 | *Path to the minimum* | Smooth and stable | Noisy | Between the two |
+| *Updates in one epoch* (n examples) | 1 | n | n ÷ batch size |
 | *Cost of one update* | High | Low | Medium |
 | *Memory* | Needs all the data | Very little | Little |
+| *Near the minimum* | Settles at the minimum | Keeps moving around it, unless α is reduced | Moves around it a little |
 | *Good for* | Small datasets | Large datasets | Most deep learning |
 
-*Example:* we have 1000 examples and the mini-batch size is 100. In one epoch, batch gradient descent makes *1* update, SGD makes *1000*, and mini-batch makes *10*.
+### Worked example: updates in one epoch
+
+<UpdatesPerEpochExample />
+
+### Paths to the minimum
 
 Compare the three paths in the figure. The model is a line, and the centre of the rings is the lowest cost.
 
@@ -137,6 +171,18 @@ Compare the three paths in the figure. The model is a line, and the centre of th
 | Needs *little memory* | It moves around the minimum and may not stop exactly at it |
 | Good for *large datasets* | Needs a learning rate that becomes smaller over time |
 | The noise can help it *escape a local minimum* | |
+
+### Worked example: one epoch of SGD
+
+<SgdEpochExample />
+
+## Gradient descent in Python
+
+This program fits a straight line to the hours and marks of five students. It uses *batch* gradient descent.
+
+<CodeBlock code={python} output="33.8 7.4" />
+
+The line is *marks = 33.8 + 7.4 × hours*. The exact least squares solution gives the same values.
 
 ## Challenges with gradient descent
 
@@ -162,13 +208,7 @@ These problems occur in *deep neural networks*. *Backpropagation* finds the grad
 
 <KeyPoints>
 
-- The *cost function* measures the average error over the training set.
-- *Gradient descent* updates the weights with *w ← w − α × gradient*.
-- The *learning rate* α is the step size. Too small is slow, and too large can overshoot or diverge.
-- *Batch* uses all examples, *SGD* uses one, and *mini-batch* uses a small group for each update.
-- One *epoch* is one full pass through the training data.
-- The challenges are *local minima, saddle points*, and *vanishing* and *exploding gradients*.
-- For a *convex* function, every local minimum is the global minimum.
+<Revision />
 
 </KeyPoints>
 

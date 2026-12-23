@@ -1,0 +1,40 @@
+---
+title: 'Marks in a class'
+topic: t22
+section: 'worked-example-marks-in-a-class'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	
+	const bell = sample((x) => Math.exp(-((x - 60) ** 2) / 200) / (10 * Math.sqrt(2 * Math.PI)), 25, 95);
+</script>
+
+<ExamplePart kind="question">
+
+The marks of a class follow a normal distribution with mean μ = 60 and standard deviation σ = 10. Between which marks are about 95% of the students?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+In a normal distribution, about 95% of the values are within *two standard deviations* of the mean.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Lower mark: 60 − 2 × 10 = 40.
+2. Upper mark: 60 + 2 × 10 = 80.
+
+</ExamplePart>
+
+<PlotFigure title="The normal distribution of the marks" summary="The dashed lines are at 40 and 80, two standard deviations from the mean. About 95% of the area is between them." lines={[{ points: bell }, { points: [[40, 0], [40, 0.04]], reference: true }, { points: [[80, 0], [80, 0.04]], reference: true }]} xDomain={[25, 95]} yDomain={[0, 0.045]} xLabel="Mark" yLabel="Probability density p(x)" />
+
+<ExamplePart kind="answer">
+
+About 95% of the students score *between 40 and 80*.
+
+</ExamplePart>

@@ -1,0 +1,68 @@
+---
+title: 'John calls'
+topic: t14
+section: 'worked-example-2-john-calls'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+John has called. How likely is it that there was a burglary? Find P(B | j) in the burglary network.
+
+| Node | CPT |
+| --- | --- |
+| Burglary | P(b) = 0.001 |
+| Earthquake | P(e) = 0.002 |
+| Alarm | P(a &#124; b, e) = 0.95, P(a &#124; b, ¬e) = 0.94, P(a &#124; ¬b, e) = 0.29, P(a &#124; ¬b, ¬e) = 0.001 |
+| JohnCalls | P(j &#124; a) = 0.90, P(j &#124; ¬a) = 0.05 |
+| MaryCalls | P(m &#124; a) = 0.70, P(m &#124; ¬a) = 0.01 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+The hidden variables are Earthquake (E), Alarm (A) and MaryCalls (M). Write the query as a product of the CPTs. Move each sum as far to the right as possible. Then work from right to left.
+
+```math
+P(B \mid j) = \alpha \, P(B) \sum_{e} P(e) \sum_{a} P(a \mid B, e) \, P(j \mid a) \sum_{m} P(m \mid a)
+```
+
+Here α is the number that makes the answers add up to 1.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Eliminate M.* For any value of A, P(m | a) + P(¬m | a) = 1. So M has no effect on the answer.
+2. *Eliminate A.* Multiply P(a | B, E) by P(j | a), and add the cases a and ¬a. This gives a new factor, f₁(B, E).
+
+| B | E | Calculation | f₁(B, E) |
+| --- | --- | --- | --- |
+| true | true | 0.95 × 0.90 + 0.05 × 0.05 | 0.8575 |
+| true | false | 0.94 × 0.90 + 0.06 × 0.05 | 0.8490 |
+| false | true | 0.29 × 0.90 + 0.71 × 0.05 | 0.2965 |
+| false | false | 0.001 × 0.90 + 0.999 × 0.05 | 0.05085 |
+
+3. *Eliminate E.* Multiply f₁ by P(e), and add the cases e and ¬e. This gives f₂(B).
+
+| B | Calculation | f₂(B) |
+| --- | --- | --- |
+| true | 0.002 × 0.8575 + 0.998 × 0.8490 | 0.84902 |
+| false | 0.002 × 0.2965 + 0.998 × 0.05085 | 0.05134 |
+
+4. *Multiply by the prior.* Burglary: 0.001 × 0.84902 = 0.00085. No burglary: 0.999 × 0.05134 = 0.05129.
+5. *Normalise.* The total is 0.00085 + 0.05129 = 0.05214. So P(b | j) = 0.00085 ÷ 0.05214 = 0.016.
+
+</ExamplePart>
+
+<BayesNetFigure title="Variable elimination on the burglary network" method="elimination" evidence={{ J: 'true' }} />
+
+<ExamplePart kind="answer">
+
+P(b | j) ≈ *0.016*, or 1.6%. John's call makes a burglary 16 times as likely as before (0.1%). It is still unlikely, because John also calls by mistake 5% of the time. If Mary calls too, the probability rises to 0.284.
+
+</ExamplePart>

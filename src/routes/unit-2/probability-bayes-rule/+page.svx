@@ -8,8 +8,11 @@ id: t12
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import DiceFigure from './DiceFigure.svelte';
-	import BayesRuleFigure from './BayesRuleFigure.svelte';
+	import TwoDiceExample from '#lib/examples/unit-2/two-dice.svx';
+	import MeningitisExample from '#lib/examples/unit-2/meningitis.svx';
+	import DiscountEmailExample from '#lib/examples/unit-2/discount-email.svx';
+	import OfferEmailExample from '#lib/examples/unit-2/offer-email.svx';
+	import Revision from '#lib/revision/unit-2/probability-bayes-rule.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -21,7 +24,29 @@ id: t12
 
 </Callout>
 
-Logic needs complete and exact information. The real world is often *uncertain*. *Example:* a patient has a fever. It may be flu, but we cannot be sure. Probability tells us *how likely* it is.
+### Uncertainty
+
+<Callout type="definition" title="Uncertainty">
+
+An agent has *uncertainty* when it does not have enough information to know if a statement is true, or what the result of an action will be.
+
+</Callout>
+
+*Example:* a patient has a toothache. The rule "toothache → cavity" is not always correct, because gum disease also causes a toothache. The doctor can only say how *likely* a cavity is.
+
+Logic fails here for three reasons:
+
+| Reason | Meaning |
+| --- | --- |
+| *Laziness* | It is too much work to list every possible cause and exception |
+| *Theoretical ignorance* | The subject, such as medicine, has no complete theory |
+| *Practical ignorance* | We may not have all the facts about this patient |
+
+### Making rational decisions
+
+Probability tells the agent how likely each result is. *Utility* tells it how useful each result is. A rational agent chooses the action with the highest *expected utility*.
+
+*Decision theory = probability theory + utility theory*
 
 ### Need for probabilistic reasoning in AI
 
@@ -55,19 +80,7 @@ P(A \mid B) = \frac{P(A \cap B)}{P(B)}
 
 ### Worked example: two dice
 
-We roll two fair dice. There are 6 × 6 = *36 outcomes*, and each one has probability 1/36.
-
-*Prior probability:* what is the probability that the total is 11? Two outcomes give 11: (5, 6) and (6, 5).
-
-P(Total = 11) = 1/36 + 1/36 = *1/18*
-
-*Conditional probability:* we now see that the first die is 5. What is the probability that the total is 11? Only (5, 6) is possible.
-
-P(Total = 11 | Die 1 = 5) = (1/36) ÷ (1/6) = *1/6*
-
-The evidence changed the probability from 1/18 to 1/6.
-
-<DiceFigure />
+<TwoDiceExample />
 
 ### Product rule
 
@@ -126,42 +139,23 @@ This is useful in *medical diagnosis*. Doctors usually know P(symptom | disease)
 
 ### Worked example: meningitis
 
-*Given:*
+<MeningitisExample />
 
-- Meningitis causes a stiff neck 70% of the time: P(s | m) = 0.7
-- The prior probability of meningitis is P(m) = 1/50,000
-- The prior probability of a stiff neck is P(s) = 0.01
+### Worked example: an email with "discount"
 
-*Find:* the probability that a patient with a stiff neck has meningitis, P(m | s).
+<DiscountEmailExample />
 
-```math
-P(m \mid s) = \frac{P(s \mid m) \, P(m)}{P(s)} = \frac{0.7 \times 1/50000}{0.01} = 0.0014
-```
+### Worked example: an email with "offer"
 
-So fewer than *1 in 700* patients with a stiff neck have meningitis. The disease is so rare that the posterior stays small, even though the likelihood is high.
+<OfferEmailExample />
 
-### Worked example: spam email
+### Using Bayes' rule to make decisions
 
-Sometimes P(B) is not given. Then we find it by adding the two cases:
-
-<Formula label="Finding the evidence" reading="Add the probability of B when A is true and the probability of B when A is false.">
-
-```math
-P(B) = P(B \mid A) \, P(A) + P(B \mid \neg A) \, P(\neg A)
-```
-
-</Formula>
-
-*Given:* 40% of emails are spam. The word "offer" is in 50% of spam emails and in 5% of other emails.
-
-*Find:* an email has the word "offer". What is the probability that it is spam?
-
-1. P(offer) = 0.5 × 0.4 + 0.05 × 0.6 = 0.2 + 0.03 = *0.23*
-2. P(spam | offer) = 0.2 ÷ 0.23 = *0.87*
-
-The word "offer" raises the probability of spam from 0.40 to 0.87.
-
-<BayesRuleFigure />
+1. List the possible causes or classes. Find the *prior* of each one.
+2. Find the *likelihood* of the evidence for each one.
+3. Multiply the prior by the likelihood, and *normalise*.
+4. Choose the class with the highest *posterior*. If some mistakes cost more than others, choose the action with the highest expected utility.
+5. When new evidence arrives, use the posterior as the *new prior*, and repeat.
 
 ## Importance of Bayes' rule in AI
 
@@ -172,14 +166,7 @@ The word "offer" raises the probability of spam from 0.40 to 0.87.
 
 <KeyPoints>
 
-- *Probabilistic reasoning* handles uncertainty.
-- *Prior probability* P(A) is our belief before the evidence. *Posterior probability* P(A | B) is our belief after the evidence.
-- *Conditional probability*: P(A | B) = P(A ∩ B) / P(B).
-- *Product rule*: P(A ∩ B) = P(A | B) P(B).
-- A and B are *independent* if P(A ∩ B) = P(A) P(B).
-- *Bayes' rule*: P(A | B) = P(B | A) P(A) / P(B).
-- Its four terms are *prior, likelihood, evidence* and *posterior*.
-- Bayes' rule finds the probability of a *cause* from its *effect*, as in medical diagnosis.
+<Revision />
 
 </KeyPoints>
 

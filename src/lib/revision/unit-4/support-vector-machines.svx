@@ -1,0 +1,14 @@
+- *SVM* finds the hyperplane with the *maximum margin*.
+- *Support vectors* are the points closest to the hyperplane. They decide its position.
+- *Margin = 2 ÷ ‖w‖*. To maximise it, we minimise ½‖w‖².
+- *Hard margin* allows no errors. *Soft margin* allows some errors with slack variables ξ.
+- A *large C* gives a narrow margin and few errors. A *small C* gives a wide margin.
+- The *kernel trick* gives non-linear boundaries without calculating the new features.
+- Common kernels are *linear, polynomial, RBF* and *sigmoid*.
+
+### Formulas to remember
+
+- Hyperplane: *f(x) = wᵀx + b = 0*
+- Margin: *2 ÷ ‖w‖*
+- Hard margin: minimise *½‖w‖²*, with *y(wᵀx + b) ≥ 1* for every point
+- Soft margin: minimise *½‖w‖² + C Σξ*, with *y(wᵀx + b) ≥ 1 − ξ* and *ξ ≥ 0*

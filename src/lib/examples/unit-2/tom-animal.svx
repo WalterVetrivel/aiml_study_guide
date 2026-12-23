@@ -1,0 +1,40 @@
+---
+title: 'Tom is an animal'
+topic: t11
+section: 'worked-example-tom-is-an-animal'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The knowledge base has three sentences. Show that Tom is an animal.
+
+1. `∀x (Cat(x) → Mammal(x))`: all cats are mammals.
+2. `∀x (Mammal(x) → Animal(x))`: all mammals are animals.
+3. `Cat(Tom)`: Tom is a cat.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+A rule with ∀ is true for every object. So replace x with Tom, and then use *modus ponens*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Rule with x = Tom | We know | We get |
+| --- | --- | --- | --- |
+| 1 | `Cat(Tom) → Mammal(Tom)` | `Cat(Tom)` | *`Mammal(Tom)`* |
+| 2 | `Mammal(Tom) → Animal(Tom)` | `Mammal(Tom)` | *`Animal(Tom)`* |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+`Animal(Tom)` is true, so *Tom is an animal*. The resolution example below proves the same thing in another way.
+
+</ExamplePart>

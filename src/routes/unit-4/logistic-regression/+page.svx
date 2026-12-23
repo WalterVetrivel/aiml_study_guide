@@ -9,6 +9,12 @@ id: t27
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SigmoidFigure from './SigmoidFigure.svelte';
+	import DiscriminantThreePointsExample from '#lib/examples/unit-4/discriminant-three-points.svx';
+	import DiscriminantTwoPointsExample from '#lib/examples/unit-4/discriminant-two-points.svx';
+	import GlucoseSigmoidExample from '#lib/examples/unit-4/glucose-sigmoid.svx';
+	import StudySigmoidExample from '#lib/examples/unit-4/study-sigmoid.svx';
+	import SoftmaxExample from '#lib/examples/unit-4/softmax.svx';
+	import Revision from '#lib/revision/unit-4/logistic-regression.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -46,12 +52,17 @@ For two classes, one function is enough: *g(x) = wᵀx + b*.
 - If g(x) < 0, choose class *−1*.
 - If g(x) = 0, the point is *on the boundary*.
 
+The distance of a point from the boundary is *|g(x)| ÷ ‖w‖*.
+
+### Worked example: three points
+
+<DiscriminantThreePointsExample />
+
 ### Worked example: a linear discriminant
 
-Let g(x) = x₁ + 2x₂ − 6.
+<DiscriminantTwoPointsExample />
 
-- For the point (4, 2): g = 4 + 4 − 6 = *2*. This is more than 0, so the class is *+1*.
-- For the point (1, 1): g = 1 + 2 − 6 = *−3*. This is less than 0, so the class is *−1*.
+### Advantages of a linear discriminant
 
 *Advantages:* it is simple and fast. It works well when a straight line can separate the classes (*linearly separable* data). It is the base of logistic regression and SVM.
 
@@ -90,18 +101,6 @@ The model predicts P(y = 1 | x) = σ(wᵀx + b).
 
 P = 0.5 when wᵀx + b = 0. So the decision boundary is a *straight line*, even though the sigmoid is a curve.
 
-### Worked example: hours of study
-
-A model predicts if a student passes: z = 1.5 × hours − 6.
-
-| Hours | z | P(pass) = σ(z) | Prediction |
-| --- | --- | --- | --- |
-| 3 | −1.5 | 0.18 | Fail |
-| 4 | 0 | 0.50 | On the boundary (pass) |
-| 5 | 1.5 | 0.82 | Pass |
-
-*For 5 hours:* z = 1.5 × 5 − 6 = 1.5, and σ(1.5) = 1 ÷ (1 + 0.223) = 0.82.
-
 ### Loss function
 
 Logistic regression uses <Term id="cross-entropy">binary cross-entropy</Term>, also called *log loss*:
@@ -116,11 +115,6 @@ J(w) = -\sum_{i=1}^{m} \left[ y_i \log \hat{y}_i + (1 - y_i) \log (1 - \hat{y}_i
 
 The loss is small when the model is *right and sure*. It is very large when the model is *wrong and sure*.
 
-*Example:* the model says P(pass) = 0.82.
-
-- If the student passes (y = 1), the loss is −ln(0.82) = *0.20*.
-- If the student fails (y = 0), the loss is −ln(0.18) = *1.71*.
-
 There is no closed-form solution, so we find the weights with *gradient descent*. The loss is convex, so there is one lowest value.
 
 Change w and b in the figure and make the loss as small as you can.
@@ -133,6 +127,14 @@ Draw the S-shaped sigmoid curve. Mark 0, 0.5 and 1 on the vertical axis, and z =
 
 </Callout>
 
+### Worked example: glucose level
+
+<GlucoseSigmoidExample />
+
+### Worked example: hours of study
+
+<StudySigmoidExample />
+
 ## More than two classes
 
 - <Term id="one-vs-rest">One-vs-Rest (OvR)</Term>: train *one classifier for each class* against all the others. Choose the class with the highest probability.
@@ -142,7 +144,9 @@ Draw the S-shaped sigmoid curve. Mark 0, 0.5 and 1 on the vertical axis, and z =
 P(y = i \mid x) = \frac{e^{z_i}}{\sum_{k} e^{z_k}}
 ```
 
-*Example:* the scores for cat, dog and cow are 2, 1 and 0. Softmax gives 0.67, 0.24 and 0.09. So the answer is cat.
+### Worked example: softmax
+
+<SoftmaxExample />
 
 ## Strengths, weaknesses and comparison
 
@@ -162,13 +166,7 @@ P(y = i \mid x) = \frac{e^{z_i}}{\sum_{k} e^{z_k}}
 
 <KeyPoints>
 
-- A *linear classifier* separates classes with a line, a plane or a hyperplane.
-- A *discriminant function* gives a score to each class. The highest score wins.
-- For two classes: g(x) > 0 gives class +1 and g(x) < 0 gives class −1.
-- *Logistic regression* uses the *sigmoid* function to give a probability.
-- The decision rule is: class 1 if P ≥ 0.5. The boundary is where *wᵀx + b = 0*.
-- The loss is *binary cross-entropy*, and we minimise it with gradient descent.
-- For many classes, use *One-vs-Rest* or *softmax*.
+<Revision />
 
 </KeyPoints>
 

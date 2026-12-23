@@ -1,0 +1,13 @@
+- *Interpretability* is how well a human can understand, explain and trust a model.
+- *High:* linear and logistic regression, decision trees. *Low:* random forests, SVM. *Very low:* neural networks.
+- *Model-based* methods use the model itself: coefficients and decision paths.
+- *Post-hoc* methods explain a trained model: feature importance, PDP, SHAP and LIME.
+- *Global* explanations are for the whole model. *Local* explanations are for one prediction.
+- *SHAP* shows how much each feature adds to a prediction.
+- *LIME* fits a simple model near one example.
+- There is often a *trade-off* between accuracy and interpretability.
+
+### Formulas to remember
+
+- SHAP: *average prediction + all SHAP values = this prediction*
+- SHAP value in a linear model: *weight × (value − average value)*

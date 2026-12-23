@@ -4,21 +4,26 @@ import {
 	categoricalNaiveBayes,
 	classificationMetrics,
 	entropy,
+	gainRatio,
 	gini,
 	informationGain,
 	leastSquares,
+	mean,
+	variance,
 	playTennis,
+	regressionMetrics,
 	sigmoid,
+	splitInfo,
 	svm
 } from '#lib/engines/ml';
 import { examPass } from '#lib/data/datasets';
 import { mulberry32 } from '#lib/viz/core/random';
-import { explain } from './interpretability/risk';
-import { salaries, sse } from './linear-regression/salaries';
-import { bestFit, crossEntropy } from './logistic-regression/students';
-import { fitPolynomial } from './overfitting-cross-validation/polynomial';
-import { growForest } from './random-forests/forest';
-import { lassoFit, ridgeFit } from './regularisation/penalty';
+import { explain } from '#lib/engines/ml/risk';
+import { salaries, sse } from '#lib/engines/ml/salaries';
+import { bestFit, crossEntropy } from '../../../routes/unit-4/logistic-regression/students';
+import { fitPolynomial } from '../../../routes/unit-4/overfitting-cross-validation/polynomial';
+import { growForest } from '../../../routes/unit-4/random-forests/forest';
+import { lassoFit, ridgeFit } from '../../../routes/unit-4/regularisation/penalty';
 
 const X = salaries.map((p) => [p.x]);
 const y = salaries.map((p) => p.y);
@@ -141,5 +146,115 @@ describe('Unit 4 worked examples', () => {
 		expect(e.score).toBeCloseTo(1.15, 10);
 		expect(e.probability).toBeCloseTo(0.76, 2);
 		expect(explain({ glucose: 120, bmi: 30, age: 40 }).probability).toBeCloseTo(0.29, 2);
+	});
+
+	const hours = [1, 2, 3, 4, 5];
+	const marks = [42, 50, 50, 68, 70];
+
+	it('hours and marks: the line 33.8 + 7.4x, SSE 60.4 and R² 0.90', () => {
+		const [w0, w1] = leastSquares(
+			hours.map((h) => [h]),
+			marks
+		);
+		expect(w0).toBeCloseTo(33.8, 8);
+		expect(w1).toBeCloseTo(7.4, 8);
+		const m = regressionMetrics(
+			marks,
+			hours.map((h) => w0 + w1 * h)
+		);
+		expect(m.mse * 5).toBeCloseTo(60.4, 8);
+		expect(m.r2).toBeCloseTo(0.9, 2);
+		expect(w0 + w1 * 6).toBeCloseTo(78.2, 8);
+		expect(w0 + w1 * 10).toBeCloseTo(107.8, 8);
+	});
+
+	it('house prices: the model is 20 + 10x₁ + 5x₂', () => {
+		const houses = [
+			[1, 1],
+			[2, 1],
+			[2, 2],
+			[3, 2],
+			[3, 3]
+		];
+		const w = leastSquares(houses, [35, 45, 50, 60, 65]);
+		[20, 10, 5].forEach((v, i) => expect(w[i]).toBeCloseTo(v, 8));
+	});
+
+	it('gradient descent on hours and marks: the table of three steps', () => {
+		let [w0, w1] = [0, 0];
+		const rows = [0, 1, 2, 3].map(() => {
+			const error = hours.map((h, i) => w0 + w1 * h - marks[i]);
+			const g0 = mean(error);
+			const g1 = mean(error.map((e, i) => e * hours[i]));
+			const row = [w0, w1, g0, g1, mean(error.map((e) => e * e)) / 2];
+			w0 -= 0.05 * g0;
+			w1 -= 0.05 * g1;
+			return row.map((v) => v.toFixed(2));
+		});
+		expect(rows).toEqual([
+			['0.00', '0.00', '-56.00', '-182.80', '1628.80'],
+			['2.80', '9.14', '-25.78', '-73.86', '341.37'],
+			['4.09', '12.83', '-13.41', '-29.37', '125.50'],
+			['4.76', '14.30', '-8.34', '-11.20', '88.41']
+		]);
+		expect(60.4 / 10).toBeCloseTo(6.04, 10);
+	});
+
+	it('glucose: 0.269, 0.500 and 0.731, with losses 0.313 and 1.313', () => {
+		const p = [100, 120, 140].map((g) => sigmoid(0.05 * g - 6));
+		expect(p.map((v) => v.toFixed(3))).toEqual(['0.269', '0.500', '0.731']);
+		expect(-Math.log(p[2])).toBeCloseTo(0.313, 3);
+		expect(-Math.log(1 - p[2])).toBeCloseTo(1.313, 3);
+	});
+
+	it('softmax of 2, 1 and 0', () => {
+		const e = [2, 1, 0].map(Math.exp);
+		const total = e[0] + e[1] + e[2];
+		expect(total).toBeCloseTo(11.107, 3);
+		expect(e.map((v) => (v / total).toFixed(3))).toEqual(['0.665', '0.245', '0.090']);
+	});
+
+	it('discriminant: the distance of (3, 2) from the boundary is 1.34', () => {
+		expect((2 * 3 - 2 - 1) / Math.hypot(2, -1)).toBeCloseTo(1.34, 2);
+	});
+
+	it('a node with 6 Yes and 2 No: entropy 0.811 and Gini index 0.375', () => {
+		const node = 'YYYYYYNN'.split('').map((Play) => ({ Play }));
+		expect(entropy(node, 'Play')).toBeCloseTo(0.811, 3);
+		expect(gini(node, 'Play')).toBeCloseTo(0.375, 10);
+	});
+
+	it('play tennis: split information, gain ratio, branches and the Gini split', () => {
+		const each = (f: (name: string) => number) =>
+			['Outlook', 'Humidity', 'Wind', 'Temperature'].map((name) => f(name).toFixed(3));
+		expect(each((f) => splitInfo(playTennis, f))).toEqual(['1.577', '1.000', '0.985', '1.557']);
+		expect(each((f) => gainRatio(playTennis, f, 'Play'))).toEqual([
+			'0.156',
+			'0.152',
+			'0.049',
+			'0.019'
+		]);
+		const days = (o: string) => playTennis.filter((d) => d.Outlook === o);
+		const gain = (o: string, f: string) => informationGain(days(o), f, 'Play');
+		expect(gain('Sunny', 'Humidity')).toBeCloseTo(0.971, 3);
+		expect(gain('Sunny', 'Temperature')).toBeCloseTo(0.571, 3);
+		expect(gain('Sunny', 'Wind')).toBeCloseTo(0.02, 3);
+		expect(gain('Rain', 'Wind')).toBeCloseTo(0.971, 3);
+		const after = (gini(days('Sunny'), 'Play') * 5 + gini(days('Rain'), 'Play') * 5) / 14;
+		expect(after).toBeCloseTo(0.343, 3);
+		expect(gini(playTennis, 'Play') - after).toBeCloseTo(0.116, 3);
+	});
+
+	it('5-fold cross-validation: 0.84 with standard deviation 0.03, and 82%', () => {
+		const scores = [0.82, 0.85, 0.8, 0.88, 0.85];
+		expect(mean(scores)).toBeCloseTo(0.84, 10);
+		expect(variance(scores)).toBeCloseTo(0.00076, 10);
+		expect(Math.sqrt(variance(scores))).toBeCloseTo(0.03, 2);
+		expect(mean([80, 85, 90, 75, 80])).toBe(82);
+	});
+
+	it('rows left out of a bootstrap sample', () => {
+		expect((1 - 1 / 5) ** 5).toBeCloseTo(0.328, 3);
+		expect((1 - 1 / 1000) ** 1000).toBeCloseTo(0.368, 3);
 	});
 });

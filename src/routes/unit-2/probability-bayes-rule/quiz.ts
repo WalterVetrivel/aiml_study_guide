@@ -89,6 +89,39 @@ export const quiz: QuizQuestion[] = [
 		options: ['0.55', '0.23', '0.20', '0.025'],
 		answer: 1,
 		explanation: 'P(offer) = 0.5 × 0.4 + 0.05 × 0.6 = 0.23.',
-		section: '#worked-example-spam-email'
+		section: '#worked-example-an-email-with-offer'
+	},
+	{
+		id: 't12-q9',
+		type: 'single',
+		prompt:
+			'A doctor does not have all the test results of a patient. Which cause of uncertainty is this?',
+		options: ['Laziness', 'Theoretical ignorance', 'Practical ignorance', 'Utility'],
+		answer: 2,
+		explanation: 'Practical ignorance means that some facts about this case are missing.',
+		section: '#uncertainty'
+	},
+	{
+		id: 't12-q10',
+		type: 'numeric',
+		prompt:
+			'300 of 500 spam emails and 100 of 1,000 other emails contain the word “discount”. A new email contains “discount”. What is the probability that it is spam?',
+		answer: 0.75,
+		explanation: '400 emails contain the word, and 300 of them are spam. 300 ÷ 400 = 0.75.',
+		section: '#worked-example-an-email-with-discount'
+	},
+	{
+		id: 't12-q11',
+		type: 'single',
+		prompt: 'Which action does a rational agent choose in decision theory?',
+		options: [
+			'The action with the highest probability of any result',
+			'The action with the highest expected utility',
+			'The first action it finds',
+			'The action with no risk'
+		],
+		answer: 1,
+		explanation: 'Decision theory joins probability and utility.',
+		section: '#making-rational-decisions'
 	}
 ];

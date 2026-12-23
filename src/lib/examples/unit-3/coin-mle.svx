@@ -1,0 +1,52 @@
+---
+title: 'A coin'
+topic: t22
+section: 'worked-example-a-coin'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	
+	const likelihood = sample((p) => 1000 * p ** 7 * (1 - p) ** 3, 0, 1);
+</script>
+
+<ExamplePart kind="question">
+
+A coin is tossed 10 times and shows 7 heads. Estimate p, the probability of a head, by maximum likelihood.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Write the *likelihood* L(p): the probability of the data for a given p.
+2. Take the *logarithm*, so that the product becomes a sum.
+3. The best p is at the top of the curve, where the *slope is zero*. Set the derivative to zero, and solve for p.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Each head has probability p, and each tail has probability 1 − p. So L(p) = p⁷ (1 − p)³.
+2. Take the logarithm: log L(p) = 7 log p + 3 log(1 − p).
+3. Set the derivative to zero: 7 ÷ p − 3 ÷ (1 − p) = 0.
+4. Move one part to the other side: 7 ÷ p = 3 ÷ (1 − p).
+5. Multiply both sides by p(1 − p): 7(1 − p) = 3p.
+6. So 7 = 10p, and p = 7 ÷ 10 = 0.7.
+
+</ExamplePart>
+
+<PlotFigure title="The likelihood of 7 heads in 10 tosses" summary="The curve is highest at p = 0.7." points={[{ x: 0.5, y: 0.98 }, { x: 0.7, y: 2.22 }, { x: 0.9, y: 0.48 }]} lines={[{ points: likelihood }]} xDomain={[0, 1]} yDomain={[0, 2.5]} xLabel="Probability of a head, p" yLabel="Likelihood L(p) × 1000" />
+
+<ExamplePart kind="check">
+
+Try some values in L(p). For p = 0.5, L = 0.00098. For p = 0.7, L = 0.00222. For p = 0.9, L = 0.00048. The largest is at p = 0.7.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The maximum likelihood estimate is *p = 0.7*. It is the share of heads in the data.
+
+</ExamplePart>

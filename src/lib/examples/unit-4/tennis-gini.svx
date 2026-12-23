@@ -1,0 +1,38 @@
+---
+title: 'The Outlook split with the Gini index'
+topic: t30
+section: 'worked-example-a-split-with-the-gini-index'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+In the play tennis data, how much does a split on Outlook reduce the Gini index?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the Gini index before the split, and the weighted average after it. The difference is the *reduction in impurity*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. All the days: 1 − (9/14)² − (5/14)² = 0.459.
+2. Sunny: 1 − (2/5)² − (3/5)² = 0.48.
+3. Overcast: 1 − (4/4)² = 0.
+4. Rain: 1 − (3/5)² − (2/5)² = 0.48.
+5. Average after the split: (5/14) × 0.48 + (4/14) × 0 + (5/14) × 0.48 = 0.343.
+6. Reduction: 0.459 − 0.343 = 0.116.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The split reduces the Gini index by *0.116*. The Gini index needs no logarithms, so it is a little faster than entropy. Both usually choose similar splits.
+
+</ExamplePart>

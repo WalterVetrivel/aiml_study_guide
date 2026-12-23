@@ -32,7 +32,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't28-q3',
 		type: 'numeric',
-		prompt: 'In the tennis data, what is P(Humidity = Normal | Yes)? Give two decimal places.',
+		prompt:
+			'A person played tennis on 9 days. On 6 of these days, the humidity was normal. What is P(Humidity = Normal | Yes)? Give two decimal places.',
 		answer: 0.67,
 		tolerance: 0.01,
 		explanation: '6 of the 9 Yes days have normal humidity. 6 ÷ 9 = 0.67.',
@@ -85,5 +86,24 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'Dividing every result by the same number does not change which one is the largest.',
 		section: '#bayes-theorem-for-classification'
+	},
+	{
+		id: 't28-q8',
+		type: 'numeric',
+		prompt:
+			'A feature has 3 possible values. One value never occurs in a class with 5 examples. What is its probability in this class with Laplace smoothing?',
+		answer: 0.125,
+		tolerance: 0.001,
+		explanation: '(0 + 1) ÷ (5 + 3) = 1/8 = 0.125.',
+		section: '#worked-example-laplace-smoothing'
+	},
+	{
+		id: 't28-q9',
+		type: 'single',
+		prompt: 'Which model can generate new data like the training data?',
+		options: ['Naive Bayes', 'Logistic regression', 'SVM', 'Decision tree'],
+		answer: 0,
+		explanation: 'A generative model learns how the data of each class is produced.',
+		section: '#generative-and-discriminative-models'
 	}
 ];

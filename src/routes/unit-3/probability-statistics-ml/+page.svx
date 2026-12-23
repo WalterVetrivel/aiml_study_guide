@@ -9,15 +9,24 @@ id: t22
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import LikelihoodFigure from './LikelihoodFigure.svelte';
 	import BiasVarianceFigure from './BiasVarianceFigure.svelte';
 	import { href } from '#lib/paths';
+	import MeanVarianceExample from '#lib/examples/unit-3/mean-variance.svx';
+	import HoursMarksExample from '#lib/examples/unit-3/hours-marks.svx';
+	import NormalMarksExample from '#lib/examples/unit-3/normal-marks.svx';
+	import CoinMleExample from '#lib/examples/unit-3/coin-mle.svx';
+	import GaussianMleExample from '#lib/examples/unit-3/gaussian-mle.svx';
+	import Revision from '#lib/revision/unit-3/probability-statistics-ml.svx';
 	import { quiz } from './quiz';
 </script>
 
 ## Role of probability and statistics in ML
 
 Data is a *sample* from the real world. It is never complete, and it has noise. Probability and statistics help us to work with this *uncertainty*.
+
+- Predictions are never fully certain, because real data has noise and missing information.
+- Probability lets a model say *how sure* it is. *Example:* "This email is spam with probability 0.93".
+- Statistics lets us learn about a whole *population* from a *sample*.
 
 | Idea | Use in machine learning |
 | --- | --- |
@@ -39,9 +48,31 @@ Data is a *sample* from the real world. It is never complete, and it has noise. 
 
 The mean of a random variable is also called its *expected value*, E[x]. For a fair die, E[x] = (1 + 2 + 3 + 4 + 5 + 6) ÷ 6 = 3.5.
 
-*Covariance* tells us how two features change together. If it is positive, both increase together. If it is negative, one goes up when the other goes down. <Term id="correlation">Correlation</Term> is covariance on a scale from *−1 to +1*.
+### Worked example: five marks
 
-*Example:* hours studied and marks have a positive correlation.
+<MeanVarianceExample />
+
+### Covariance and correlation
+
+*Covariance* tells us how two variables change together. If it is positive, both increase together. If it is negative, one goes up when the other goes down.
+
+<Term id="correlation">Correlation (r)</Term> is covariance on a scale from *−1 to +1*. It does not depend on the units.
+
+| Value of r | Meaning |
+| --- | --- |
+| Close to *+1* | Both increase together |
+| Close to *0* | No linear relationship |
+| Close to *−1* | One increases when the other decreases |
+
+### Worked example: hours and marks
+
+<HoursMarksExample />
+
+<Callout type="remember">
+
+*Correlation does not prove a cause.* Ice cream sales and drowning accidents both increase in summer, but neither one causes the other.
+
+</Callout>
 
 ## Probability distributions
 
@@ -51,7 +82,9 @@ A <Term id="probability-distribution">probability distribution</Term> tells us *
 | --- | --- | --- |
 | *Bernoulli* | One trial with *two outcomes*. P(x = 1) = p. | One toss of a coin; spam or not spam |
 | *Binomial* | The *number of successes* in n trials | Number of heads in 10 tosses |
+| *Categorical* | One trial with *K outcomes* | A digit from 0 to 9 |
 | *Multinomial* | Each trial has *more than two outcomes* | Rolling a die; counting words in a document |
+| *Uniform* | All values are *equally likely* | Random starting weights |
 | *Gaussian (normal)* | *Continuous* values around a mean | Height, marks, measurement errors |
 
 ### Gaussian distribution
@@ -68,7 +101,9 @@ p(x) = \frac{1}{\sqrt{2\pi}\,\sigma} \, e^{-\frac{(x - \mu)^2}{2\sigma^2}}
 
 About *68%* of the values are within 1σ of the mean, about *95%* within 2σ, and about *99.7%* within 3σ.
 
-*Example:* the marks in a class have mean 60 and standard deviation 10. Then about 95% of the students have marks between 40 and 80.
+### Worked example: marks in a class
+
+<NormalMarksExample />
 
 ## Bayes' rule for classification
 
@@ -106,22 +141,11 @@ For independent examples, the likelihood is a *product* of probabilities. We tak
 
 ### Worked example: a coin
 
-We toss a coin 10 times and get 7 heads. What is the probability of heads, p?
+<CoinMleExample />
 
-- The likelihood is p⁷ × (1 − p)³.
-- For p = 0.5, this is 0.00098. For p = 0.7, it is 0.00222. For p = 0.9, it is 0.00048.
-- The largest value is at p = 0.7. So the estimate is *7 ÷ 10 = 0.7*.
+### Worked example: MLE for a Gaussian
 
-### MLE for a Gaussian
-
-For a Gaussian, maximum likelihood gives simple answers:
-
-- The best *μ* is the *mean of the data*.
-- The best *σ²* is the *variance of the data* (divide by N).
-
-For the data 2, 4, 4 and 6, the best values are μ = 4 and σ = 1.41. Move the sliders in the figure to find them. The log likelihood should be as large as possible.
-
-<LikelihoodFigure />
+<GaussianMleExample />
 
 <Expandable title="MAP estimation">
 
@@ -162,14 +186,7 @@ The figure fits the same type of model to 8 different samples. Change the degree
 
 <KeyPoints>
 
-- *Mean* is the average. *Variance* is the average squared distance from the mean.
-- *Bernoulli* is for two outcomes. *Gaussian* is for continuous values around a mean.
-- In a Gaussian, about 95% of the values are within 2σ of the mean.
-- *MLE* chooses the parameters that make the observed data most probable.
-- For a Gaussian, MLE gives the *mean* and the *variance* of the data.
-- *Error = bias² + variance + noise*.
-- *High bias* means underfitting. *High variance* means overfitting.
-- A more complex model has lower bias and higher variance.
+<Revision />
 
 </KeyPoints>
 

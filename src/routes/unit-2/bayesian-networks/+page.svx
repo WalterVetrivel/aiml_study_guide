@@ -7,9 +7,13 @@ id: t13
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+	import FeverNetworkExample from '#lib/examples/unit-2/fever-network.svx';
+	import JointProbabilityExample from '#lib/examples/unit-2/joint-probability.svx';
+	import NetworkSizeExample from '#lib/examples/unit-2/network-size.svx';
+	import AlarmReasoningExample from '#lib/examples/unit-2/alarm-reasoning.svx';
+	import Revision from '#lib/revision/unit-2/bayesian-networks.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -33,39 +37,18 @@ It is also called a *belief network*, *Bayes net*, *probabilistic network*, *cau
 
 The graph has *no directed cycles*. If you follow the arrows, you never come back to the same node.
 
-### Example: weather, sickness and fever
+### Need for Bayesian networks
 
-The weather (W) influences sickness (S). Sickness influences fever (F).
+The full joint distribution gives the probability of *every combination of values*. It can answer any question, but it has two problems:
 
-*W → S → F*
+- *Size*: with n true/false variables, it needs 2ⁿ − 1 numbers. For 30 variables, that is more than one billion.
+- *Data*: it is hard for people to give so many numbers, or to estimate them from data.
 
-- W is the parent of S, and S is the parent of F.
-- W has no parents, so it needs only a prior probability.
+A Bayesian network solves both problems. Each variable depends directly on only a few others, its parents.
 
-Here are some example values. W = 1 means bad weather.
+### Worked example: weather, sickness and fever
 
-| P(W = 1) |
-| --- |
-| 0.3 |
-
-| W | P(S = 1 &#124; W) |
-| --- | --- |
-| 1 | 0.4 |
-| 0 | 0.1 |
-
-| S | P(F = 1 &#124; S) |
-| --- | --- |
-| 1 | 0.8 |
-| 0 | 0.05 |
-
-*Question:* the weather is good (W = 0). What is the probability of a fever, P(F = 1 | W = 0)?
-
-We do not know if the person is sick. So we add both cases:
-
-- Sick: 0.1 × 0.8 = 0.08
-- Not sick: 0.9 × 0.05 = 0.045
-
-P(F = 1 | W = 0) = 0.08 + 0.045 = *0.125*
+<FeverNetworkExample />
 
 ## Example: the burglar alarm
 
@@ -104,28 +87,17 @@ So to find a joint probability, *multiply one CPT value for each node*.
 
 ### Worked example: a joint probability
 
-Find the probability that the *alarm sounds*, there is *no burglary* and *no earthquake*, and *both John and Mary call*.
+<JointProbabilityExample />
 
-Small letters show values: j means JohnCalls is true, and ¬b means Burglary is false.
+### Worked example: counting the numbers
 
-| Node | Value needed | From the CPT |
-| --- | --- | --- |
-| JohnCalls | P(j &#124; a) | 0.90 |
-| MaryCalls | P(m &#124; a) | 0.70 |
-| Alarm | P(a &#124; ¬b, ¬e) | 0.001 |
-| Burglary | P(¬b) = 1 − 0.001 | 0.999 |
-| Earthquake | P(¬e) = 1 − 0.002 | 0.998 |
-
-P(j, m, a, ¬b, ¬e) = 0.90 × 0.70 × 0.001 × 0.999 × 0.998 = *0.000628*
-
-### Fewer numbers to store
-
-The burglary network has 5 true/false variables.
-
-- The full joint distribution needs 2⁵ − 1 = *31 numbers*.
-- The network needs only 1 + 1 + 4 + 2 + 2 = *10 numbers*.
+<NetworkSizeExample />
 
 This is why Bayesian networks are called *compact*.
+
+### Worked example: reasoning with the network
+
+<AlarmReasoningExample />
 
 ## Conditional independence
 
@@ -139,13 +111,11 @@ P(j | a, b) = P(j | a)
 
 </Callout>
 
-<Expandable title="The Markov blanket">
+### Markov blanket
 
 The <Term id="markov-blanket">Markov blanket</Term> of a node is its *parents*, its *children* and its *children's other parents*. If we know the values of all these nodes, no other node gives us more information.
 
 *Example:* the Markov blanket of Burglary is Alarm (its child) and Earthquake (the other parent of Alarm). Gibbs sampling uses this idea.
-
-</Expandable>
 
 ## Steps to work with a Bayesian network
 
@@ -162,14 +132,7 @@ The <Term id="markov-blanket">Markov blanket</Term> of a node is its *parents*, 
 
 <KeyPoints>
 
-- A *Bayesian network* is a directed acyclic graph of random variables.
-- *Nodes* are variables, *edges* show direct influence, and each node has a *CPT*.
-- A node with no parents needs only a *prior probability*.
-- The *joint probability* is the product of P(value given parents) for all nodes.
-- In the burglary example, P(j, m, a, ¬b, ¬e) = 0.000628.
-- A Bayesian network is *compact*. The burglary network needs 10 numbers, not 31.
-- A node is *conditionally independent* of its non-descendants, given its parents.
-- The four steps are: construct the DAG, define the CPTs, perform inference and learn the parameters.
+<Revision />
 
 </KeyPoints>
 

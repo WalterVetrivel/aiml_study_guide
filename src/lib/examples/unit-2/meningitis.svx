@@ -1,0 +1,44 @@
+---
+title: 'Meningitis and a stiff neck'
+topic: t12
+section: 'worked-example-meningitis'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Meningitis causes a stiff neck 70% of the time. The prior probability of meningitis is 1/50,000. The prior probability of a stiff neck is 0.01. A patient has a stiff neck. What is the probability of meningitis?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use Bayes' rule with *cause* = meningitis (m) and *effect* = stiff neck (s).
+
+```math
+P(m \mid s) = \frac{P(s \mid m) \, P(m)}{P(s)}
+```
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Likelihood: P(s | m) = 0.7.
+2. Prior: P(m) = 1 ÷ 50,000 = 0.00002.
+3. Evidence: P(s) = 0.01.
+4. Multiply the likelihood and the prior: 0.7 × 0.00002 = 0.000014.
+5. Divide by the evidence: 0.000014 ÷ 0.01 = 0.0014.
+
+</ExamplePart>
+
+<BarsFigure title="Before and after the evidence" summary="A stiff neck makes meningitis 70 times as likely, but it is still very rare. The numbers are cases in every 100,000 people." digits={0} bars={[{ label: 'Prior: all people', value: 2 }, { label: 'Posterior: people with a stiff neck', value: 140, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+P(m | s) = *0.0014*, or about 1 in 700. The disease is very rare. So the posterior stays small, even though the likelihood is high.
+
+</ExamplePart>

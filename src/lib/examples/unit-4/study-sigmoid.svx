@@ -1,0 +1,49 @@
+---
+title: 'Hours of study'
+topic: t27
+section: 'worked-example-hours-of-study'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { sample } from '#lib/engines/ml/descent';
+	import { sigmoid } from '#lib/engines/ml';
+	
+	const curve = sample((x) => sigmoid(1.5 * x - 6), 0, 8);
+</script>
+
+<ExamplePart kind="question">
+
+A model predicts if a student passes: z = 1.5 × hours − 6. Find the prediction for 3, 4 and 5 hours. Find the loss for the student with 5 hours, if the student passes and if the student fails.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find z, and then P(pass) = σ(z) = 1 ÷ (1 + e⁻ᶻ). Predict a pass if P ≥ 0.5.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Hours | z | P(pass) = σ(z) | Prediction |
+| --- | --- | --- | --- |
+| 3 | 4.5 − 6 = −1.5 | 1 ÷ (1 + 4.482) = 0.18 | Fail |
+| 4 | 6 − 6 = 0 | 1 ÷ (1 + 1) = 0.50 | On the boundary (pass) |
+| 5 | 7.5 − 6 = 1.5 | 1 ÷ (1 + 0.223) = 0.82 | Pass |
+
+For the student with 5 hours:
+
+1. If the student passes (y = 1), the loss is −ln(0.82) = 0.20.
+2. If the student fails (y = 0), the loss is −ln(0.18) = 1.71.
+
+</ExamplePart>
+
+<PlotFigure title="The probability of passing" summary="The dashed line is the limit, P = 0.5. The curve crosses it at 4 hours." points={[{ x: 3, y: 0.18 }, { x: 4, y: 0.5 }, { x: 5, y: 0.82 }]} lines={[{ points: curve }, { points: [[0, 0.5], [8, 0.5]], reference: true }]} xDomain={[0, 8]} yDomain={[0, 1]} xLabel="Hours of study" yLabel="P(pass)" />
+
+<ExamplePart kind="answer">
+
+The model predicts *fail* for 3 hours and *pass* for 5 hours. The boundary is at 4 hours. The loss is small (*0.20*) when the model is right, and large (*1.71*) when it is wrong.
+
+</ExamplePart>

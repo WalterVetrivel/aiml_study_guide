@@ -1,0 +1,41 @@
+---
+title: 'One-hot encoding'
+topic: t21
+section: 'worked-example-encoding-cities'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A feature "city" has the values Salem, Erode and Chennai. Encode it. Why should we not use 1, 2 and 3?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Ask if the categories have a natural *order*. If they do, use label encoding. If they do not, use *one-hot encoding*: one column for each category, with 1 for the correct city and 0 for the others.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Cities have no order, so use one-hot encoding.
+2. Make three columns: Salem, Erode and Chennai.
+3. Write 1 in the column of the city, and 0 in the other columns.
+
+| City | Salem | Erode | Chennai |
+| --- | --- | --- | --- |
+| Salem | 1 | 0 | 0 |
+| Erode | 0 | 1 | 0 |
+| Chennai | 0 | 0 | 1 |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+Salem is *(1, 0, 0)*, Erode is *(0, 1, 0)* and Chennai is *(0, 0, 1)*. With 1, 2 and 3, the model may wrongly learn that Chennai is *greater than* Salem.
+
+</ExamplePart>

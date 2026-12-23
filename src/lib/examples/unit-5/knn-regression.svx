@@ -1,0 +1,34 @@
+---
+title: 'Regression with KNN'
+topic: t39
+section: 'worked-example-regression'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The three nearest houses to a new house cost 40, 44 and 48 lakh. What price does KNN predict for K = 3?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For regression, KNN predicts the *average* of the values of the K neighbours.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Total: 40 + 44 + 48 = 132.
+2. Average: 132 ÷ 3 = 44.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The predicted price is *44 lakh*.
+
+</ExamplePart>

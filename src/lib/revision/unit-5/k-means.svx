@@ -1,0 +1,15 @@
+- *Unsupervised learning* finds patterns in data without labels.
+- *K-means* divides data into K clusters. Each point belongs to the *nearest centroid*.
+- It repeats two steps: *assign* the points and *update* the centroids.
+- The *reconstruction error* is the sum of the squared distances to the centroids. It never goes up.
+- The result depends on the *starting centroids*, so run it several times.
+- *K-means++* starts with centroids that are far apart.
+- The *silhouette score* shows how well a point fits its cluster. A value close to +1 is good.
+- The *elbow method* helps to choose K.
+- *Colour quantisation* uses the centroids as a small palette of colours.
+
+### Formulas to remember
+
+- Centroid = *the mean of the points in the cluster*
+- WCSS (reconstruction error) = *Σ ‖x − centroid of x‖²*
+- Silhouette score = *(b − a) ÷ the larger of a and b*

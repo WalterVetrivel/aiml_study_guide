@@ -1,0 +1,45 @@
+---
+title: 'Scaling without a missing value'
+topic: t21
+section: 'worked-example-scaling-five-ages'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import ScalingFigure from '#lib/engines/ml/ScalingFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The ages are 20, 30, 40, 50 and 60. Normalise and standardise them.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use x′ = (x − min) ÷ (max − min) and z = (x − μ) ÷ σ.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The minimum is 20 and the maximum is 60. So x′ = (x − 20) ÷ 40.
+2. For age 30: x′ = (30 − 20) ÷ 40 = 0.25.
+3. The mean is μ = 200 ÷ 5 = 40.
+4. The squared differences are 400, 100, 0, 100 and 400. Their mean is 1000 ÷ 5 = 200, so σ = √200 = 14.14.
+5. For age 30: z = (30 − 40) ÷ 14.14 = −0.71.
+
+| Age | 20 | 30 | 40 | 50 | 60 |
+| --- | --- | --- | --- | --- | --- |
+| Normalised | 0 | 0.25 | 0.5 | 0.75 | 1 |
+| Standardised | −1.41 | −0.71 | 0 | 0.71 | 1.41 |
+
+</ExamplePart>
+
+<ScalingFigure />
+
+<ExamplePart kind="answer">
+
+Age 40 is the mean, so it becomes *0.5* after normalisation and *0* after standardisation. In the figure, change the largest age and see what an outlier does.
+
+</ExamplePart>

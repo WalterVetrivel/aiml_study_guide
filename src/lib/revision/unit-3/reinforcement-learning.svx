@@ -1,0 +1,12 @@
+- In RL, an *agent* learns by interacting with an *environment* to maximise the *cumulative reward*.
+- The components are *agent, environment, state, action, reward, policy, value function* and *Q-function*.
+- *Exploration* tries new actions. *Exploitation* uses the best-known action. *ε-greedy* balances them.
+- *Q-learning* is *off-policy* and uses the maximum next Q-value.
+- *SARSA* is *on-policy* and uses the Q-value of the next action taken.
+- *Actor-critic*: the actor updates the policy and the critic evaluates it.
+- RL is used in games, robotics and self-driving cars.
+
+### Formulas to remember
+
+- Q-learning: *Q(s, a) ← Q(s, a) + α [R + γ max Q(s′, a′) − Q(s, a)]*
+- SARSA: *Q(s, a) ← Q(s, a) + α [R + γ Q(s′, a′) − Q(s, a)]*

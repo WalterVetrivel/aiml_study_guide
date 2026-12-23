@@ -9,8 +9,22 @@ id: t40
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import EmFigure from './EmFigure.svelte';
 	import { href } from '#lib/paths';
+	import Em1235Example from '#lib/examples/unit-5/em-1235.svx';
+	import Em345Example from '#lib/examples/unit-5/em-345.svx';
+	import Revision from '#lib/revision/unit-5/gaussian-mixture-models.svx';
 	import { quiz } from './quiz';
 </script>
+
+## Hard and soft clustering
+
+| Aspect | Hard clustering | Soft clustering |
+| --- | --- | --- |
+| *Assignment* | Each point is in *exactly one* cluster | Each point has a *probability for every cluster* |
+| *Example of the output* | Cluster 1 | 70% cluster 1 and 30% cluster 2 |
+| *Overlapping clusters* | Handled poorly | Handled well |
+| *Algorithm* | K-means | GMM with EM |
+
+A *mixture model* gives soft clusters. It says that each point comes from one of several hidden sources.
 
 ## Gaussian mixture model
 
@@ -106,32 +120,17 @@ Let $`N_k`$ be the sum of the responsibilities of component k. It is the *number
 
 These are the usual mean and covariance, but each point counts with its *responsibility as a weight*.
 
-### Worked example: one round of EM
+### Worked example: four points
 
-The data is 3, 4 and 5. There are two components with means 2 and 6. Both have variance 1 and mixing coefficient 0.5.
+<Em1235Example />
 
-*E-step for x = 3.* The factor 0.5 and the constant of the Gaussian are the same for both components, so they cancel.
+### Worked example: three points
 
-- Component 1: the distance is 1, so the value is e to the power −1/2 = 0.6065.
-- Component 2: the distance is 3, so the value is e to the power −9/2 = 0.0111.
-- Responsibility of component 1: 0.6065 ÷ (0.6065 + 0.0111) = *0.98*
-- Responsibility of component 2: 1 − 0.98 = *0.02*
+<Em345Example />
 
-| Point | Component 1 | Component 2 |
-| --- | --- | --- |
-| 3 | 0.98 | 0.02 |
-| 4 | 0.50 | 0.50 |
-| 5 | 0.02 | 0.98 |
-| *Sum* | 1.50 | 1.50 |
+### EM step by step
 
-The point 4 is exactly in the middle, so it belongs *half* to each component.
-
-*M-step for component 1:*
-
-- Mean: (0.98 × 3 + 0.50 × 4 + 0.02 × 5) ÷ 1.50 = 5.04 ÷ 1.50 = *3.36*
-- Mixing coefficient: 1.50 ÷ 3 = *0.5*
-
-In the same way, the new mean of component 2 is *4.64*. The means move from 2 and 6 towards the data.
+The figure uses the weights of the lemons and apples.
 
 <EmFigure />
 
@@ -154,6 +153,8 @@ In the same way, the new mean of component 2 is *4.64*. The means move from 2 an
 | *Cluster shape* | Round, similar size | Can be *long* (ellipse) and of different sizes |
 | *What it learns* | Centroids | Means, covariances and mixing coefficients |
 | *Goal* | Smallest squared distance | Largest likelihood |
+| *E-step* | Give each point to the nearest centroid | Calculate the responsibilities |
+| *M-step* | Move each centroid to the mean of its points | Update the means, covariances and mixing coefficients |
 | *Speed* | Faster | Slower |
 
 K-means is similar to a GMM where all the components have the *same small, round shape*.
@@ -162,22 +163,17 @@ K-means is similar to a GMM where all the components have the *same small, round
 
 | Advantages | Disadvantages |
 | --- | --- |
-| Gives *probabilities*, not only labels | We must *choose K* |
-| Clusters can have *different shapes* | Can stop at a *local maximum* |
+| Gives *probabilities*, not only labels | We must *choose K*, for example with the Bayesian information criterion (BIC) |
+| Handles clusters that *overlap* or have *different shapes* | Can stop at a *local maximum*, so the result depends on the start |
 | Can estimate the *density* of the data | *Slower* than k-means |
+| Can *find anomalies* and *generate new data* | Assumes that each cluster is *Gaussian* |
 | | Needs enough data for the covariances |
 
 *Applications:* speaker recognition, separating the background in a video, customer groups and anomaly detection.
 
 <KeyPoints>
 
-- A *GMM* is a weighted sum of Gaussians. The mixing coefficients add up to 1.
-- The component of each point is hidden. It is a *latent variable*.
-- *EM* finds the parameters by repeating the E-step and the M-step.
-- *E-step:* calculate the *responsibilities*, the probability of each component for each point.
-- *M-step:* calculate the means, covariances and mixing coefficients again.
-- The likelihood never goes down, but EM can stop at a *local maximum*.
-- K-means gives *hard* clusters. A GMM gives *soft* clusters.
+<Revision />
 
 </KeyPoints>
 

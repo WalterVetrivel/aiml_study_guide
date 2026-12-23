@@ -1,0 +1,14 @@
+- *Unsupervised learning* finds patterns in unlabelled data.
+- The four types are *clustering, dimensionality reduction, association rule learning* and *anomaly detection*.
+- *Clustering*: K-means, hierarchical clustering and DBSCAN.
+- *PCA* keeps the directions with the *largest variance*.
+- *Support* is the share of baskets with both items. *Confidence* is the share of baskets with X that also have Y. *Lift* is more than 1 when X makes Y more likely.
+- *Apriori* finds frequent itemsets and then makes rules.
+- *Anomaly detection* finds outliers, such as fraud.
+- The main challenge is evaluation, because there are no labels.
+
+### Formulas to remember
+
+- Support of X → Y = *P(X, Y)*
+- Confidence of X → Y = *P(X, Y) ÷ P(X)*
+- Lift of X → Y = *confidence ÷ P(Y)*

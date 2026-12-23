@@ -1,0 +1,41 @@
+---
+title: 'One row for the meta-model'
+topic: t36
+section: 'worked-example-one-row-for-the-meta-model'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The base models are a decision tree, an SVM and KNN. For one training example, they predict 1, 0 and 1. The true class is 1. What does the meta-model receive? How does it make the final decision?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+The predictions of the base models become the *features* of the meta-model. The *true class* is its target. The base models must not have seen this example in training, so we use K folds.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Collect the predictions from the folds: tree = 1, SVM = 0, KNN = 1.
+2. Make one row for the new training set:
+
+| Tree | SVM | KNN | Target |
+| --- | --- | --- | --- |
+| 1 | 0 | 1 | 1 |
+
+3. Do the same for all the other training examples.
+4. Train the meta-model on these rows.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The meta-model receives the features *(1, 0, 1)* and the target *1*. After many such rows, it learns *which base model to trust more*.
+
+</ExamplePart>

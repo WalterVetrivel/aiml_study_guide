@@ -1,0 +1,48 @@
+---
+title: 'Checking modus ponens'
+topic: t10
+section: 'worked-example-checking-modus-ponens'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import TruthTableFigure from '#lib/engines/logic/TruthTableFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+We know P → Q and P. Prove with a truth table that Q must be true.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the rows where the *whole knowledge base* is true. Q follows if it is true in *all* of these rows.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Write the truth table for P, Q and P → Q.
+
+| P | Q | P → Q | Is the knowledge base true? |
+| --- | --- | --- | --- |
+| T | T | T | *Yes*, both are T |
+| T | F | F | No, P → Q is F |
+| F | T | T | No, P is F |
+| F | F | T | No, P is F |
+
+2. Only the first row makes both P → Q and P true.
+3. In this row, Q is T.
+
+</ExamplePart>
+
+<TruthTableFigure title="Checking modus ponens" />
+
+To check *modus tollens*, change the second line of the knowledge base to `¬Q` and the query to `¬P`. The figure writes → as ⇒.
+
+<ExamplePart kind="answer">
+
+Q is true in every row where the knowledge base is true. So *&#123;P → Q, P&#125; ⊨ Q*, and modus ponens is correct.
+
+</ExamplePart>

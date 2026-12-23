@@ -1,0 +1,42 @@
+---
+title: 'Facts and rules one pass at a time'
+topic: t09
+section: 'worked-example-one-pass-at-a-time'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import RuleChainFigure from '#lib/engines/logic/RuleChainFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The knowledge base has the fact A. The rules are "if A then B" and "if B then C". What does one pass of the inference engine find? How can we get C?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+In one pass, check every rule against the *stored facts*. If the condition of a rule is a stored fact, its conclusion is a new fact.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Pass | Stored facts | Rule 1: if A then B | Rule 2: if B then C | New fact |
+| --- | --- | --- | --- | --- |
+| 1 | &#123;A&#125; | A is stored, so it gives B | B is not stored, so it gives nothing | B |
+| 2 | &#123;A, B&#125; | B is already known | B is stored, so it gives C | C |
+| 3 | &#123;A, B, C&#125; | Nothing new | Nothing new | None. Stop. |
+
+After each pass, add the new fact to the stored facts.
+
+</ExamplePart>
+
+<RuleChainFigure />
+
+<ExamplePart kind="answer">
+
+One pass finds only *B*. We must *add B to the facts* and run a second pass to get *C*.
+
+</ExamplePart>

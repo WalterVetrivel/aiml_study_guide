@@ -1,0 +1,51 @@
+---
+title: 'A confusion matrix'
+topic: t18
+section: 'worked-example-spam-confusion-matrix'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A spam filter is tested on 100 emails. Find the accuracy, precision, recall and F1-score.
+
+| | Predicted: spam | Predicted: not spam |
+| --- | --- | --- |
+| *Actual: spam* | 40 | 10 |
+| *Actual: not spam* | 5 | 45 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Spam is the *positive* class. Name the four numbers first:
+
+| | Predicted: spam | Predicted: not spam |
+| --- | --- | --- |
+| *Actual: spam* | TP = 40 (true positives) | FN = 10 (false negatives) |
+| *Actual: not spam* | FP = 5 (false positives) | TN = 45 (true negatives) |
+
+Then use the formulas in the table of metrics.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Accuracy = (TP + TN) ÷ all = (40 + 45) ÷ 100 = 0.85.
+2. Precision = TP ÷ (TP + FP) = 40 ÷ (40 + 5) = 0.889.
+3. Recall = TP ÷ (TP + FN) = 40 ÷ (40 + 10) = 0.80.
+4. F1-score = (2 × 0.889 × 0.80) ÷ (0.889 + 0.80) = 0.842.
+
+</ExamplePart>
+
+<BarsFigure title="The four metrics" summary="Recall is the lowest, because 10 spam emails were missed." digits={3} max={1} bars={[{ label: 'Accuracy', value: 0.85 }, { label: 'Precision', value: 0.889 }, { label: 'Recall', value: 0.8, highlight: true }, { label: 'F1-score', value: 0.842 }]} />
+
+<ExamplePart kind="answer">
+
+Accuracy = *0.85*, precision = *0.889*, recall = *0.80* and F1-score = *0.842*. The filter misses 10 of the 50 spam emails. Accuracy alone does not show this, but recall does.
+
+</ExamplePart>

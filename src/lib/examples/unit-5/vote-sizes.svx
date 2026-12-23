@@ -1,0 +1,41 @@
+---
+title: 'Error and vote'
+topic: t37
+section: 'worked-example-error-and-vote'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Four learners have the errors 0.1, 0.3, 0.4 and 0.5. Find β and the vote of each one.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+β = ε ÷ (1 − ε), and vote = ln(1 ÷ β).
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Error ε | β = ε ÷ (1 − ε) | Vote = ln(1 ÷ β) |
+| --- | --- | --- |
+| 0.1 | 0.1 ÷ 0.9 = 0.111 | 2.197 |
+| 0.3 | 0.3 ÷ 0.7 = 0.429 | 0.847 |
+| 0.4 | 0.4 ÷ 0.6 = 0.667 | 0.405 |
+| 0.5 | 0.5 ÷ 0.5 = 1 | 0 |
+
+</ExamplePart>
+
+<BarsFigure title="Vote of each learner" summary="The vote becomes smaller when the error becomes larger." digits={3} bars={[{ label: 'Error 0.1', value: 2.197, highlight: true }, { label: 'Error 0.3', value: 0.847 }, { label: 'Error 0.4', value: 0.405 }, { label: 'Error 0.5', value: 0 }]} />
+
+<ExamplePart kind="answer">
+
+A *more accurate* learner gets a *larger vote*. A learner with an error of 0.5 is only guessing, so its vote is *0*.
+
+</ExamplePart>

@@ -1,0 +1,42 @@
+---
+title: 'Counting the training runs'
+topic: t34
+section: 'worked-example-grid-search'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A grid search tries the depths 3, 5 and 7, and the learning rates 0.01 and 0.1. It uses 5-fold cross-validation. How many times is the model trained? The table shows the validation accuracy. Which combination is the best?
+
+| | Depth 3 | Depth 5 | Depth 7 |
+| --- | --- | --- | --- |
+| *Learning rate 0.01* | 78% | 82% | 80% |
+| *Learning rate 0.1* | 84% | 89% | 85% |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+- Number of combinations = the *product* of the number of values of each hyperparameter.
+- Training runs = combinations × folds.
+- The best combination has the *highest validation accuracy*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. There are 3 depths and 2 learning rates: 3 × 2 = 6 combinations.
+2. With 5 folds: 6 × 5 = 30 training runs.
+3. The highest accuracy in the table is 89%, for depth 5 and learning rate 0.1.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The model is trained *30 times*. The best combination is *depth 5 and learning rate 0.1*. With 4 hyperparameters and 5 values each, there would be 5 × 5 × 5 × 5 = 625 combinations. So grid search is slow for many hyperparameters.
+
+</ExamplePart>

@@ -87,5 +87,82 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'Each new learner works on the mistakes of the previous ones.',
 		section: '#two-types-of-ensemble'
+	},
+	{
+		id: 't36-q9',
+		type: 'numeric',
+		prompt:
+			'Three independent classifiers are each correct with probability 0.7. What is the probability that the majority vote is correct?',
+		answer: 0.784,
+		tolerance: 0.001,
+		explanation: '0.7³ + 3 × 0.7² × 0.3 = 0.343 + 0.441 = 0.784.',
+		section: '#worked-example-the-majority-of-three'
+	},
+	{
+		id: 't36-q10',
+		type: 'numeric',
+		prompt:
+			'Each learner has a variance of 0.04. We average 10 independent learners. What is the variance of the result?',
+		answer: 0.004,
+		tolerance: 0.0001,
+		explanation: 'The variance is divided by the number of learners: 0.04 ÷ 10 = 0.004.',
+		section: '#worked-example-averaging-ten-learners'
+	},
+	{
+		id: 't36-q11',
+		type: 'single',
+		prompt:
+			'The training set is A, B, C, D, E, F. A bootstrap sample is A, B, B, D, F, F. Which examples are out of the bag?',
+		options: ['B and F', 'A and D', 'C and E', 'None'],
+		answer: 2,
+		explanation: 'C and E are not in the sample.',
+		section: '#worked-example-bootstrap-samples'
+	},
+	{
+		id: 't36-q12',
+		type: 'numeric',
+		prompt: 'Three learners give 0.5, 0.6 and 0.4 for a class. What does the product rule give?',
+		answer: 0.12,
+		tolerance: 0.001,
+		explanation: '0.5 × 0.6 × 0.4 = 0.12.',
+		section: '#worked-example-combining-three-learners'
+	},
+	{
+		id: 't36-q13',
+		type: 'multiple',
+		prompt: 'How can we make the base learners different? Choose all that apply.',
+		options: [
+			'Use different algorithms',
+			'Use different training sets',
+			'Copy the same model many times',
+			'Use different features'
+		],
+		answer: [0, 1, 3],
+		explanation: 'Copies of the same model make the same mistakes, so they do not help.',
+		section: '#making-the-learners-different'
+	},
+	{
+		id: 't36-q14',
+		type: 'single',
+		prompt: 'Why does stacking use K folds?',
+		options: [
+			'To make the training faster',
+			'So that the meta-model learns from predictions on data that the base models did not see',
+			'To remove outliers',
+			'To give more weight to wrong examples'
+		],
+		answer: 1,
+		explanation:
+			'If the base models have seen the examples, their predictions are too good, and the meta-model overfits.',
+		section: '#how-stacking-works'
+	},
+	{
+		id: 't36-q15',
+		type: 'single',
+		prompt: 'Which method uses a model to combine the base learners?',
+		options: ['Simple voting', 'Bagging', 'The median rule', 'Stacking'],
+		answer: 3,
+		explanation: 'In stacking, the meta-model learns how to combine the predictions.',
+		section: '#differences-between-bagging-boosting-and-stacking'
 	}
 ];

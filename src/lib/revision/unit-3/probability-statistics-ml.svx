@@ -1,0 +1,17 @@
+- *Mean* is the average. *Variance* is the average squared distance from the mean.
+- *Covariance* shows how two variables change together. *Correlation* is covariance on a scale from −1 to +1. It does not prove a cause.
+- *Bernoulli* is for two outcomes. *Gaussian* is for continuous values around a mean.
+- In a Gaussian, about 95% of the values are within 2σ of the mean.
+- *MLE* chooses the parameters that make the observed data most probable.
+- For a Gaussian, MLE gives the *mean* and the *variance* of the data.
+- *High bias* means underfitting. *High variance* means overfitting.
+- A more complex model has lower bias and higher variance.
+
+### Formulas to remember
+
+- Mean: *μ = Σx ÷ N*
+- Variance: *σ² = Σ(x − μ)² ÷ N*
+- Covariance: *Σ(x − x̄)(y − ȳ) ÷ N*
+- Correlation: *r = covariance ÷ (σₓ × σᵧ)*
+- MLE for a coin: *p = heads ÷ tosses*
+- *Error = bias² + variance + noise*

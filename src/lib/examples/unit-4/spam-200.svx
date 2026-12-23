@@ -1,0 +1,49 @@
+---
+title: 'A spam filter with 200 emails'
+topic: t33
+section: 'worked-example-spam-filter'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+We test a spam filter on 200 emails. 60 are spam and 140 are normal. Find the accuracy, precision, recall, specificity and F1-score.
+
+| | Predicted spam | Predicted normal | Total |
+| --- | --- | --- | --- |
+| *Actual spam* | TP = 40 | FN = 20 | 60 |
+| *Actual normal* | FP = 10 | TN = 130 | 140 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+- Accuracy = (TP + TN) ÷ all
+- Precision = TP ÷ (TP + FP)
+- Recall = TP ÷ (TP + FN)
+- Specificity = TN ÷ (TN + FP)
+- F1 = 2 × precision × recall ÷ (precision + recall)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Accuracy = (40 + 130) ÷ 200 = 0.85.
+2. Precision = 40 ÷ (40 + 10) = 0.80.
+3. Recall = 40 ÷ (40 + 20) = 0.67.
+4. Specificity = 130 ÷ (130 + 10) = 0.93.
+5. F1-score = 2 × (0.80 × 0.67) ÷ (0.80 + 0.67) = 0.73.
+
+</ExamplePart>
+
+<BarsFigure title="The five metrics" summary="Recall is the lowest, because 20 spam emails were missed." max={1} bars={[{ label: 'Accuracy', value: 0.85 }, { label: 'Precision', value: 0.8 }, { label: 'Recall', value: 0.67, highlight: true }, { label: 'Specificity', value: 0.93 }, { label: 'F1-score', value: 0.73 }]} />
+
+<ExamplePart kind="answer">
+
+Accuracy = *0.85*, precision = *0.80*, recall = *0.67*, specificity = *0.93* and F1-score = *0.73*. When the filter says "spam", it is right 80% of the time. But it finds only 67% of the spam.
+
+</ExamplePart>

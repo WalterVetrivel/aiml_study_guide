@@ -80,5 +80,30 @@ export const quiz: QuizQuestion[] = [
 		answer: 3,
 		explanation: 'We must train on past data and test on future data.',
 		section: '#time-series-cross-validation'
+	},
+	{
+		id: 't32-q9',
+		type: 'single',
+		prompt:
+			'A tree of depth 2 has an average accuracy of 0.81, depth 5 has 0.88 and depth 20 has 0.83. Which depth should we choose?',
+		options: ['2', '5', '20', 'Any of them'],
+		answer: 1,
+		explanation: 'Depth 5 has the best average score. Depth 2 underfits and depth 20 overfits.',
+		section: '#worked-example-choosing-the-depth-of-a-tree'
+	},
+	{
+		id: 't32-q10',
+		type: 'single',
+		prompt: 'When should we scale the features in cross-validation?',
+		options: [
+			'Once, on the whole dataset',
+			'Only on the test fold',
+			'Again inside each training part',
+			'Never'
+		],
+		answer: 2,
+		explanation:
+			'If we scale all the data first, information leaks from the test fold into the training.',
+		section: '#limitations-of-cross-validation'
 	}
 ];

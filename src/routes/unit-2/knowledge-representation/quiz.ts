@@ -88,5 +88,39 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'Each rule is applied once to the stored facts. Only A is stored, so only the first rule works.',
 		section: '#why-the-output-is-only-b'
+	},
+	{
+		id: 't09-q9',
+		type: 'single',
+		prompt:
+			'A store of knowledge has a template for “Car” with places for its colour and owner. Which technique is this?',
+		options: ['Rules', 'Semantic network', 'Frame', 'Logic'],
+		answer: 2,
+		explanation: 'A frame is a template for a typical object. Its slots hold the details.',
+		section: '#techniques-of-knowledge-representation'
+	},
+	{
+		id: 't09-q10',
+		type: 'single',
+		prompt:
+			'Tom is a cat, a cat is a mammal, and a mammal has fur. Why can a semantic network tell us that Tom has fur?',
+		options: [
+			'The network says it directly',
+			'Tom inherits the properties of mammals',
+			'All nodes have the same properties',
+			'It is a guess'
+		],
+		answer: 1,
+		explanation: 'Tom inherits the properties of every concept above him.',
+		section: '#worked-example-a-semantic-network'
+	},
+	{
+		id: 't09-q11',
+		type: 'numeric',
+		prompt:
+			'The facts are {A}. The rules are “if A then B”, “if B then C” and “if C then D”. New facts are stored after each pass. In each pass, the rules use only the facts stored before it. How many passes are needed to find D?',
+		answer: 3,
+		explanation: 'Pass 1 finds B, pass 2 finds C and pass 3 finds D.',
+		section: '#worked-example-one-pass-at-a-time'
 	}
 ];
