@@ -1,0 +1,12 @@
+- *Exact inference* finds the exact probability of the query variables, given the evidence.
+- Variables are *query*, *evidence* or *hidden*. Hidden variables are *summed out*.
+- *Variable elimination* has three steps: factorisation, elimination and normalisation.
+- In the burglary network, P(b | j) ≈ 0.016.
+- The *junction tree algorithm* has three steps: triangulation, building the junction tree and message passing.
+- *Belief propagation* has three steps: initialisation, message passing and belief update. It is exact on trees.
+- Exact inference can take *exponential time* and a lot of memory in large networks.
+
+### Formulas to remember
+
+- P(X | e) = *α × the sum, over the hidden variables, of the product of the CPT values*
+- α is the number that makes the probabilities *add up to 1*

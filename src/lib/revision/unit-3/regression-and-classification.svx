@@ -1,0 +1,18 @@
+- *Regression* predicts a continuous value. *Classification* predicts a category.
+- Types of regression: *linear, polynomial, ridge, lasso, SVR* and *log-linear*.
+- Types of classification: *binary, multi-class, multi-label* and *imbalanced*.
+- Regression metrics: *MAE, MSE, RMSE* and *R²*.
+- Classification metrics: *accuracy, precision, recall, F1-score* and *ROC-AUC*.
+- MSE gives large errors a bigger penalty than MAE.
+- *Logistic regression* is a classification algorithm.
+- With imbalanced data, high accuracy can be misleading.
+
+### Formulas to remember
+
+- MAE = *total of the error sizes ÷ n*
+- MSE = *total of the squared errors ÷ n*, and RMSE = *√MSE*
+- R² = *1 − Σ(y − ŷ)² ÷ Σ(y − ȳ)²*
+- Accuracy = *(TP + TN) ÷ all predictions*
+- Precision = *TP ÷ (TP + FP)*
+- Recall = *TP ÷ (TP + FN)*
+- F1 = *2 × precision × recall ÷ (precision + recall)*

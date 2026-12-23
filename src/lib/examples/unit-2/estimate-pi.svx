@@ -1,0 +1,39 @@
+---
+title: 'Estimating π'
+topic: t15
+section: 'worked-example-estimating-π'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PiFigure from '#lib/engines/bayes/PiFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+We put 1,000 random points in a square of side 1. A quarter circle of radius 1 is inside it. 785 points are inside the quarter circle. Estimate π.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+The area of the square is 1. The area of the quarter circle is π/4. So the fraction of points inside the quarter circle is about π/4.
+
+π ≈ 4 × (points inside ÷ total points)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The fraction inside is 785 ÷ 1000 = 0.785.
+2. Multiply by 4: 4 × 0.785 = 3.14.
+
+</ExamplePart>
+
+<PiFigure />
+
+<ExamplePart kind="answer">
+
+π ≈ *3.14*. More points give a better estimate. Try it in the figure.
+
+</ExamplePart>

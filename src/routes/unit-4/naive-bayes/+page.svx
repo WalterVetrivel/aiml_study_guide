@@ -8,7 +8,9 @@ id: t28
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import NaiveBayesFigure from './NaiveBayesFigure.svelte';
+	import PlayTennisBayesExample from '#lib/examples/unit-4/play-tennis-bayes.svx';
+	import LaplaceExample from '#lib/examples/unit-4/laplace.svx';
+	import Revision from '#lib/revision/unit-4/naive-bayes.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -24,10 +26,19 @@ id: t28
 
 ### Generative and discriminative models
 
-| Generative model | Discriminative model |
-| --- | --- |
-| Learns *how each class makes its data*, P(x &#124; y) and P(y) | Learns the *boundary* between classes, or P(y &#124; x) directly |
-| *Example:* naive Bayes | *Example:* logistic regression, SVM |
+- A *generative model* learns *how the data of each class is produced*: P(x | y) and P(y). Then it uses Bayes' theorem to find P(y | x).
+- A *discriminative model* learns the *boundary between the classes*, or P(y | x), directly.
+
+*Example:* we want to tell cats from dogs. A generative model learns what cats look like and what dogs look like. Then it checks which description fits a new picture better. A discriminative model learns only the *differences* between cats and dogs.
+
+| Aspect | Generative model | Discriminative model |
+| --- | --- | --- |
+| *Learns* | P(x &#124; y) and P(y) | P(y &#124; x), or the boundary itself |
+| *Question* | How is the data of each class produced? | Which class does this input belong to? |
+| *New examples* | Can generate new data like the training data | Cannot generate new data |
+| *Amount of data* | Can work well with less data, if its assumptions are right | Usually more accurate with a lot of data |
+| *Missing features* | Easier to handle | Harder to handle |
+| *Examples* | Naive Bayes, Gaussian mixture models, Bayesian networks | Logistic regression, SVM, decision trees |
 
 ## Bayes' theorem for classification
 
@@ -62,56 +73,13 @@ It is called *naive* (simple) because this is rarely true. The words "machine" a
 ### Steps of naive Bayes
 
 1. Find the *prior* P(y) of each class from the training data.
-2. Find the *likelihood* P(x_j | y) of each feature value in each class.
+2. Find the *likelihood* P(value | y) of each feature value in each class.
 3. For a new example, *multiply* the prior and all the likelihoods, for each class.
 4. Choose the class with the *largest* result.
 
 ## Worked example: play tennis
 
-This table shows 14 days, and if a person played tennis on each day.
-
-| Day | Outlook | Temperature | Humidity | Wind | Play |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Sunny | Hot | High | Weak | No |
-| 2 | Sunny | Hot | High | Strong | No |
-| 3 | Overcast | Hot | High | Weak | Yes |
-| 4 | Rain | Mild | High | Weak | Yes |
-| 5 | Rain | Cool | Normal | Weak | Yes |
-| 6 | Rain | Cool | Normal | Strong | No |
-| 7 | Overcast | Cool | Normal | Strong | Yes |
-| 8 | Sunny | Mild | High | Weak | No |
-| 9 | Sunny | Cool | Normal | Weak | Yes |
-| 10 | Rain | Mild | Normal | Weak | Yes |
-| 11 | Sunny | Mild | Normal | Strong | Yes |
-| 12 | Overcast | Mild | High | Strong | Yes |
-| 13 | Overcast | Hot | Normal | Weak | Yes |
-| 14 | Rain | Mild | High | Strong | No |
-
-*Question:* today is *Sunny, Cool, High humidity and Strong wind*. Will the person play?
-
-*Step 1. Priors:* 9 days are Yes and 5 are No. So P(Yes) = 9/14 and P(No) = 5/14.
-
-*Step 2. Likelihoods:* count each value in each class.
-
-| Feature | P(value &#124; Yes) | P(value &#124; No) |
-| --- | --- | --- |
-| Outlook = Sunny | 2/9 | 3/5 |
-| Temperature = Cool | 3/9 | 1/5 |
-| Humidity = High | 3/9 | 4/5 |
-| Wind = Strong | 3/9 | 3/5 |
-
-*Step 3. Multiply:*
-
-- Yes: 9/14 × 2/9 × 3/9 × 3/9 × 3/9 = *0.0053*
-- No: 5/14 × 3/5 × 1/5 × 4/5 × 3/5 = *0.0206*
-
-*Step 4. Choose:* the value for No is larger, so the answer is *No, do not play*.
-
-To get a probability, divide by the total: P(No) = 0.0206 ÷ (0.0053 + 0.0206) = *0.80*
-
-Try other days in the figure.
-
-<NaiveBayesFigure />
+<PlayTennisBayesExample />
 
 ## Zero probability problem
 
@@ -123,7 +91,9 @@ Look at Outlook = Overcast. It never occurs with No, so P(Overcast | No) = 0/5 =
 P(x_j \mid y) = \frac{\text{count} + 1}{\text{class total} + \text{number of values}}
 ```
 
-Outlook has 3 values, so P(Overcast | No) = (0 + 1) ÷ (5 + 3) = *1/8*. This is small, but it is not zero.
+### Worked example: Laplace smoothing
+
+<LaplaceExample />
 
 ## Types of naive Bayes
 
@@ -134,6 +104,16 @@ Outlook has 3 values, so P(Overcast | No) = (0 + 1) ÷ (5 + 3) = *1/8*. This is 
 | *Bernoulli* | *Binary* values, 0 or 1 | If a word is in the email or not |
 
 The play tennis example uses *categorical* features, so we simply count the values.
+
+## Naive Bayes with many features
+
+Naive Bayes works well when there are many features:
+
+- It handles *each feature separately*. So the number of probabilities grows slowly, in step with the number of features.
+- It needs only a *small amount of data* for each probability.
+- The predicted class is often right even when the probabilities are not exact, because only the *largest product* matters.
+
+It also handles uncertainty well. It gives a probability for each class. If a feature is missing, we can leave it out of the product.
 
 ## Applications, advantages and disadvantages
 
@@ -148,13 +128,7 @@ The play tennis example uses *categorical* features, so we simply count the valu
 
 <KeyPoints>
 
-- *Naive Bayes* is a *generative* classifier based on Bayes' theorem.
-- It assumes that the features are *conditionally independent given the class*.
-- It predicts the class with the largest *P(y) × product of P(x_j | y)*.
-- In the tennis example, the result is *No*, with probability 0.80.
-- *Laplace smoothing* adds 1 to each count, to avoid zero probabilities.
-- The types are *Gaussian* (continuous), *multinomial* (counts) and *Bernoulli* (binary).
-- It is fast and works well for text, such as spam filtering.
+<Revision />
 
 </KeyPoints>
 

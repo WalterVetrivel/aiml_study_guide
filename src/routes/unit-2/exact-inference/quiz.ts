@@ -103,5 +103,34 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		explanation: 'On networks with loops, belief propagation gives only an approximate answer.',
 		section: '#belief-propagation'
+	},
+	{
+		id: 't14-q9',
+		type: 'numeric',
+		prompt:
+			'P(S = 1 | W = 0) = 0.1, P(F = 1 | S = 1) = 0.8 and P(F = 1 | S = 0) = 0.05. Sum out S. What is P(F = 1 | W = 0)?',
+		answer: 0.125,
+		explanation: '0.1 × 0.8 + 0.9 × 0.05 = 0.08 + 0.045 = 0.125.',
+		section: '#worked-example-1-weather-and-fever'
+	},
+	{
+		id: 't14-q10',
+		type: 'single',
+		prompt: 'What changes when we eliminate the variables in a different order?',
+		options: ['The amount of work', 'The answer', 'The evidence', 'The network'],
+		answer: 0,
+		explanation:
+			'The order changes the size of the factors, so it changes the amount of work. The answer is the same.',
+		section: '#worked-example-3-another-order'
+	},
+	{
+		id: 't14-q11',
+		type: 'numeric',
+		prompt:
+			'In a chain, the messages to node S multiply to 0.152 for true and 0.0405 for false. What is P(S = true), to 2 decimal places?',
+		answer: 0.79,
+		tolerance: 0.005,
+		explanation: '0.152 ÷ (0.152 + 0.0405) = 0.79.',
+		section: '#worked-example-w--s--f'
 	}
 ];

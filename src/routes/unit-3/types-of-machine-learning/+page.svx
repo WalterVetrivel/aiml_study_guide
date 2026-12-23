@@ -9,6 +9,7 @@ id: t17
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import LearningTypesFigure from './LearningTypesFigure.svelte';
 	import { href } from '#lib/paths';
+	import Revision from '#lib/revision/unit-3/types-of-machine-learning.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -77,6 +78,15 @@ Never train or tune on the *test set*. If the model has already seen the test da
 
 </Callout>
 
+### Advantages and disadvantages
+
+| Advantages | Disadvantages |
+| --- | --- |
+| *Clear objective*: the correct outputs are known | *Needs labelled data*: labelling is slow and costs money |
+| *Easy to evaluate*: compare the predictions with the known answers | *Overfitting*: the model may memorise the training data |
+| *Useful for many tasks*: both prediction and classification | *Fixed classes*: it cannot discover a class that is not in the labels |
+| *Well understood*: many reliable algorithms exist | *Bias*: biased labels lead to a biased model |
+
 ## Unsupervised learning
 
 <Callout type="definition" title="Unsupervised learning">
@@ -122,15 +132,15 @@ No one tells the agent the correct action. It tries an action and gets a *reward
 
 ## Comparison of the types
 
-| Aspect | Supervised | Unsupervised | Reinforcement |
-| --- | --- | --- | --- |
-| *Data* | Labelled (input and output pairs) | Unlabelled | No fixed dataset; experience from actions |
-| *Goal* | Predict outputs for new inputs | Find hidden patterns | Learn the best actions |
-| *Feedback* | Direct: the correct answer | None | Reward or penalty, often later |
-| *Tasks* | Regression, classification | Clustering, dimensionality reduction | Control, games |
-| *Algorithms* | Linear regression, decision tree, SVM | K-means, PCA, Apriori | Q-learning, SARSA |
-| *Evaluation* | Accuracy, MAE, MSE | Difficult, because there is no correct answer | Total reward |
-| *Examples* | Spam detection, disease diagnosis | Customer segmentation | Chess, robotics, self-driving cars |
+| Aspect | Supervised | Unsupervised | Semi-supervised | Reinforcement |
+| --- | --- | --- | --- | --- |
+| *Data* | Labelled | Unlabelled | A few labelled and many unlabelled examples | No fixed dataset; experience from actions |
+| *Goal* | Predict an output | Find hidden patterns | Predict an output with fewer labels | Learn the actions with the highest total reward |
+| *Feedback* | The correct answer for every example | None | The correct answer for a few examples | Rewards or penalties, often later |
+| *Tasks* | Regression, classification | Clustering, dimensionality reduction, association | Regression, classification | Control and decision making |
+| *Algorithms* | Linear regression, decision tree, SVM | K-means, PCA, Apriori | Self-training, label propagation | Q-learning, SARSA, policy gradient |
+| *Evaluation* | Accuracy, MAE, MSE | Difficult, because there is no correct answer | Accuracy on labelled examples | Total reward |
+| *Examples* | House price prediction | Customer segmentation | Medical images with few labels | Game playing, robotics |
 
 ### How to choose the type
 
@@ -141,12 +151,7 @@ No one tells the agent the correct action. It tries an action and gets a *reward
 
 <KeyPoints>
 
-- *Supervised learning* uses labelled data to learn a mapping from inputs to outputs.
-- *Unsupervised learning* finds patterns in unlabelled data.
-- *Semi-supervised learning* uses a few labelled and many unlabelled examples.
-- *Reinforcement learning* learns from rewards and penalties by trial and error.
-- The two supervised tasks are *regression* (a number) and *classification* (a category).
-- Split the data, for example 80% for training and 20% for testing. Keep the test set only for the final check.
+<Revision />
 
 </KeyPoints>
 

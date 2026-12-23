@@ -1,0 +1,15 @@
+- *Instance-based learning* stores the examples and compares new examples with them.
+- Its three parts are the *similarity function*, the *classification function* and the *concept description updater*.
+- *KNN* finds the K nearest training points and takes the most common class.
+- It calculates the distance to *every* training point. It is a *lazy learner*.
+- Common distances are *Euclidean*, *Manhattan* and *Hamming*.
+- A *small K* is unstable. A *large K* gives a smoother boundary, but it can underfit.
+- Choose the K with the smallest error on validation data.
+
+### Formulas to remember
+
+- Euclidean distance: *√(Σ(xᵢ − yᵢ)²)*
+- Manhattan distance: *Σ|xᵢ − yᵢ|*
+- Hamming distance: *the number of features that differ*
+- Classification: *the most common class of the K neighbours*
+- Regression: *the average value of the K neighbours*

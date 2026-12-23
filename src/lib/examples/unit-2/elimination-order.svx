@@ -1,0 +1,51 @@
+---
+title: 'The same query in another order'
+topic: t14
+section: 'worked-example-3-another-order'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Find P(B | j) again. This time, eliminate Earthquake *before* Alarm. Does the answer change?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+The order changes the *factors*, but not the answer. A good rule is to eliminate next the variable that gives the *smallest new factor*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Eliminate M.* It becomes 1, as before.
+2. *Eliminate E.* Multiply P(E) by P(A | B, E), and add the cases e and ¬e.
+
+| | Calculation | Result |
+| --- | --- | --- |
+| a, b | 0.95 × 0.002 + 0.94 × 0.998 | 0.94002 |
+| a, ¬b | 0.29 × 0.002 + 0.001 × 0.998 | 0.00158 |
+| ¬a, b | 1 − 0.94002 | 0.05998 |
+| ¬a, ¬b | 1 − 0.00158 | 0.99842 |
+
+3. *Eliminate A.* Multiply by John's values, and add the cases a and ¬a.
+
+| | Calculation | Result |
+| --- | --- | --- |
+| b | 0.90 × 0.94002 + 0.05 × 0.05998 | 0.8490 |
+| ¬b | 0.90 × 0.00158 + 0.05 × 0.99842 | 0.0513 |
+
+4. *Multiply by the prior.* 0.001 × 0.8490 = 0.00085 and 0.999 × 0.0513 = 0.0513.
+5. *Normalise.* 0.00085 ÷ (0.00085 + 0.0513) = 0.016.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+P(b | j) ≈ *0.016*, the same as before. *The order does not change the answer.*
+
+</ExamplePart>

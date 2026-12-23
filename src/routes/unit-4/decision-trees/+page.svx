@@ -8,8 +8,11 @@ id: t30
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import DecisionTreeFigure from '#lib/engines/ml/DecisionTreeFigure.svelte';
-	import { href } from '#lib/paths';
+	import NodeImpurityExample from '#lib/examples/unit-4/node-impurity.svx';
+	import TennisRootExample from '#lib/examples/unit-4/tennis-root.svx';
+	import TennisBranchesExample from '#lib/examples/unit-4/tennis-branches.svx';
+	import TennisGiniExample from '#lib/examples/unit-4/tennis-gini.svx';
+	import Revision from '#lib/revision/unit-4/decision-trees.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -95,44 +98,17 @@ Information gain prefers features with *many values*. For example, a student's I
 | *C4.5* | Gain ratio | One branch for each value; also numerical features |
 | *CART* | Gini index | Always *two* branches; also regression |
 
-## Worked example: play tennis
+### Worked example: impurity of a node
 
-We use the 14 days from the <a href={href('/unit-4/naive-bayes')}>naive Bayes</a> page: 9 Yes and 5 No. Which feature should be at the root?
+<NodeImpurityExample />
 
-*Step 1. Entropy of all the days:*
+## Worked example: the root node
 
-Entropy = −(9/14) log₂(9/14) − (5/14) log₂(5/14) = *0.940*
+<TennisRootExample />
 
-*Step 2. Split by Outlook:*
+## Worked example: the complete tree
 
-| Outlook | Yes | No | Entropy |
-| --- | --- | --- | --- |
-| Sunny | 2 | 3 | 0.971 |
-| Overcast | 4 | 0 | 0 |
-| Rain | 3 | 2 | 0.971 |
-
-Average entropy = (5/14) × 0.971 + (4/14) × 0 + (5/14) × 0.971 = *0.694*
-
-*Step 3. Information gain:*
-
-Gain(Outlook) = 0.940 − 0.694 = about *0.247* (from the exact values)
-
-*Step 4. Do the same for the other features:*
-
-| Feature | Information gain |
-| --- | --- |
-| *Outlook* | *0.247* |
-| Humidity | 0.152 |
-| Wind | 0.048 |
-| Temperature | 0.029 |
-
-*Outlook* has the highest gain, so it is the root. The Overcast branch is pure, so it becomes a leaf: Yes. We repeat the steps for Sunny and Rain.
-
-*Gini index of all the days:* 1 − (9/14)² − (5/14)² = *0.459*
-
-Go through the steps in the figure. You can also choose C4.5 or CART.
-
-<DecisionTreeFigure title="Building the play tennis tree" />
+<TennisBranchesExample />
 
 ### Rules from the tree
 
@@ -146,6 +122,10 @@ Each path from the root to a leaf is a rule:
 
 These rules are easy to read, so decision trees are easy to *interpret*.
 
+## Worked example: a split with the Gini index
+
+<TennisGiniExample />
+
 ## Stopping and pruning
 
 A tree that grows until every leaf is pure often *overfits*. It learns the noise in the training data.
@@ -158,10 +138,12 @@ A tree that grows until every leaf is pure often *overfits*. It learns the noise
 
 <Term id="pruning">Pruning</Term> makes the tree smaller:
 
-| Pre-pruning | Post-pruning |
-| --- | --- |
-| Stop the tree *early*, while it grows | Grow the *full tree*, then cut branches that do not help on validation data |
-| Fast | Slower, but usually more accurate |
+| | Pre-pruning | Post-pruning |
+| --- | --- | --- |
+| *When* | While the tree grows | After the full tree has grown |
+| *How it works* | Stops a split when the node has too few samples, the tree is too deep or the gain is too small | Replaces a branch with a leaf, if this does not reduce the accuracy on a separate pruning set |
+| *Speed* | Fast | Slower, because the full tree is built first |
+| *Accuracy* | May stop too early and miss a useful split | Usually gives a more accurate tree |
 
 ## Advantages, disadvantages and applications
 
@@ -176,13 +158,7 @@ A tree that grows until every leaf is pure often *overfits*. It learns the noise
 
 <KeyPoints>
 
-- A *decision tree* has a root node, internal nodes, branches and leaf nodes.
-- *Entropy* is 0 for a pure group and 1 for two equal classes.
-- *Information gain* is the entropy before the split minus the average entropy after it. Choose the highest.
-- *Gini index = 1 − Σp²*. A lower value is better.
-- *ID3* uses information gain, *C4.5* uses gain ratio and *CART* uses the Gini index.
-- In the tennis example, *Outlook* is the root, with gain 0.247.
-- Stop early (*pre-pruning*) or cut branches later (*post-pruning*) to reduce overfitting.
+<Revision />
 
 </KeyPoints>
 

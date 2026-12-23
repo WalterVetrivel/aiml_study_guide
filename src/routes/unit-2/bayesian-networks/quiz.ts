@@ -74,7 +74,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't13-q6',
 		type: 'single',
-		prompt: 'What is P(j, m, a, ¬b, ¬e) in the burglary network?',
+		prompt:
+			'In a network, P(j | a) = 0.90, P(m | a) = 0.70, P(a | ¬b, ¬e) = 0.001, P(¬b) = 0.999 and P(¬e) = 0.998. What is P(j, m, a, ¬b, ¬e)?',
 		options: ['0.63', '0.00628', '0.000628', '0.998'],
 		answer: 2,
 		explanation: '0.90 × 0.70 × 0.001 × 0.999 × 0.998 = 0.000628.',
@@ -83,16 +84,17 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't13-q7',
 		type: 'numeric',
-		prompt: 'How many numbers does the burglary network need?',
+		prompt:
+			'A network has 5 true/false variables. Burglary and Earthquake have no parents, Alarm has both of them as parents, and JohnCalls and MaryCalls have Alarm as their parent. How many numbers does the network need?',
 		answer: 10,
 		explanation: '1 + 1 + 4 + 2 + 2 = 10. The full joint distribution needs 31.',
-		section: '#fewer-numbers-to-store'
+		section: '#worked-example-counting-the-numbers'
 	},
 	{
 		id: 't13-q8',
 		type: 'single',
 		prompt:
-			'We know that the alarm went off. Now we learn that there was a burglary. Does P(JohnCalls) change?',
+			'In the burglary network, we know that the alarm went off. Now we learn that there was a burglary. Does P(JohnCalls) change?',
 		options: [
 			'Yes, it goes up',
 			'Yes, it goes down',
@@ -102,5 +104,40 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'JohnCalls is conditionally independent of Burglary, given Alarm.',
 		section: '#conditional-independence'
+	},
+	{
+		id: 't13-q9',
+		type: 'single',
+		prompt:
+			'The alarm goes off, so a burglary is likely. Then we hear that there was an earthquake, and a burglary becomes less likely. What is this called?',
+		options: ['Causal reasoning', 'Normalisation', 'Message passing', 'Explaining away'],
+		answer: 3,
+		explanation:
+			'The earthquake explains the alarm, so we have less reason to believe in a burglary.',
+		section: '#worked-example-reasoning-with-the-network'
+	},
+	{
+		id: 't13-q10',
+		type: 'numeric',
+		prompt: 'How many numbers does the full joint distribution of 5 true/false variables need?',
+		answer: 31,
+		explanation:
+			'2⁵ − 1 = 31. The last number is known, because all the probabilities add up to 1.',
+		section: '#worked-example-counting-the-numbers'
+	},
+	{
+		id: 't13-q11',
+		type: 'multiple',
+		prompt: 'Which nodes are in the Markov blanket of a node?',
+		options: [
+			'Its parents',
+			'Its children',
+			"Its children's other parents",
+			'All nodes in the network'
+		],
+		answer: [0, 1, 2],
+		explanation:
+			'The Markov blanket is the parents, the children and the other parents of the children.',
+		section: '#markov-blanket'
 	}
 ];

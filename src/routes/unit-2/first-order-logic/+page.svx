@@ -8,9 +8,11 @@ id: t11
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import ResolutionFigure from '#lib/engines/logic/ResolutionFigure.svelte';
-	import CrimeProofFigure from './CrimeProofFigure.svelte';
-	import { tomKb } from './proof';
+	import EnglishToFolExample from '#lib/examples/unit-2/english-to-fol.svx';
+	import TomAnimalExample from '#lib/examples/unit-2/tom-animal.svx';
+	import WestCriminalExample from '#lib/examples/unit-2/west-criminal.svx';
+	import TomResolutionExample from '#lib/examples/unit-2/tom-resolution.svx';
+	import Revision from '#lib/revision/unit-2/first-order-logic.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -23,13 +25,6 @@ id: t11
 </Callout>
 
 It is also called *predicate logic* or *first-order predicate calculus*.
-
-| | Propositional logic | First-order logic |
-| --- | --- | --- |
-| *Talks about* | Whole statements | Objects, properties and relationships |
-| *Variables for objects* | No | Yes |
-| *Quantifiers* | No | Yes: ∀ and ∃ |
-| *"All cats are mammals"* | One letter, such as P | `∀x (Cat(x) → Mammal(x))` |
 
 ## Components of first-order logic
 
@@ -76,6 +71,10 @@ Use *→ with ∀* and *∧ with ∃*.
 
 The last two sentences are different. When we mix ∀ and ∃, the *order matters*.
 
+### Worked example: four English sentences
+
+<EnglishToFolExample />
+
 <Expandable title="How ∀ and ∃ are connected">
 
 We can change one quantifier into the other by using ¬:
@@ -109,53 +108,11 @@ To use a rule with ∀, we replace the variable with an object. Then we apply *m
 
 ### Worked example: Tom is an animal
 
-*Knowledge base:*
-
-1. `∀x (Cat(x) → Mammal(x))`: all cats are mammals.
-2. `∀x (Mammal(x) → Animal(x))`: all mammals are animals.
-3. `Cat(Tom)`: Tom is a cat.
-
-*Inference:*
-
-| Step | We use | We get |
-| --- | --- | --- |
-| 1 | Rule 1 with x = Tom, and `Cat(Tom)` | *`Mammal(Tom)`* |
-| 2 | Rule 2 with x = Tom, and `Mammal(Tom)` | *`Animal(Tom)`* |
+<TomAnimalExample />
 
 ### Worked example: Colonel West is a criminal
 
-<Callout type="example" title="The problem">
-
-The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All of its missiles were sold to it by Colonel West, who is American. *Prove that Colonel West is a criminal.*
-
-</Callout>
-
-*Step 1:* write the sentences in first-order logic. The variables in the rules mean "for all".
-
-| No. | English | First-order logic |
-| --- | --- | --- |
-| 1 | It is a crime for an American to sell weapons to hostile nations | `American(x) ∧ Weapon(y) ∧ Sells(x, y, z) ∧ Hostile(z) → Criminal(x)` |
-| 2 | Nono has some missiles | `∃x (Owns(Nono, x) ∧ Missile(x))` |
-| 3 | West sold all of Nono's missiles to it | `Missile(x) ∧ Owns(Nono, x) → Sells(West, x, Nono)` |
-| 4 | Missiles are weapons | `Missile(x) → Weapon(x)` |
-| 5 | An enemy of America is hostile | `Enemy(x, America) → Hostile(x)` |
-| 6 | Nono is an enemy of America | `Enemy(Nono, America)` |
-| 7 | West is American | `American(West)` |
-
-*Step 2:* give a name to the missile in sentence 2. Call it *M1*. Now we have two facts: `Owns(Nono, M1)` and `Missile(M1)`.
-
-*Step 3:* apply the rules until we get `Criminal(West)`.
-
-| We use | We get |
-| --- | --- |
-| Rule 4 and `Missile(M1)` | `Weapon(M1)` |
-| Rule 3, `Missile(M1)` and `Owns(Nono, M1)` | `Sells(West, M1, Nono)` |
-| Rule 5 and `Enemy(Nono, America)` | `Hostile(Nono)` |
-| Rule 1 and the facts `American(West)`, `Weapon(M1)`, `Sells(West, M1, Nono)` and `Hostile(Nono)` | *`Criminal(West)`* |
-
-This method starts with the facts and moves to the goal. It is called *forward chaining*.
-
-<CrimeProofFigure />
+<WestCriminalExample />
 
 ## Advanced concepts
 
@@ -178,9 +135,9 @@ This method starts with the facts and moves to the goal. It is called *forward c
 3. Combine two clauses that contain *opposite* statements, such as P and ¬P. The opposite statements cancel.
 4. If we get the *empty clause*, there is a contradiction. So the goal is *true*.
 
-The figure proves `Animal(Tom)`. It writes → as ⇒.
+### Worked example: Tom by resolution
 
-<ResolutionFigure title="Proof by resolution: Tom is an animal" kb={tomKb} query="Animal(Tom)" />
+<TomResolutionExample />
 
 ### Model checking and logic programming
 
@@ -198,20 +155,27 @@ The figure proves `Animal(Tom)`. It writes → as ⇒.
 ## Limitations of first-order logic
 
 - *Computational complexity*: reasoning is slow for large knowledge bases.
-- *Undecidable*: no algorithm can decide the truth of *every* FOL statement.
+- *Semi-decidable*: if a statement follows from the knowledge base, it can be proved. If it does not follow, no algorithm can always tell us so.
 - *Uncertainty*: it cannot handle probabilities. *Probabilistic logic* and *fuzzy logic* were developed for this.
+
+## Propositional logic versus first-order logic
+
+| Aspect | Propositional logic | First-order logic |
+| --- | --- | --- |
+| *The world contains* | Facts that are true or false | Objects, relationships and functions |
+| *Basic unit* | A whole statement, such as P | A predicate, such as `Likes(Alice, Bob)` |
+| *Variables for objects* | No | Yes, such as x and y |
+| *Quantifiers* | No | ∀ and ∃ |
+| *Expressive power* | Low. Each fact needs its own proposition. | High. One sentence can describe many objects. |
+| *Decidable?* | Yes. A truth table always gives an answer. | Semi-decidable |
+| *Example* | P: Asha is mortal. Q: Ravi is mortal. | `∀x (Person(x) → Mortal(x))` |
+| *Good for* | Small problems with a fixed set of facts, such as digital circuits | Problems with many objects, such as expert systems |
+
+Both logics say that a statement is true or false. Neither can say *how likely* it is. For that, we use probability.
 
 <KeyPoints>
 
-- *First-order logic* adds objects, predicates and quantifiers to propositional logic.
-- Its components are *constants, variables, predicates, functions, quantifiers* and *connectives*.
-- *∀* means "for all" and is used with *→*. *∃* means "there exists" and is used with *∧*.
-- *Terms* refer to objects. *Formulas* are true or false.
-- An *interpretation* gives a domain and a meaning to the symbols.
-- *Forward chaining* applies rules to facts until it reaches the goal.
-- *Unification* finds a substitution that makes two expressions the same.
-- *Resolution* proves a goal by showing that its negation gives a contradiction.
-- FOL is *undecidable* and cannot handle uncertainty.
+<Revision />
 
 </KeyPoints>
 

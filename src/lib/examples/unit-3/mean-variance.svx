@@ -1,0 +1,50 @@
+---
+title: 'Mean, variance and standard deviation'
+topic: t22
+section: 'worked-example-five-marks'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Find the mean, variance and standard deviation of the marks 4, 6, 8, 10 and 12.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+- Mean: μ = total ÷ N
+- Variance: σ² = the average of (x − μ)²
+- Standard deviation: σ = √σ²
+
+Here N = 5 is the number of marks.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Mean = (4 + 6 + 8 + 10 + 12) ÷ 5 = 40 ÷ 5 = 8.
+2. Find the squared distances from the mean.
+
+| x | x − 8 | (x − 8)² |
+| --- | --- | --- |
+| 4 | −4 | 16 |
+| 6 | −2 | 4 |
+| 8 | 0 | 0 |
+| 10 | 2 | 4 |
+| 12 | 4 | 16 |
+| *Total* | *0* | *40* |
+
+3. Variance = 40 ÷ 5 = 8.
+4. Standard deviation = √8 = 2.83.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The mean is *8*, the variance is *8* and the standard deviation is *2.83*. A typical mark is about 2.83 away from the mean.
+
+</ExamplePart>

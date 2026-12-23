@@ -1,0 +1,10 @@
+- *Machine learning* is a branch of AI in which systems learn from data without being explicitly programmed.
+- *Mitchell's definition*: a program learns if its performance P at tasks T improves with experience E.
+- The *life cycle* is: define the problem, collect data, prepare data, choose a model, train, evaluate and tune, deploy and monitor.
+- Common issues are *little or poor data, overfitting, underfitting, interpretability, cost* and *privacy*.
+- The key components are *data, algorithm, model, training, testing* and *feedback loop*.
+- A *model* is the output of a learning algorithm applied to data.
+- *Generalisation* means that the model works well on new, unseen data.
+- *DL is a subset of ML, and ML is a subset of AI*.
+- In ML, people usually choose the features. In DL, the network learns the features from raw data.
+- ML is used in healthcare, finance, retail, transport, education and many other areas.

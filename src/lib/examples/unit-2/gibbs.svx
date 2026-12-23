@@ -1,0 +1,51 @@
+---
+title: 'Gibbs sampling'
+topic: t15
+section: 'worked-example-prain--sprinkler--true-wetgrass--true'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Estimate P(Rain = true | Sprinkler = true, WetGrass = true) by Gibbs sampling. Start with Cloudy = true and Rain = false.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Keep the evidence fixed. Sample one variable at a time, given its *Markov blanket*. For each value, multiply the CPT entries of the variable and its children. Then normalise.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+The order in each state is [Cloudy, Sprinkler, Rain, WetGrass]. The start is [true, *true*, false, *true*].
+
+1. *Sample Cloudy*, given Sprinkler = true and Rain = false.
+   - true: 0.5 × 0.1 × 0.2 = 0.01
+   - false: 0.5 × 0.5 × 0.8 = 0.20
+   - P(Cloudy = true) = 0.01 ÷ 0.21 = 0.048
+
+   Suppose we get false. The state is [false, *true*, false, *true*].
+2. *Sample Rain*, given Cloudy = false, Sprinkler = true and WetGrass = true.
+   - true: 0.2 × 0.99 = 0.198
+   - false: 0.8 × 0.90 = 0.72
+   - P(Rain = true) = 0.198 ÷ 0.918 = 0.216
+
+   Suppose we get true. The state is [false, *true*, true, *true*].
+3. *Repeat* many times. Each state that we visit is one sample.
+4. *Count.* Suppose we visit 80 states, and Rain is true in 20 of them. Then 20 ÷ 80 = 0.25.
+
+</ExamplePart>
+
+<BayesNetFigure title="Gibbs sampling in the sprinkler network" network="sprinkler" method="gibbs" />
+
+<ExamplePart kind="answer">
+
+The estimate is *0.25*. The exact value is 0.32. With more samples, the estimate comes closer to it.
+
+</ExamplePart>

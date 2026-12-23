@@ -88,5 +88,31 @@ export const quiz: QuizQuestion[] = [
 		answer: [0, 1, 3],
 		explanation: 'Propositional logic does have connectives: ¬, ∧, ∨, → and ↔.',
 		section: '#limitations-of-propositional-logic'
+	},
+	{
+		id: 't10-q9',
+		type: 'single',
+		prompt: 'What type of statement is (P ∧ Q) ∧ ¬P?',
+		options: ['Tautology', 'Contradiction', 'Contingency', 'It is not a proposition'],
+		answer: 1,
+		explanation: 'P and ¬P cannot both be true, so the statement is always false.',
+		section: '#worked-example-a-contradiction'
+	},
+	{
+		id: 't10-q10',
+		type: 'single',
+		prompt: 'What type of statement is P → (P ∧ Q)?',
+		options: ['Tautology', 'Contradiction', 'Contingency', 'It is not a proposition'],
+		answer: 2,
+		explanation: 'It is false when P is true and Q is false. In all other cases, it is true.',
+		section: '#worked-example-a-contingency'
+	},
+	{
+		id: 't10-q11',
+		type: 'numeric',
+		prompt: 'In the truth table of P ∨ Q, how many of the 4 rows are true?',
+		answer: 3,
+		explanation: 'P ∨ Q is false only when both P and Q are false.',
+		section: '#truth-tables'
 	}
 ];

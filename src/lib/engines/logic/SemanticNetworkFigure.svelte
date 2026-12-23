@@ -26,7 +26,7 @@
 			isA: 'Animal',
 			x: 150,
 			y: 140,
-			props: [{ rel: 'has', value: 'Hair', x: 380, y: 140 }]
+			props: [{ rel: 'has', value: 'Fur', x: 380, y: 140 }]
 		},
 		{
 			name: 'Cat',

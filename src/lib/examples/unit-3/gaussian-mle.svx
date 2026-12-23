@@ -1,0 +1,38 @@
+---
+title: 'A Gaussian'
+topic: t22
+section: 'worked-example-mle-for-a-gaussian'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import LikelihoodFigure from '#lib/engines/ml/LikelihoodFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The data are 2, 4, 4 and 6. Fit a Gaussian distribution by maximum likelihood.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For a Gaussian, maximum likelihood gives simple answers. The best *μ* is the *mean of the data*. The best *σ²* is the *variance of the data* (divide by N).
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Mean: μ = (2 + 4 + 4 + 6) ÷ 4 = 16 ÷ 4 = 4.
+2. Variance: σ² = (4 + 0 + 0 + 4) ÷ 4 = 2.
+3. Standard deviation: σ = √2 = 1.41.
+
+</ExamplePart>
+
+<LikelihoodFigure />
+
+<ExamplePart kind="answer">
+
+The best values are *μ = 4* and *σ = 1.41*. Move the sliders in the figure to find them. The log likelihood should be as large as possible.
+
+</ExamplePart>

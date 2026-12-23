@@ -1,0 +1,42 @@
+---
+title: 'A contradiction'
+topic: t10
+section: 'worked-example-a-contradiction'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Is *(P ∧ Q) ∧ ¬P* a tautology, a contradiction or a contingency?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Build the truth table one column at a time, starting with the smallest parts. Then look at the *last column*. If it is always T, the statement is a tautology. If it is always F, it is a contradiction. If it has both, it is a contingency.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Fill in P ∧ Q. It is T only when both are T.
+2. Fill in ¬P.
+3. Join the two columns with ∧. In every row, at least one of them is F.
+
+| P | Q | P ∧ Q | ¬P | (P ∧ Q) ∧ ¬P |
+| --- | --- | --- | --- | --- |
+| T | T | T | F | *F* |
+| T | F | F | F | *F* |
+| F | T | F | T | *F* |
+| F | F | F | T | *F* |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The last column is always false, so the statement is a *contradiction*. P and ¬P cannot both be true.
+
+</ExamplePart>

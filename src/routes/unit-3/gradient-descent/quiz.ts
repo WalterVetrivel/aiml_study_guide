@@ -22,7 +22,7 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		tolerance: 0.001,
 		explanation: 'The gradient is 2(0 − 5) = −10. The new w is 0 − 0.1 × (−10) = 1.',
-		section: '#worked-example-three-steps'
+		section: '#worked-example-three-steps-towards-4'
 	},
 	{
 		id: 't23-q3',
@@ -98,5 +98,38 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'The cost function averages the loss over all training examples.',
 		section: '#cost-function'
+	},
+	{
+		id: 't23-q9',
+		type: 'numeric',
+		prompt:
+			'The model is ŷ = wx with w = 1. The example is (2, 6), the loss is ½(ŷ − y)² and α = 0.1. What is w after one SGD update?',
+		answer: 1.8,
+		explanation: 'ŷ = 2, so the gradient is (2 − 6) × 2 = −8. Then w = 1 + 0.8 = 1.8.',
+		section: '#worked-example-one-epoch-of-sgd'
+	},
+	{
+		id: 't23-q10',
+		type: 'single',
+		prompt: 'The minimum of J(w) = (w − 3)² + 1 has a cost of 1. When does gradient descent stop?',
+		options: [
+			'When the cost is 0',
+			'When w is 0',
+			'When the gradient is close to 0',
+			'It never stops'
+		],
+		answer: 2,
+		explanation: 'At the minimum, the slope is zero. The cost itself does not have to be zero.',
+		section: '#worked-example-a-minimum-cost-of-1'
+	},
+	{
+		id: 't23-q11',
+		type: 'single',
+		prompt:
+			'Training stops because the error on the validation set no longer decreases. What is this called?',
+		options: ['Gradient clipping', 'Early stopping', 'Overshooting', 'Backpropagation'],
+		answer: 1,
+		explanation: 'Early stopping also helps to prevent overfitting.',
+		section: '#stopping-criteria'
 	}
 ];

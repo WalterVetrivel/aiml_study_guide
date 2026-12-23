@@ -1,0 +1,34 @@
+---
+title: 'Spam email'
+topic: t31
+section: 'worked-example-majority-vote'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A forest has 5 trees. For a new email, they predict Spam, Not spam, Spam, Spam and Not spam. What does the forest predict? In a regression problem, the trees predict 50, 54 and 52. What does the forest predict?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For classification, use majority voting. For regression, take the average.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Votes: 3 for Spam and 2 for Not spam.
+2. Average: (50 + 54 + 52) ÷ 3 = 156 ÷ 3 = 52.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The forest predicts *Spam* for the email, and *52* for the regression problem.
+
+</ExamplePart>

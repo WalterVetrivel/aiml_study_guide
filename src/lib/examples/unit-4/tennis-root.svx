@@ -1,0 +1,60 @@
+---
+title: 'The root of the play tennis tree'
+topic: t30
+section: 'worked-example-the-root-node'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+	import { href } from '#lib/paths';
+</script>
+
+<ExamplePart kind="question">
+
+The play tennis data has 14 days: 9 Yes and 5 No. The <a href={href('/unit-4/naive-bayes')}>naive Bayes</a> page shows the table. Which feature should be at the root? Use information gain, and then check with the gain ratio.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Find the entropy of all the days.
+2. For each feature, find the entropy of each group and the *weighted average*. Each group counts by its size.
+3. Gain = entropy before the split − average entropy after it. The highest gain wins.
+4. Gain ratio = gain ÷ split information.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Entropy of all the days.* −(9/14) log₂(9/14) − (5/14) log₂(5/14) = 0.940.
+2. *Split by Outlook.*
+
+| Outlook | Yes | No | Entropy |
+| --- | --- | --- | --- |
+| Sunny | 2 | 3 | 0.971 |
+| Overcast | 4 | 0 | 0 |
+| Rain | 3 | 2 | 0.971 |
+
+3. *Average entropy.* (5/14) × 0.971 + (4/14) × 0 + (5/14) × 0.971 = 0.694.
+4. *Information gain.* Gain(Outlook) = 0.940 − 0.694 = 0.247, from the exact values.
+5. *Split information of Outlook.* Use the sizes of the groups: −(5/14) log₂(5/14) − (4/14) log₂(4/14) − (5/14) log₂(5/14) = 1.577.
+6. *Gain ratio of Outlook.* 0.247 ÷ 1.577 = 0.156, from the exact values.
+7. *Do the same for the other features.*
+
+| Feature | Information gain | Split information | Gain ratio |
+| --- | --- | --- | --- |
+| *Outlook* | *0.247* | 1.577 | *0.156* |
+| Humidity | 0.152 | 1.000 | 0.152 |
+| Wind | 0.048 | 0.985 | 0.049 |
+| Temperature | 0.029 | 1.557 | 0.019 |
+
+</ExamplePart>
+
+<BarsFigure title="Information gain of each feature" summary="Outlook separates the classes best." digits={3} bars={[{ label: 'Outlook', value: 0.247, highlight: true }, { label: 'Humidity', value: 0.152 }, { label: 'Wind', value: 0.048 }, { label: 'Temperature', value: 0.029 }]} />
+
+<ExamplePart kind="answer">
+
+*Outlook* has the highest gain and the highest gain ratio, so it is the *root*. The Overcast group is pure, so it becomes a leaf: Yes.
+
+</ExamplePart>

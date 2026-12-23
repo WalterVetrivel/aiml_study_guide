@@ -1,0 +1,50 @@
+---
+title: 'Eight baskets'
+topic: t19
+section: 'worked-example-eight-baskets'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A shop has 8 baskets. Find the support, confidence and lift of the rule *bread → butter*.
+
+| Basket | Items |
+| --- | --- |
+| 1 | bread, milk |
+| 2 | bread, butter, eggs, milk |
+| 3 | butter, eggs, milk |
+| 4 | bread, butter, milk |
+| 5 | bread, butter, eggs |
+| 6 | bread, butter, milk |
+| 7 | bread, eggs |
+| 8 | butter, milk |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Count the baskets with both items, with bread, and with butter. Then use the same three formulas.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Bread and butter are together in baskets 2, 4, 5 and 6. Support = 4 ÷ 8 = 0.5.
+2. Bread is in baskets 1, 2, 4, 5, 6 and 7. Confidence = 4 ÷ 6 = 0.67.
+3. Butter is in baskets 2, 3, 4, 5, 6 and 8. P(butter) = 6 ÷ 8 = 0.75.
+4. Lift = 0.67 ÷ 0.75 = 0.89.
+
+</ExamplePart>
+
+<BarsFigure title="Butter with and without bread" summary="Here, customers who buy bread buy butter less often than all customers do." max={1} bars={[{ label: 'All customers who buy butter', value: 0.75 }, { label: 'Bread customers who buy butter', value: 0.67, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+Support = *0.5*, confidence = *0.67* and lift = *0.89*. The confidence looks high, but the lift is less than 1. In this shop, bread customers buy butter a little *less* often than all customers do. So *check the lift*, not only the confidence.
+
+</ExamplePart>

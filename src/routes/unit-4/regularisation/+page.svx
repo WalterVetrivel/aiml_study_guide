@@ -10,7 +10,8 @@ id: t25
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PenaltyFigure from './PenaltyFigure.svelte';
-	import { href } from '#lib/paths';
+	import RidgeLassoSlopeExample from '#lib/examples/unit-4/ridge-lasso-slope.svx';
+	import Revision from '#lib/revision/unit-4/regularisation.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -79,20 +80,7 @@ J(w) = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \lambda \sum_{j=1}^{d} \lvert w_j \r
 
 ### Worked example: one weight
 
-We use the experience and salary data from the <a href={href('/unit-4/linear-regression')}>linear regression</a> page. There, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. For one feature, the slopes are:
-
-- Least squares: w₁ = 6 ÷ 10
-- Ridge: w₁ = 6 ÷ (10 + λ)
-- Lasso: w₁ = (6 − λ/2) ÷ 10, and 0 if this is negative
-
-| λ | Ridge slope | Lasso slope |
-| --- | --- | --- |
-| 0 | 0.6 | 0.6 |
-| 2 | 0.5 | 0.5 |
-| 10 | 0.3 | 0.1 |
-| 12 | 0.27 | *0* |
-
-Ridge divides by a larger number, so the slope becomes smaller but never 0. Lasso subtracts, so it reaches 0 at λ = 12.
+<RidgeLassoSlopeExample />
 
 ### Many weights
 
@@ -135,13 +123,7 @@ A good λ gives the lowest total error on new data. Remember to *scale the featu
 
 <KeyPoints>
 
-- *Regularisation* adds a penalty for large weights to reduce overfitting.
-- *λ* controls the strength of the penalty. We choose it with cross-validation.
-- *Ridge (L2)* penalises squared weights. The weights become small but not 0.
-- *Lasso (L1)* penalises absolute weights. Some weights become exactly 0, so it selects features.
-- Ridge has a closed-form solution: *w = (XᵀX + λI)⁻¹Xᵀy*.
-- A larger λ gives more bias and less variance.
-- *Scale the features* before you use ridge or lasso.
+<Revision />
 
 </KeyPoints>
 

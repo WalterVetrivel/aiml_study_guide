@@ -54,7 +54,7 @@ export const quiz: QuizQuestion[] = [
 			'Q(s, a) = 4, R = 2, α = 0.5, γ = 1, and the largest Q-value in the next state is 6. What is the new Q(s, a) with Q-learning?',
 		answer: 6,
 		explanation: '4 + 0.5 × [2 + 1 × 6 − 4] = 4 + 0.5 × 4 = 6.',
-		section: '#worked-example-one-update'
+		section: '#worked-example-an-update-with-a-large-reward'
 	},
 	{
 		id: 't20-q6',
@@ -97,5 +97,25 @@ export const quiz: QuizQuestion[] = [
 		answer: [2, 0, 3, 1],
 		explanation: 'This loop repeats many times.',
 		section: '#working-of-reinforcement-learning'
+	},
+	{
+		id: 't20-q9',
+		type: 'numeric',
+		prompt:
+			'Q(s, a) = 2, R = 10, α = 0.5 and γ = 0.9. The agent will take an action with Q-value 3 next. What is the new Q(s, a) with SARSA?',
+		answer: 7.35,
+		tolerance: 0.01,
+		explanation: '2 + 0.5 × (10 + 0.9 × 3 − 2) = 2 + 0.5 × 10.7 = 7.35.',
+		section: '#worked-example-an-update-with-a-large-reward'
+	},
+	{
+		id: 't20-q10',
+		type: 'single',
+		prompt: 'An agent gets a reward only at the end of a long game. What is this challenge called?',
+		options: ['Sparse rewards', 'Overfitting', 'Saddle point', 'Discount factor'],
+		answer: 0,
+		explanation:
+			'Rewards that are rare or late are called sparse rewards. They make learning slow.',
+		section: '#other-challenges'
 	}
 ];

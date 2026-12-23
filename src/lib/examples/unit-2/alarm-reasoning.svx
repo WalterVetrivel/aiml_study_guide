@@ -1,0 +1,73 @@
+---
+title: 'Four kinds of questions'
+topic: t13
+section: 'worked-example-reasoning-with-the-network'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Use the burglary network to answer these questions:
+
+1. There is a burglary. How likely is it that John calls?
+2. The alarm goes off. How likely is a burglary?
+3. We then hear that there was an earthquake. How likely is a burglary now?
+4. John and Mary both call. How likely is a burglary?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Add the cases for the variables that we do not know. When we go from an effect to a cause, use Bayes' rule and normalise.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+*Two values we need first:*
+
+- P(a | b) = 0.95 × 0.002 + 0.94 × 0.998 = 0.94002
+- P(a | ¬b) = 0.29 × 0.002 + 0.001 × 0.998 = 0.001578
+
+*Question 1, from cause to effect.*
+
+1. The alarm sounds: 0.94002 × 0.90 = 0.84602. It does not sound: 0.05998 × 0.05 = 0.00300.
+2. P(j | b) = 0.84602 + 0.00300 = 0.849.
+
+*Question 2, from effect to cause.*
+
+1. Burglary: 0.001 × 0.94002 = 0.000940. No burglary: 0.999 × 0.001578 = 0.001576.
+2. P(b | a) = 0.000940 ÷ (0.000940 + 0.001576) = 0.374.
+
+*Question 3, with a second cause.*
+
+1. Burglary: 0.001 × 0.95 = 0.00095. No burglary: 0.999 × 0.29 = 0.28971.
+2. P(b | a, e) = 0.00095 ÷ (0.00095 + 0.28971) = 0.003.
+
+*Question 4, from two effects to the cause.*
+
+1. If the alarm sounds, both call with probability 0.90 × 0.70 = 0.63. If not, 0.05 × 0.01 = 0.0005.
+2. Burglary: 0.001 × (0.94002 × 0.63 + 0.05998 × 0.0005) = 0.000592.
+3. No burglary: 0.999 × (0.001578 × 0.63 + 0.998422 × 0.0005) = 0.001492.
+4. P(b | j, m) = 0.000592 ÷ (0.000592 + 0.001492) = 0.284.
+
+</ExamplePart>
+
+<BarsFigure title="How likely is a burglary?" summary="Each bar shows the probability of a burglary after different evidence." digits={3} max={1} bars={[{ label: 'No evidence', value: 0.001 }, { label: 'The alarm goes off', value: 0.374, highlight: true }, { label: 'The alarm goes off, and there was an earthquake', value: 0.003 }, { label: 'John and Mary both call', value: 0.284 }]} />
+
+<ExamplePart kind="answer">
+
+| Kind of reasoning | Question | Answer |
+| --- | --- | --- |
+| *Causal* (cause to effect) | P(j &#124; b) | *0.849* |
+| *Diagnostic* (effect to cause) | P(b &#124; a) | *0.374* |
+| *Explaining away* | P(b &#124; a, e) | *0.003* |
+| *Diagnostic*, with two effects | P(b &#124; j, m) | *0.284* |
+
+The earthquake *explains away* the alarm. So the probability of a burglary falls from 0.374 to 0.003.
+
+</ExamplePart>

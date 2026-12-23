@@ -8,6 +8,8 @@ id: t34
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SearchFigure from './SearchFigure.svelte';
+	import GridSearchCountExample from '#lib/examples/unit-4/grid-search-count.svx';
+	import Revision from '#lib/revision/unit-4/hyperparameter-tuning.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -77,23 +79,12 @@ With little data, use *K-fold cross-validation* on the training data instead of 
 
 <Term id="grid-search">Grid search</Term> tries *all possible combinations* of the given values.
 
-*Example:* tune a boosted tree model.
-
-- Depth: 3, 5 or 7
-- Learning rate: 0.01 or 0.1
-- Total combinations = 3 × 2 = *6*
-
-| Validation accuracy | Depth 3 | Depth 5 | Depth 7 |
-| --- | --- | --- | --- |
-| *Learning rate 0.01* | 78% | 82% | 80% |
-| *Learning rate 0.1* | 84% | *89%* | 85% |
-
-The best combination is *depth 5 and learning rate 0.1*.
-
-With 5-fold cross-validation, each combination is trained 5 times. So the total is 6 × 5 = *30 training runs*.
-
 - *Advantage:* it checks every combination. It is good for small search spaces.
-- *Disadvantage:* it is *slow*. With 4 hyperparameters and 5 values each, there are 5 × 5 × 5 × 5 = 625 combinations.
+- *Disadvantage:* it is *slow* when there are many hyperparameters.
+
+### Worked example: grid search
+
+<GridSearchCountExample />
 
 ### Random search
 
@@ -134,13 +125,7 @@ It usually needs *fewer trials* than grid or random search. It is useful when ea
 
 <KeyPoints>
 
-- *Parameters* are learned from the data. *Hyperparameters* are chosen before training.
-- Examples: K in KNN, depth of a tree, C and gamma in SVM, and the learning rate.
-- Use a *validation set* or cross-validation to compare settings. Keep the test set for the final check.
-- *Grid search* tries all combinations: 3 depths × 2 learning rates = 6.
-- *Random search* tries random combinations and is good for large search spaces.
-- *Bayesian optimisation* uses earlier results to choose the next trial.
-- *Early stopping* stops the training when the validation error starts to rise.
+<Revision />
 
 </KeyPoints>
 

@@ -8,6 +8,12 @@ id: t31
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import ForestFigure from './ForestFigure.svelte';
+	import { href } from '#lib/paths';
+	import BootstrapExample from '#lib/examples/unit-4/bootstrap.svx';
+	import LoanVotesExample from '#lib/examples/unit-4/loan-votes.svx';
+	import SpamVotesExample from '#lib/examples/unit-4/spam-votes.svx';
+	import OobShareExample from '#lib/examples/unit-4/oob-share.svx';
+	import Revision from '#lib/revision/unit-4/random-forests.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -51,25 +57,15 @@ Draw the training data at the top. Draw arrows to three bootstrap samples, and a
 
 ### Worked example: bootstrap sample
 
-The training data has 5 rows: A, B, C, D, E. We choose 5 times, and put the row back each time.
+<BootstrapExample />
 
-- Sample 1: A, C, C, E, A. Rows B and D are *not* chosen.
-- Sample 2: B, D, D, A, E. Row C is not chosen.
-- Sample 3: C, B, E, B, C. Rows A and D are not chosen.
+### Worked example: loan application
 
-Each tree learns from a slightly different dataset.
+<LoanVotesExample />
 
 ### Worked example: majority vote
 
-A forest has 5 trees. For a new email, they predict:
-
-| Tree 1 | Tree 2 | Tree 3 | Tree 4 | Tree 5 |
-| --- | --- | --- | --- | --- |
-| Spam | Not spam | Spam | Spam | Not spam |
-
-Spam has 3 votes and Not spam has 2. The forest predicts *Spam*.
-
-*For regression*, the trees might predict 50, 54 and 52. The forest predicts the average, *52*.
+<SpamVotesExample />
 
 ### One tree and many trees
 
@@ -89,6 +85,10 @@ A bootstrap sample leaves out some rows. On average, about *37%* of the rows (ab
 
 We can test each tree on its own OOB rows, because the tree has never seen them. The <Term id="oob-error">out-of-bag error</Term> is the error on these rows. It is a *validation score for free*, without a separate validation set.
 
+### Worked example: rows left out
+
+<OobShareExample />
+
 ### Feature importance
 
 A forest can tell which features are useful. Each time a feature splits a node, the *impurity* (Gini index or entropy) goes down. We add these reductions over all the trees. A larger total means a more important feature.
@@ -106,6 +106,17 @@ A forest can tell which features are useful. Each time a feature splits a node, 
 | *Speed and memory* | Fast and small | Slower and larger |
 | *Small change in data* | Can change a lot | Stable |
 
+## Comparison of the classification models
+
+| Model | Type | Key idea |
+| --- | --- | --- |
+| <a href={href('/unit-4/logistic-regression')}>Discriminant function</a> | Linear | The class with the highest score |
+| <a href={href('/unit-4/logistic-regression')}>Logistic regression</a> | Linear | Sigmoid probabilities |
+| <a href={href('/unit-4/naive-bayes')}>Naive Bayes</a> | Probabilistic | Bayes' theorem and independent features |
+| <a href={href('/unit-4/support-vector-machines')}>SVM</a> | Margin-based | The hyperplane with the maximum margin |
+| <a href={href('/unit-4/decision-trees')}>Decision tree</a> | Non-linear | Repeated splits of the data |
+| *Random forest* | Ensemble | Bagging and many trees |
+
 ## Advantages, disadvantages and applications
 
 | Advantages | Disadvantages |
@@ -120,13 +131,7 @@ A forest can tell which features are useful. Each time a feature splits a node, 
 
 <KeyPoints>
 
-- A *random forest* is an ensemble of decision trees.
-- It uses *bagging* (bootstrap samples) and *feature randomness* (a random subset of features at each split).
-- Classification uses *majority voting*. Regression uses the *average*.
-- Joining many trees *reduces the variance*.
-- The *out-of-bag error* uses the rows that a tree did not see, about 37% of the data.
-- *Feature importance* is measured by the total reduction in impurity.
-- A forest is usually more accurate than one tree, but harder to interpret.
+<Revision />
 
 </KeyPoints>
 

@@ -1,0 +1,54 @@
+---
+title: 'A minimum cost that is not zero'
+topic: t23
+section: 'worked-example-a-minimum-cost-of-1'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { descentPlot } from '#lib/engines/ml/descent';
+	
+	const plot = descentPlot(0.2, 3, 3, 1);
+</script>
+
+<ExamplePart kind="question">
+
+Minimise *J(w) = (w − 3)² + 1* by gradient descent. Start from w = 0 with α = 0.2, and do three steps.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use the update rule w ← w − α × gradient. Here α is the learning rate.
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+The gradient is the derivative of the cost. The derivative of (w − 3)² is 2(w − 3). The derivative of 1 is 0. So the update rule is:
+
+w ← w − 0.2 × 2(w − 3)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Start at w = 0. The cost is J(0) = (0 − 3)² + 1 = 10.
+2. In each step, find the gradient, change w, and find the new cost.
+
+| Step | w | Gradient 2(w − 3) | New w = w − 0.2 × gradient | New cost J(w) |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 2 × (0 − 3) = −6 | 0 + 1.2 = 1.2 | 4.24 |
+| 2 | 1.2 | 2 × (1.2 − 3) = −3.6 | 1.2 + 0.72 = 1.92 | 2.17 |
+| 3 | 1.92 | 2 × (1.92 − 3) = −2.16 | 1.92 + 0.432 = 2.352 | 1.42 |
+
+</ExamplePart>
+
+<PlotFigure title="Three steps on J(w) = (w − 3)² + 1" summary="Each step moves the point down the curve, towards the minimum at w = 3." points={plot.points} lines={plot.lines} xDomain={[-1, 6]} yDomain={[0, 12]} xLabel="Weight w" yLabel="Cost J(w)" />
+
+<ExamplePart kind="answer">
+
+After three steps, *w = 2.352*. It moves towards *3*. The minimum cost is *1, not 0*. Training stops when the *gradient* is zero, not when the cost is zero.
+
+</ExamplePart>

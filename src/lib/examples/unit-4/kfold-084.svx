@@ -1,0 +1,40 @@
+---
+title: 'Average of five folds'
+topic: t32
+section: 'worked-example-average-of-five-folds'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The accuracies in five rounds of 5-fold cross-validation are 0.82, 0.85, 0.80, 0.88 and 0.85. Find the final accuracy and the standard deviation.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+The final score is the *average* of the rounds. The *standard deviation* shows how much the score changes between the rounds.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Total: 0.82 + 0.85 + 0.80 + 0.88 + 0.85 = 4.20.
+2. Average: 4.20 ÷ 5 = 0.84.
+3. Squared distances from 0.84: 0.0004, 0.0001, 0.0016, 0.0016 and 0.0001. The total is 0.0038.
+4. Variance: 0.0038 ÷ 5 = 0.00076.
+5. Standard deviation: √0.00076 = 0.03.
+
+</ExamplePart>
+
+<BarsFigure title="Accuracy in each round" summary="The final score is the average of the five rounds." max={1} bars={[{ label: 'Round 1', value: 0.82 }, { label: 'Round 2', value: 0.85 }, { label: 'Round 3', value: 0.8 }, { label: 'Round 4', value: 0.88 }, { label: 'Round 5', value: 0.85 }, { label: 'Average', value: 0.84, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+The final accuracy is *0.84*, with a standard deviation of about *0.03*. The score is similar in every round.
+
+</ExamplePart>

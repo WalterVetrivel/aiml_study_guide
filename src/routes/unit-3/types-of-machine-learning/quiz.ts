@@ -107,5 +107,19 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		explanation: 'Without labels, we cannot calculate measures such as accuracy.',
 		section: '#comparison-of-the-types'
+	},
+	{
+		id: 't17-q9',
+		type: 'single',
+		prompt: 'Which is a disadvantage of supervised learning?',
+		options: [
+			'It cannot predict numbers',
+			'It cannot be evaluated',
+			'Labelling the data is slow and costs money',
+			'It needs an environment'
+		],
+		answer: 2,
+		explanation: 'Every training example needs a label, and people often have to add it by hand.',
+		section: '#advantages-and-disadvantages'
 	}
 ];

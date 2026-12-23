@@ -10,6 +10,8 @@ id: t33
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import ThresholdFigure from './ThresholdFigure.svelte';
 	import { href } from '#lib/paths';
+	import Spam200Example from '#lib/examples/unit-4/spam-200.svx';
+	import Revision from '#lib/revision/unit-4/evaluation-metrics.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -59,20 +61,9 @@ The <Term id="f1-score">F1-score</Term> is the *harmonic mean* of precision and 
 
 ### Worked example: spam filter
 
-We test a filter on 200 emails. 60 are spam and 140 are normal.
+<Spam200Example />
 
-| | Predicted spam | Predicted normal | Total |
-| --- | --- | --- | --- |
-| *Actual spam* | TP = 40 | FN = 20 | 60 |
-| *Actual normal* | FP = 10 | TN = 130 | 140 |
-
-- Accuracy = (40 + 130) ÷ 200 = *0.85*
-- Precision = 40 ÷ (40 + 10) = *0.80*
-- Recall = 40 ÷ (40 + 20) = *0.67*
-- Specificity = 130 ÷ (130 + 10) = *0.93*
-- F1-score = 2 × (0.80 × 0.67) ÷ (0.80 + 0.67) = *0.73*
-
-When the filter says "spam", it is right 80% of the time. But it finds only 67% of the spam.
+The <a href={href('/unit-3/regression-and-classification')}>regression and classification</a> page has another confusion matrix, with 100 emails.
 
 ### Precision or recall
 
@@ -126,17 +117,11 @@ For regression, we measure the size of the error y − ŷ.
 | *RMSE* | $`\sqrt{MSE}`$ | In the same unit as y |
 | *R²* | $`1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}`$ | 1 is perfect. 0 is the same as always predicting the average. |
 
-The <a href={href('/unit-3/regression-and-classification')}>regression and classification</a> page has a worked example.
+The <a href={href('/unit-3/regression-and-classification')}>regression and classification</a> page has worked examples of these metrics.
 
 <KeyPoints>
 
-- The *confusion matrix* has TP, FP, FN and TN.
-- *Accuracy* = (TP + TN) ÷ all.
-- *Precision* = TP ÷ (TP + FP). *Recall* = TP ÷ (TP + FN).
-- *F1-score* is the harmonic mean of precision and recall.
-- Use *recall* when a missed case is costly. Use *precision* when a false alarm is costly.
-- The *ROC curve* plots the true positive rate against the false positive rate. *AUC* = 1 is perfect, and 0.5 is guessing.
-- Regression metrics are *MAE, MSE, RMSE* and *R²*.
+<Revision />
 
 </KeyPoints>
 

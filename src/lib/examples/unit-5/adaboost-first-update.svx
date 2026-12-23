@@ -1,0 +1,56 @@
+---
+title: 'One AdaBoost update'
+topic: t37
+section: 'worked-example-one-update'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+There are 10 training examples, so each one starts with the weight 0.1. The first learner classifies 3 of them wrongly. Find ε, β, the new weights and the vote of the learner.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. ε = total weight of the wrong examples.
+2. β = ε ÷ (1 − ε).
+3. Multiply the weights of the *correct* examples by β. Leave the wrong ones as they are.
+4. Normalise: divide every weight by the total.
+5. Vote = ln(1 ÷ β).
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. ε = 3 × 0.1 = 0.3.
+2. β = 0.3 ÷ (1 − 0.3) = 0.4286.
+3. Update and normalise the weights.
+
+| | 7 correct (each) | 3 wrong (each) | Total |
+| --- | --- | --- | --- |
+| Old weight | 0.1 | 0.1 | 1.0 |
+| Correct ones × β | 0.1 × 0.4286 = 0.0429 | 0.1 | 7 × 0.0429 + 3 × 0.1 = 0.6 |
+| Divide by 0.6 | 0.0714 | 0.1667 | 1.0 |
+
+4. Vote = ln(1 ÷ 0.4286) = ln(2.333) = 0.847.
+
+</ExamplePart>
+
+<BarsFigure title="Weight of one example" summary="After the update, a wrong example has a larger weight than a correct one." digits={4} bars={[{ label: 'Before: every example', value: 0.1 }, { label: 'After: a correct example', value: 0.0714 }, { label: 'After: a wrong example', value: 0.1667, highlight: true }]} />
+
+<ExamplePart kind="check">
+
+7 × 0.0714 + 3 × 0.1667 = 0.5 + 0.5 = 1.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+ε = *0.3*, β = *0.4286* and the vote is *0.847*. Each correct example now has the weight *0.0714*, and each wrong one has *0.1667*. The three wrong examples carry 3 × 0.1667 = *0.5* of the total weight, so the next learner must do well on them.
+
+</ExamplePart>

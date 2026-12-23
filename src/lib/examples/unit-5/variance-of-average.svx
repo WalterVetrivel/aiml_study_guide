@@ -1,0 +1,44 @@
+---
+title: 'The variance of an average'
+topic: t36
+section: 'worked-example-averaging-ten-learners'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Each learner has a variance of 0.04. We take the average of 10 independent learners. What is the variance of the result?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For L independent learners, Var(y) = Var(d) ÷ L.
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+The average is y = (d₁ + d₂ + ... + $`d_L`$) ÷ L.
+
+1. A constant leaves the variance as its square: Var(y) = (1 ÷ L²) × Var(d₁ + ... + $`d_L`$).
+2. The learners are independent, so their variances add up: Var(d₁ + ... + $`d_L`$) = L × Var(d).
+3. So Var(y) = L × Var(d) ÷ L² = Var(d) ÷ L.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. L = 10 and Var(d) = 0.04.
+2. Var(y) = 0.04 ÷ 10 = 0.004.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The variance falls from 0.04 to *0.004*. The expected value does not change, so the bias stays the same.
+
+</ExamplePart>

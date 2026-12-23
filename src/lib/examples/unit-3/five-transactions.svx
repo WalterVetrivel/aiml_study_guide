@@ -1,0 +1,51 @@
+---
+title: 'Five transactions'
+topic: t19
+section: 'worked-example-five-transactions'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A shop has five transactions. Find the support, confidence and lift of the rule *bread → butter*.
+
+| Transaction | Items |
+| --- | --- |
+| T1 | bread, butter, milk |
+| T2 | bread, butter |
+| T3 | bread, milk |
+| T4 | milk, eggs |
+| T5 | bread, butter, jam |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Count the transactions with bread, with butter, and with both. Then use the formulas:
+
+- Support = P(bread and butter)
+- Confidence = P(bread and butter) ÷ P(bread)
+- Lift = confidence ÷ P(butter)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. T1, T2 and T5 have both items. Support = 3 ÷ 5 = 0.6.
+2. T1, T2, T3 and T5 have bread. Confidence = 3 ÷ 4 = 0.75.
+3. T1, T2 and T5 have butter. P(butter) = 3 ÷ 5 = 0.6.
+4. Lift = 0.75 ÷ 0.6 = 1.25.
+
+</ExamplePart>
+
+<BarsFigure title="Butter with and without bread" summary="Customers who buy bread buy butter more often than all customers do. The lift compares these two bars." max={1} bars={[{ label: 'All customers who buy butter', value: 0.6 }, { label: 'Bread customers who buy butter', value: 0.75, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+Support = *0.6*, confidence = *0.75* and lift = *1.25*. The lift is more than 1, so buying bread makes buying butter *more likely*.
+
+</ExamplePart>

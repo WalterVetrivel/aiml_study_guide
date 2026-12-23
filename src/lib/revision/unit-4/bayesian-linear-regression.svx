@@ -1,0 +1,13 @@
+- *Bayesian linear regression* gives a distribution for the weights, not a point estimate.
+- *Posterior ∝ likelihood × prior*.
+- With a Gaussian prior and Gaussian noise, the posterior is Gaussian.
+- The uncertainty is smaller near the data and with more data.
+- The posterior mean is the same as *ridge regression* with λ = σ² ÷ $`\sigma_w^2`$.
+- It works well with small datasets, but it needs more computation.
+
+### Formulas to remember
+
+- Posterior covariance: $`\Sigma = (X^T X / \sigma^2 + I / \sigma_w^2)^{-1}`$
+- Posterior mean: *μ = ΣXᵀy ÷ σ²*
+- Prediction: mean *xᵀμ*, variance *xᵀΣx + σ²*
+- Link to ridge: $`\lambda = \sigma^2 / \sigma_w^2`$

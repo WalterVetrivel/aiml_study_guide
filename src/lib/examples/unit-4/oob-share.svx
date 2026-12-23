@@ -1,0 +1,37 @@
+---
+title: 'The share of rows left out'
+topic: t31
+section: 'worked-example-rows-left-out'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+What share of the rows does a bootstrap sample leave out, on average? Find it for n = 5 rows and for n = 1000 rows.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+In one choice, a given row is *not* chosen with probability 1 − 1/n. There are n choices, and they are independent. So the probability that the row is never chosen is:
+
+(1 − 1/n)ⁿ
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. For n = 5: (1 − 1/5)⁵ = 0.8⁵ = 0.328.
+2. For n = 1000: 0.999¹⁰⁰⁰ = 0.368.
+3. For very large n, the value comes close to 1 ÷ e = 0.368.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+For a large dataset, each tree misses about *37%* of the rows.
+
+</ExamplePart>

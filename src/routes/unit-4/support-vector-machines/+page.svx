@@ -9,6 +9,8 @@ id: t29
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SvmFigure from './SvmFigure.svelte';
+	import SvmTwoPointsExample from '#lib/examples/unit-4/svm-two-points.svx';
+	import Revision from '#lib/revision/unit-4/support-vector-machines.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -70,15 +72,7 @@ This works only if the data is *linearly separable*.
 
 ### Worked example: two points
 
-Take one point of each class: (1, 1) with y = −1, and (3, 3) with y = +1. The best hyperplane has w = (0.5, 0.5) and b = −2.
-
-1. Check (1, 1): 0.5 + 0.5 − 2 = −1. It is on the line −1.
-2. Check (3, 3): 1.5 + 1.5 − 2 = +1. It is on the line +1.
-3. Both points are support vectors.
-4. The length of w is √(0.5² + 0.5²) = 0.707. Margin = 2 ÷ 0.707 = *2.83*
-5. A new point (4, 1): 2 + 0.5 − 2 = 0.5. This is more than 0, so the class is *+1*.
-
-The margin is the same as the distance between the two points, √8 = 2.83. This is the widest possible road between them.
+<SvmTwoPointsExample />
 
 ## Soft margin SVM
 
@@ -106,6 +100,17 @@ The number *C* controls the penalty for errors:
 | *Training errors* | More are allowed | Few are allowed |
 | *Risk* | Underfitting | Overfitting |
 
+### Hard margin and soft margin
+
+| Aspect | Hard margin | Soft margin |
+| --- | --- | --- |
+| *Errors allowed* | None | Some points may be inside the margin or on the wrong side |
+| *Slack variables* | Not used | Used (ξ) |
+| *Parameter C* | Not needed | Must be chosen |
+| *Data* | Must be linearly separable | Can overlap or have noise |
+| *Outliers* | Very sensitive: one outlier can change the boundary | Less sensitive |
+| *Risk* | Overfitting, or no solution at all | A bad choice of C |
+
 ## Kernel trick
 
 Sometimes no straight line can separate the classes. *Example:* one class is a ball in the centre, and the other class is a ring around it.
@@ -129,6 +134,26 @@ In the figure, first change C for the student data. Then choose the ring data, a
 
 <SvmFigure />
 
+## SVM with many features
+
+An SVM works well in a *high-dimensional space* (many features), for these reasons:
+
+- With many features, the classes are more likely to be *linearly separable*.
+- The boundary depends only on the *support vectors*, not on all the points.
+- A *wide margin* limits how complex the model can be. This reduces overfitting.
+- The *kernel trick* needs only the similarity between pairs of points. It never calculates the new features.
+
+## Differences between SVM and logistic regression
+
+| Aspect | SVM | Logistic regression |
+| --- | --- | --- |
+| *Goal* | Find the widest margin | Find the most probable weights |
+| *Output* | A class. Probabilities need an extra step. | A probability from 0 to 1 |
+| *Points that matter* | Only the support vectors | All the training points |
+| *Non-linear boundary* | Possible with kernels | Needs new features |
+| *Large datasets* | Slow to train with kernels | Fast |
+| *Easy to explain* | Difficult with kernels | Yes, from the weights |
+
 ## Advantages, disadvantages and applications
 
 | Advantages | Disadvantages |
@@ -142,13 +167,7 @@ In the figure, first change C for the student data. Then choose the ring data, a
 
 <KeyPoints>
 
-- *SVM* finds the hyperplane with the *maximum margin*.
-- *Support vectors* are the points closest to the hyperplane. They decide its position.
-- *Margin = 2 ÷ ‖w‖*. To maximise it, we minimise ½‖w‖².
-- *Hard margin* allows no errors. *Soft margin* allows some errors with slack variables ξ.
-- A *large C* gives a narrow margin and few errors. A *small C* gives a wide margin.
-- The *kernel trick* gives non-linear boundaries without calculating the new features.
-- Common kernels are *linear, polynomial, RBF* and *sigmoid*.
+<Revision />
 
 </KeyPoints>
 

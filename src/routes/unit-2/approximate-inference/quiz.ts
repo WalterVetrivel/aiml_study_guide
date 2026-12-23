@@ -42,10 +42,11 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't15-q4',
 		type: 'numeric',
-		prompt: 'Rain is true in 511 of 1000 samples. What is the estimate of P(Rain = true)?',
+		prompt:
+			'Direct sampling gives 1,000 samples. Rain is true in 511 of them. What is the estimate of P(Rain = true)?',
 		answer: 0.511,
 		explanation: '511 ÷ 1000 = 0.511.',
-		section: '#finding-the-estimate'
+		section: '#worked-example-estimating-prain'
 	},
 	{
 		id: 't15-q5',
@@ -112,5 +113,47 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'The messages may never settle. When they do, the estimates are often good.',
 		section: '#loopy-belief-propagation'
+	},
+	{
+		id: 't15-q10',
+		type: 'numeric',
+		prompt:
+			'100 samples are generated to estimate P(Rain | Sprinkler = true). In 73 samples, Sprinkler is false. How many samples does rejection sampling keep?',
+		answer: 27,
+		explanation: '100 − 73 = 27. The samples that do not match the evidence are rejected.',
+		section: '#worked-example-rejection-sampling'
+	},
+	{
+		id: 't15-q11',
+		type: 'single',
+		prompt: 'What is the weight of a sample in likelihood weighting?',
+		options: [
+			'The number of variables',
+			'The product of the probabilities of the evidence, given its parents',
+			'The probability of the query',
+			'Always 1'
+		],
+		answer: 1,
+		explanation:
+			'The evidence is fixed, so the weight shows how likely the evidence is in this sample.',
+		section: '#likelihood-weighting'
+	},
+	{
+		id: 't15-q12',
+		type: 'numeric',
+		prompt:
+			'A sample from the sprinkler network has the values true, false, true, true. Their probabilities are 0.5, 0.9, 0.8 and 0.9. What is the probability of this sample?',
+		answer: 0.324,
+		explanation: '0.5 × 0.9 × 0.8 × 0.9 = 0.324.',
+		section: '#worked-example-one-sample'
+	},
+	{
+		id: 't15-q13',
+		type: 'single',
+		prompt: 'Which method wastes most of its samples when there is a lot of evidence?',
+		options: ['Rejection sampling', 'Likelihood weighting', 'Gibbs sampling', 'None of these'],
+		answer: 0,
+		explanation: 'Almost all the samples do not match the evidence, so they are rejected.',
+		section: '#comparing-the-sampling-methods'
 	}
 ];

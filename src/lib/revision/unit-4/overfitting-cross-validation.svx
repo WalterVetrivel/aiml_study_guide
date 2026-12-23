@@ -1,0 +1,14 @@
+- *Overfitting*: low training error and high test error. The model learned the noise.
+- *Underfitting*: high training error and high test error. The model is too simple.
+- Reduce overfitting with *more data, regularisation, pruning, early stopping, dropout, feature selection* and *ensembles*.
+- *K-fold*: train on K − 1 folds, test on 1 fold, repeat K times and take the average.
+- *Stratified K-fold* keeps the class proportions in each fold.
+- *LOOCV* is K-fold with K equal to the number of samples.
+- For *model selection*, choose the model with the best average score, and test it once on a separate test set.
+- For *time series*, train on the past and test on the future.
+
+### Formulas to remember
+
+- K-fold score = *total of the K scores ÷ K*
+- Training data in each round: *K − 1 folds*
+- LOOCV rounds = *number of samples*

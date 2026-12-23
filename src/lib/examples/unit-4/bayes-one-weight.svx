@@ -1,0 +1,54 @@
+---
+title: 'Bayesian regression with one weight'
+topic: t26
+section: 'worked-example-one-weight'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Use the model y = wx, with noise variance σ² = 1 and the prior w ~ N(0, 1). The data points are (1, 2) and (2, 3). Find the posterior of w, and predict y for x = 3.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+With one weight, the matrices become simple numbers:
+
+- Posterior variance: Σ = 1 ÷ (Σx² ÷ σ² + 1 ÷ $`\sigma_w^2`$)
+- Posterior mean: μ = Σ × Σxy ÷ σ²
+- Prediction: mean xμ, variance x²Σ + σ²
+
+Here $`\sigma_w^2`$ = 1 is the variance of the prior.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Σx² = 1² + 2² = 5.
+2. Σxy = 1 × 2 + 2 × 3 = 8.
+3. Posterior variance: 1 ÷ (5 + 1) = 1/6 = 0.167.
+4. Posterior mean: 8 × 1/6 = 1.33.
+5. For x = 3, the mean of the prediction is 3 × 1.33 = 4.
+6. The variance of the prediction is 3² × 1/6 + 1 = 1.5 + 1 = 2.5.
+7. The standard deviation is √2.5 = 1.58.
+
+</ExamplePart>
+
+<PlotFigure title="The Bayesian line and the least squares line" summary="The solid line has the slope 1.33, the mean of the posterior. The dashed line is least squares, with the slope 1.6." points={[{ x: 1, y: 2 }, { x: 2, y: 3 }]} lines={[{ points: [[0, 0], [3, 4]] }, { points: [[0, 0], [3, 4.8]], reference: true }]} xDomain={[0, 3.2]} yDomain={[0, 5.5]} xLabel="x" yLabel="y" />
+
+<ExamplePart kind="check">
+
+The posterior mean is the ridge solution with λ = σ² ÷ $`\sigma_w^2`$ = 1: 8 ÷ (5 + 1) = 1.33.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The posterior of w has mean *1.33* and variance *0.167*. For x = 3, the prediction is *4*, with variance *2.5*. The part 1.5 comes from the weight, and the part 1 comes from the noise. Least squares gives w = 8 ÷ 5 = 1.6. The prior pulls the weight towards 0.
+
+</ExamplePart>

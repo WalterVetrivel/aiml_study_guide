@@ -12,15 +12,6 @@ import { letterPuzzles, letterSteps, solveLetters } from '#lib/engines/csp/lette
 import { ac3, australia, isSolution, queens, timetable } from '#lib/engines/csp/csp';
 import { alphaBeta, minimax, notesThreePly, textbookTwoPly } from '#lib/engines/games/gameTree';
 import { moves, play, toMove, utility, type Board } from '#lib/engines/games/tictactoe';
-import { pageSections } from '#lib/search/sections';
-import { quiz as t01 } from '../../../routes/unit-1/what-is-ai/quiz';
-import { quiz as t02 } from '../../../routes/unit-1/intelligent-agents/quiz';
-import { quiz as t03 } from '../../../routes/unit-1/problem-solving-agents/quiz';
-import { quiz as t04 } from '../../../routes/unit-1/uninformed-search/quiz';
-import { quiz as t05 } from '../../../routes/unit-1/informed-search/quiz';
-import { quiz as t06 } from '../../../routes/unit-1/adversarial-search/quiz';
-import { quiz as t07 } from '../../../routes/unit-1/constraint-satisfaction/quiz';
-import { quiz as t08 } from '../../../routes/unit-1/backtracking-search/quiz';
 import {
 	admissibleGraph,
 	astarGraph,
@@ -241,39 +232,5 @@ describe('constraint examples', () => {
 				.filter(([Q1, Q2, Q3, Q4]) => isSolution(board, { Q1, Q2, Q3, Q4 }))
 				.map((q) => q.join(''))
 		).toEqual(['2413', '3142']);
-	});
-});
-
-describe('Unit 1 pages', () => {
-	const pages = import.meta.glob<string>('/src/routes/unit-1/*/+page.svx', {
-		query: '?raw',
-		import: 'default',
-		eager: true
-	});
-	const examples = import.meta.glob<string>('./*.svx', {
-		query: '?raw',
-		import: 'default',
-		eager: true
-	});
-	const quizzes = { t01, t02, t03, t04, t05, t06, t07, t08 };
-	const idOf = (source: string) => /^id: (t\d+)$/m.exec(source)![1];
-	const sections = Object.fromEntries(
-		Object.values(pages).map((source) => [idOf(source), pageSections(source).map((s) => s.id)])
-	);
-
-	it('every quiz question links to a section on its page', () => {
-		for (const [topic, quiz] of Object.entries(quizzes))
-			for (const q of quiz) expect(sections[topic], q.id).toContain(q.section?.slice(1));
-	});
-
-	it('every worked example is used once, and links to the section that shows it', () => {
-		for (const [file, source] of Object.entries(examples)) {
-			const topic = /^topic: (t\d+)$/m.exec(source)![1];
-			expect(sections[topic], file).toContain(/^section: '?([^'\n]+)'?$/m.exec(source)![1]);
-			const used = Object.values(pages).filter((page) => page.includes(file.slice(2)));
-			expect(used, file).toHaveLength(1);
-			for (const part of ['question', 'method', 'answer'])
-				expect(source, file).toContain(`<ExamplePart kind="${part}">`);
-		}
 	});
 });

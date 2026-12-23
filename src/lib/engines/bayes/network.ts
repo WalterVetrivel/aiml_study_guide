@@ -387,3 +387,12 @@ export const sprinkler: BayesNet = {
 		}
 	]
 };
+
+/** Weather, sickness and fever: a chain of three nodes with example numbers */
+export const fever: BayesNet = {
+	nodes: [
+		{ name: 'W', label: 'BadWeather', parents: [], cpt: { '': 0.3 }, x: 80, y: 150 },
+		{ name: 'S', label: 'Sick', parents: ['W'], cpt: { T: 0.4, F: 0.1 }, x: 210, y: 150 },
+		{ name: 'F', label: 'Fever', parents: ['S'], cpt: { T: 0.8, F: 0.05 }, x: 340, y: 150 }
+	]
+};

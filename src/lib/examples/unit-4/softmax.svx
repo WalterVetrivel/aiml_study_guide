@@ -1,0 +1,41 @@
+---
+title: 'Softmax for three classes'
+topic: t27
+section: 'worked-example-softmax'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The scores for cat, dog and cow are 2, 1 and 0. Find the probability of each class with softmax.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find eᶻ for each score z. Then divide each one by the total, so that the probabilities add up to 1.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Class | Score z | eᶻ | Probability |
+| --- | --- | --- | --- |
+| Cat | 2 | 7.389 | 7.389 ÷ 11.107 = 0.665 |
+| Dog | 1 | 2.718 | 2.718 ÷ 11.107 = 0.245 |
+| Cow | 0 | 1 | 1 ÷ 11.107 = 0.090 |
+| *Total* | | *11.107* | *1* |
+
+</ExamplePart>
+
+<BarsFigure title="Softmax probabilities" summary="The class with the highest score also gets the highest probability." digits={3} max={1} bars={[{ label: 'Cat', value: 0.665, highlight: true }, { label: 'Dog', value: 0.245 }, { label: 'Cow', value: 0.09 }]} />
+
+<ExamplePart kind="answer">
+
+The probabilities are *0.665*, *0.245* and *0.090*. So the answer is *cat*.
+
+</ExamplePart>

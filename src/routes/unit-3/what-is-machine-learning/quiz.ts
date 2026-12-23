@@ -115,5 +115,46 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		explanation: 'Predictive maintenance reduces repair costs and lost time.',
 		section: '#significance-of-machine-learning'
+	},
+	{
+		id: 't16-q9',
+		type: 'single',
+		prompt:
+			'A program learns to play chess. In Mitchell’s definition, what is the percentage of games that it wins?',
+		options: ['The task T', 'The performance measure P', 'The experience E', 'The model'],
+		answer: 1,
+		explanation:
+			'It measures how well the program does the task, so it is the performance measure.',
+		section: '#mitchells-definition'
+	},
+	{
+		id: 't16-q10',
+		type: 'single',
+		prompt: 'In traditional programming, where do the rules come from?',
+		options: [
+			'A programmer writes them',
+			'They are learned from data',
+			'The test set gives them',
+			'There are no rules'
+		],
+		answer: 0,
+		explanation:
+			'In traditional programming, a person writes the rules. In machine learning, the computer learns them from data.',
+		section: '#traditional-programming-and-machine-learning'
+	},
+	{
+		id: 't16-q11',
+		type: 'order',
+		prompt: 'Put these stages of the machine learning life cycle in order.',
+		options: [
+			'Define the problem',
+			'Collect and prepare the data',
+			'Train and evaluate the model',
+			'Deploy and monitor'
+		],
+		answer: [0, 1, 2, 3],
+		explanation:
+			'The life cycle goes from the problem to the data, then to training, and then to use.',
+		section: '#machine-learning-life-cycle'
 	}
 ];

@@ -1,0 +1,17 @@
+- *Probabilistic reasoning* handles uncertainty. Uncertainty comes from *laziness*, *theoretical ignorance* and *practical ignorance*.
+- *Decision theory* = probability theory + utility theory.
+- *Prior probability* P(A) is our belief before the evidence. *Posterior probability* P(A | B) is our belief after the evidence.
+- *Conditional probability*: P(A | B) = P(A ∩ B) / P(B).
+- *Product rule*: P(A ∩ B) = P(A | B) P(B).
+- A and B are *independent* if P(A ∩ B) = P(A) P(B).
+- *Bayes' rule*: P(A | B) = P(B | A) P(A) / P(B).
+- Its four terms are *prior, likelihood, evidence* and *posterior*.
+- Bayes' rule finds the probability of a *cause* from its *effect*, as in medical diagnosis.
+
+### Formulas to remember
+
+- P(¬A) = *1 − P(A)*
+- Conditional probability: P(A | B) = *P(A ∩ B) ÷ P(B)*
+- Product rule: P(A ∩ B) = *P(A | B) P(B)*
+- Bayes' rule: P(A | B) = *P(B | A) P(A) ÷ P(B)*
+- Evidence: P(B) = *P(B | A) P(A) + P(B | ¬A) P(¬A)*

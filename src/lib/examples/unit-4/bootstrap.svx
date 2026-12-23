@@ -1,0 +1,37 @@
+---
+title: 'Bootstrap samples'
+topic: t31
+section: 'worked-example-bootstrap-sample'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The training data has 5 rows: A, B, C, D and E. Make three bootstrap samples. Which rows are out of the bag for each one?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Choose 5 rows at random, and *put each row back* before the next choice. So a row can be chosen more than once, and some rows are not chosen. These are the *out-of-bag* rows.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Sample | Rows chosen | Chosen more than once | Out of the bag |
+| --- | --- | --- | --- |
+| 1 | A, C, C, E, A | A, C | *B, D* |
+| 2 | B, D, D, A, E | D | *C* |
+| 3 | C, B, E, B, C | B, C | *A, D* |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The out-of-bag rows are *B and D*, *C*, and *A and D*. Each tree learns from a slightly different dataset, and we can test it on the rows that it did not see.
+
+</ExamplePart>

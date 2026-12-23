@@ -1,0 +1,46 @@
+---
+title: 'A large reward'
+topic: t20
+section: 'worked-example-an-update-with-a-large-reward'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Suppose Q(s, a) = 2, R = 10, α = 0.5 and γ = 0.9. In the next state, the best Q-value is 5. But the action chosen by the current policy has a Q-value of 3. Find the new Q(s, a) with Q-learning and with SARSA.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Both rules start with the old value and move it by α × (target − old value). They use a different value for the *next state*:
+
+- *Q-learning* uses the *best* Q-value in the next state.
+- *SARSA* uses the Q-value of the action that the agent *will take*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Q-learning.* The best next value is 5.
+   - Target: 10 + 0.9 × 5 = 14.5
+   - Target − old value: 14.5 − 2 = 12.5
+   - New Q(s, a) = 2 + 0.5 × 12.5 = 8.25
+2. *SARSA.* The value of the action taken is 3.
+   - Target: 10 + 0.9 × 3 = 12.7
+   - Target − old value: 12.7 − 2 = 10.7
+   - New Q(s, a) = 2 + 0.5 × 10.7 = 7.35
+
+</ExamplePart>
+
+<BarsFigure title="A large reward: Q(s, a) before and after" summary="Both updates raise the value of the action. Q-learning raises it more." bars={[{ label: 'Old value', value: 2 }, { label: 'New value with Q-learning', value: 8.25, highlight: true }, { label: 'New value with SARSA', value: 7.35, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+Q-learning gives *8.25* and SARSA gives *7.35*. Q-learning is more *optimistic*, because it always uses the best next value. SARSA is more *cautious*.
+
+</ExamplePart>

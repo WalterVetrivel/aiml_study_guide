@@ -1,0 +1,52 @@
+---
+title: 'Combining three learners'
+topic: t36
+section: 'worked-example-combining-three-learners'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import CombineFigure from '#lib/engines/ml/CombineFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Three learners give their outputs for three classes. Combine them with the sum, median, minimum, maximum and product rules. Which class wins? Then use a weighted sum for Class 2, with the weights 0.5, 0.3 and 0.2.
+
+| | Class 1 | Class 2 | Class 3 |
+| --- | --- | --- | --- |
+| Learner 1 | 0.2 | 0.5 | 0.3 |
+| Learner 2 | 0.0 | 0.6 | 0.4 |
+| Learner 3 | 0.4 | 0.4 | 0.2 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For each class, combine the three outputs in its column. Then choose the class with the *largest* result.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Calculate each rule for each class.
+
+| Rule | Class 1 | Class 2 | Class 3 |
+| --- | --- | --- | --- |
+| *Sum (average)* | (0.2 + 0 + 0.4) ÷ 3 = 0.2 | (0.5 + 0.6 + 0.4) ÷ 3 = *0.5* | (0.3 + 0.4 + 0.2) ÷ 3 = 0.3 |
+| *Median* | 0.2 | *0.5* | 0.3 |
+| *Minimum* | 0 | *0.4* | 0.2 |
+| *Maximum* | 0.4 | *0.6* | 0.4 |
+| *Product* | 0.2 × 0 × 0.4 = 0 | 0.5 × 0.6 × 0.4 = *0.12* | 0.3 × 0.4 × 0.2 = 0.024 |
+
+2. Weighted sum for Class 2: 0.5 × 0.5 + 0.3 × 0.6 + 0.2 × 0.4 = 0.25 + 0.18 + 0.08 = 0.51.
+
+</ExamplePart>
+
+<CombineFigure />
+
+<ExamplePart kind="answer">
+
+Every rule chooses *Class 2*. In the product rule, Learner 2 gives 0 to Class 1, so Class 1 cannot win. This is a *veto*. After some rules, the results do not add up to 1. The weighted sum for Class 2 is *0.51*.
+
+</ExamplePart>

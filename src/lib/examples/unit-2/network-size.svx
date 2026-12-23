@@ -1,0 +1,37 @@
+---
+title: 'Counting the numbers in a network'
+topic: t13
+section: 'worked-example-counting-the-numbers'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+How many numbers does the full joint distribution of the burglary network need? How many does the network need? What about 30 true/false variables with at most 5 parents each?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+With n true/false variables, the full joint distribution needs *2ⁿ − 1* numbers. In a network, a node with k parents needs one number for each combination of their values: *2ᵏ* numbers.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The burglary network has 5 variables. The full joint distribution needs 2⁵ − 1 = 31 numbers.
+2. In the network, Burglary and Earthquake have no parents: 1 + 1. Alarm has 2 parents: 2² = 4. JohnCalls and MaryCalls have 1 parent each: 2 + 2.
+3. The total is 1 + 1 + 4 + 2 + 2 = 10 numbers.
+4. For 30 variables, the full joint distribution needs 2³⁰ − 1 = 1,073,741,823 numbers.
+5. With at most 5 parents each, the network needs at most 30 × 2⁵ = 960 numbers.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The burglary network needs *10* numbers, not 31. With 30 variables, a network needs at most *960* numbers, not more than one billion.
+
+</ExamplePart>

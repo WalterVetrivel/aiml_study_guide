@@ -1,0 +1,13 @@
+- *Regularisation* adds a penalty for large weights to reduce overfitting.
+- *λ* controls the strength of the penalty. We choose it with cross-validation.
+- *Ridge (L2)* penalises squared weights. The weights become small but not 0.
+- *Lasso (L1)* penalises absolute weights. Some weights become exactly 0, so it selects features.
+- Ridge has a closed-form solution. Lasso does not.
+- A larger λ gives more bias and less variance.
+- *Scale the features* before you use ridge or lasso.
+
+### Formulas to remember
+
+- Ridge cost: *Σ(y − ŷ)² + λ Σw²*
+- Lasso cost: *Σ(y − ŷ)² + λ Σ|w|*
+- Ridge solution: *w = (XᵀX + λI)⁻¹Xᵀy*

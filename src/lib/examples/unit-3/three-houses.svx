@@ -1,0 +1,47 @@
+---
+title: 'One large error'
+topic: t18
+section: 'worked-example-one-large-error'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A model predicts the prices of three houses, in thousands. The true prices are 200, 250 and 300. The predictions are 210, 240 and 320. Find the MAE, MSE and R². Which house adds most to the MSE?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the error of each house. Average the error sizes for MAE, and average the squared errors for MSE. For R², compare the squared errors with the squared distances from the mean price.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| House | True price y | Predicted ŷ | Error y − ŷ | Error size | Squared error |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 200 | 210 | −10 | 10 | 100 |
+| 2 | 250 | 240 | 10 | 10 | 100 |
+| 3 | 300 | 320 | −20 | 20 | 400 |
+| *Total* | | | | *40* | *600* |
+
+1. MAE = 40 ÷ 3 = 13.33.
+2. MSE = 600 ÷ 3 = 200.
+3. The mean price is (200 + 250 + 300) ÷ 3 = 250.
+4. The squared distances from 250 are 2500, 0 and 2500. The total is 5000.
+5. R² = 1 − 600 ÷ 5000 = 0.88.
+
+</ExamplePart>
+
+<BarsFigure title="Squared error of each house" summary="House 3 has an error that is twice as large, so its squared error is four times as large." digits={0} bars={[{ label: 'House 1', value: 100 }, { label: 'House 2', value: 100 }, { label: 'House 3', value: 400, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+MAE = *13.33*, MSE = *200* and R² = *0.88*. The model explains 88% of the variation in price. House 3 gives 400 of the 600 squared error, because *squaring makes a large error count more*.
+
+</ExamplePart>

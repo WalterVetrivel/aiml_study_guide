@@ -1,0 +1,13 @@
+- *Naive Bayes* is a *generative* classifier based on Bayes' theorem.
+- It assumes that the features are *conditionally independent given the class*.
+- It predicts the class with the largest *P(y) × product of P(value | y)*.
+- In the tennis example, the result is *No*, with probability 0.80.
+- *Laplace smoothing* adds 1 to each count, to avoid zero probabilities.
+- The types are *Gaussian* (continuous), *multinomial* (counts) and *Bernoulli* (binary).
+- It is fast and works well for text, such as spam filtering.
+
+### Formulas to remember
+
+- Bayes' theorem: *P(y | x) = P(x | y) P(y) ÷ P(x)*
+- Prediction: the class with the largest *P(y) × P(x₁ | y) × P(x₂ | y) × ...*
+- Laplace smoothing: *(count + 1) ÷ (class total + number of values)*

@@ -1,0 +1,35 @@
+---
+title: 'Mean or median'
+topic: t21
+section: 'worked-example-a-missing-value'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Five patients have these glucose values: 90, 110, *missing*, 100, 180. Which value should we fill in?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the mean and the median of the known values. If there is an *outlier*, choose the median, because an outlier pulls the mean towards it.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Mean = (90 + 110 + 100 + 180) ÷ 4 = 480 ÷ 4 = 120.
+2. In order, the values are 90, 100, 110, 180. Median = (100 + 110) ÷ 2 = 105.
+3. The value 180 is far from the others. It pulls the mean up to 120, which is higher than three of the four values.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+Fill in the *median, 105*. It is a better choice here because of the outlier 180. For categories, such as blood group, use the *mode*, the most common value.
+
+</ExamplePart>

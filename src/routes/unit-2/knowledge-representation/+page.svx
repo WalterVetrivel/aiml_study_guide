@@ -8,9 +8,10 @@ id: t09
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import SemanticNetworkFigure from './SemanticNetworkFigure.svelte';
-	import RuleChainFigure from './RuleChainFigure.svelte';
 	import { classCode, rulesCode, useCode } from './code';
+	import SemanticNetworkExample from '#lib/examples/unit-2/semantic-network.svx';
+	import RuleChainExample from '#lib/examples/unit-2/rule-chain.svx';
+	import Revision from '#lib/revision/unit-2/knowledge-representation.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -66,9 +67,7 @@ An agent that works in this way is called a *knowledge-based agent*. It does thr
 
 ### Worked example: a semantic network
 
-Tom is a cat. A cat is a mammal. A mammal is an animal. In a semantic network, Tom *inherits* the properties of every concept above him.
-
-<SemanticNetworkFigure />
+<SemanticNetworkExample />
 
 <Callout type="draw">
 
@@ -80,11 +79,11 @@ Draw each concept in an oval. Draw an arrow for each relationship and write its 
 
 *Reasoning* applies logic to the knowledge base to get new information or to make decisions.
 
-| Type | How it works | Is the conclusion certain? |
-| --- | --- | --- |
-| <Term id="deductive-reasoning">Deductive reasoning</Term> | From *known facts and rules* to a definite conclusion | *Yes*, if the facts and rules are true |
-| <Term id="inductive-reasoning">Inductive reasoning</Term> | From *specific observations* to a general rule | *No*, it is only likely |
-| <Term id="abductive-reasoning">Abductive reasoning</Term> | From an *observation* to its best explanation | *No*, other explanations are possible |
+| Type | How it works | Is the conclusion certain? | Used for |
+| --- | --- | --- | --- |
+| <Term id="deductive-reasoning">Deductive reasoning</Term> | From *known facts and rules* to a definite conclusion | *Yes*, if the facts and rules are true | Reaching certain conclusions |
+| <Term id="inductive-reasoning">Inductive reasoning</Term> | From *specific observations* to a general rule | *No*, it is only likely | Adapting to new situations |
+| <Term id="abductive-reasoning">Abductive reasoning</Term> | From an *observation* to its best explanation | *No*, other explanations are possible | Diagnosis |
 
 *Examples:*
 
@@ -126,7 +125,9 @@ The `infer` method applies each rule *once* to the facts that are already stored
 
 To get C, add B to the facts and run `infer` again. Repeating this until there are no new facts is called *forward chaining*.
 
-<RuleChainFigure />
+### Worked example: one pass at a time
+
+<RuleChainExample />
 
 ## Applications of KR&R
 
@@ -139,14 +140,7 @@ To get C, add B to the facts and run `infer` again. Repeating this until there a
 
 <KeyPoints>
 
-- *KR&R* stores knowledge about the world and uses it to solve complex tasks.
-- A *knowledge base* holds facts and rules. *Inference* finds new facts from them.
-- The components of KR&R are *ontologies*, *rules* and *semantics*.
-- The four techniques are *logical representation*, *semantic networks*, *frames and scripts*, and *rule-based systems*.
-- *Deductive reasoning* gives certain conclusions from known facts.
-- *Inductive reasoning* makes a general rule from observations.
-- *Abductive reasoning* finds the best explanation for an observation.
-- *Forward chaining* applies the rules again and again until there are no new facts.
+<Revision />
 
 </KeyPoints>
 

@@ -1,0 +1,58 @@
+---
+title: 'Gradient descent on hours and marks'
+topic: t24
+section: 'worked-example-gradient-descent'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Fit the line ŷ = w₀ + w₁x to the hours (1, 2, 3, 4, 5) and marks (42, 50, 50, 68, 70) with gradient descent. Start with w₀ = w₁ = 0 and use α = 0.05. Do the first step.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For each weight, find the gradient, and then use w ← w − α × gradient. Here n = 5 is the number of points.
+
+```math
+\frac{\partial J}{\partial w_0} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i), \qquad \frac{\partial J}{\partial w_1} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i) \, x_i
+```
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+The cost is J = (1 ÷ 2n) Σ(ŷ − y)², with ŷ = w₀ + w₁x. By the chain rule, the 2 cancels. The derivative of ŷ with respect to w₀ is 1, and with respect to w₁ it is x. This gives the two gradients above.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. At the start, every prediction is 0. So the errors ŷ − y are −42, −50, −50, −68 and −70.
+2. Gradient for w₀: −280 ÷ 5 = −56.
+3. Gradient for w₁: (−42 − 100 − 150 − 272 − 350) ÷ 5 = −914 ÷ 5 = −182.8.
+4. New w₀ = 0 − 0.05 × (−56) = 2.8.
+5. New w₁ = 0 − 0.05 × (−182.8) = 9.14.
+6. Repeat the same calculation with the new weights.
+
+| Step | w₀ | w₁ | Gradient for w₀ | Gradient for w₁ | Cost J |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | −56.00 | −182.80 | 1628.80 |
+| 1 | 2.80 | 9.14 | −25.78 | −73.86 | 341.37 |
+| 2 | 4.09 | 12.83 | −13.41 | −29.37 | 125.50 |
+| 3 | 4.76 | 14.30 | −8.34 | −11.20 | 88.41 |
+
+</ExamplePart>
+
+<BarsFigure title="The cost after each step" summary="The first step removes most of the cost." digits={2} bars={[{ label: 'Start', value: 1628.8 }, { label: 'After step 1', value: 341.37 }, { label: 'After step 2', value: 125.5 }, { label: 'After step 3', value: 88.41 }, { label: 'Minimum', value: 6.04, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+After one step, *w₀ = 2.8* and *w₁ = 9.14*. The cost falls quickly at first, and then more slowly. After many steps, it reaches its minimum, 6.04, at *w₀ = 33.8* and *w₁ = 7.4*. These are the least squares values.
+
+</ExamplePart>

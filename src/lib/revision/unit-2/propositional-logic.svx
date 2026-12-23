@@ -1,0 +1,17 @@
+- A *proposition* is a statement that is either true or false, but not both.
+- The five connectives are *¬, ∧, ∨, →* and *↔*.
+- *P → Q* is false only when P is true and Q is false.
+- A *truth table* lists every combination of truth values. It has 2ⁿ rows for n propositions.
+- A *tautology* is always true. A *contradiction* is always false. A *contingency* can be either.
+- *S → T ≡ ¬S ∨ T*.
+- *Modus ponens*: from P → Q and P, conclude Q.
+- *Modus tollens*: from P → Q and ¬Q, conclude ¬P.
+- Propositional logic has no objects, no quantifiers and no probabilities.
+
+### Formulas to remember
+
+- Rows in a truth table with n propositions: *2ⁿ*
+- P → Q ≡ *¬P ∨ Q*
+- P ↔ Q ≡ *(P → Q) ∧ (Q → P)*
+- Modus ponens: from *P → Q* and *P*, conclude *Q*
+- Modus tollens: from *P → Q* and *¬Q*, conclude *¬P*

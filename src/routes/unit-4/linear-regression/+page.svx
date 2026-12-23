@@ -9,8 +9,13 @@ id: t24
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import LeastSquaresFigure from './LeastSquaresFigure.svelte';
 	import { href } from '#lib/paths';
+	import HoursLeastSquaresExample from '#lib/examples/unit-4/hours-least-squares.svx';
+	import SalaryLeastSquaresExample from '#lib/examples/unit-4/salary-least-squares.svx';
+	import HouseNormalEquationExample from '#lib/examples/unit-4/house-normal-equation.svx';
+	import SalaryNormalEquationExample from '#lib/examples/unit-4/salary-normal-equation.svx';
+	import HoursGradientDescentExample from '#lib/examples/unit-4/hours-gradient-descent.svx';
+	import Revision from '#lib/revision/unit-4/linear-regression.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -34,16 +39,19 @@ id: t24
 
 - *ŷ* is the predicted output.
 - *w₀* is the *intercept*: the value of ŷ when all inputs are 0.
-- *w₁ to w_d* are the *coefficients* (weights). Each one shows how much ŷ changes when its feature increases by 1.
+- *w₁, w₂ and the others* are the *coefficients* (weights). Each one shows how much ŷ changes when its feature increases by 1.
 
 ### Single and multiple variables
 
 | | Single variable | Multiple variables |
 | --- | --- | --- |
-| *Equation* | ŷ = w₀ + w₁x | ŷ = w₀ + w₁x₁ + ... + w_d x_d, or ŷ = wᵀx |
+| *Input features* | One | Two or more |
+| *Equation* | ŷ = w₀ + w₁x | ŷ = w₀ + w₁x₁ + w₂x₂ + ..., or ŷ = wᵀx |
 | *Shape* | A *line* | A *plane* for 2 features, a *hyperplane* for more |
-| *Example* | Salary from years of experience | House price from area, rooms and location |
-| *Problems* | Uses only one feature | Overfitting, *multicollinearity*, needs feature scaling for gradient descent |
+| *Meaning of a weight* | Change in y when x increases by 1 | Change in y when this feature increases by 1 and the others stay the same |
+| *Risk of overfitting* | Low | Higher, especially with many features |
+| *Multicollinearity* | Not possible | Possible |
+| *Example* | Marks from hours of study | House price from size, bedrooms and location |
 
 <Term id="multicollinearity">Multicollinearity</Term> means that two or more features are *strongly related to each other*, such as the area of a house in square feet and in square metres. Then the model cannot tell which one is important, and the weights are not reliable.
 
@@ -81,27 +89,19 @@ w_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}, \qquad
 
 </Formula>
 
+### Worked example: hours of study and marks
+
+<HoursLeastSquaresExample />
+
+<Callout type="remember">
+
+Do not trust predictions far outside the range of the data. For 10 hours of study, this line gives 107.8 marks, which is not possible.
+
+</Callout>
+
 ### Worked example: experience and salary
 
-The table shows the years of experience (x) and the salary (y, in lakh rupees per year) of five people.
-
-| x | y | x − x̄ | y − ȳ | (x − x̄)(y − ȳ) | (x − x̄)² |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 2 | −2 | −2 | 4 | 4 |
-| 2 | 4 | −1 | 0 | 0 | 1 |
-| 3 | 5 | 0 | 1 | 0 | 0 |
-| 4 | 4 | 1 | 0 | 0 | 1 |
-| 5 | 5 | 2 | 1 | 2 | 4 |
-| *x̄ = 3* | *ȳ = 4* | | | *6* | *10* |
-
-1. Slope: w₁ = 6 ÷ 10 = *0.6*
-2. Intercept: w₀ = 4 − 0.6 × 3 = *2.2*
-3. The line is *ŷ = 2.2 + 0.6x*.
-4. For 6 years of experience: ŷ = 2.2 + 0.6 × 6 = *5.8 lakh*
-
-Each extra year adds 0.6 lakh to the predicted salary. The SSE of this line is 2.4. Try to find it yourself in the figure.
-
-<LeastSquaresFigure />
+<SalaryLeastSquaresExample />
 
 ### Normal equation
 
@@ -120,29 +120,19 @@ This is a *closed-form solution*: we get the answer directly, without repeated s
 - The cost is *convex* (bowl-shaped), so there is no local minimum that is worse than the global one.
 - If the errors are Gaussian, least squares gives the same answer as *maximum likelihood*.
 
-<Expandable title="The same example with the normal equation">
-
-X has the rows (1, 1), (1, 2), (1, 3), (1, 4) and (1, 5). So:
-
-```math
-X^T X = \begin{bmatrix} 5 & 15 \\ 15 & 55 \end{bmatrix}, \quad X^T y = \begin{bmatrix} 20 \\ 66 \end{bmatrix}
-```
-
-The determinant is 5 × 55 − 15 × 15 = 50.
-
-```math
-w = \frac{1}{50} \begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix} \begin{bmatrix} 20 \\ 66 \end{bmatrix} = \begin{bmatrix} 2.2 \\ 0.6 \end{bmatrix}
-```
-
-This is the same answer: w₀ = 2.2 and w₁ = 0.6.
-
-</Expandable>
-
 <Expandable title="Geometric meaning">
 
 The predictions ŷ are the *projection* of the vector y onto the column space of X. This is the closest point to y that the model can make. The residual vector y − ŷ is at a right angle to the column space of X.
 
 </Expandable>
+
+### Worked example: house prices
+
+<HouseNormalEquationExample />
+
+### Worked example: salaries with the normal equation
+
+<SalaryNormalEquationExample />
 
 ### Limitations of least squares
 
@@ -167,6 +157,12 @@ The number 2 makes the derivative simpler. It does not change the best weights. 
 w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
 ```
 
+### Worked example: gradient descent
+
+<HoursGradientDescentExample />
+
+### Normal equation or gradient descent
+
 | | Normal equation | Gradient descent |
 | --- | --- | --- |
 | *Method* | One calculation | Many small steps |
@@ -188,13 +184,7 @@ w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
 
 <KeyPoints>
 
-- *Linear regression* fits ŷ = w₀ + w₁x₁ + ... to the data.
-- One feature gives a *line*, two give a *plane*, and more give a *hyperplane*.
-- *Least squares* makes the *sum of squared errors* as small as possible.
-- For one variable: w₁ = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)² and w₀ = ȳ − w₁x̄.
-- The *normal equation* is w = (XᵀX)⁻¹Xᵀy.
-- Use *gradient descent* when there are many features or a lot of data.
-- The assumptions are a linear relationship, independent errors, constant variance, normal errors and little multicollinearity.
+<Revision />
 
 </KeyPoints>
 

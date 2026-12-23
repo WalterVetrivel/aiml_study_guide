@@ -55,7 +55,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't26-q5',
 		type: 'numeric',
-		prompt: 'y = wx, Σx² = 9, Σxy = 20, σ² = 1 and σ_w² = 1. What is the posterior mean of w?',
+		prompt:
+			'y = wx, Σx² = 9, Σxy = 20, the noise variance is 1 and the prior variance is 1. What is the posterior mean of w?',
 		answer: 2,
 		tolerance: 0.001,
 		explanation: '20 ÷ (9 + 1) = 2.',
@@ -67,7 +68,8 @@ export const quiz: QuizQuestion[] = [
 		prompt: 'The posterior mean is the same as the solution of which method?',
 		options: ['Lasso', 'Ridge regression', 'K-means', 'Logistic regression'],
 		answer: 1,
-		explanation: 'A Gaussian prior acts like the L2 penalty, with λ = σ² ÷ σ_w².',
+		explanation:
+			'A Gaussian prior acts like the L2 penalty, with λ = noise variance ÷ prior variance.',
 		section: '#relation-to-ridge-regression'
 	},
 	{

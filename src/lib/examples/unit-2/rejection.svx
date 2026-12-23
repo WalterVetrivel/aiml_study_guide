@@ -1,0 +1,39 @@
+---
+title: 'Rejection sampling'
+topic: t15
+section: 'worked-example-rejection-sampling'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Estimate P(Rain = true | Sprinkler = true). We generate 100 samples. In 73 of them, Sprinkler is false. In the other 27, Rain is true in 8 and false in 19.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+*Reject* the samples that do not match the evidence. Count only the samples that are left.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The evidence is Sprinkler = true. Reject the 73 samples with Sprinkler = false.
+2. 100 − 73 = 27 samples are left.
+3. Rain is true in 8 of them: 8 ÷ 27 = 0.296.
+4. Rain is false in 19 of them: 19 ÷ 27 = 0.704.
+
+</ExamplePart>
+
+<BayesNetFigure title="Rejection sampling in the sprinkler network" network="sprinkler" method="rejection" evidence={{ S: 'true' }} />
+
+<ExamplePart kind="answer">
+
+P(Rain = true | Sprinkler = true) ≈ *0.296*. The exact value is 0.3. We used only 27 of the 100 samples, so *73 samples were wasted*.
+
+</ExamplePart>

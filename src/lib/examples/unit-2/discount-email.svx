@@ -1,0 +1,51 @@
+---
+title: 'Classifying an email'
+topic: t12
+section: 'worked-example-an-email-with-discount'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A dataset has 500 spam emails and 1,000 other emails. The word "discount" is in 300 of the spam emails and in 100 of the other emails. A new email has the word "discount". Is it spam?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Find the *prior* and the *likelihood* of each class from the counts.
+2. Multiply them for each class.
+3. *Normalise*: divide by the total, so that the posteriors add up to 1.
+4. Choose the class with the highest posterior.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Spam | Not spam |
+| --- | --- | --- |
+| Prior | 500 ÷ 1500 = 1/3 | 1000 ÷ 1500 = 2/3 |
+| Likelihood of "discount" | 300 ÷ 500 = 0.6 | 100 ÷ 1000 = 0.1 |
+| Prior × likelihood | 1/3 × 0.6 = 0.2 | 2/3 × 0.1 = 0.0667 |
+| Total | 0.2 + 0.0667 = 0.2667 | |
+| Posterior | 0.2 ÷ 0.2667 = *0.75* | 0.0667 ÷ 0.2667 = *0.25* |
+
+</ExamplePart>
+
+<BarsFigure title="The email is probably spam" summary="The word raises the probability of spam from 0.33 to 0.75." max={1} bars={[{ label: 'Prior: P(spam)', value: 1 / 3 }, { label: 'Posterior: P(spam | discount)', value: 0.75, highlight: true }, { label: 'Posterior: P(not spam | discount)', value: 0.25 }]} />
+
+<ExamplePart kind="check">
+
+The word is in 300 + 100 = 400 emails, and 300 of them are spam. 300 ÷ 400 = 0.75.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+P(spam | discount) = *0.75*. This is more than 0.25, so the email is classified as *spam*.
+
+</ExamplePart>

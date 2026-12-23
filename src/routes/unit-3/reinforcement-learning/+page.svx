@@ -10,6 +10,9 @@ id: t20
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GridworldFigure from '#lib/engines/rl/GridworldFigure.svelte';
+	import UpdateReward10Example from '#lib/examples/unit-3/update-reward-10.svx';
+	import UpdateRobotExample from '#lib/examples/unit-3/update-robot.svx';
+	import Revision from '#lib/revision/unit-3/reinforcement-learning.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -121,21 +124,13 @@ Q(s, a) \leftarrow Q(s, a) + \alpha \left[ R + \gamma \, Q(s', a') - Q(s, a) \ri
 
 </Formula>
 
-### Worked example: one update
+### Worked example: an update with a large reward
 
-A robot is in state s and takes action a. We know:
+<UpdateReward10Example />
 
-- Old value Q(s, a) = 2, reward R = 1, α = 0.5 and γ = 0.9
-- In the next state, Q(s′, left) = 3 and Q(s′, right) = 5
-- The robot will explore next, so its next action is *left*
+### Worked example: an update with a small reward
 
-*Q-learning* uses the best value, 5:
-
-Q(s, a) = 2 + 0.5 × [1 + 0.9 × 5 − 2] = 2 + 0.5 × 3.5 = *3.75*
-
-*SARSA* uses the value of the action it will take, 3:
-
-Q(s, a) = 2 + 0.5 × [1 + 0.9 × 3 − 2] = 2 + 0.5 × 1.7 = *2.85*
+<UpdateRobotExample />
 
 ### Differences between Q-learning and SARSA
 
@@ -143,6 +138,7 @@ Q(s, a) = 2 + 0.5 × [1 + 0.9 × 3 − 2] = 2 + 0.5 × 1.7 = *2.85*
 | --- | --- |
 | *Off-policy*: learns the value of the best policy, even while the agent explores | *On-policy*: learns the value of the policy that the agent follows |
 | Uses the *maximum* Q-value of the next state | Uses the Q-value of the *next action taken* |
+| More *optimistic* | More *cautious* |
 | Learns the shortest or best path, even if it is risky | Learns a safer path, because it includes the cost of exploring |
 
 ### Q-learning on a grid
@@ -180,17 +176,16 @@ If an action gave a high reward, its probability goes up. If it gave a low or ne
 | *Autonomous*: needs little human help after setup | Training can be *unstable* |
 | *Versatile*: works on many complex problems | It is hard to *design a good reward* |
 
-*Other challenges:* rewards may be *sparse* (rare or late), and the environment may *change* over time.
+### Other challenges
+
+- *Sparse rewards*: rewards may be rare or late, so learning is slow.
+- *Scalability*: complex environments have a very large number of states.
+- *Non-stationarity*: the environment may change over time, so the agent must keep adapting.
+- *Trade-off*: too much exploration wastes time. Too much exploitation may miss better actions.
 
 <KeyPoints>
 
-- In RL, an *agent* learns by interacting with an *environment* to maximise the *cumulative reward*.
-- The components are *agent, environment, state, action, reward, policy, value function* and *Q-function*.
-- *Exploration* tries new actions. *Exploitation* uses the best-known action. *ε-greedy* balances them.
-- *Q-learning* is *off-policy* and uses the maximum next Q-value.
-- *SARSA* is *on-policy* and uses the Q-value of the next action taken.
-- *Actor-critic*: the actor updates the policy and the critic evaluates it.
-- RL is used in games, robotics and self-driving cars.
+<Revision />
 
 </KeyPoints>
 

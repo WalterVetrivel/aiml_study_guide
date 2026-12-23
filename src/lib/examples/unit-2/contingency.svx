@@ -1,0 +1,41 @@
+---
+title: 'A contingency'
+topic: t10
+section: 'worked-example-a-contingency'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Is *P → (P ∧ Q)* a tautology, a contradiction or a contingency?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Build the truth table one column at a time, starting with the smallest parts. Then look at the *last column*. If it is always T, the statement is a tautology. If it is always F, it is a contradiction. If it has both, it is a contingency.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Fill in P ∧ Q.
+2. Fill in P → (P ∧ Q). It is F only when P is T and P ∧ Q is F.
+
+| P | Q | P ∧ Q | P → (P ∧ Q) |
+| --- | --- | --- | --- |
+| T | T | T | *T* |
+| T | F | F | *F* |
+| F | T | F | *T* |
+| F | F | F | *T* |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The last column has both T and F, so the statement is a *contingency*. It is false only when P is true and Q is false.
+
+</ExamplePart>

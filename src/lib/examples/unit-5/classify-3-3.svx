@@ -1,0 +1,45 @@
+---
+title: 'Five points'
+topic: t39
+section: 'worked-example-classify-the-point-3-3'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The training points are (2, 3) in class A, (4, 4) in class B, (3, 5) in class A, (6, 3) in class B and (6, 7) in class B. Classify the point (3, 3) with K = 3 and with K = 5.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the Euclidean distance to every training point. Put them in order, and count the classes of the K nearest.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Training point | Class | Distance to (3, 3) | Order |
+| --- | --- | --- | --- |
+| (2, 3) | A | √(1 + 0) = 1.00 | 1 |
+| (4, 4) | B | √(1 + 1) = 1.41 | 2 |
+| (3, 5) | A | √(0 + 4) = 2.00 | 3 |
+| (6, 3) | B | √(9 + 0) = 3.00 | 4 |
+| (6, 7) | B | √(9 + 16) = 5.00 | 5 |
+
+1. K = 3: the neighbours are A, B and A. A has 2 votes and B has 1.
+2. K = 5: the neighbours are A, B, A, B and B. B has 3 votes and A has 2.
+
+</ExamplePart>
+
+<PlotFigure title="The new point and the training points" summary="The dashed lines join the new point to its three nearest neighbours." points={[{ x: 2, y: 3 }, { x: 3, y: 5 }, { x: 4, y: 4, series: 1 }, { x: 6, y: 3, series: 1 }, { x: 6, y: 7, series: 1 }, { x: 3, y: 3, series: 2 }]} lines={[{ points: [[3, 3], [2, 3]], reference: true }, { points: [[3, 3], [4, 4]], reference: true }, { points: [[3, 3], [3, 5]], reference: true }]} legend={[{ label: 'Class A' }, { label: 'Class B' }, { label: 'New point' }]} xDomain={[0, 8]} yDomain={[0, 8]} xLabel="x₁" yLabel="x₂" />
+
+<ExamplePart kind="answer">
+
+With K = 3 the answer is *A*. With K = 5 the answer is *B*. The same point gets a *different class when K changes*, so the choice of K is important.
+
+</ExamplePart>

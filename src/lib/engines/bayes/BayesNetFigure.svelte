@@ -16,6 +16,7 @@
 		burglary,
 		eliminationAsk,
 		enumerationAsk,
+		fever,
 		gibbsSampling,
 		likelihoodWeighting,
 		rejectionSampling,
@@ -24,9 +25,33 @@
 		type Evidence
 	} from './network';
 
+	type NetworkName = 'burglary' | 'sprinkler' | 'fever';
+
+	/** Each network with the query and evidence it starts with */
+	const networks: Record<
+		NetworkName,
+		{ net: BayesNet; name: string; query: string; evidence: Record<string, string> }
+	> = {
+		burglary: {
+			net: burglary,
+			name: 'Burglary alarm',
+			query: 'B',
+			evidence: { J: 'true', M: 'true' }
+		},
+		sprinkler: {
+			net: sprinkler,
+			name: 'Sprinkler',
+			query: 'R',
+			evidence: { S: 'true', W: 'true' }
+		},
+		fever: { net: fever, name: 'Weather and fever', query: 'F', evidence: { W: 'false' } }
+	};
+
 	interface Props {
 		title?: string;
-		network?: 'burglary' | 'sprinkler';
+		network?: NetworkName;
+		/** Query variable at the start */
+		query?: string;
 		/** Inference method chosen at the start; see the Method menu for the values */
 		method?: string;
 		/** Evidence set at the start for `network`, for example { J: 'true' } */
@@ -37,28 +62,29 @@
 		title = 'Inference in a Bayesian network',
 		network: netProp = 'burglary',
 		method: methodProp = 'enumeration',
-		evidence: evidenceProp
+		evidence: evidenceProp,
+		query: queryProp
 	}: Props = $props();
 
 	// svelte-ignore state_referenced_locally
-	let netName = $state<string>(netProp);
-	const net = $derived<BayesNet>(netName === 'burglary' ? burglary : sprinkler);
-	let evidenceState = $state<Record<string, string>>({ J: 'true', M: 'true' });
-	let query = $state('B');
+	let netName = $state<NetworkName>(netProp);
+	const net = $derived(networks[netName].net);
+	// svelte-ignore state_referenced_locally
+	let evidenceState = $state<Record<string, string>>({
+		...(evidenceProp ?? networks[netProp].evidence)
+	});
+	// svelte-ignore state_referenced_locally
+	let query = $state(queryProp ?? networks[netProp].query);
 	// svelte-ignore state_referenced_locally
 	let method = $state(methodProp);
 	let samples = $state(1000);
 
 	$effect(() => {
 		// Reset choices when the network changes
-		if (netName === 'burglary') {
-			evidenceState = { J: 'true', M: 'true' };
-			query = 'B';
-		} else {
-			evidenceState = { S: 'true', W: 'true' };
-			query = 'R';
-		}
+		evidenceState = { ...networks[netName].evidence };
+		query = networks[netName].query;
 		if (evidenceProp && netName === netProp) evidenceState = { ...evidenceProp };
+		if (queryProp && netName === netProp) query = queryProp;
 	});
 
 	const evidence = $derived(
@@ -88,6 +114,8 @@
 	);
 	const sampling = $derived(estimate !== null);
 	const fmt = (p: number) => (Number.isNaN(p) ? 'no samples kept' : p.toFixed(4));
+	const top = $derived(Math.min(...net.nodes.map((n) => n.y ?? 0)) - 50);
+	const bottom = $derived(Math.max(...net.nodes.map((n) => n.y ?? 0)) + 80);
 	const label = (name: string) => net.nodes.find((n) => n.name === name)?.label ?? name;
 	const historyPoints = $derived(
 		estimate
@@ -108,7 +136,7 @@
 	{#snippet visual()}
 		<svg
 			class="net"
-			viewBox="0 0 420 330"
+			viewBox={`0 ${top} 420 ${bottom - top}`}
 			role="img"
 			aria-label={`Bayesian network with nodes ${net.nodes.map((n) => n.label).join(', ')}`}
 		>
@@ -213,10 +241,7 @@
 		<Select
 			label="Network"
 			bind:value={netName}
-			options={[
-				{ value: 'burglary', label: 'Burglary alarm' },
-				{ value: 'sprinkler', label: 'Sprinkler' }
-			]}
+			options={Object.entries(networks).map(([value, { name }]) => ({ value, label: name }))}
 		/>
 		<Select
 			label="Query variable"

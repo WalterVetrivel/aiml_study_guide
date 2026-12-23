@@ -9,9 +9,12 @@ id: t14
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 	import JunctionTreeFigure from './JunctionTreeFigure.svelte';
-	import { href } from '#lib/paths';
+	import EliminationFeverExample from '#lib/examples/unit-2/elimination-fever.svx';
+	import EliminationBurglaryExample from '#lib/examples/unit-2/elimination-burglary.svx';
+	import EliminationOrderExample from '#lib/examples/unit-2/elimination-order.svx';
+	import PropagationFeverExample from '#lib/examples/unit-2/propagation-fever.svx';
+	import Revision from '#lib/revision/unit-2/exact-inference.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -65,60 +68,23 @@ The tables are called *factors*. The steps are:
 2. *Elimination*: for each hidden variable, multiply the factors that contain it. Then sum over its values.
 3. *Normalisation*: divide by the total, so that the probabilities add up to 1.
 
-### Worked example: P(Burglary | JohnCalls = true)
+### Worked example 1: weather and fever
 
-John called. What is the probability of a burglary? We use the CPTs of the <a href={href('/unit-2/bayesian-networks')}>burglary network</a>.
+<EliminationFeverExample />
 
-*Step 1: write the factors.* John called, so J is fixed to true.
+### Worked example 2: John calls
 
-| Factor | Comes from |
-| --- | --- |
-| f(B) | P(B) |
-| f(E) | P(E) |
-| f(A, B, E) | P(A &#124; B, E) |
-| f(A) for John | P(j &#124; A): 0.90 if a, 0.05 if ¬a |
-| f(M, A) | P(M &#124; A) |
-
-*Step 2: choose the order.* We eliminate Mary (M), then Earthquake (E), then Alarm (A).
-
-*Step 3: eliminate M.* For every value of A, P(m | A) + P(¬m | A) = 1. So this factor becomes 1 and disappears.
+<EliminationBurglaryExample />
 
 <Callout type="remember">
 
-You can ignore a variable if it is not an *ancestor* of a query variable or an evidence variable. Here, that is MaryCalls.
+You can ignore a variable if it is not an *ancestor* of a query variable or an evidence variable. In this example, that is MaryCalls.
 
 </Callout>
 
-*Step 4: eliminate E.* Multiply f(E) and f(A, B, E), then sum over E.
+### Worked example 3: another order
 
-| | Calculation | Result |
-| --- | --- | --- |
-| a, b | 0.95 × 0.002 + 0.94 × 0.998 | *0.94002* |
-| a, ¬b | 0.29 × 0.002 + 0.001 × 0.998 | *0.00158* |
-| ¬a, b | 1 − 0.94002 | *0.05998* |
-| ¬a, ¬b | 1 − 0.00158 | *0.99842* |
-
-*Step 5: eliminate A.* Multiply by John's factor, then sum over A.
-
-| | Calculation | Result |
-| --- | --- | --- |
-| b | 0.90 × 0.94002 + 0.05 × 0.05998 | *0.8490* |
-| ¬b | 0.90 × 0.00158 + 0.05 × 0.99842 | *0.0513* |
-
-*Step 6: multiply by the prior P(B).*
-
-- P(b, j) = 0.001 × 0.8490 = *0.00085*
-- P(¬b, j) = 0.999 × 0.0513 = *0.05129*
-
-*Step 7: normalise.* The total is 0.00085 + 0.05129 = 0.05214.
-
-P(b | j) = 0.00085 ÷ 0.05214 ≈ *0.016*, or 1.6%
-
-John's call raises the probability of a burglary from 0.1% to 1.6%. It is still small, because burglaries are rare and John sometimes calls by mistake.
-
-Check the answer in the figure. The figure eliminates A before E, but the answer is the same. Then set MaryCalls to true and see what happens.
-
-<BayesNetFigure title="Variable elimination on the burglary network" method="elimination" evidence={{ J: 'true' }} />
+<EliminationOrderExample />
 
 ## Junction tree algorithm
 
@@ -168,18 +134,7 @@ The steps are:
 
 ### Worked example: W → S → F
 
-Use the network of <a href={href('/unit-2/bayesian-networks')}>weather, sickness and fever</a>. We observe a *fever* (F = 1). What is the probability of sickness?
-
-S receives two messages:
-
-| Message | Meaning | S = 1 | S = 0 |
-| --- | --- | --- | --- |
-| From W | P(S) from the weather | 0.4 × 0.3 + 0.1 × 0.7 = *0.19* | *0.81* |
-| From F | P(F = 1 &#124; S) | *0.8* | *0.05* |
-| *Product* | | 0.152 | 0.0405 |
-| *Belief* | Divide by 0.1925 | *0.79* | *0.21* |
-
-The fever raises the probability of sickness from 0.19 to 0.79.
+<PropagationFeverExample />
 
 If the network has loops, we can first change it into a junction tree, or use *loopy belief propagation*, which is approximate.
 
@@ -201,13 +156,7 @@ For such networks, we use *approximate inference*.
 
 <KeyPoints>
 
-- *Exact inference* finds the exact probability of the query variables, given the evidence.
-- Variables are *query*, *evidence* or *hidden*. Hidden variables are *summed out*.
-- *Variable elimination* has three steps: factorisation, elimination and normalisation.
-- In the burglary network, P(b | j) ≈ 0.016.
-- The *junction tree algorithm* has three steps: triangulation, building the junction tree and message passing.
-- *Belief propagation* has three steps: initialisation, message passing and belief update. It is exact on trees.
-- Exact inference can take *exponential time* and a lot of memory in large networks.
+<Revision />
 
 </KeyPoints>
 

@@ -1,0 +1,16 @@
+- A *Bayesian network* is a directed acyclic graph of random variables.
+- *Nodes* are variables, *edges* show direct influence, and each node has a *CPT*.
+- A node with no parents needs only a *prior probability*.
+- The *joint probability* is the product of P(value given parents) for all nodes.
+- In the burglary example, P(j, m, a, ¬b, ¬e) = 0.000628.
+- A Bayesian network is *compact*. The burglary network needs 10 numbers, not 31.
+- A node is *conditionally independent* of its non-descendants, given its parents.
+- The *Markov blanket* of a node is its parents, its children and its children's other parents.
+- *Explaining away*: when one cause of an effect is known, the other causes become less likely.
+- The four steps are: construct the DAG, define the CPTs, perform inference and learn the parameters.
+
+### Formulas to remember
+
+- Joint probability: *multiply P(value | values of the parents) for every node*
+- Full joint distribution: *2ⁿ − 1* numbers
+- Network with n nodes and at most k parents each: at most *n × 2ᵏ* numbers

@@ -1,0 +1,15 @@
+- *Boosting* trains learners in sequence. Each one works on the mistakes of the previous ones.
+- A *weak learner* has an error less than 1/2. Boosting makes a *strong learner* from weak learners.
+- The original algorithm uses three learners and needs a very large training set.
+- *AdaBoost* uses the same training set again, with *new weights* after each round.
+- After each round, the weights of the *correct* examples become smaller. Then all the weights are normalised.
+- A learner with a smaller error gets a *larger vote*.
+- AdaBoost works because it *increases the margin*.
+
+### Formulas to remember
+
+- First weights: *1 ÷ N*
+- Error: *ε = total weight of the wrong examples*
+- *β = ε ÷ (1 − ε)*
+- New weight of a correct example: *old weight × β*, and then normalise
+- Vote of a learner: *ln(1 ÷ β)*

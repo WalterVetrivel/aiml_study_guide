@@ -1,0 +1,40 @@
+---
+title: 'Generating one sample'
+topic: t15
+section: 'worked-example-one-sample'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Generate one sample from the sprinkler network by direct sampling. What is the probability of getting this sample?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Sample *parents before children*: Cloudy, Sprinkler, Rain, WetGrass. For each variable, use the CPT row that matches the values already chosen. To find the probability of the sample, *multiply* the probabilities of the values.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Sample from | (true, false) | Suppose we get | Probability |
+| --- | --- | --- | --- | --- |
+| 1 | P(Cloudy) | (0.5, 0.5) | *true* | 0.5 |
+| 2 | P(Sprinkler &#124; Cloudy = true) | (0.1, 0.9) | *false* | 0.9 |
+| 3 | P(Rain &#124; Cloudy = true) | (0.8, 0.2) | *true* | 0.8 |
+| 4 | P(WetGrass &#124; Sprinkler = false, Rain = true) | (0.9, 0.1) | *true* | 0.9 |
+
+Multiply: 0.5 × 0.9 × 0.8 × 0.9 = 0.324.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The sample is *[true, false, true, true]*. Its probability is *0.324*, so about 32.4% of all samples will be this one.
+
+</ExamplePart>

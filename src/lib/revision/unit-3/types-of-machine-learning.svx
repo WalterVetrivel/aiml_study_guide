@@ -1,0 +1,6 @@
+- *Supervised learning* uses labelled data to learn a mapping from inputs to outputs.
+- *Unsupervised learning* finds patterns in unlabelled data.
+- *Semi-supervised learning* uses a few labelled and many unlabelled examples.
+- *Reinforcement learning* learns from rewards and penalties by trial and error.
+- The two supervised tasks are *regression* (a number) and *classification* (a category).
+- Split the data, for example 80% for training and 20% for testing. Keep the test set only for the final check.

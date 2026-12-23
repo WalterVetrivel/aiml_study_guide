@@ -62,7 +62,7 @@ export const quiz: QuizQuestion[] = [
 		],
 		answer: 1,
 		explanation: 'The branch is pure: 4 Yes and 0 No.',
-		section: '#worked-example-play-tennis'
+		section: '#worked-example-the-root-node'
 	},
 	{
 		id: 't30-q7',
@@ -92,5 +92,24 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'Trees need no scaling and are easy to understand, but they overfit and are unstable.',
 		section: '#advantages-disadvantages-and-applications'
+	},
+	{
+		id: 't30-q9',
+		type: 'numeric',
+		prompt: 'A node has 6 Yes samples and 2 No samples. What is its Gini index?',
+		answer: 0.375,
+		tolerance: 0.001,
+		explanation: '1 − (0.75² + 0.25²) = 1 − 0.625 = 0.375.',
+		section: '#worked-example-impurity-of-a-node'
+	},
+	{
+		id: 't30-q10',
+		type: 'single',
+		prompt:
+			'A full tree is grown first. Then branches that do not help are replaced with leaves. What is this called?',
+		options: ['Bagging', 'Early stopping', 'Pre-pruning', 'Post-pruning'],
+		answer: 3,
+		explanation: 'Post-pruning starts after the full tree has grown.',
+		section: '#stopping-and-pruning'
 	}
 ];

@@ -1,0 +1,43 @@
+---
+title: 'The elbow for seven points'
+topic: t38
+section: 'worked-example-seven-points-and-the-elbow'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+For the seven points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5), the table shows the smallest WCSS for each K. Which K should we choose?
+
+| K | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| *WCSS* | 37.07 | 8.53 | 2.50 | 1.29 | 0.67 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find how much the WCSS falls each time K increases by 1. Choose the K where the curve *bends*: after it, the WCSS falls only a little.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. From K = 1 to 2, it falls by 37.07 − 8.53 = 28.54.
+2. From K = 2 to 3, it falls by 8.53 − 2.50 = 6.03.
+3. From K = 3 to 4, it falls by 2.50 − 1.29 = 1.21.
+4. The first fall is much larger than the others.
+
+</ExamplePart>
+
+<PlotFigure title="WCSS for each value of K" summary="The curve bends sharply at K = 2, like an elbow." points={[{ x: 1, y: 37.07 }, { x: 2, y: 8.53 }, { x: 3, y: 2.50 }, { x: 4, y: 1.29 }, { x: 5, y: 0.67 }]} lines={[{ points: [[1, 37.07], [2, 8.53], [3, 2.50], [4, 1.29], [5, 0.67]] }]} xDomain={[0, 6]} yDomain={[0, 40]} xLabel="Number of clusters K" yLabel="WCSS" />
+
+<ExamplePart kind="answer">
+
+Choose *K = 2*. The lowest WCSS is not useful, because the WCSS is 0 when every point is its own cluster.
+
+</ExamplePart>

@@ -1,0 +1,15 @@
+- *First-order logic* adds objects, predicates and quantifiers to propositional logic.
+- Its components are *constants, variables, predicates, functions, quantifiers* and *connectives*.
+- *∀* means "for all" and is used with *→*. *∃* means "there exists" and is used with *∧*.
+- *Terms* refer to objects. *Formulas* are true or false.
+- An *interpretation* gives a domain and a meaning to the symbols.
+- *Forward chaining* applies rules to facts until it reaches the goal.
+- *Unification* finds a substitution that makes two expressions the same.
+- *Resolution* proves a goal by showing that its negation gives a contradiction.
+- FOL is *semi-decidable*: a true conclusion can be proved, but a false one cannot always be detected. It cannot handle uncertainty.
+
+### Formulas to remember
+
+- "All A are B": *`∀x (A(x) → B(x))`*
+- "Some A are B": *`∃x (A(x) ∧ B(x))`*
+- *`¬∀x P(x)`* is the same as *`∃x ¬P(x)`*

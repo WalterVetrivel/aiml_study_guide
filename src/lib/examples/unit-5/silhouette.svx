@@ -1,0 +1,37 @@
+---
+title: 'Silhouette score of one point'
+topic: t38
+section: 'worked-example-silhouette-score'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The clusters are 2, 3, 4 and 10, 11, 12. Find the silhouette score of the point 4.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+- a = the average distance to the *other points in its own cluster*
+- b = the average distance to the points in the *nearest other cluster*
+- Score = (b − a) ÷ the larger of a and b
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The distances from 4 to 2 and 3 are 2 and 1. So a = 3 ÷ 2 = 1.5.
+2. The distances from 4 to 10, 11 and 12 are 6, 7 and 8. So b = 21 ÷ 3 = 7.
+3. Score = (7 − 1.5) ÷ 7 = 0.79.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The score is *0.79*. It is close to 1, so the point 4 is in the correct cluster.
+
+</ExamplePart>

@@ -1,0 +1,54 @@
+---
+title: 'Minimum at 3'
+topic: t23
+section: 'worked-example-three-steps-towards-3'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+	import { descentPlot } from '#lib/engines/ml/descent';
+	
+	const plot = descentPlot(0.1, 3, 3, 0);
+</script>
+
+<ExamplePart kind="question">
+
+Minimise *J(w) = (w − 3)²* by gradient descent. Start from w = 0 with α = 0.1, and do three steps.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use the update rule w ← w − α × gradient. Here α is the learning rate.
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+The gradient is the derivative of the cost. The derivative of (w − 3)² is 2(w − 3). So the update rule is:
+
+w ← w − 0.1 × 2(w − 3)
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Start at w = 0. The cost is J(0) = (0 − 3)² = 9.
+2. In each step, find the gradient, change w, and find the new cost.
+
+| Step | w | Gradient 2(w − 3) | New w = w − 0.1 × gradient | New cost J(w) |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 2 × (0 − 3) = −6 | 0 + 0.6 = 0.6 | 5.76 |
+| 2 | 0.6 | 2 × (0.6 − 3) = −4.8 | 0.6 + 0.48 = 1.08 | 3.69 |
+| 3 | 1.08 | 2 × (1.08 − 3) = −3.84 | 1.08 + 0.384 = 1.464 | 2.36 |
+
+</ExamplePart>
+
+<PlotFigure title="Three steps on J(w) = (w − 3)²" summary="Each step moves the point down the curve, towards the minimum at w = 3." points={plot.points} lines={plot.lines} xDomain={[-1, 6]} yDomain={[0, 12]} xLabel="Weight w" yLabel="Cost J(w)" />
+
+<ExamplePart kind="answer">
+
+After three steps, *w = 1.464*, and the cost has fallen from 9 to *2.36*. The section on the learning rate has a figure with this cost function.
+
+</ExamplePart>

@@ -10,6 +10,12 @@ id: t38
 	import PaletteFigure from './PaletteFigure.svelte';
 	import KMeansFigure from '#lib/engines/ml/KMeansFigure.svelte';
 	import { href } from '#lib/paths';
+	import SevenPointsExample from '#lib/examples/unit-5/seven-points.svx';
+	import SixNumbersExample from '#lib/examples/unit-5/six-numbers.svx';
+	import ElbowSevenExample from '#lib/examples/unit-5/elbow-seven.svx';
+	import ElbowSixExample from '#lib/examples/unit-5/elbow-six.svx';
+	import SilhouetteExample from '#lib/examples/unit-5/silhouette.svx';
+	import Revision from '#lib/revision/unit-5/k-means.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -52,6 +58,13 @@ The centre of a cluster is its <Term id="centroid">centroid</Term>: the *mean* o
 
 <KMeansFigure />
 
+### Properties of K-means
+
+- Each cluster has a *centroid*, the mean of its points.
+- Every point belongs to *exactly one* cluster. This is called *hard clustering*.
+- The final clusters depend on the *starting centroids*.
+- It works best when the clusters are *round and similar in size*.
+
 ### Reconstruction error
 
 K-means tries to make this error as small as possible:
@@ -60,27 +73,17 @@ K-means tries to make this error as small as possible:
 E = \sum_{t} \lVert x^t - m_{i(t)} \rVert^2
 ```
 
-Here, x is a data point and m is its nearest centroid. We square the distance of each point to its centroid, and add all of them. This is the <Term id="reconstruction-error">reconstruction error</Term>. It is also called the *sum of squared errors (SSE)*.
+Here, x is a data point and m is its nearest centroid. We square the distance of each point to its centroid, and add all of them. This is the <Term id="reconstruction-error">reconstruction error</Term>. It is also called the *sum of squared errors (SSE)* or the *within-cluster sum of squares (WCSS)*.
 
 The error *never goes up* in steps 3 and 4. So the algorithm always stops. But it can stop at a *local minimum*, not the best result.
 
+### Worked example: seven points
+
+<SevenPointsExample />
+
 ### Worked example: six numbers
 
-The data is 2, 3, 4, 10, 11, 12, and K = 2. The starting centroids are 2 and 3.
-
-| Round | Centroids | Cluster 1 | Cluster 2 | New centroids |
-| --- | --- | --- | --- | --- |
-| 1 | 2 and 3 | 2 | 3, 4, 10, 11, 12 | 2 and 8 |
-| 2 | 2 and 8 | 2, 3, 4 | 10, 11, 12 | 3 and 11 |
-| 3 | 3 and 11 | 2, 3, 4 | 10, 11, 12 | 3 and 11 |
-
-*Round 1:* the mean of 3, 4, 10, 11 and 12 is 40 ÷ 5 = 8.
-
-*Round 2:* 4 is now closer to 2 (distance 2) than to 8 (distance 4), so it moves to Cluster 1.
-
-*Round 3:* nothing changes, so we stop. The clusters are *2, 3, 4* and *10, 11, 12*.
-
-*Final error:* 1 + 0 + 1 + 1 + 0 + 1 = *4*.
+<SixNumbersExample />
 
 <Callout type="remember">
 
@@ -94,6 +97,7 @@ The final clusters depend on the start. There are several methods:
 
 - *Random points:* choose K data points at random.
 - *Mean with small changes:* find the mean of all the data, and add small random vectors to it.
+- *K-means++:* choose starting centroids that are *far apart*. This usually gives a better result.
 - *Principal component:* divide the range of the first principal component into K equal parts. Use the mean of the points in each part.
 
 In practice, run the algorithm *several times* with different starts. Keep the result with the smallest error.
@@ -106,13 +110,27 @@ The error always becomes smaller when K increases. With one cluster for each poi
 
 In the <Term id="elbow-method">elbow method</Term>, we plot the error for different values of K. We choose the K where the curve *bends*, like an elbow. After it, more clusters help only a little.
 
-*Example:* for the six numbers above, the smallest errors are:
+### Worked example: seven points and the elbow
 
-| K | 1 | 2 | 3 | 4 |
-| --- | --- | --- | --- | --- |
-| *Error* | 100 | 4 | 2.5 | 1 |
+<ElbowSevenExample />
 
-The error falls a lot from K = 1 to K = 2, and only a little after that. We choose *K = 2*.
+### Worked example: six numbers and the elbow
+
+<ElbowSixExample />
+
+### Silhouette score
+
+The *silhouette score* measures how well a point fits its own cluster, compared with the nearest other cluster. It is between −1 and +1:
+
+- Close to *+1*: the point is in the correct cluster.
+- Close to *0*: the point is between two clusters.
+- *Negative*: the point is probably in the wrong cluster.
+
+Find the average score of all the points for different values of K. Choose the K with the *highest average*.
+
+### Worked example: silhouette score
+
+<SilhouetteExample />
 
 ## Application: colour quantisation
 
@@ -152,13 +170,7 @@ The two steps of K-means are a simple form of the *expectation-maximisation (EM)
 
 <KeyPoints>
 
-- *Unsupervised learning* finds patterns in data without labels.
-- *K-means* divides data into K clusters. Each point belongs to the *nearest centroid*.
-- It repeats two steps: *assign* the points and *update* the centroids.
-- The *reconstruction error* is the sum of the squared distances to the centroids. It never goes up.
-- The result depends on the *starting centroids*, so run it several times.
-- The *elbow method* helps to choose K.
-- *Colour quantisation* uses the centroids as a small palette of colours.
+<Revision />
 
 </KeyPoints>
 

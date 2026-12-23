@@ -91,5 +91,80 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		explanation: 'Each pixel is replaced with its nearest centroid colour.',
 		section: '#application-colour-quantisation'
+	},
+	{
+		id: 't38-q9',
+		type: 'single',
+		prompt: 'The centroids are (1, 1) and (5, 7). To which cluster does the point (1.5, 2) belong?',
+		options: ['The cluster of (1, 1)', 'The cluster of (5, 7)', 'Both clusters', 'Neither cluster'],
+		answer: 0,
+		explanation: 'Its distance to (1, 1) is 1.12, and its distance to (5, 7) is 6.10.',
+		section: '#worked-example-seven-points'
+	},
+	{
+		id: 't38-q10',
+		type: 'numeric',
+		prompt:
+			'A cluster has the points (1, 1) and (1.5, 2). What is the first coordinate of its centroid?',
+		answer: 1.25,
+		tolerance: 0.01,
+		explanation: '(1 + 1.5) ÷ 2 = 1.25.',
+		section: '#worked-example-seven-points'
+	},
+	{
+		id: 't38-q11',
+		type: 'single',
+		prompt:
+			'The WCSS is 37 for K = 1, 8.5 for K = 2, 5.5 for K = 3 and 4 for K = 4. Which K does the elbow method choose?',
+		options: ['1', '2', '3', '4'],
+		answer: 1,
+		explanation: 'The WCSS falls a lot from K = 1 to 2, and only a little after that.',
+		section: '#choosing-k'
+	},
+	{
+		id: 't38-q12',
+		type: 'single',
+		prompt: 'What does k-means++ do?',
+		options: [
+			'It chooses K',
+			'It gives each point a probability',
+			'It chooses starting centroids that are far apart',
+			'It removes outliers'
+		],
+		answer: 2,
+		explanation: 'Starting centroids that are far apart usually give a better result.',
+		section: '#choosing-the-starting-centroids'
+	},
+	{
+		id: 't38-q13',
+		type: 'numeric',
+		prompt:
+			'For a point, the average distance to its own cluster is a = 2, and to the nearest other cluster it is b = 8. What is its silhouette score?',
+		answer: 0.75,
+		explanation: '(8 − 2) ÷ 8 = 0.75.',
+		section: '#silhouette-score'
+	},
+	{
+		id: 't38-q14',
+		type: 'numeric',
+		prompt:
+			'A cluster has the numbers 10, 11 and 12. Its centroid is 11. What is its sum of squared errors?',
+		answer: 2,
+		explanation: '1 + 0 + 1 = 2.',
+		section: '#worked-example-six-numbers'
+	},
+	{
+		id: 't38-q15',
+		type: 'single',
+		prompt: 'Why do we run k-means several times with different starts?',
+		options: [
+			'To find K',
+			'To label the data',
+			'Because it never stops',
+			'Because the result depends on the starting centroids'
+		],
+		answer: 3,
+		explanation: 'K-means can stop at a local minimum. We keep the result with the smallest error.',
+		section: '#choosing-the-starting-centroids'
 	}
 ];

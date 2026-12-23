@@ -1,0 +1,41 @@
+---
+title: 'A semantic network'
+topic: t09
+section: 'worked-example-a-semantic-network'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import SemanticNetworkFigure from '#lib/engines/logic/SemanticNetworkFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Tom is a cat. A cat is a mammal. A mammal is an animal. A mammal has fur. Draw the semantic network. What can we conclude about Tom?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Draw each concept as a node and each relationship as an arrow with a name. To find what is true for Tom, follow the "is a" arrows up from Tom. A concept *inherits* the properties of every concept above it.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Draw the nodes Tom, Cat, Mammal and Animal.
+2. Tom is a Cat. Draw an arrow from Tom to Cat.
+3. A Cat is a Mammal. Draw an arrow from Cat to Mammal.
+4. A Mammal is an Animal. Draw an arrow from Mammal to Animal.
+5. A Mammal has Fur. Draw a "has" arrow from Mammal to Fur.
+6. Follow the "is a" arrows from Tom: Tom → Cat → Mammal → Animal.
+
+</ExamplePart>
+
+<SemanticNetworkFigure />
+
+<ExamplePart kind="answer">
+
+*Tom is a mammal and an animal, and Tom has fur.* The network never says this about Tom directly. Tom inherits it.
+
+</ExamplePart>

@@ -1,0 +1,8 @@
+- *KR&R* stores knowledge about the world and uses it to solve complex tasks.
+- A *knowledge base* holds facts and rules. *Inference* finds new facts from them.
+- The components of KR&R are *ontologies*, *rules* and *semantics*.
+- The four techniques are *logical representation*, *semantic networks*, *frames and scripts*, and *rule-based systems*.
+- *Deductive reasoning* gives certain conclusions from known facts.
+- *Inductive reasoning* makes a general rule from observations.
+- *Abductive reasoning* finds the best explanation for an observation.
+- *Forward chaining* applies the rules again and again until there are no new facts.

@@ -1,0 +1,38 @@
+---
+title: 'Loan application'
+topic: t31
+section: 'worked-example-loan-application'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Five trees predict Yes, No, Yes, Yes and No for a loan application. What does the forest predict? In a regression problem, three trees predict 48, 52 and 56. What does the forest predict?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For classification, count the votes. For regression, take the average.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Votes: 3 for Yes and 2 for No.
+2. Yes has the majority.
+3. Average: (48 + 52 + 56) ÷ 3 = 156 ÷ 3 = 52.
+
+</ExamplePart>
+
+<BarsFigure title="Votes of the five trees" summary="Yes gets more votes than No." digits={0} max={5} bars={[{ label: 'Yes', value: 3, highlight: true }, { label: 'No', value: 2 }]} />
+
+<ExamplePart kind="answer">
+
+The forest predicts *Yes* for the loan, and *52* for the regression problem.
+
+</ExamplePart>

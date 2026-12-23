@@ -7,7 +7,12 @@ id: t21
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import ScalingFigure from './ScalingFigure.svelte';
+	import GlucoseMedianExample from '#lib/examples/unit-3/glucose-median.svx';
+	import IqrOutlierExample from '#lib/examples/unit-3/iqr-outlier.svx';
+	import FillAndScaleExample from '#lib/examples/unit-3/fill-and-scale.svx';
+	import FiveAgesExample from '#lib/examples/unit-3/five-ages.svx';
+	import OneHotCitiesExample from '#lib/examples/unit-3/one-hot-cities.svx';
+	import Revision from '#lib/revision/unit-3/data-preprocessing.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -41,14 +46,33 @@ On this page we use one example: preparing patient data to predict *diabetes*. T
 | *Outliers* | Find them with the *Z-score*, the *IQR* or a plot. Then check them, and remove them if they are mistakes. |
 | *Noise* | Smooth the data with filters or *binning* |
 
+### Methods for missing values
+
+| Method | How it works | When to use it |
+| --- | --- | --- |
+| *Delete the row* | Remove the examples with missing values | Only a few rows have missing values |
+| *Delete the column* | Remove the feature | Most of its values are missing |
+| *Mean* | Fill in the average of the known values | Numbers without outliers |
+| *Median* | Fill in the middle value | Numbers with outliers |
+| *Mode* | Fill in the most common value | Categories, such as city |
+| *Interpolation* | Estimate from the values before and after | Data in time order, such as temperature |
+| *Prediction* | Predict the value from the other features, for example with regression or KNN | The features are related to each other |
+
 ### Worked example: a missing value
 
-Five patients have these glucose values: 90, 110, *missing*, 100, 180.
+<GlucoseMedianExample />
 
-- *Mean* of the known values = (90 + 110 + 100 + 180) ÷ 4 = *120*
-- *Median* of the known values: in order they are 90, 100, 110, 180. The median is (100 + 110) ÷ 2 = *105*
+### Finding outliers with the IQR
 
-The value 180 is an outlier and it pulls the mean up. So the *median* is a better choice here. For categories, such as blood group, use the *mode*, the most common value.
+- The *first quartile (Q1)* is the value below which about 25% of the data lies.
+- The *third quartile (Q3)* is the value below which about 75% of the data lies.
+- The *interquartile range* is IQR = Q3 − Q1.
+
+A value is an outlier if it is *below Q1 − 1.5 × IQR* or *above Q3 + 1.5 × IQR*.
+
+### Worked example: an outlier
+
+<IqrOutlierExample />
 
 ## Data integration
 
@@ -70,26 +94,13 @@ Features can have very different scales. Age goes from about 20 to 80, but incom
 | *Result* | Values from *0 to 1* | *Mean 0* and *standard deviation 1* |
 | *Outliers* | One outlier can push all other values close together | Less affected |
 
-### Worked example: scaling ages
+### Worked example: filling and scaling
 
-The ages are 20, 30, 40, 50 and 60.
+<FillAndScaleExample />
 
-*Normalisation:* the minimum is 20 and the maximum is 60. For age 30: (30 − 20) ÷ (60 − 20) = *0.25*
+### Worked example: scaling five ages
 
-*Standardisation:* the mean μ is 40.
-
-- The squared differences are 400, 100, 0, 100 and 400. Their mean is 200.
-- σ = √200 = 14.14
-- For age 30: (30 − 40) ÷ 14.14 = *−0.71*
-
-| Age | 20 | 30 | 40 | 50 | 60 |
-| --- | --- | --- | --- | --- | --- |
-| Normalised | 0 | 0.25 | 0.5 | 0.75 | 1 |
-| Standardised | −1.41 | −0.71 | 0 | 0.71 | 1.41 |
-
-In the figure, change the largest age and see what an outlier does.
-
-<ScalingFigure />
+<FiveAgesExample />
 
 ### Encoding categorical data
 
@@ -105,6 +116,10 @@ Most algorithms need *numbers*. So we change categories into numbers.
 | B | 0 | 1 | 0 |
 
 If we wrote A = 0, B = 1 and O = 2, the model would think that O is "larger" than A. This is not true, so one-hot encoding is better here.
+
+### Worked example: encoding cities
+
+<OneHotCitiesExample />
 
 ### Log transformation
 
@@ -168,14 +183,7 @@ Filter methods are the fastest. Wrapper methods are slow, because they train man
 
 <KeyPoints>
 
-- *Data preprocessing* cleans, transforms and organises raw data.
-- The six steps are *collection, cleaning, integration, transformation, reduction* and *splitting*.
-- Fill missing values with the *mean, median* or *mode*. The median is safer when there are outliers.
-- *Normalisation* gives values from 0 to 1. *Standardisation* gives mean 0 and standard deviation 1.
-- Use *one-hot encoding* for categories with no order.
-- *Feature engineering* selects, transforms and creates features.
-- Feature selection methods are *filter, wrapper* and *embedded*.
-- Find the scaling values from the *training set only*.
+<Revision />
 
 </KeyPoints>
 

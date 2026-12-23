@@ -1,0 +1,18 @@
+- *Approximate inference* gives an estimate with much less computation than exact inference.
+- *Monte Carlo methods* use random samples. More samples give a better estimate.
+- *Direct sampling* samples each variable in order, with parents before children.
+- *Rejection sampling* throws away the samples that do not match the evidence.
+- *Likelihood weighting* fixes the evidence and gives each sample a weight.
+- *MCMC* changes the last sample a little to get the next one.
+- *Gibbs sampling* is an MCMC method. It fixes the evidence and samples one variable at a time.
+- *Variational inference* finds a simple distribution close to the true posterior by optimising the *ELBO*.
+- *Mean-field approximation* assumes that all variables are independent.
+- *Loopy belief propagation* works on networks with loops, but it may not converge.
+
+### Formulas to remember
+
+- π ≈ *4 × points inside ÷ total points*
+- Direct sampling: *samples that match ÷ all samples*
+- Rejection sampling: *samples that match ÷ samples kept*
+- Weight in likelihood weighting: *the product of P(evidence value | its parents)*
+- ELBO = *E[log p(x, z) − log q(z)]*, where the average is under q(z)

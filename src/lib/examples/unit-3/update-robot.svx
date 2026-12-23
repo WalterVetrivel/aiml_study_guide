@@ -1,0 +1,46 @@
+---
+title: 'A small reward'
+topic: t20
+section: 'worked-example-an-update-with-a-small-reward'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+A robot is in state s and takes action a. The old value is Q(s, a) = 2, the reward is R = 1, α = 0.5 and γ = 0.9. In the next state, Q(s′, left) = 3 and Q(s′, right) = 5. The robot will explore next, so its next action is *left*. Find the new Q(s, a) with Q-learning and with SARSA.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Both rules start with the old value and move it by α × (target − old value). They use a different value for the *next state*:
+
+- *Q-learning* uses the *best* Q-value in the next state.
+- *SARSA* uses the Q-value of the action that the agent *will take*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Q-learning.* The best next value is 5.
+   - Target: 1 + 0.9 × 5 = 5.5
+   - Target − old value: 5.5 − 2 = 3.5
+   - New Q(s, a) = 2 + 0.5 × 3.5 = 3.75
+2. *SARSA.* The value of the action taken is 3.
+   - Target: 1 + 0.9 × 3 = 3.7
+   - Target − old value: 3.7 − 2 = 1.7
+   - New Q(s, a) = 2 + 0.5 × 1.7 = 2.85
+
+</ExamplePart>
+
+<BarsFigure title="A small reward: Q(s, a) before and after" summary="Both updates raise the value of the action. Q-learning raises it more." bars={[{ label: 'Old value', value: 2 }, { label: 'New value with Q-learning', value: 3.75, highlight: true }, { label: 'New value with SARSA', value: 2.85, highlight: true }]} />
+
+<ExamplePart kind="answer">
+
+Q-learning gives *3.75* and SARSA gives *2.85*. The reward is small, so both values change less than in the first example.
+
+</ExamplePart>

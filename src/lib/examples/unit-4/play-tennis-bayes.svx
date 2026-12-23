@@ -1,0 +1,69 @@
+---
+title: 'Play tennis'
+topic: t28
+section: 'worked-example-play-tennis'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import NaiveBayesFigure from '#lib/engines/ml/NaiveBayesFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The table shows 14 days, and if a person played tennis on each day. Today is *sunny and cool, with high humidity and strong wind*. Will the person play?
+
+| Day | Outlook | Temperature | Humidity | Wind | Play |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Sunny | Hot | High | Weak | No |
+| 2 | Sunny | Hot | High | Strong | No |
+| 3 | Overcast | Hot | High | Weak | Yes |
+| 4 | Rain | Mild | High | Weak | Yes |
+| 5 | Rain | Cool | Normal | Weak | Yes |
+| 6 | Rain | Cool | Normal | Strong | No |
+| 7 | Overcast | Cool | Normal | Strong | Yes |
+| 8 | Sunny | Mild | High | Weak | No |
+| 9 | Sunny | Cool | Normal | Weak | Yes |
+| 10 | Rain | Mild | Normal | Weak | Yes |
+| 11 | Sunny | Mild | Normal | Strong | Yes |
+| 12 | Overcast | Mild | High | Strong | Yes |
+| 13 | Overcast | Hot | Normal | Weak | Yes |
+| 14 | Rain | Mild | High | Strong | No |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Find the *prior* of each class.
+2. Find the *likelihood* of each feature value in each class by counting.
+3. *Multiply* the prior and the likelihoods.
+4. Choose the class with the larger product.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Priors.* 9 days are Yes and 5 are No. So P(Yes) = 9/14 and P(No) = 5/14.
+2. *Likelihoods.* Count each value in each class.
+
+| Feature | P(value &#124; Yes) | P(value &#124; No) |
+| --- | --- | --- |
+| Outlook = Sunny | 2/9 | 3/5 |
+| Temperature = Cool | 3/9 | 1/5 |
+| Humidity = High | 3/9 | 4/5 |
+| Wind = Strong | 3/9 | 3/5 |
+
+3. *Multiply for Yes.* 9/14 × 2/9 × 3/9 × 3/9 × 3/9 = 0.0053.
+4. *Multiply for No.* 5/14 × 3/5 × 1/5 × 4/5 × 3/5 = 0.0206.
+5. *Choose.* 0.0206 is larger, so the class is No.
+6. *Normalise* to get a probability: P(No) = 0.0206 ÷ (0.0053 + 0.0206) = 0.795.
+
+</ExamplePart>
+
+<NaiveBayesFigure />
+
+<ExamplePart kind="answer">
+
+The prediction is *No, do not play*, with probability *0.795*, or about 0.80. Try other days in the figure.
+
+</ExamplePart>

@@ -1,0 +1,15 @@
+- The *cost function* measures the average error over the training set.
+- *Gradient descent* updates the weights with *w ← w − α × gradient*.
+- The *learning rate* α is the step size. Too small is slow, and too large can overshoot or diverge.
+- Training stops when the gradient is close to zero, the cost stops changing, or the maximum number of iterations is reached.
+- *Batch* uses all examples, *SGD* uses one, and *mini-batch* uses a small group for each update.
+- One *epoch* is one full pass through the training data.
+- The challenges are *local minima, saddle points*, and *vanishing* and *exploding gradients*.
+- For a *convex* function, every local minimum is the global minimum.
+
+### Formulas to remember
+
+- Update rule: *w ← w − α × gradient*
+- Gradient of (w − a)²: *2(w − a)*
+- Updates in one epoch: *examples ÷ batch size*
+- SGD for ŷ = wx with loss ½(ŷ − y)²: gradient = *(ŷ − y) × x*

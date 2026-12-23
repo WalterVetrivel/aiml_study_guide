@@ -1,0 +1,44 @@
+---
+title: 'Choosing the depth of a tree'
+topic: t32
+section: 'worked-example-choosing-the-depth-of-a-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Three decision trees are compared with cross-validation. The numbers are only for illustration. Which depth should we choose?
+
+| Model | Average accuracy | Standard deviation |
+| --- | --- | --- |
+| Depth 2 | 0.81 | 0.02 |
+| Depth 5 | 0.88 | 0.02 |
+| Depth 20 | 0.83 | 0.05 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Choose the model with the *best average score*. Also look at the standard deviation. A large one means that the model is not stable.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Depth 5 has the highest average, 0.88.
+2. Depth 2 has a lower score. The tree is too simple, so it *underfits*.
+3. Depth 20 also has a lower score, and it changes more between the folds (0.05). The tree is too complex, so it *overfits*.
+
+</ExamplePart>
+
+<BarsFigure title="Average accuracy for each depth" summary="The best depth is in the middle, between underfitting and overfitting." max={1} bars={[{ label: 'Depth 2', value: 0.81 }, { label: 'Depth 5', value: 0.88, highlight: true }, { label: 'Depth 20', value: 0.83 }]} />
+
+<ExamplePart kind="answer">
+
+Choose *depth 5*. Then train this tree on all the data except the test set, and test it once.
+
+</ExamplePart>

@@ -87,5 +87,40 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'The model finds none of the fraud cases, so its recall is 0.',
 		section: '#evaluation-metrics-for-classification'
+	},
+	{
+		id: 't18-q9',
+		type: 'numeric',
+		prompt: 'A spam filter has TP = 40, FN = 10, FP = 5 and TN = 45. What is its recall?',
+		answer: 0.8,
+		explanation: 'Recall = TP ÷ (TP + FN) = 40 ÷ 50 = 0.8.',
+		section: '#worked-example-spam-confusion-matrix'
+	},
+	{
+		id: 't18-q10',
+		type: 'numeric',
+		prompt: 'A classifier has TP = 40, FN = 10, FP = 5 and TN = 45. What is its accuracy?',
+		answer: 0.85,
+		explanation: 'Accuracy = (40 + 45) ÷ 100 = 0.85.',
+		section: '#worked-example-spam-confusion-matrix'
+	},
+	{
+		id: 't18-q11',
+		type: 'single',
+		prompt: 'House prices are in lakhs. Which metric is also in lakhs?',
+		options: ['MSE', 'RMSE', 'R²', 'Accuracy'],
+		answer: 1,
+		explanation: 'RMSE is the square root of MSE, so it has the same unit as the price.',
+		section: '#evaluation-metrics-for-regression'
+	},
+	{
+		id: 't18-q12',
+		type: 'numeric',
+		prompt:
+			'The squared errors of a model add up to 18. The squared distances of y from its mean add up to 500. What is R²?',
+		answer: 0.964,
+		tolerance: 0.001,
+		explanation: 'R² = 1 − 18 ÷ 500 = 0.964.',
+		section: '#worked-example-four-house-prices'
 	}
 ];

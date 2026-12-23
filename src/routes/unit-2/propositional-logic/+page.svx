@@ -8,7 +8,12 @@ id: t10
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import TruthTableFigure from '#lib/engines/logic/TruthTableFigure.svelte';
+	import TautologyExample from '#lib/examples/unit-2/tautology.svx';
+	import ContradictionExample from '#lib/examples/unit-2/contradiction.svx';
+	import ContingencyExample from '#lib/examples/unit-2/contingency.svx';
+	import EquivalenceExample from '#lib/examples/unit-2/equivalence.svx';
+	import ModusPonensProofExample from '#lib/examples/unit-2/modus-ponens-proof.svx';
+	import Revision from '#lib/revision/unit-2/propositional-logic.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -80,6 +85,18 @@ P → Q is false in *only one case*: P is true and Q is false. "If you study, yo
 | *Contradiction* | *Always false* | P ∧ ¬P |
 | *Contingency* | *Sometimes true, sometimes false* | P ∧ Q |
 
+### Worked example: a tautology
+
+<TautologyExample />
+
+### Worked example: a contradiction
+
+<ContradictionExample />
+
+### Worked example: a contingency
+
+<ContingencyExample />
+
 ### Facts about propositional logic
 
 - *Bivalence*: a proposition is true or false. There is nothing in between.
@@ -96,14 +113,7 @@ Two statements are <Term id="logical-equivalence">logically equivalent</Term> (�
 
 ### Worked example: S → T ≡ ¬S ∨ T
 
-| S | T | S → T | ¬S | ¬S ∨ T |
-| --- | --- | --- | --- | --- |
-| T | T | *T* | F | *T* |
-| T | F | *F* | F | *F* |
-| F | T | *T* | T | *T* |
-| F | F | *T* | T | *T* |
-
-The columns for S → T and ¬S ∨ T are the same. So the two statements are equivalent.
+<EquivalenceExample />
 
 Another useful equivalence is *P ↔ Q ≡ (P → Q) ∧ (Q → P)*.
 
@@ -155,9 +165,9 @@ If the ground is wet, we *cannot* conclude that it rained. Someone may have wash
 
 The knowledge base *entails* a statement if the statement is true in *every row where the knowledge base is true*. This is called <Term id="entailment">entailment</Term>, written *KB ⊨ α*.
 
-The figure starts with modus ponens. The highlighted row is the only row where the knowledge base is true, and Q is true there. To check modus tollens, change the second line of the knowledge base to `¬Q` and the query to `¬P`.
+### Worked example: checking modus ponens
 
-<TruthTableFigure title="Checking inference with a truth table" />
+<ModusPonensProofExample />
 
 ## Applications of propositional logic
 
@@ -181,15 +191,7 @@ First-order logic solves the first two problems. Probability solves the last one
 
 <KeyPoints>
 
-- A *proposition* is a statement that is either true or false, but not both.
-- The five connectives are *¬, ∧, ∨, →* and *↔*.
-- *P → Q* is false only when P is true and Q is false.
-- A *truth table* lists every combination of truth values. It has 2ⁿ rows for n propositions.
-- A *tautology* is always true. A *contradiction* is always false. A *contingency* can be either.
-- *S → T ≡ ¬S ∨ T*.
-- *Modus ponens*: from P → Q and P, conclude Q.
-- *Modus tollens*: from P → Q and ¬Q, conclude ¬P.
-- Propositional logic has no objects, no quantifiers and no probabilities.
+<Revision />
 
 </KeyPoints>
 

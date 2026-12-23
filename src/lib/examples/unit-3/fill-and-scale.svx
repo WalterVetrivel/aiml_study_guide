@@ -1,0 +1,53 @@
+---
+title: 'Filling, normalising and standardising'
+topic: t21
+section: 'worked-example-filling-and-scaling'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The ages in a dataset are 20, ?, 30, 40 and 50. Replace the missing value with the mean. Then normalise and standardise the values.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. Fill the gap with the mean of the *known* values.
+2. Normalise with x′ = (x − min) ÷ (max − min).
+3. Standardise with z = (x − μ) ÷ σ. Here μ is the mean and σ is the standard deviation.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Missing value.* The mean is (20 + 30 + 40 + 50) ÷ 4 = 140 ÷ 4 = 35. The ages become 20, 35, 30, 40 and 50.
+2. *Normalisation.* The minimum is 20 and the maximum is 50, so x′ = (x − 20) ÷ 30.
+3. *Mean.* μ = (20 + 35 + 30 + 40 + 50) ÷ 5 = 175 ÷ 5 = 35.
+4. *Variance.* σ² = (225 + 0 + 25 + 25 + 225) ÷ 5 = 100, so σ = √100 = 10.
+5. *Standardisation.* z = (x − 35) ÷ 10.
+
+| Age | Normalised x′ | Standardised z |
+| --- | --- | --- |
+| 20 | (20 − 20) ÷ 30 = 0 | (20 − 35) ÷ 10 = −1.5 |
+| 35 (filled in) | (35 − 20) ÷ 30 = 0.5 | (35 − 35) ÷ 10 = 0 |
+| 30 | (30 − 20) ÷ 30 = 0.333 | (30 − 35) ÷ 10 = −0.5 |
+| 40 | (40 − 20) ÷ 30 = 0.667 | (40 − 35) ÷ 10 = 0.5 |
+| 50 | (50 − 20) ÷ 30 = 1 | (50 − 35) ÷ 10 = 1.5 |
+
+</ExamplePart>
+
+<ExamplePart kind="check">
+
+The standardised values add up to −1.5 + 0 − 0.5 + 0.5 + 1.5 = 0, so their mean is 0.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The missing age is *35*. After normalisation, all values are from *0 to 1*. After standardisation, the mean is *0* and the standard deviation is *1*. Here σ divides by N. For the *sample* standard deviation, divide by N − 1.
+
+</ExamplePart>

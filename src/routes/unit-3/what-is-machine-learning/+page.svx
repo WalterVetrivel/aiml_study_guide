@@ -8,6 +8,8 @@ id: t16
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import NestedFieldsFigure from './NestedFieldsFigure.svelte';
+	import SpamTpeExample from '#lib/examples/unit-3/spam-tpe.svx';
+	import Revision from '#lib/revision/unit-3/what-is-machine-learning.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -19,12 +21,26 @@ id: t16
 
 </Callout>
 
-In normal programming, a person writes the rules. In machine learning, the computer *finds the rules from data*.
+### Mitchell's definition
 
-| | Normal programming | Machine learning |
+Tom Mitchell (1997) gave a more formal definition. A computer program *learns from experience E*, with respect to some class of *tasks T* and *performance measure P*, if its performance at tasks in T, as measured by P, *improves with experience E*.
+
+### Worked example: a spam filter
+
+<SpamTpeExample />
+
+### Traditional programming and machine learning
+
+In traditional programming, a person writes the rules. In machine learning, the computer *finds the rules from examples*.
+
+| | Traditional programming | Machine learning |
 | --- | --- | --- |
-| *We give* | Rules and data | Data and answers |
-| *We get* | Answers | Rules (a *model*) |
+| *Input* | Data and rules | Data and known answers |
+| *Output* | Answers | A *model*, which contains the learned rules |
+| *Source of the rules* | Written by a programmer | Learned from data |
+| *When things change* | The programmer must rewrite the rules | The model can be trained again on new data |
+| *Explaining a result* | Easy, because we can read the rules | Can be difficult for complex models |
+| *Suitable for* | Clear rules, such as calculating a salary | Rules that are hard to write, such as recognising a face |
 
 *Example:* to find spam, we could write a rule such as "if the email has the word prize, it is spam". But spam changes all the time. A machine learning system looks at many old emails and learns the patterns by itself.
 
@@ -59,6 +75,39 @@ In normal programming, a person writes the rules. In machine learning, the compu
 The aim of machine learning is <Term id="generalisation">generalisation</Term>. A model that is good only on its training data is not useful.
 
 </Callout>
+
+## Machine learning life cycle
+
+<Callout type="definition" title="Machine learning life cycle">
+
+The *machine learning life cycle* is the series of stages of a project, from understanding the problem to using the model in the real world.
+
+</Callout>
+
+1. *Define the problem*: decide what to predict and how to measure success.
+2. *Collect the data*: gather enough data that represents the real situation.
+3. *Prepare the data*: clean it, create useful features, and split it into training, validation and test sets.
+4. *Choose the model*: select algorithms that suit the problem and the size of the data.
+5. *Train the model*: the algorithm learns the parameters from the training set.
+6. *Evaluate and tune*: check the model on the validation set and change its settings. Then test it once on the test set.
+7. *Deploy and monitor*: use the model on real data and watch its performance. If the data changes, collect new data and train again.
+
+The process is not a straight line. A poor result in one stage often sends us back to an earlier stage.
+
+## Issues in machine learning
+
+| Issue | Why it is a problem |
+| --- | --- |
+| *Not enough data* | Complex models need many examples to generalise well |
+| *Poor-quality data* | Errors, noise and missing values lead to wrong patterns |
+| *Data that is not representative* | If some groups are missing from the data, the model works badly for them. This also causes unfair decisions. |
+| *Irrelevant features* | Features that are not related to the output confuse the model |
+| *Overfitting* | The model learns the noise in the training data, and performs badly on new data |
+| *Underfitting* | The model is too simple to learn the pattern |
+| *Interpretability* | It can be hard to explain why a complex model made a decision |
+| *Computation cost* | Training on large datasets takes time, memory and energy |
+| *Privacy and security* | Personal data must be protected |
+| *Changing data* | The real world changes, so an old model slowly becomes less accurate |
 
 ## Significance of machine learning
 
@@ -125,13 +174,7 @@ For a long answer, choose four or five areas. For each one, write the *input dat
 
 <KeyPoints>
 
-- *Machine learning* is a branch of AI in which systems learn from data without being explicitly programmed.
-- The key components are *data, algorithm, model, training, testing* and *feedback loop*.
-- A *model* is the output of a learning algorithm applied to data.
-- *Generalisation* means that the model works well on new, unseen data.
-- *DL is a subset of ML, and ML is a subset of AI*.
-- In ML, people usually choose the features. In DL, the network learns the features from raw data.
-- ML is used in healthcare, finance, retail, transport, education and many other areas.
+<Revision />
 
 </KeyPoints>
 

@@ -1,0 +1,58 @@
+---
+title: 'The widest margin between two points'
+topic: t29
+section: 'worked-example-two-points'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+There are two support vectors: (3, 3) in class +1 and (1, 1) in class −1. Find the maximum margin hyperplane and the margin. Then classify (4, 2) and (4, 1).
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. The vector w has the *same direction* as the line that joins the two points.
+2. Every support vector satisfies y(wᵀx + b) = 1. So f(x) = +1 at (3, 3) and f(x) = −1 at (1, 1).
+3. Margin = 2 ÷ ‖w‖.
+
+</ExamplePart>
+
+<ExamplePart kind="derivation">
+
+Why is the margin 2 ÷ ‖w‖? The distance of a point from the hyperplane is |f(x)| ÷ ‖w‖. The support vectors have |f(x)| = 1, so each one is 1 ÷ ‖w‖ away. There is one on each side, so the margin is 2 ÷ ‖w‖.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. The line from (1, 1) to (3, 3) has the direction (1, 1). So let w = (a, a).
+2. At (3, 3): 3a + 3a + b = +1, so 6a + b = 1.
+3. At (1, 1): a + a + b = −1, so 2a + b = −1.
+4. Subtract: 4a = 2, so a = 0.5.
+5. Then b = −1 − 2 × 0.5 = −2.
+6. The hyperplane is 0.5x₁ + 0.5x₂ − 2 = 0. This is the same as x₁ + x₂ = 4.
+7. The length of w is √(0.5² + 0.5²) = 0.707. Margin = 2 ÷ 0.707 = 2.83.
+8. For (4, 2): f = 2 + 1 − 2 = 1. This is more than 0.
+9. For (4, 1): f = 2 + 0.5 − 2 = 0.5. This is more than 0.
+
+</ExamplePart>
+
+<PlotFigure title="The maximum margin hyperplane" summary="The solid line is the hyperplane, x₁ + x₂ = 4. The dashed lines are the edges of the margin, and the support vectors are on them." points={[{ x: 3, y: 3, label: '(3, 3)' }, { x: 1, y: 1, series: 1, label: '(1, 1)' }, { x: 4, y: 2, label: '(4, 2)' }, { x: 4, y: 1, label: '(4, 1)' }]} lines={[{ points: [[0, 4], [4, 0]] }, { points: [[0, 2], [2, 0]], reference: true }, { points: [[1, 5], [5, 1]], reference: true }]} legend={[{ label: 'Class +1' }, { label: 'Class −1' }]} xDomain={[0, 5]} yDomain={[0, 5]} xLabel="x₁" yLabel="x₂" height={420} />
+
+<ExamplePart kind="check">
+
+The margin is the distance between the two points: √(2² + 2²) = √8 = 2.83. No wider road fits between them.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The hyperplane is *x₁ + x₂ = 4*, with w = (0.5, 0.5) and b = −2. The margin is *2.83*. Both new points are in class *+1*.
+
+</ExamplePart>

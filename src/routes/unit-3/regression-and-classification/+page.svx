@@ -9,6 +9,11 @@ id: t18
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import TwoTasksFigure from './TwoTasksFigure.svelte';
 	import { href } from '#lib/paths';
+	import FourHousesExample from '#lib/examples/unit-3/four-houses.svx';
+	import ThreeHousesExample from '#lib/examples/unit-3/three-houses.svx';
+	import SpamConfusionExample from '#lib/examples/unit-3/spam-confusion.svx';
+	import FraudAccuracyExample from '#lib/examples/unit-3/fraud-accuracy.svx';
+	import Revision from '#lib/revision/unit-3/regression-and-classification.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -60,27 +65,18 @@ Here the w values are the *weights* and ε is the *error term*.
 | --- | --- | --- |
 | <Term id="mae">Mean absolute error (MAE)</Term> | $`\frac{1}{n}\sum \lvert y_i - \hat{y}_i \rvert`$ | The average size of the errors |
 | <Term id="mse">Mean squared error (MSE)</Term> | $`\frac{1}{n}\sum (y_i - \hat{y}_i)^2`$ | Gives *large errors* a bigger penalty |
+| Root mean squared error (RMSE) | $`\sqrt{\text{MSE}}`$ | The same as MSE, but in the *same unit* as y |
 | <Term id="r-squared">R-squared (R²)</Term> | $`1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}`$ | How much of the change in y the model explains. 1 is perfect. |
 
 Here y is the true value, ŷ is the prediction and ȳ is the average of the true values.
 
-### Worked example: MAE, MSE and R²
+### Worked example: four house prices
 
-Three houses have these prices, in thousands:
+<FourHousesExample />
 
-| House | True price y | Predicted ŷ | Error y − ŷ | Error size | Squared error |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 200 | 210 | −10 | 10 | 100 |
-| 2 | 250 | 240 | 10 | 10 | 100 |
-| 3 | 300 | 320 | −20 | 20 | 400 |
-| *Total* | | | | *40* | *600* |
+### Worked example: one large error
 
-- MAE = 40 ÷ 3 = *13.33*
-- MSE = 600 ÷ 3 = *200*
-- The average true price is 250. The squared differences from 250 are 2500, 0 and 2500, with total 5000.
-- R² = 1 − 600 ÷ 5000 = *0.88*
-
-The model explains 88% of the change in price. See how the largest error, 20, gives most of the MSE.
+<ThreeHousesExample />
 
 ## Classification
 
@@ -122,21 +118,29 @@ The goal is to find a <Term id="decision-boundary">decision boundary</Term> that
 
 ### Evaluation metrics for classification
 
-| Metric | Meaning |
-| --- | --- |
-| *Accuracy* | Correct predictions ÷ all predictions |
-| *Precision* | Of all *predicted* positives, how many are really positive |
-| *Recall (sensitivity)* | Of all *actual* positives, how many the model found |
-| *F1-score* | The harmonic mean of precision and recall |
-| *ROC-AUC* | How well the model separates the classes |
+A *confusion matrix* compares the actual classes with the predicted classes. It has four counts:
 
-The page on <a href={href('/unit-4/evaluation-metrics')}>evaluation metrics</a> has worked examples.
+- *TP* (true positives) and *TN* (true negatives) are correct predictions.
+- *FP* (false positives): the model says positive, but the example is negative.
+- *FN* (false negatives): the model says negative, but the example is positive.
 
-<Callout type="example" title="Accuracy can mislead">
+| Metric | Formula | Meaning |
+| --- | --- | --- |
+| *Accuracy* | $`\frac{TP + TN}{TP + TN + FP + FN}`$ | Correct predictions out of all predictions |
+| *Precision* | $`\frac{TP}{TP + FP}`$ | Of all *predicted* positives, how many are really positive |
+| *Recall (sensitivity)* | $`\frac{TP}{TP + FN}`$ | Of all *actual* positives, how many the model found |
+| *F1-score* | $`\frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}`$ | The harmonic mean of precision and recall |
+| *ROC-AUC* | Area under the ROC curve | How well the model separates the classes |
 
-In a bank, 990 of 1000 transactions are normal and 10 are fraud. A model that always says "normal" has 99% accuracy, but it finds no fraud. Its recall is 0. For *imbalanced* data, use precision, recall and F1-score.
+### Worked example: spam confusion matrix
 
-</Callout>
+<SpamConfusionExample />
+
+### Worked example: when accuracy misleads
+
+<FraudAccuracyExample />
+
+The page on <a href={href('/unit-4/evaluation-metrics')}>evaluation metrics</a> explains these metrics in more detail.
 
 ## Differences between regression and classification
 
@@ -147,7 +151,7 @@ In a bank, 990 of 1000 transactions are normal and 10 are fraud. A model that al
 | *What the model finds* | The *best-fit line or curve* | The *decision boundary* |
 | *Example* | House prices | Spam or not spam |
 | *Algorithms* | Linear regression, polynomial regression | Logistic regression, decision trees, SVM |
-| *Metrics* | MAE, MSE, R² | Accuracy, precision, recall, F1-score |
+| *Metrics* | MAE, MSE, RMSE, R² | Accuracy, precision, recall, F1-score |
 
 Decision trees, random forests and KNN can do *both* tasks.
 
@@ -161,14 +165,7 @@ Decision trees, random forests and KNN can do *both* tasks.
 
 <KeyPoints>
 
-- *Regression* predicts a continuous value. *Classification* predicts a category.
-- Types of regression: *linear, polynomial, ridge, lasso, SVR* and *log-linear*.
-- Types of classification: *binary, multi-class, multi-label* and *imbalanced*.
-- Regression metrics: *MAE, MSE* and *R²*.
-- Classification metrics: *accuracy, precision, recall, F1-score* and *ROC-AUC*.
-- MSE gives large errors a bigger penalty than MAE.
-- *Logistic regression* is a classification algorithm.
-- With imbalanced data, high accuracy can be misleading.
+<Revision />
 
 </KeyPoints>
 

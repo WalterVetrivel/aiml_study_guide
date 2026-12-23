@@ -1,0 +1,71 @@
+---
+title: 'Seven points'
+topic: t38
+section: 'worked-example-seven-points'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Divide the points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5) into two clusters. The starting centroids are C₁ = (1, 1) and C₂ = (5, 7).
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Repeat two steps until no point changes its cluster:
+
+1. *Assign:* find the Euclidean distance of each point to both centroids. Give the point to the nearest one.
+2. *Update:* move each centroid to the mean of its points.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Round 1, assign.*
+
+| Point | Distance to C₁ | Distance to C₂ | Cluster |
+| --- | --- | --- | --- |
+| (1, 1) | 0.00 | 7.21 | 1 |
+| (1.5, 2) | 1.12 | 6.10 | 1 |
+| (3, 4) | 3.61 | 3.61 | 1 (tie) |
+| (5, 7) | 7.21 | 0.00 | 2 |
+| (3.5, 5) | 4.72 | 2.50 | 2 |
+| (4.5, 5) | 5.32 | 2.06 | 2 |
+| (3.5, 4.5) | 4.30 | 2.92 | 2 |
+
+The point (3, 4) is equally far from both centroids. Here, the tie goes to cluster 1.
+
+2. *Round 1, update.* Take the mean of each cluster.
+   - New C₁ = (5.5 ÷ 3, 7 ÷ 3) = (1.83, 2.33)
+   - New C₂ = (16.5 ÷ 4, 21.5 ÷ 4) = (4.12, 5.38)
+3. *Round 2, assign.*
+
+| Point | Distance to C₁ | Distance to C₂ | Cluster |
+| --- | --- | --- | --- |
+| (1, 1) | 1.57 | 5.38 | 1 |
+| (1.5, 2) | 0.47 | 4.28 | 1 |
+| (3, 4) | 2.03 | 1.78 | *2* |
+| (5, 7) | 5.64 | 1.85 | 2 |
+| (3.5, 5) | 3.14 | 0.73 | 2 |
+| (4.5, 5) | 3.77 | 0.53 | 2 |
+| (3.5, 4.5) | 2.73 | 1.08 | 2 |
+
+4. *Round 2, update.* The point (3, 4) moved to cluster 2.
+   - New C₁ = (2.5 ÷ 2, 3 ÷ 2) = (1.25, 1.5)
+   - New C₂ = (19.5 ÷ 5, 25.5 ÷ 5) = (3.9, 5.1)
+5. *Round 3.* No point changes its cluster, so stop.
+
+</ExamplePart>
+
+<PlotFigure title="The final clusters" summary="The triangles are the final centroids. Each one is the mean of the points in its cluster." points={[{ x: 1, y: 1 }, { x: 1.5, y: 2 }, { x: 3, y: 4, series: 1 }, { x: 5, y: 7, series: 1 }, { x: 3.5, y: 5, series: 1 }, { x: 4.5, y: 5, series: 1 }, { x: 3.5, y: 4.5, series: 1 }, { x: 1.25, y: 1.5, series: 2 }, { x: 3.9, y: 5.1, series: 2 }]} legend={[{ label: 'Cluster 1' }, { label: 'Cluster 2' }, { label: 'Centroid' }]} xDomain={[0, 6]} yDomain={[0, 8]} xLabel="x₁" yLabel="x₂" height={400} />
+
+<ExamplePart kind="answer">
+
+Cluster 1 is *(1, 1) and (1.5, 2)*. Cluster 2 is *(3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5)*. The final centroids are *(1.25, 1.5)* and *(3.9, 5.1)*.
+
+</ExamplePart>

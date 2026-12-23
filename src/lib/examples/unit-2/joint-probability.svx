@@ -1,0 +1,45 @@
+---
+title: 'A joint probability'
+topic: t13
+section: 'worked-example-a-joint-probability'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+In the burglary network, find the probability that the *alarm sounds*, there is *no burglary* and *no earthquake*, and *both John and Mary call*. The figure in the section above shows the CPTs.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Multiply one CPT value for each node. Small letters show values: j means JohnCalls is true, and ¬b means Burglary is false.
+
+```math
+P(j, m, a, \neg b, \neg e) = P(j \mid a) \, P(m \mid a) \, P(a \mid \neg b, \neg e) \, P(\neg b) \, P(\neg e)
+```
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Node | Value needed | From the CPT |
+| --- | --- | --- |
+| JohnCalls | P(j &#124; a) | 0.90 |
+| MaryCalls | P(m &#124; a) | 0.70 |
+| Alarm | P(a &#124; ¬b, ¬e) | 0.001 |
+| Burglary | P(¬b) = 1 − 0.001 | 0.999 |
+| Earthquake | P(¬e) = 1 − 0.002 | 0.998 |
+
+Multiply them: 0.90 × 0.70 × 0.001 × 0.999 × 0.998 = 0.000628.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+P(j, m, a, ¬b, ¬e) = *0.000628*. This is about 6 times in 10,000.
+
+</ExamplePart>

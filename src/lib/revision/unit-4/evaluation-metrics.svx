@@ -1,0 +1,15 @@
+- The *confusion matrix* has TP, FP, FN and TN.
+- *Precision*: how many predicted positives are correct. *Recall*: how many actual positives we found.
+- *F1-score* is the harmonic mean of precision and recall.
+- Use *recall* when a missed case is costly. Use *precision* when a false alarm is costly.
+- The *ROC curve* plots the true positive rate against the false positive rate. *AUC* = 1 is perfect, and 0.5 is guessing.
+- Regression metrics are *MAE, MSE, RMSE* and *R²*.
+
+### Formulas to remember
+
+- Accuracy = *(TP + TN) ÷ all*
+- Precision = *TP ÷ (TP + FP)*
+- Recall = *TP ÷ (TP + FN)*
+- Specificity = *TN ÷ (TN + FP)*
+- F1 = *2 × precision × recall ÷ (precision + recall)*
+- MAE = *Σ|y − ŷ| ÷ n*, MSE = *Σ(y − ŷ)² ÷ n*, RMSE = *√MSE*

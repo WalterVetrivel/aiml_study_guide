@@ -73,5 +73,13 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'In One-vs-Rest, each classifier is separate, so the probabilities may not add up to 1.',
 		section: '#more-than-two-classes'
+	},
+	{
+		id: 't27-q9',
+		type: 'numeric',
+		prompt: 'A discriminant is g(x) = 2x₁ − x₂ − 1. What is g(x) for the point (3, 2)?',
+		answer: 3,
+		explanation: '2 × 3 − 2 − 1 = 3. It is positive, so the class is +1.',
+		section: '#worked-example-three-points'
 	}
 ];
