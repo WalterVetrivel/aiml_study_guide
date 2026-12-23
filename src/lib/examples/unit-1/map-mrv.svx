@@ -1,0 +1,46 @@
+---
+title: 'Map colouring with MRV and degree'
+topic: t08
+section: 'worked-example-colouring-all-seven-regions'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
+	import { mrvSteps } from './maps';
+</script>
+
+<ExamplePart kind="question">
+
+Colour the map of Australia with red, green and blue. Use *MRV* to choose the next region, and the *degree heuristic* to break ties. If there is still a tie, use alphabetical order. Try the colours in the order red, green, blue.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+1. MRV: choose the region with the fewest legal colours left.
+2. Degree heuristic: if regions are equal, choose the one with the most neighbours that have no colour yet.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Region | Why it is chosen | Legal colours | Colour |
+| --- | --- | --- | --- | --- |
+| 1 | SA | All have 3 colours. SA has the highest degree, 5. | red, green, blue | *red* |
+| 2 | NSW | WA, NT, Q, NSW and V have 2 colours. NT, Q and NSW have the highest degree, 2. NSW is first in the alphabet. | green, blue | *green* |
+| 3 | Q | Q and V have 1 colour. Q has the higher degree. | blue | *blue* |
+| 4 | NT | NT and V have 1 colour. NT has the higher degree. | green | *green* |
+| 5 | V | V and WA have 1 colour, and both have degree 0. | blue | *blue* |
+| 6 | WA | It has only 1 colour. | blue | *blue* |
+| 7 | T | It is the last region. It has no neighbours. | red, green, blue | *red* |
+
+</ExamplePart>
+
+<MapStepsFigure title="Colouring the map with MRV and degree" steps={mrvSteps} />
+
+<ExamplePart kind="answer">
+
+*SA = red, NSW = green, Q = blue, NT = green, V = blue, WA = blue and T = red*. There was *no backtracking*, because the regions were chosen in a good order.
+
+</ExamplePart>

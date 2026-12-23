@@ -1,0 +1,49 @@
+---
+title: 'DFS on the BFS tree'
+topic: t04
+section: 'dfs-example-3-the-bfs-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { exampleTree } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Use DFS on the tree from BFS example 1. Search from S to K, and compare the order with BFS.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use a *stack*. Remove the top node, and add its children so that the left child is on top.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Remove from stack | Add to stack | Stack now (top first) |
+| --- | --- | --- | --- |
+| 1 | S | A, B | [A, B] |
+| 2 | A | C, D | [C, D, B] |
+| 3 | C | E, F | [E, F, D, B] |
+| 4 | E | Nothing | [F, D, B] |
+| 5 | F | Nothing | [D, B] |
+| 6 | D | Nothing | [B] |
+| 7 | B | G, H | [G, H] |
+| 8 | G | I | [I, H] |
+| 9 | I | Nothing | [H] |
+| 10 | H | K | [K] |
+| 11 | K | *This is the goal.* | [ ] |
+
+</ExamplePart>
+
+<GraphSearchFigure title="DFS on the BFS tree" map={exampleTree} start="S" goal="K" algorithm="dfs" choices={['dfs', 'bfs']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The order is *S → A → C → E → F → D → B → G → I → H → K*. The path is S → B → H → K, the same as BFS. The stack never holds more than 4 nodes. The BFS queue held 5.
+
+</ExamplePart>

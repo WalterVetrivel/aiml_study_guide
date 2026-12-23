@@ -1,0 +1,15 @@
+- A *problem-solving agent* finds a sequence of actions that leads to a goal.
+- The four steps are *goal formulation*, *problem formulation*, *search* and *execution*.
+- A problem has five components: *initial state*, *actions*, *transition model*, *goal test* and *path cost*.
+- The *state space* is all states that can be reached from the initial state.
+- A *solution* is a sequence of actions to a goal state. An *optimal solution* has the lowest path cost.
+- *Toy problems* have exact descriptions and are used to compare algorithms. *Real-world problems* do not have one agreed description.
+- The *frontier* holds nodes waiting to be expanded. The *explored set* holds nodes already expanded.
+- Algorithms are compared by *completeness*, *optimality*, *time complexity* and *space complexity*.
+- *8-puzzle*: 181,440 reachable states. *Water jug*: the shortest solution has 6 steps. *Missionaries and cannibals*: the shortest solution has 11 crossings.
+
+### Formulas to remember
+
+- States of a vacuum world with n squares: *n × 2ⁿ*
+- Reachable states of the 8-puzzle: *9! ÷ 2 = 181,440*
+- *b* is the branching factor, *d* is the depth of the nearest goal and *m* is the maximum depth

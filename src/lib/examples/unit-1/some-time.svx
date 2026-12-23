@@ -1,0 +1,36 @@
+---
+title: 'SOME + TIME = SPENT'
+topic: t07
+section: 'more-letter-puzzles'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+SOME + TIME = SPENT. Find the digit for each letter.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Solve *one column at a time*. Column 1 is the units column. c₁ is the carry from column 1, c₂ is the carry from column 2, and so on. When two numbers are added, a carry is only 0 or 1. Different letters have different digits, and no number starts with 0.
+
+</ExamplePart>
+
+<LetterPuzzleFigure puzzle="some-time" />
+
+<ExamplePart kind="check">
+
+1934 + 8534 = 10468. The other solution is 1534 + 8934 = 10468.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*S = 1, O = 9, M = 3, E = 4, T = 8, I = 5, P = 0 and N = 6*. O and I are in the same column, so they can change places. So this puzzle has *two solutions*.
+
+</ExamplePart>

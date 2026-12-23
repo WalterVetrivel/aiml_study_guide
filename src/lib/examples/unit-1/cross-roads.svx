@@ -1,0 +1,48 @@
+---
+title: 'CROSS + ROADS = DANGER'
+topic: t07
+section: 'more-letter-puzzles'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+CROSS + ROADS = DANGER. Find the digit for each letter.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Solve *one column at a time*. Column 1 is the units column. c₁ is the carry from column 1, c₂ is the carry from column 2, and so on. When two numbers are added, a carry is only 0 or 1. Different letters have different digits, and no number starts with 0.
+
+</ExamplePart>
+
+<LetterPuzzleFigure puzzle="cross-roads" />
+
+*Why other values of R and S fail in step 3.* Column 5 is C + R + c₄ = A + 10.
+
+| R and S | What follows | Why it fails |
+| --- | --- | --- |
+| R = 2, S = 1 | | D is already 1 |
+| R = 2, S = 6 | E = 6 + 1 + 1 = 8 | C must be 9, because 8 is used. Then A is 1 or 2, and both are used. |
+| R = 4, S = 2 | E = 2 + 1 = 3 | Each value of C gives a repeated digit in A, G or N |
+| R = 4, S = 7 | E = 7 + 1 + 1 = 9 | Each value of C gives a repeated digit in A, G or N |
+| R = 8, S = 4 | E = 4 + 1 = 5 | Each value of C gives a repeated digit in A, G or N |
+| R = 8, S = 9 | 9 + 1 + 1 = 11, so E = 1 | D is already 1 |
+| R = 6, S = 8 | 8 + 1 + 1 = 10, so E = 0 | Each value of C gives a repeated digit in A, G or N |
+
+<ExamplePart kind="check">
+
+96233 + 62513 = 158746.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*C = 9, R = 6, O = 2, S = 3, A = 5, D = 1, N = 8, G = 7 and E = 4*. This is the only solution.
+
+</ExamplePart>

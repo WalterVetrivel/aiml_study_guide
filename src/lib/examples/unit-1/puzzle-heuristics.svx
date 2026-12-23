@@ -1,0 +1,51 @@
+---
+title: 'Computing h1 and h2'
+topic: t05
+section: 'worked-example-computing-h1-and-h2'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import EightPuzzleHeuristicsFigure from '#lib/engines/search/EightPuzzleHeuristicsFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Find *h1* (misplaced tiles) and *h2* (Manhattan distance) for this start state.
+
+| Start | | | | Goal | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 | 2 | 4 | | blank | 1 | 2 |
+| 5 | blank | 6 | | 3 | 4 | 5 |
+| 8 | 3 | 1 | | 6 | 7 | 8 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For h1, count the tiles that are not in their goal position. For h2, add the rows and columns between each tile and its goal position. Do not count the blank.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *h1.* All 8 tiles are in the wrong position. So h1 = 8.
+2. *h2.* Find the distance of each tile.
+
+| Tile | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| *Rows* | 2 | 0 | 1 | 1 | 0 | 1 | 2 | 0 |
+| *Columns* | 1 | 1 | 1 | 1 | 2 | 2 | 1 | 2 |
+| *Distance* | 3 | 1 | 2 | 2 | 2 | 3 | 3 | 2 |
+
+3. Add the distances: 3 + 1 + 2 + 2 + 2 + 3 + 3 + 2 = 18.
+
+</ExamplePart>
+
+<EightPuzzleHeuristicsFigure />
+
+<ExamplePart kind="answer">
+
+*h1 = 8* and *h2 = 18*. The shortest solution has 26 moves. Both values are less than 26, so they do not overestimate. h2 is closer to 26, so it is the better heuristic.
+
+</ExamplePart>

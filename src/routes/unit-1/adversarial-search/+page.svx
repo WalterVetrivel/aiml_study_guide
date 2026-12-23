@@ -9,9 +9,13 @@ id: t06
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
 	import TicTacToeFigure from './TicTacToeFigure.svelte';
 	import { minimax, alphaBeta } from './pseudocode';
+	import MinimaxExample from '#lib/examples/unit-1/minimax.svx';
+	import TicTacToe from '#lib/examples/unit-1/tic-tac-toe.svx';
+	import AlphaBetaShort from '#lib/examples/unit-1/alpha-beta-short.svx';
+	import AlphaBetaExample from '#lib/examples/unit-1/alpha-beta.svx';
+	import Revision from '#lib/revision/unit-1/adversarial-search.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -87,25 +91,19 @@ Minimax is a *recursive* algorithm. It goes down to the leaf nodes first. Then i
 
 <Pseudocode title="Minimax" code={minimax} />
 
-### Worked example: a two-level game tree
+### Minimax example 1: a two-level tree
 
-MAX moves first, at A. The nodes B, C and D are MIN nodes.
-
-| MIN node | Values of its children | MIN takes the minimum |
-| --- | --- | --- |
-| B | 3, 12, 8 | *3* |
-| C | 2, 4, 6 | *2* |
-| D | 14, 5, 2 | *2* |
-
-At A, MAX takes the maximum: max(3, 2, 2) = *3*. So the best move for MAX is the one that leads to *B*.
-
-<GameTreeFigure title="Minimax step by step" algorithm="minimax" tree="textbook" />
+<MinimaxExample />
 
 <Callout type="draw">
 
 Draw MAX nodes as triangles pointing up and MIN nodes as triangles pointing down. Write the value inside each triangle.
 
 </Callout>
+
+### Minimax example 2: tic-tac-toe
+
+<TicTacToe />
 
 ### Properties of minimax
 
@@ -130,7 +128,7 @@ The time grows very quickly with depth. This is the main disadvantage of minimax
 
 <Callout type="example">
 
-In the tree above, B is worth 3. Next, we look at C and find its first child, 2. C is a MIN node, so its value will be *2 or less*. MAX already has 3 from B, so MAX will never choose C. We do not need to look at the other children of C.
+In minimax example 1, B is worth 3. Next, we look at C and find its first child, 2. C is a MIN node, so its value will be *2 or less*. MAX already has 3 from B, so MAX will never choose C. We do not need to look at the other children of C.
 
 </Callout>
 
@@ -153,30 +151,13 @@ The values of α and β are passed *down* the tree. The node values are passed *
 
 <Pseudocode title="Alpha-beta pruning" code={alphaBeta} />
 
-### Worked example: a three-level game tree
+### Alpha-beta example 1: a two-level tree
 
-A is a MAX node. B and C are MIN nodes. D, E, F and G are MAX nodes. The leaf values are:
+<AlphaBetaShort />
 
-- D: 2, 3
-- E: 5, 9
-- F: 0, 1
-- G: 7, 5
+### Alpha-beta example 2: a three-level tree
 
-| Step | Node | What happens | α | β |
-| --- | --- | --- | --- | --- |
-| 1 | A | Start. Pass α and β down to B, and then to D. | −∞ | +∞ |
-| 2 | D (MAX) | max(2, 3) = 3. The value of D is *3*. | 3 | +∞ |
-| 3 | B (MIN) | min(+∞, 3) = 3. Pass α and β down to E. | −∞ | 3 |
-| 4 | E (MAX) | The first child is 5, so α = 5. Now α ≥ β, so *prune 9*. The value of E is 5. | 5 | 3 |
-| 5 | B (MIN) | min(3, 5) = 3. The value of B is *3*. | −∞ | 3 |
-| 6 | A (MAX) | max(−∞, 3) = 3. Pass α and β down to C, and then to F. | 3 | +∞ |
-| 7 | F (MAX) | max(0, 1) = 1. The value of F is *1*. α stays 3. | 3 | +∞ |
-| 8 | C (MIN) | min(+∞, 1) = 1. Now α ≥ β, so *prune G*. The value of C is *1*. | 3 | 1 |
-| 9 | A (MAX) | max(3, 1) = 3. The value of A is *3*. | 3 | +∞ |
-
-The best move for MAX is to go to *B*, with value *3*. Three leaf values (9, 7 and 5) were never checked.
-
-<GameTreeFigure title="Alpha-beta pruning step by step" algorithm="alphabeta" tree="notes" />
+<AlphaBetaExample />
 
 ### Move ordering
 
@@ -197,20 +178,17 @@ To find a good order:
 | Gives the *same result* as minimax | The tree still grows exponentially |
 | Works well for two-player games such as chess, checkers and tic-tac-toe | Not suitable for games with luck or hidden information |
 
-Play against minimax below. Each empty square shows its minimax value.
+### Play against minimax
+
+From an empty board, there are fewer than 9! = 362,880 ways to finish a game of tic-tac-toe. So a computer can search the whole tree. If both players play in the best way, the game is always a *draw*.
+
+Each empty square shows its minimax value.
 
 <TicTacToeFigure />
 
 <KeyPoints>
 
-- *Adversarial search* is used in competitive environments, such as games.
-- We study deterministic, turn-taking, two-player, *zero-sum* games of perfect information.
-- A game has six elements: S₀, PLAYER, ACTIONS, RESULT, TERMINAL-TEST and UTILITY.
-- In *minimax*, MAX takes the maximum and MIN takes the minimum. It takes O(b<sup>m</sup>) time.
-- *Alpha-beta pruning* gives the same answer as minimax but checks fewer nodes.
-- *α* is the best value so far for MAX and starts at −∞. *β* is the best value so far for MIN and starts at +∞.
-- Prune when *α ≥ β*.
-- Good *move ordering* gives more pruning: O(b<sup>m/2</sup>) with the best order.
+<Revision />
 
 </KeyPoints>
 

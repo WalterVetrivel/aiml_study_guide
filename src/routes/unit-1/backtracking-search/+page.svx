@@ -9,8 +9,14 @@ id: t08
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
-	import QueensTreeFigure from './QueensTreeFigure.svelte';
 	import { backtracking, forwardChecking } from './pseudocode';
+	import FourQueens from '#lib/examples/unit-1/four-queens.svx';
+	import MapMrv from '#lib/examples/unit-1/map-mrv.svx';
+	import ForwardMap from '#lib/examples/unit-1/forward-map.svx';
+	import ForwardQueens from '#lib/examples/unit-1/forward-queens.svx';
+	import PropagationMap from '#lib/examples/unit-1/propagation-map.svx';
+	import BackJumping from '#lib/examples/unit-1/back-jumping.svx';
+	import Revision from '#lib/revision/unit-1/backtracking-search.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -51,24 +57,7 @@ The search makes a *tree of partial assignments*. The root is the empty assignme
 
 ### Worked example: 4-queens
 
-Place 4 queens on a 4 × 4 board so that *no queen attacks another*.
-
-| Component | 4-queens |
-| --- | --- |
-| *Variables* | Q1, Q2, Q3 and Q4, one for each column |
-| *Domains* | &#123;1, 2, 3, 4&#125;, the row of the queen |
-| *Constraints* | No two queens in the same row or on the same diagonal |
-
-| Step | What happens |
-| --- | --- |
-| 1 | Set Q1 = 1. |
-| 2 | Q2 cannot be 1 or 2. Set Q2 = 3. |
-| 3 | Q3 has no safe row. This is a *dead end*, so *backtrack* to Q2. |
-| 4 | Set Q2 = 4. Then set Q3 = 2. |
-| 5 | Q4 has no safe row. Q3 and Q2 have no other safe rows. Backtrack to Q1. |
-| 6 | Set Q1 = 2, Q2 = 4, Q3 = 1 and Q4 = 3. *This is a solution.* |
-
-<QueensTreeFigure title="The search tree for 4-queens" mode="bt" />
+<FourQueens />
 
 ### Problems with plain backtracking
 
@@ -105,6 +94,12 @@ This helps because we find failures *early*. If a variable has only one value le
 - *Degree heuristic*: if two variables have the same number of values left, choose the one with the *most constraints* on other unassigned variables. *Example:* start with SA, because it touches five regions.
 - <Term id="lcv">Least-constraining value (LCV)</Term>: after choosing a variable, first try the value that *leaves the most choices* for its neighbours.
 
+### Worked example: colouring all seven regions
+
+<MapMrv />
+
+### Comparing the heuristics
+
 Change the settings below. Compare the number of values tried.
 
 <CspFigure title="Ordering heuristics in backtracking search" problem="australia" algorithm="backtracking" variableOrder="mrv-degree" valueOrder="lcv" choices={['australia', 'queens8', 'timetable']} />
@@ -123,22 +118,13 @@ When the search backtracks, it must *put back* the values that it removed.
 
 <Pseudocode title="Forward checking" code={forwardChecking} />
 
-### Worked example: forward checking on 4-queens
+### Forward checking example 1: map colouring
 
-| Step | Assign | Values left | Result |
-| --- | --- | --- | --- |
-| 1 | Q1 = 1 | Q2 &#123;3, 4&#125;, Q3 &#123;2, 4&#125;, Q4 &#123;2, 3&#125; | Continue |
-| 2 | Q2 = 3 | Q3 &#123; &#125; | *DWO*. Try Q2 = 4. |
-| 3 | Q2 = 4 | Q3 &#123;2&#125;, Q4 &#123;3&#125; | Continue |
-| 4 | Q3 = 2 | Q4 &#123; &#125; | *DWO*. Backtrack to Q1. |
-| 5 | Q1 = 2 | Q2 &#123;4&#125;, Q3 &#123;1, 3&#125;, Q4 &#123;1, 3, 4&#125; | Continue |
-| 6 | Q2 = 4 | Q3 &#123;1&#125;, Q4 &#123;1, 3&#125; | Continue |
-| 7 | Q3 = 1 | Q4 &#123;3&#125; | Continue |
-| 8 | Q4 = 3 | | *Solution* |
+<ForwardMap />
 
-Forward checking tries only *8* values. Plain backtracking tries *26*.
+### Forward checking example 2: 4-queens
 
-<QueensTreeFigure title="Forward checking on 4-queens" mode="fc" />
+<ForwardQueens />
 
 ### How much faster is it?
 
@@ -147,13 +133,17 @@ Forward checking tries only *8* values. Plain backtracking tries *26*.
 
 They work well together. Forward checking already keeps the values left for each variable, so MRV is easy to use.
 
-### Stronger checking with arc consistency
+## Constraint propagation
 
-Forward checking looks only at the neighbours of the variable that was just assigned. We can also run *arc consistency* (AC-3) after each assignment. This finds more failures, because it also checks the neighbours of the neighbours. It is called *maintaining arc consistency* (MAC).
+Forward checking looks only at the neighbours of the variable that was just assigned. *Constraint propagation* also checks the arcs between the variables that have no value yet. So it finds more failures, and finds them earlier.
 
-*Example:* after WA = red and Q = green, both NT and SA have only blue left. But NT and SA touch each other, so they cannot both be blue. Arc consistency finds this problem. Forward checking does not.
+One way is to run [AC-3](./constraint-satisfaction#the-ac-3-algorithm) after each assignment. This is called *maintaining arc consistency* (MAC).
 
 Checking takes time too. If the checks are too slow, the whole search becomes slower.
+
+### Worked example: constraint propagation
+
+<PropagationMap />
 
 ## Back-jumping
 
@@ -165,25 +155,17 @@ The *conflict set* of a variable is the set of earlier variables that caused its
 
 </Callout>
 
-*Example:* colour the map in the order Q, NSW, V, T, SA.
+### Worked example: back-jumping on the map
 
-1. Set Q = red, NSW = green, V = blue and T = red.
-2. SA touches Q, NSW and V. So SA has no colour left.
-3. Plain backtracking goes back to *T* and changes its colour. This does not help, because T does not touch SA.
-4. The conflict set of SA is &#123;Q, NSW, V&#125;. Back-jumping skips T and goes back to *V*.
+<BackJumping />
+
+### Conflict-directed back-jumping
 
 *Conflict-directed back-jumping* is an improved version. When it jumps back, it also passes the conflict set to the earlier variable. So it can jump back again to the real cause.
 
 <KeyPoints>
 
-- *Backtracking search* is a depth-first search that gives a value to one variable at a time. It goes back when no value fits.
-- Plain backtracking finds some failures too late.
-- *MRV* chooses the variable with the fewest values left.
-- *LCV* tries the value that leaves the most choices for the neighbours.
-- *Forward checking* removes values that do not fit from the connected variables. If a variable has no values left, this is a *domain wipe-out* and the search backtracks.
-- Forward checking is often about 100 times faster than plain backtracking. With MRV, it is often about 10,000 times faster.
-- *Arc consistency* finds more failures than forward checking.
-- *Back-jumping* goes back to the variable that caused the failure, using the *conflict set*.
+<Revision />
 
 </KeyPoints>
 

@@ -1,0 +1,36 @@
+---
+title: 'TO + GO = OUT'
+topic: t07
+section: 'worked-example-to--go--out'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+TO + GO = OUT. Find the digit for each letter.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Solve *one column at a time*. Column 1 is the units column. c₁ is the carry from column 1, c₂ is the carry from column 2, and so on. When two numbers are added, a carry is only 0 or 1. Different letters have different digits, and no number starts with 0.
+
+</ExamplePart>
+
+<LetterPuzzleFigure puzzle="to-go" />
+
+<ExamplePart kind="check">
+
+21 + 81 = 102.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*T = 2, O = 1, G = 8 and U = 0*.
+
+</ExamplePart>

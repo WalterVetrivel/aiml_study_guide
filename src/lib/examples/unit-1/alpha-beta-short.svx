@@ -1,0 +1,39 @@
+---
+title: 'Alpha-beta on the minimax tree'
+topic: t06
+section: 'alpha-beta-example-1-a-two-level-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Use alpha-beta pruning on the tree from the minimax example. The leaves are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2. Which leaves are not checked?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Search from left to right. α is the best value found so far for MAX, and β is the best value found so far for MIN. *Prune when α ≥ β.*
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Node B.* Check 3, 12 and 8. min(3, 12, 8) = 3. At the root, α = 3.
+2. *Node C.* The first leaf is 2, so β = 2 at C. Now α = 3 ≥ β = 2. *Prune the leaves 4 and 6.*
+3. *Node D.* The first leaf is 14, so β = 14. α = 3 is less than 14, so go on. The second leaf is 5, so β = 5. Go on. The last leaf is 2, so D = 2.
+4. *Root.* max(3, 2, 2) = 3.
+
+</ExamplePart>
+
+<GameTreeFigure title="Alpha-beta pruning on a two-level tree" algorithm="alphabeta" tree="textbook" />
+
+<ExamplePart kind="answer">
+
+The value is *3*, the same as minimax. Only *7 of the 9 leaves* were checked. The leaves 4 and 6 were pruned.
+
+</ExamplePart>

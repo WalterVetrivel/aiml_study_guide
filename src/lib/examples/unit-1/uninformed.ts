@@ -54,6 +54,37 @@ export const exampleTree: GraphMap = {
 	ordered: true
 };
 
+/** A search tree with root S and goal G at depth 3, for DFS and iterative deepening */
+export const depthTree: GraphMap = {
+	nodes: {
+		S: [200, 30],
+		A: [110, 110],
+		H: [300, 110],
+		B: [60, 190],
+		C: [160, 190],
+		I: [265, 190],
+		J: [340, 190],
+		D: [30, 270],
+		E: [90, 270],
+		G: [160, 270],
+		K: [265, 270]
+	},
+	edges: [
+		['S', 'A', 1],
+		['S', 'H', 1],
+		['A', 'B', 1],
+		['A', 'C', 1],
+		['H', 'I', 1],
+		['H', 'J', 1],
+		['B', 'D', 1],
+		['B', 'E', 1],
+		['C', 'G', 1],
+		['I', 'K', 1]
+	],
+	directed: true,
+	ordered: true
+};
+
 /** Part of the Romania map, from Sibiu to Bucharest, as in the textbook's uniform-cost example */
 export const sibiuBucharest: GraphMap = {
 	nodes: {

@@ -1,0 +1,42 @@
+---
+title: 'Iterative deepening on a tree'
+topic: t04
+section: 'ids-example-1-raising-the-limit'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { depthTree } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Use iterative deepening search on the tree from DFS example 1. Search from S to G. Which nodes are visited for each limit?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Run depth-limited search with l = 0. If the result is cutoff, add 1 to the limit and start again from the root.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Limit | Order of visiting | Result |
+| --- | --- | --- |
+| 0 | S | Cutoff |
+| 1 | S, A, H | Cutoff |
+| 2 | S, A, B, C, H, I, J | Cutoff |
+| 3 | S, A, B, D, E, C, *G* | Goal found |
+
+</ExamplePart>
+
+<GraphSearchFigure title="Iterative deepening on a tree" map={depthTree} start="S" goal="G" algorithm="ids" choices={['ids']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The goal G is found with *l = 3*, by the path *S → A → C → G*. The limit 3 is also the depth of G, so this is the shallowest goal.
+
+</ExamplePart>

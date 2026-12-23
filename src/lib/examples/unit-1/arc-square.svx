@@ -1,0 +1,39 @@
+---
+title: 'Arc consistency for Y = X²'
+topic: t07
+section: 'arc-consistency-example-1-y--x'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+X and Y are digits from 0 to 9. The constraint is *Y = X²*. Make X arc-consistent with Y, and Y arc-consistent with X.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For each value of one variable, look for a matching value in the other variable. If there is no match, delete the value.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *X with Y.* The square of X must be a digit. 0² = 0, 1² = 1, 2² = 4 and 3² = 9 are digits. 4² = 16 is not a digit, and larger values are not either. Delete 4 to 9 from X.
+2. *Y with X.* Y must be the square of 0, 1, 2 or 3. So keep 0, 1, 4 and 9. Delete 2, 3, 5, 6, 7 and 8 from Y.
+
+| Variable | Before | After |
+| --- | --- | --- |
+| *X* | &#123;0, 1, 2, 3, 4, 5, 6, 7, 8, 9&#125; | &#123;0, 1, 2, 3&#125; |
+| *Y* | &#123;0, 1, 2, 3, 4, 5, 6, 7, 8, 9&#125; | &#123;0, 1, 4, 9&#125; |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*X = &#123;0, 1, 2, 3&#125;* and *Y = &#123;0, 1, 4, 9&#125;*. The number of pairs to try falls from 10 × 10 = 100 to 4 × 4 = 16.
+
+</ExamplePart>

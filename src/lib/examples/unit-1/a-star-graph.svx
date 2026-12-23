@@ -1,0 +1,51 @@
+---
+title: 'A* search from S to G'
+topic: t05
+section: 'a-example-1-from-s-to-g'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { astarGraph } from './informed';
+</script>
+
+<ExamplePart kind="question">
+
+Find the shortest path from S to G with A\*. The numbers on the edges are costs. The value h is written under each node.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Expand the node in the open list with the lowest *f = g + h*. Here, g is the cost from S and h is the estimated cost to G. Stop when G is *removed* from the open list.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+Each entry shows f = g + h.
+
+| Step | Expand | Add to the open list | Open list now (f) |
+| --- | --- | --- | --- |
+| 1 | S | A = 4 + 8 = 12, B = 10 + 6 = 16, C = 11 + 5 = 16 | *A (12)*, B (16), C (16) |
+| 2 | A | D = 9 + 5 = 14. B through A is 12 + 6 = 18, which is worse than 16. | *D (14)*, B (16), C (16) |
+| 3 | D | F = 10 + 3 = 13, H = 25 + 6 = 31, I = 29 + 4 = 33 | *F (13)*, B (16), C (16), H (31), I (33) |
+| 4 | F | G = 23 + 0 = 23 | *B (16)*, C (16), G (23), H (31), I (33) |
+| 5 | B | D through B costs 10 + 15 = 25, which is worse than 9. | *C (16)*, G (23), H (31), I (33) |
+| 6 | C | E = 31 + 3 = 34. D through C costs 19 and F through C costs 13. Both are worse. | *G (23)*, H (31), I (33), E (34) |
+| 7 | G | Goal reached | |
+
+At step 4, G is added to the open list. But A\* does not stop, because B and C have a lower f and may lead to a cheaper path.
+
+</ExamplePart>
+
+<GraphSearchFigure title="A* search from S to G" map={astarGraph} start="S" goal="G" algorithm="astar" choices={['astar', 'greedy', 'ucs']} pickStart={false} showH="always" />
+
+<ExamplePart kind="answer">
+
+The shortest path is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *23*.
+
+The class notes use h(H) = 7. The real cost from H to G is 1 + 5 = 6, so this page uses h(H) = 6, which does not overestimate. The path is the same with both values.
+
+</ExamplePart>

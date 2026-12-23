@@ -45,7 +45,7 @@ export const quiz: QuizQuestion[] = [
 			'MAX has three moves. They lead to MIN nodes with children (3, 12, 8), (2, 4, 6) and (14, 5, 2). What is the value of the root?',
 		answer: 3,
 		explanation: 'The MIN nodes have values 3, 2 and 2. MAX takes the maximum, 3.',
-		section: '#worked-example-a-two-level-game-tree'
+		section: '#minimax-example-1-a-two-level-tree'
 	},
 	{
 		id: 't06-q5',
@@ -93,12 +93,12 @@ export const quiz: QuizQuestion[] = [
 		id: 't06-q9',
 		type: 'multiple',
 		prompt:
-			'In the three-level example (D: 2, 3; E: 5, 9; F: 0, 1; G: 7, 5), which leaf values are never checked?',
+			'The root A is a MAX node. Its children B and C are MIN nodes. B has the MAX nodes D (2, 3) and E (5, 9). C has the MAX nodes F (0, 1) and G (7, 5). Alpha-beta pruning goes from left to right. Which leaf values are never checked?',
 		options: ['2', '9', '0', '7', '5 (under G)'],
 		answer: [1, 3, 4],
 		explanation:
 			'At E, 9 is pruned. At C, the whole subtree G is pruned, so 7 and 5 are not checked.',
-		section: '#worked-example-a-three-level-game-tree'
+		section: '#alpha-beta-example-2-a-three-level-tree'
 	},
 	{
 		id: 't06-q10',
@@ -113,5 +113,34 @@ export const quiz: QuizQuestion[] = [
 		answer: 1,
 		explanation: 'If the best moves are checked first, more branches are pruned.',
 		section: '#move-ordering'
+	},
+	{
+		id: 't06-q11',
+		type: 'numeric',
+		prompt:
+			'In tic-tac-toe, X wins is +1, O wins is −1 and a draw is 0. O moves next. One move of O leads to a draw, and the other leads to a win for X. What is the minimax value of this state?',
+		answer: 0,
+		explanation: 'O is MIN, so it takes the minimum: min(0, +1) = 0.',
+		section: '#minimax-example-2-tic-tac-toe'
+	},
+	{
+		id: 't06-q12',
+		type: 'numeric',
+		prompt:
+			'MAX has three moves. They lead to MIN nodes with children (3, 12, 8), (2, 4, 6) and (14, 5, 2). How many of the 9 leaves does alpha-beta pruning check, from left to right?',
+		answer: 7,
+		explanation:
+			'In the second node, the first child is 2. MAX already has 3, so 4 and 6 are pruned. 9 − 2 = 7.',
+		section: '#alpha-beta-example-1-a-two-level-tree'
+	},
+	{
+		id: 't06-q13',
+		type: 'single',
+		prompt:
+			'Both players play tic-tac-toe in the best way from an empty board. What is the result?',
+		options: ['X wins', 'O wins', 'A draw', 'It depends on the first move'],
+		answer: 2,
+		explanation: 'Minimax gives the empty board the value 0, which is a draw.',
+		section: '#play-against-minimax'
 	}
 ];

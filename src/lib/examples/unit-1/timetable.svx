@@ -1,0 +1,45 @@
+---
+title: 'Finding a timetable'
+topic: t07
+section: 'worked-example-finding-a-timetable'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Put AI, ML, DB, OS and CN into the time slots 9, 10 and 11. The constraints are:
+
+- *Same teacher or students*: AI ≠ ML, AI ≠ DB, ML ≠ DB, ML ≠ OS, DB ≠ CN and OS ≠ CN
+- *Order*: AI < OS
+- *Teacher not free*: ML ≠ 9
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+First use the *unary* and *order* constraints to delete values. Then use the ≠ constraints.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *Order.* AI is before OS. So AI cannot be 11, and OS cannot be 9.
+2. *Teacher not free.* ML cannot be 9. So ML is 10 or 11.
+3. AI, ML and DB must all be different. So they use all three slots.
+4. Try AI = 9 and ML = 10. Then DB = 11.
+5. OS cannot be 9, and it cannot be 10 because ML is at 10. So OS = 11. This is after AI, so the order is correct.
+6. CN must be different from DB (11) and OS (11). So CN is 9 or 10. Choose CN = 9.
+
+</ExamplePart>
+
+<CspFigure title="Timetable scheduling as a CSP" problem="timetable" algorithm="backtracking" choices={['timetable']} />
+
+<ExamplePart kind="answer">
+
+One solution is *AI = 9, ML = 10, DB = 11, OS = 11 and CN = 9*.
+
+</ExamplePart>

@@ -1,0 +1,47 @@
+---
+title: 'Uniform-cost search from Sibiu'
+topic: t04
+section: 'ucs-example-sibiu-to-bucharest'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { sibiuBucharest } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Find the cheapest route from Sibiu to Bucharest. Use only the roads in the figure.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Keep the cities in a *priority queue*, ordered by the path cost g(n). Expand the city with the lowest g(n). Stop when Bucharest is *removed* from the queue.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Expand | g | Priority queue after this step |
+| --- | --- | --- | --- |
+| 1 | Sibiu | 0 | Rimnicu Vilcea 80, Fagaras 99 |
+| 2 | Rimnicu Vilcea | 80 | Fagaras 99, Pitesti 80 + 97 = 177 |
+| 3 | Fagaras | 99 | Pitesti 177, Bucharest 99 + 211 = 310 |
+| 4 | Pitesti | 177 | Bucharest 177 + 101 = *278*. This replaces 310. |
+| 5 | Bucharest | 278 | Goal reached |
+
+The search does not stop at step 3, when Bucharest is first added. This is why it finds the cheaper path.
+
+</ExamplePart>
+
+<GraphSearchFigure title="Uniform-cost search from Sibiu" map={sibiuBucharest} start="Sibiu" goal="Bucharest" algorithm="ucs" choices={['ucs', 'bfs']} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The cheapest route is *Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*, with cost 80 + 97 + 101 = *278*.
+
+BFS chooses Sibiu → Fagaras → Bucharest. It has fewer steps, but it costs 99 + 211 = 310.
+
+</ExamplePart>

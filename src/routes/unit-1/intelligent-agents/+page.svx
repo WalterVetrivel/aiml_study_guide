@@ -12,6 +12,9 @@ id: t02
 	import VacuumWorldFigure from './VacuumWorldFigure.svelte';
 	import AgentTypesFigure from './AgentTypesFigure.svelte';
 	import { reflexVacuum } from './pseudocode';
+	import RationalVacuum from '#lib/examples/unit-1/rational-vacuum.svx';
+	import PeasTaxi from '#lib/examples/unit-1/peas-taxi.svx';
+	import Revision from '#lib/revision/unit-1/intelligent-agents.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -26,6 +29,8 @@ An <Term id="agent">agent</Term> is anything that *perceives* its *environment* 
 <Callout type="example">
 
 You are an agent. Your eyes and ears are sensors. Your hands and legs are actuators.
+
+A *robot* has cameras as sensors and motors as actuators. A *software agent* receives files, key presses and network data. It acts by showing results, writing files and sending data.
 
 </Callout>
 
@@ -91,16 +96,11 @@ For each possible percept sequence, a <Term id="rational-agent">rational agent</
 
 </Callout>
 
-A rational agent does not know the future. It chooses the action that is *expected* to be best.
+A rational agent is *not the same as a perfect agent*. A perfect agent knows the real result of every action before it acts. A rational agent does not know the future. It chooses the action that is *expected* to be best.
 
 ### Worked example: is the vacuum agent rational?
 
-It depends on the performance measure.
-
-- *It is rational* if it gets one point for each clean square at each time step, it knows the layout of the squares, and its sensors are correct.
-- *It is not rational* if it also loses a point for each move. After both squares are clean, it keeps moving left and right and loses points. A better agent would stop, and check again only sometimes.
-
-Try this in the figure above. Add a penalty for each move and watch the score.
+<RationalVacuum />
 
 <Callout type="in-short">
 
@@ -121,12 +121,7 @@ The <Term id="task-environment">task environment</Term> is the problem that the 
 
 ### Worked example: an automated taxi
 
-| Part | Automated taxi (self-driving car) |
-| --- | --- |
-| *Performance measure* | Safe, fast, legal, comfortable trip; maximum profit |
-| *Environment* | Roads, other traffic, pedestrians, customers |
-| *Actuators* | Steering, accelerator, brake, signal, horn, display |
-| *Sensors* | Cameras, sonar, speedometer, GPS, odometer, engine sensors, keyboard |
+<PeasTaxi />
 
 ### More PEAS examples
 
@@ -172,6 +167,7 @@ If the environment does not change but the *score* changes with time, it is *sem
 | *Crossword puzzle* | Fully | Single | Deterministic | Sequential | Static | Discrete |
 | *Chess with a clock* | Fully | Multi | Deterministic | Sequential | Semi | Discrete |
 | *Taxi driving* | Partially | Multi | Stochastic | Sequential | Dynamic | Continuous |
+| *Medical diagnosis* | Partially | Single | Stochastic | Sequential | Dynamic | Continuous |
 | *Part-picking robot* | Partially | Single | Stochastic | Episodic | Dynamic | Continuous |
 
 Taxi driving is one of the hardest environments. The easiest is fully observable, single agent, deterministic, episodic, static and discrete.
@@ -200,7 +196,7 @@ These agents *remember* the parts of the world they cannot see now. This memory 
 
 ### Goal-based agents
 
-These agents have a *goal*. They think about the future: "If I do this, will I reach my goal?" They use *search* and *planning* to find the actions.
+These agents have a *goal*. They think about the future: "If I do this, will I reach my goal?" They use *search* and *planning* to find the actions. A [problem-solving agent](./problem-solving-agents) is a goal-based agent.
 
 *Example:* a taxi chooses its turns based on the destination.
 
@@ -233,13 +229,7 @@ These agents *improve with experience*. They have four parts:
 
 <KeyPoints>
 
-- An *agent* perceives its environment through *sensors* and acts on it through *actuators*.
-- The *agent function* maps percept sequences to actions. The *agent program* is the code that implements it.
-- A *rational agent* selects the action expected to maximise its *performance measure*.
-- Rationality depends on the performance measure, prior knowledge, possible actions and percept sequence.
-- *PEAS* means Performance measure, Environment, Actuators and Sensors.
-- Environments can be fully or partially observable, single or multi-agent, deterministic or stochastic, episodic or sequential, static or dynamic, discrete or continuous, and known or unknown.
-- The five agent types are *simple reflex*, *model-based reflex*, *goal-based*, *utility-based* and *learning* agents.
+<Revision />
 
 </KeyPoints>
 

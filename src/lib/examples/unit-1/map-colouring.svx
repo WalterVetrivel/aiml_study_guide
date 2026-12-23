@@ -1,0 +1,55 @@
+---
+title: 'Colouring the map of Australia'
+topic: t07
+section: 'worked-example-colouring-australia'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Start with *SA*, because it touches five other regions. Then go around it. Give each region a colour that its neighbours do not have.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. SA = blue. Now WA, NT, Q, NSW and V cannot be blue.
+2. WA = red.
+3. NT touches WA (red) and SA (blue). So NT = green.
+4. Q touches NT (green) and SA (blue). So Q = red.
+5. NSW touches Q (red) and SA (blue). So NSW = green.
+6. V touches NSW (green) and SA (blue). So V = red.
+7. T has no neighbours. It can have any colour. Choose T = red.
+
+</ExamplePart>
+
+The figure solves the same problem with a search. It uses the order WA, NT, Q and so on, and goes back when a region has no colour left.
+
+<CspFigure title="Map colouring as a CSP" problem="australia" algorithm="backtracking" choices={['australia']} />
+
+<ExamplePart kind="check">
+
+| Constraint | Colours | Different? |
+| --- | --- | --- |
+| SA ≠ WA, SA ≠ Q, SA ≠ V | blue and red | Yes |
+| SA ≠ NT, SA ≠ NSW | blue and green | Yes |
+| WA ≠ NT, NT ≠ Q | red and green | Yes |
+| Q ≠ NSW, NSW ≠ V | red and green | Yes |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+One solution is *&#123;WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red&#125;*. There are other solutions too.
+
+</ExamplePart>

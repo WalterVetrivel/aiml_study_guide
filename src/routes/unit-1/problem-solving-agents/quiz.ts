@@ -105,5 +105,33 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'VLSI layout is a real-world problem. The others are toy problems.',
 		section: '#toy-problems-and-real-world-problems'
+	},
+	{
+		id: 't03-q11',
+		type: 'numeric',
+		prompt:
+			'Three missionaries and three cannibals must cross a river in a boat for one or two people. Cannibals must never be more than the missionaries on a bank. What is the smallest number of crossings?',
+		answer: 11,
+		explanation:
+			'The shortest solution has 11 crossings. The boat must come back after each trip to the right bank, except the last one.',
+		section: '#worked-example-crossing-the-river'
+	},
+	{
+		id: 't03-q12',
+		type: 'numeric',
+		prompt:
+			'You have empty jugs of 3 litres and 5 litres. In each step, you fill a jug, empty a jug or pour one jug into the other. What is the smallest number of steps to get 4 litres in the 5-litre jug?',
+		answer: 6,
+		explanation: '(0, 0) → (0, 5) → (3, 2) → (0, 2) → (2, 0) → (2, 5) → (3, 4). This is 6 steps.',
+		section: '#worked-example-measuring-4-litres'
+	},
+	{
+		id: 't03-q13',
+		type: 'single',
+		prompt: 'How many states of the 8-puzzle can be reached from a given start state?',
+		options: ['8! = 40,320', '9! ÷ 2 = 181,440', '9! = 362,880', '2⁹ = 512'],
+		answer: 1,
+		explanation: 'Only half of the 9! = 362,880 arrangements can be reached. 9! ÷ 2 = 181,440.',
+		section: '#toy-problem-the-8-puzzle'
 	}
 ];

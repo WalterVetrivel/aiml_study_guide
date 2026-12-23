@@ -232,7 +232,9 @@
 	{/snippet}
 
 	{#snippet controls()}
-		<Select label="Algorithm" bind:value={algorithm} {options} />
+		{#if options.length > 1}
+			<Select label="Algorithm" bind:value={algorithm} {options} />
+		{/if}
 		{#if pickStart}<Select label="Start" bind:value={start} options={cities} />{/if}
 		<Select
 			label="View"
@@ -327,6 +329,7 @@
 		display: block;
 		width: 100%;
 		height: auto;
+		max-height: 26rem;
 		font-family: var(--font-sans);
 	}
 

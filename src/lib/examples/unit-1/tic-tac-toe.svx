@@ -1,0 +1,44 @@
+---
+title: 'Tic-tac-toe with minimax'
+topic: t06
+section: 'minimax-example-2-tic-tac-toe'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import TicTacToeTree from '#lib/engines/games/TicTacToeTree.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+X is MAX and O is MIN. The utility is +1 if X wins, −1 if O wins and 0 for a draw. The squares have the numbers 1 to 9, row by row from the top left. It is the turn of X. Where should X play?
+
+| X | O | X |
+| --- | --- | --- |
+| O | O | X |
+| 7 | 8 | 9 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Draw the tree of all moves until the game is over. Give each finished game its utility. Then pass the values up: MIN takes the minimum and MAX takes the maximum.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *X plays 7.* O can play 8 and complete the middle column, so O wins (−1). If O plays 9, the game is a draw (0). The value is min(−1, 0) = −1.
+2. *X plays 8.* If O plays 7, X plays 9 and wins (+1). If O plays 9, the game is a draw (0). The value is min(+1, 0) = 0.
+3. *X plays 9.* X completes the right column and wins. The value is +1.
+4. *Root.* X takes the maximum: max(−1, 0, +1) = +1.
+
+</ExamplePart>
+
+<TicTacToeTree title="Game tree for the end of the game" board="XOXOOX..." />
+
+<ExamplePart kind="answer">
+
+X should play *square 9* and win. The value of the root is *+1*.
+
+</ExamplePart>

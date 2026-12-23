@@ -1,0 +1,38 @@
+---
+title: 'PEAS for an automated taxi'
+topic: t02
+section: 'worked-example-an-automated-taxi'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Write the PEAS description of an *automated taxi* (a self-driving car).
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Ask one question for each letter. How do we measure success? Where does the agent work? What does it use to act? What does it use to sense?
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Part | Automated taxi |
+| --- | --- |
+| *Performance measure* | Safe, fast, legal, comfortable trip; maximum profit |
+| *Environment* | Roads, other traffic, pedestrians, customers |
+| *Actuators* | Steering, accelerator, brake, signal, horn, display |
+| *Sensors* | Cameras, sonar, speedometer, GPS, odometer, engine sensors, keyboard |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+The table is the PEAS description. Some goals conflict: a *faster* trip can be less *safe*. So the performance measure must say how important each one is.
+
+</ExamplePart>

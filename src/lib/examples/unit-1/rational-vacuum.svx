@@ -1,0 +1,48 @@
+---
+title: 'Is the vacuum agent rational?'
+topic: t02
+section: 'worked-example-is-the-vacuum-agent-rational'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Both squares are dirty and the agent starts in A. It sucks up dirt when the square is dirty. If the square is clean, it moves to the other square. Is it rational? Check two performance measures over *6 steps*:
+
+1. One point for each clean square at each step.
+2. The same, but the agent loses one point for each move.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Find the score of the agent at each step. Then compare it with an agent that *stops* when both squares are clean. If another agent gets a higher expected score, this agent is not rational.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Action | Clean squares | Score with measure 1 | Score with measure 2 |
+| --- | --- | --- | --- | --- |
+| 1 | Suck | 1 | 1 | 1 |
+| 2 | Right | 1 | 1 | 1 − 1 = 0 |
+| 3 | Suck | 2 | 2 | 2 |
+| 4 | Left | 2 | 2 | 2 − 1 = 1 |
+| 5 | Right | 2 | 2 | 2 − 1 = 1 |
+| 6 | Left | 2 | 2 | 2 − 1 = 1 |
+| *Total* | | | *10* | *6* |
+
+An agent that stops after step 3 gets 1 + 1 + 2 + 2 + 2 + 2 = 10 with measure 1. With measure 2, it gets 1 + 0 + 2 + 2 + 2 + 2 = 9.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+With measure 1, no agent gets more than 10, so the agent is *rational*. With measure 2, the agent that stops gets 9 and this agent gets only 6. So it is *not rational*. The performance measure decides what is rational.
+
+Try this in the vacuum world figure. Add a penalty for each move and watch the score.
+
+</ExamplePart>

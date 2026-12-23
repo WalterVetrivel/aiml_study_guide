@@ -1,0 +1,13 @@
+- A *CSP* has *variables* (X), *domains* (D) and *constraints* (C).
+- A *solution* is a complete and consistent assignment.
+- A *constraint graph* shows variables as nodes and constraints as edges.
+- Examples: *map colouring*, *timetable scheduling*, *cryptarithmetic puzzles* and *Sudoku*.
+- Constraints can be *unary* (one variable), *binary* (two) or *higher-order* (three or more). *All-diff* is a *global* constraint. A *preference* constraint may be broken, but at a cost.
+- *Inference* reduces the search space. The techniques are *forward checking*, *arc consistency* and *constraint propagation*.
+- To solve a *letter puzzle*, go column by column from the units column. A carry from two numbers is only 0 or 1.
+- *AC-3* removes values that have no match, until nothing changes. If a domain becomes empty, there is no solution.
+
+### Formulas to remember
+
+- A CSP is *(X, D, C)*: variables, domains and constraints
+- AC-3 takes *O(c d³)* time, with c constraints and at most d values in each domain

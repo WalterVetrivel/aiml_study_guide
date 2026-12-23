@@ -1,0 +1,47 @@
+---
+title: 'DFS on a tree'
+topic: t04
+section: 'dfs-example-1-a-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { depthTree } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Use DFS to search the tree below from the root S to the goal G. Take the left child first.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Go down one path to its end. At a dead end, *backtrack* to the last node that has a child you have not visited.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Visit | What happens |
+| --- | --- | --- |
+| 1 | S | Not the goal. Go to its left child, A. |
+| 2 | A | Not the goal. Go to B. |
+| 3 | B | Not the goal. Go to D. |
+| 4 | D | Not the goal, and no children. Backtrack to B. |
+| 5 | E | Not the goal, and no children. Backtrack to B, then to A. |
+| 6 | C | Not the goal. Go to G. |
+| 7 | G | *This is the goal.* |
+
+The nodes H, I, J and K are never visited.
+
+</ExamplePart>
+
+<GraphSearchFigure title="DFS on a tree" map={depthTree} start="S" goal="G" algorithm="dfs" choices={['dfs', 'bfs']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The order is *S → A → B → D → E → C → G*. The path to the goal is *S → A → C → G*.
+
+</ExamplePart>

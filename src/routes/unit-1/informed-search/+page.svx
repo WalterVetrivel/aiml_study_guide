@@ -10,11 +10,15 @@ id: t05
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import GridSearchFigure from '#lib/engines/search/GridSearchFigure.svelte';
-	import EightPuzzleHeuristicsFigure from './EightPuzzleHeuristicsFigure.svelte';
 	import { astar } from './pseudocode';
-	import { greedyGraph, astarGraph } from './graphs';
+	import Greedy from '#lib/examples/unit-1/greedy.svx';
+	import GreedyAdmissible from '#lib/examples/unit-1/greedy-admissible.svx';
+	import AStarGraph from '#lib/examples/unit-1/a-star-graph.svx';
+	import AStarRomania from '#lib/examples/unit-1/a-star-romania.svx';
+	import EightPuzzle from '#lib/examples/unit-1/eight-puzzle.svx';
+	import PuzzleHeuristics from '#lib/examples/unit-1/puzzle-heuristics.svx';
+	import Revision from '#lib/revision/unit-1/informed-search.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -48,6 +52,12 @@ Three values are used on this page:
 | *h(n)* | The *estimated* cost from node n to the goal |
 | *f(n)* | The *evaluation function*. The node with the *lowest f(n)* is expanded first. |
 
+### Advantages of heuristic search
+
+- It guides the search *towards the goal*. So it usually expands fewer nodes.
+- It can solve *large problems* that uninformed search cannot solve in a reasonable time.
+- The heuristic can use *what we already know* about each problem.
+
 ## Informed versus uninformed search
 
 | | Informed search | Uninformed search |
@@ -78,22 +88,13 @@ It does not look at the cost of the edges.
 5. If it is not the goal, add it to the closed list. Generate its successors and add them to the frontier.
 6. Go to step 2.
 
-### Worked example: from P to S
+### Greedy example 1: from P to S
 
-Find a path from P to S. The value h is written under each node. The numbers on the edges are costs.
+<Greedy />
 
-| Step | Expand (h) | Frontier (h) |
-| --- | --- | --- |
-| 1 | P (10) | A (11), *C (5)*, R (6) |
-| 2 | C (5) | A (11), R (6), M (9), *U (4)* |
-| 3 | U (4) | A (11), R (6), M (9), N (6), *S (0)* |
-| 4 | S (0) | Goal reached |
+### Greedy example 2: better h values
 
-The solution is *P → C → U → S*. Its cost is 4 + 3 + 4 = *11*.
-
-But the path *P → R → E → S* costs 4 + 5 + 1 = *10*. Greedy search missed this cheaper path because it does not look at edge costs.
-
-<GraphSearchFigure title="Greedy best-first search from P to S" map={greedyGraph} start="P" goal="S" algorithm="greedy" choices={['greedy', 'astar', 'ucs']} pickStart={false} showH="always" />
+<GreedyAdmissible />
 
 ### Properties of greedy best-first search
 
@@ -111,6 +112,12 @@ But the path *P → R → E → S* costs 4 + 5 + 1 = *10*. Greedy search missed 
 | Simple to implement | *Incomplete*: it may not find a solution |
 | Usually expands few nodes, so it uses less memory | Depends on the *quality of the heuristic* |
 | Works well with an accurate heuristic | Can get stuck in *local minima*: it takes the best next step but misses a better full path |
+
+### Applications of greedy best-first search
+
+- *Route finding*: it gives a quick first route when the best route is not needed.
+- *Games*: it moves a character towards a target with little calculation.
+- *Web crawling*: it visits first the pages that seem closest to a topic.
 
 ## A\* search
 
@@ -145,52 +152,17 @@ A\* stops when the goal is *removed from the open list*. It does not stop when t
 
 </Callout>
 
-### Worked example 1: from S to G
+### A\* example 1: from S to G
 
-Each entry shows f = g + h.
+<AStarGraph />
 
-| Step | Expand | Add to the open list | Open list now (f) |
-| --- | --- | --- | --- |
-| 1 | S | A = 4 + 8 = 12, B = 10 + 6 = 16, C = 11 + 5 = 16 | *A (12)*, B (16), C (16) |
-| 2 | A | D = 9 + 5 = 14. B through A is 12 + 6 = 18, which is worse than 16. | *D (14)*, B (16), C (16) |
-| 3 | D | F = 10 + 3 = 13, H = 25 + 6 = 31, I = 29 + 4 = 33 | *F (13)*, B (16), C (16), H (31), I (33) |
-| 4 | F | G = 23 + 0 = 23 | *B (16)*, C (16), G (23), H (31), I (33) |
-| 5 | B | Nothing better | *C (16)*, G (23), H (31), I (33) |
-| 6 | C | E = 31 + 3 = 34 | *G (23)*, H (31), I (33), E (34) |
-| 7 | G | Goal reached | |
+### A\* example 2: Arad to Bucharest
 
-The solution is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *23*.
+<AStarRomania />
 
-At step 4, G is added to the open list. But A\* does not stop, because B and C have a lower f and may lead to a cheaper path.
+### A\* example 3: the 8-puzzle
 
-<GraphSearchFigure title="A* search from S to G" map={astarGraph} start="S" goal="G" algorithm="astar" choices={['astar', 'greedy', 'ucs']} pickStart={false} showH="always" />
-
-### Worked example 2: Arad to Bucharest
-
-Here h(n) is the *straight-line distance* to Bucharest. These are the values we need:
-
-| City | h | City | h |
-| --- | --- | --- | --- |
-| Arad | 366 | Pitesti | 100 |
-| Bucharest | 0 | Rimnicu Vilcea | 193 |
-| Craiova | 160 | Sibiu | 253 |
-| Fagaras | 176 | Timisoara | 329 |
-| Oradea | 380 | Zerind | 374 |
-
-| Step | Expand (f) | Add to the open list: f = g + h |
-| --- | --- | --- |
-| 1 | Arad (366) | *Sibiu 393* = 140 + 253, Timisoara 447 = 118 + 329, Zerind 449 = 75 + 374 |
-| 2 | Sibiu (393) | *Rimnicu Vilcea 413* = 220 + 193, Fagaras 415 = 239 + 176, Oradea 671 = 291 + 380 |
-| 3 | Rimnicu Vilcea (413) | Pitesti 417 = 317 + 100, Craiova 526 = 366 + 160 |
-| 4 | Fagaras (415) | Bucharest 450 = 450 + 0 |
-| 5 | Pitesti (417) | *Bucharest 418* = 418 + 0. This is cheaper, so it replaces 450. |
-| 6 | Bucharest (418) | Goal reached |
-
-The solution is *Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*. Its cost is *418 km*, which is optimal.
-
-Greedy search goes through Fagaras instead. Its path is *450 km*.
-
-<GraphSearchFigure title="A* and greedy search on the Romania map" algorithm="astar" choices={['astar', 'greedy', 'ucs']} />
+<EightPuzzle />
 
 ### When is A\* optimal?
 
@@ -262,30 +234,16 @@ The 8-puzzle has two well-known heuristics. Both are admissible.
 
 ### Worked example: computing h1 and h2
 
-| Start | | | | Goal | | |
-| --- | --- | --- | --- | --- | --- | --- |
-| 7 | 2 | 4 | | blank | 1 | 2 |
-| 5 | blank | 6 | | 3 | 4 | 5 |
-| 8 | 3 | 1 | | 6 | 7 | 8 |
+<PuzzleHeuristics />
 
-- All 8 tiles are in the wrong position. So *h1 = 8*.
-- For tiles 1 to 8, the distances are 3, 1, 2, 2, 2, 3, 3 and 2. So *h2 = 18*.
+### Comparing heuristics
 
-The real cost of the solution is 26. Both heuristics are less than 26, so they do not overestimate.
-
-h2 is never smaller than h1, so it is closer to the real cost. We say that *h2 dominates h1*. A\* expands fewer nodes with h2.
-
-<EightPuzzleHeuristicsFigure />
+- *Both are admissible.* Every misplaced tile needs at least one move. Each move brings one tile at most one step closer to its goal position.
+- *h2 dominates h1.* h2 is never smaller than h1, so it is closer to the real cost. A\* usually expands fewer nodes with h2.
 
 <KeyPoints>
 
-- *Informed search* uses a *heuristic* h(n): the estimated cost from n to the goal.
-- *Greedy best-first search* uses f(n) = h(n). It is fast, but it is not complete and not optimal.
-- *A\** uses f(n) = g(n) + h(n): the cost so far plus the estimated cost to the goal.
-- A\* stops when the goal is removed from the open list, not when it is added.
-- An *admissible* heuristic never overestimates the real cost.
-- A\* is optimal with an admissible heuristic (tree search) or a consistent heuristic (graph search). It needs a lot of memory.
-- For the 8-puzzle, h1 is the number of misplaced tiles and h2 is the Manhattan distance. h2 is better.
+<Revision />
 
 </KeyPoints>
 

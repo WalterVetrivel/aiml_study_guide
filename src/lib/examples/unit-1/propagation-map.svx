@@ -1,0 +1,40 @@
+---
+title: 'Constraint propagation on the map'
+topic: t08
+section: 'worked-example-constraint-propagation'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
+	import { propagationSteps } from './maps';
+</script>
+
+<ExamplePart kind="question">
+
+Set WA = red and Q = green. Forward checking leaves NT = &#123;blue&#125; and SA = &#123;blue&#125;, and finds no problem. Does constraint propagation find one?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Check the arcs between the regions that have no colour yet. For each colour of one region, look for a different colour in its neighbour.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. WA = red deletes red from NT and SA.
+2. Q = green deletes green from NT, NSW and SA. Now NT = &#123;blue&#125; and SA = &#123;blue&#125;.
+3. Check the arc (SA, NT). If SA = blue, NT must have a different colour. But NT has only blue.
+4. So blue has no match. Delete it from SA. Now SA = &#123; &#125;.
+
+</ExamplePart>
+
+<MapStepsFigure title="Constraint propagation on the map" steps={propagationSteps} />
+
+<ExamplePart kind="answer">
+
+*SA has no colour left*, so WA = red and Q = green cannot be part of a solution. Constraint propagation finds this *one step earlier* than forward checking.
+
+</ExamplePart>

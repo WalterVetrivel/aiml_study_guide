@@ -1,0 +1,44 @@
+---
+title: 'BFS on a graph'
+topic: t04
+section: 'bfs-example-2-a-graph'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { slidesGraph } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Use BFS on the directed graph below. Start at node 0. The goal is node 3. The successors of node 0 are 5 and 2, in that order.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use a *FIFO queue*. Mark a node as *visited* when you add it, so that no node is added twice.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Remove from queue | Is it the goal? | Add to queue | Queue now |
+| --- | --- | --- | --- | --- |
+| 1 | | | 0 | [0] |
+| 2 | 0 | No | 5, 2 | [5, 2] |
+| 3 | 5 | No | 4 | [2, 4] |
+| 4 | 2 | No | 3 (4 is already visited) | [4, 3] |
+| 5 | 4 | No | 1 (2 is already visited) | [3, 1] |
+| 6 | 3 | *Yes* | | |
+
+</ExamplePart>
+
+<GraphSearchFigure title="BFS on a graph" map={slidesGraph} start="0" goal="3" algorithm="bfs" choices={['bfs', 'dfs']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The path is *0 → 2 → 3*. It has 2 steps, which is the fewest possible.
+
+</ExamplePart>

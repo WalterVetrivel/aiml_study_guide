@@ -19,6 +19,7 @@ reading:
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import FourApproachesFigure from './FourApproachesFigure.svelte';
 	import HistoryFigure from './HistoryFigure.svelte';
+	import Revision from '#lib/revision/unit-1/what-is-ai.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -144,7 +145,10 @@ The history of AI has good periods and bad periods. The bad periods, when fundin
 
 - *1950*: Alan Turing proposes the Turing test.
 - *1956*: John McCarthy coins the term "artificial intelligence". AI begins as a field at the Dartmouth workshop.
+- *1958 to 1960*: Frank Rosenblatt develops the *perceptron*, an early neural network.
+- *1969 onwards*: Expert systems solve narrow problems. They become an industry in the 1980s.
 - *1997*: IBM's Deep Blue beats the world chess champion, Garry Kasparov.
+- *2011*: IBM Watson beats human champions in the quiz show Jeopardy.
 - *2016*: DeepMind's AlphaGo beats the Go champion, Lee Sedol.
 - *2022*: ChatGPT is released to the public.
 
@@ -166,6 +170,23 @@ AI uses ideas from many older subjects.
 | *Linguistics* | How language works |
 
 </Expandable>
+
+## Characteristics of AI
+
+| Characteristic | What an AI system does |
+| --- | --- |
+| *Learning* | Improves by using data and past experience |
+| *Reasoning* | Reaches conclusions from facts and rules, even when some information is missing |
+| *Problem solving* | Searches for steps that lead from the present situation to a goal |
+| *Perception* | Uses cameras, microphones and other sensors to understand what is around it |
+| *Language understanding* | Reads, listens to and produces human language |
+| *Autonomy* | Acts with little or no human control, and adapts when things change |
+
+<Callout type="example">
+
+A self-driving car *perceives* the road with cameras, *reasons* about which car will move first, and drives with *autonomy*.
+
+</Callout>
 
 ## Types of AI by capability
 
@@ -215,14 +236,7 @@ An <Term id="expert-system">expert system</Term> is an AI program that solves pr
 
 <KeyPoints>
 
-- *AI* is the simulation of human intelligence processes by machines: learning, reasoning and self-correction.
-- The *four approaches* are thinking humanly, thinking rationally, acting humanly and acting rationally.
-- The *Turing test* needs natural language processing, knowledge representation, automated reasoning and machine learning. The *total Turing test* adds computer vision and robotics.
-- A *rational agent* acts to get the best outcome, or the best expected outcome.
-- Deep learning is a part of machine learning, which is a part of AI.
-- Key dates: *1950* Turing test, *1956* the name "artificial intelligence", *1997* Deep Blue.
-- By *capability*: ANI, AGI and ASI. Only ANI exists.
-- By *functionality*: reactive machines, limited memory and theory of mind. Only the first two exist.
+<Revision />
 
 </KeyPoints>
 

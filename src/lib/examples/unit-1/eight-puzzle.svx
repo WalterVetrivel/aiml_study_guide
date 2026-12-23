@@ -1,0 +1,55 @@
+---
+title: 'The 8-puzzle with A*'
+topic: t05
+section: 'a-example-3-the-8-puzzle'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import PuzzleMoves from '#lib/engines/search/PuzzleMoves.svelte';
+	import { puzzleGoal, puzzleMoves, puzzleStart } from './informed';
+</script>
+
+<ExamplePart kind="question">
+
+Solve this 8-puzzle with A\*. Use *h1*, the number of misplaced tiles, as the heuristic. Each move costs 1.
+
+| Start | | | | Goal | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | 8 | 3 | | 1 | 2 | 3 |
+| 1 | 6 | 4 | | 8 | blank | 4 |
+| 7 | blank | 5 | | 7 | 6 | 5 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For each state, g is the number of moves so far, and h is the number of tiles that are not in their goal position. The blank is not counted. Expand the state with the lowest f = g + h.
+
+In the start state, tiles 1, 2, 6 and 8 are misplaced. So h = 4 and f = 0 + 4 = 4.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Moves of the blank | g | h | f | States added (f) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Start | 0 | 4 | 4 | *Up (4)*, Left (6), Right (6) |
+| 2 | Up | 1 | 3 | 4 | *Up (5)*, *Left (5)*, Right (6) |
+| 3 | Up, Up | 2 | 3 | 5 | *Left (5)*, Right (7) |
+| 4 | Up, Left | 2 | 3 | 5 | Up (6), Down (7) |
+| 5 | Up, Up, Left | 3 | 2 | 5 | *Down (5)* |
+| 6 | Up, Up, Left, Down | 4 | 1 | 5 | Down (7), *Right (5)* |
+| 7 | Up, Up, Left, Down, Right | 5 | 0 | 5 | Goal reached |
+
+After step 2, two states have f = 5. You may expand either one first.
+
+</ExamplePart>
+
+<PuzzleMoves title="The solution of the 8-puzzle" start={puzzleStart} goal={puzzleGoal} moves={puzzleMoves} />
+
+<ExamplePart kind="answer">
+
+The solution is *Up, Up, Left, Down, Right* (moves of the blank), with cost *5*.
+
+</ExamplePart>

@@ -129,5 +129,24 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'An expert system solves problems in one field using the knowledge of human experts.',
 		section: '#applications-of-ai'
+	},
+	{
+		id: 't01-q11',
+		type: 'single',
+		prompt:
+			'A robot adapts when the situation changes, with little human control. Which characteristic of AI is this?',
+		options: ['Perception', 'Language understanding', 'Autonomy', 'Reasoning'],
+		answer: 2,
+		explanation: 'Autonomy means acting with little or no human control and adapting to changes.',
+		section: '#characteristics-of-ai'
+	},
+	{
+		id: 't01-q12',
+		type: 'single',
+		prompt: 'Who developed the perceptron, an early neural network?',
+		options: ['Alan Turing', 'Frank Rosenblatt', 'John McCarthy', 'Garry Kasparov'],
+		answer: 1,
+		explanation: 'Frank Rosenblatt developed the perceptron between 1958 and 1960.',
+		section: '#history-of-ai'
 	}
 ];

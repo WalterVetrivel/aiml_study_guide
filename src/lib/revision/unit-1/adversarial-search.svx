@@ -1,0 +1,15 @@
+- *Adversarial search* is used in competitive environments, such as games.
+- We study deterministic, turn-taking, two-player, *zero-sum* games of perfect information.
+- A game has six elements: S₀, PLAYER, ACTIONS, RESULT, TERMINAL-TEST and UTILITY.
+- In *minimax*, MAX takes the maximum and MIN takes the minimum. It takes O(b<sup>m</sup>) time.
+- *Alpha-beta pruning* gives the same answer as minimax but checks fewer nodes.
+- *α* is the best value so far for MAX and starts at −∞. *β* is the best value so far for MIN and starts at +∞.
+- Prune when *α ≥ β*.
+- Good *move ordering* gives more pruning: O(b<sup>m/2</sup>) with the best order.
+
+### Formulas to remember
+
+- MAX node: *the maximum of its children*. MIN node: *the minimum of its children*.
+- Prune when *α ≥ β*
+- Minimax: time *O(b<sup>m</sup>)*, space *O(bm)*
+- Alpha-beta with the best order: time *O(b<sup>m/2</sup>)*

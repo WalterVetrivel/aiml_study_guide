@@ -1,11 +1,6 @@
 import type { GraphMap } from '#lib/engines/search';
 
-/**
- * The greedy best-first example from the unit notes. Greedy search returns
- * P, C, U, S (cost 11); the cheapest path is P, R, E, S (cost 10). The h values
- * of R, E and C are lower than in the notes, so that h never overestimates and
- * C still has the lowest h after P.
- */
+/** The greedy best-first example from the unit notes. h(R) and h(E) are higher than the real costs. */
 export const greedyGraph: GraphMap = {
 	nodes: {
 		P: [80, 130],
@@ -37,9 +32,15 @@ export const greedyGraph: GraphMap = {
 		['L', 'N', 5],
 		['N', 'S', 6]
 	],
-	h: { P: 10, A: 11, C: 5, R: 6, M: 9, U: 4, E: 1, L: 9, N: 6, S: 0 },
+	h: { P: 10, A: 11, C: 6, R: 8, M: 9, U: 4, E: 3, L: 9, N: 6, S: 0 },
 	directed: true,
 	ordered: true
+};
+
+/** The same graph with h values that never overestimate, so that A* can use it too */
+export const admissibleGraph: GraphMap = {
+	...greedyGraph,
+	h: { ...greedyGraph.h, C: 5, R: 6, E: 1 }
 };
 
 /** The A* example from the unit notes. The cheapest path is S, A, D, F, G (cost 23). h(H) is 6, not 7 as in the notes, so that h never overestimates. */
@@ -85,3 +86,8 @@ export const astarGraph: GraphMap = {
 	directed: true,
 	ordered: true
 };
+
+/** The 8-puzzle example from the unit notes, read row by row; 0 is the blank */
+export const puzzleStart = '283164705';
+export const puzzleGoal = '123804765';
+export const puzzleMoves = ['Up', 'Up', 'Left', 'Down', 'Right'];
