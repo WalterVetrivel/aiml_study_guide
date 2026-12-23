@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { rank } from './rank';
-import { headingText, slugify } from './slug';
 import type { SearchEntry } from './types';
 
 const e = (kind: SearchEntry['kind'], title: string, context = ''): SearchEntry => ({
@@ -29,14 +28,5 @@ describe('search ranking', () => {
 
 	it('matches A* with its star', () => {
 		expect(rank(entries, 'a*')[0].title).toBe('A* search');
-	});
-});
-
-describe('heading slugs', () => {
-	it('matches the ids mdsvex gives headings', () => {
-		expect(slugify('Acting rationally: the rational agent approach')).toBe(
-			'acting-rationally-the-rational-agent-approach'
-		);
-		expect(slugify(headingText('Properties of *A\\**'))).toBe('properties-of-a');
 	});
 });

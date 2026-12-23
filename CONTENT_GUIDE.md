@@ -5,7 +5,7 @@ Topic pages are Markdown files (`.svx`) processed by mdsvex. They use the `Topic
 ## Where a page goes
 
 1. Find the topic in `src/lib/data/nav.ts`. Its unit and slug give the path, for example `src/routes/unit-1/uninformed-search/+page.svx`.
-2. When the page is finished, change the topic's `status` from `'planned'` to `'ready'`. Only ready topics appear in links, previous/next and the concept map.
+2. When the page is finished, change the topic's `status` from `'planned'` to `'ready'`. Only ready topics appear in links and previous/next. The unit page lists the page's `##` and `###` headings by itself.
 
 ## Frontmatter
 

@@ -203,3 +203,39 @@ test.describe('colour themes', () => {
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 	});
 });
+
+test.describe('topics on a unit page', () => {
+	test('a section link opens the topic page at that section', async ({ page }) => {
+		await open(page, '/unit-1');
+		const topic = page.locator('details', {
+			has: page.getByText('Informed search', { exact: true })
+		});
+		await expect(topic.getByRole('link', { name: 'A* search' })).toBeHidden();
+		await topic.locator('summary').focus();
+		await page.keyboard.press('Enter');
+		await topic.getByRole('link', { name: 'A* search', exact: true }).click();
+		await expect(page).toHaveURL(/informed-search#a-search$/);
+		await expect(page.locator('#a-search')).toBeInViewport();
+	});
+
+	for (const unit of [1, 2, 3, 4, 5]) {
+		test(`every section link of Unit ${unit} points to its own heading`, async ({ page }) => {
+			await open(page, `/unit-${unit}`);
+			const links = await page
+				.locator('.sections a')
+				.evaluateAll((all) => all.map((a) => (a as HTMLAnchorElement).href));
+			expect(links.length).toBeGreaterThan(20);
+			for (const path of new Set(links.map((l) => l.split('#')[0]))) {
+				await page.goto(path);
+				const headings = await page
+					.locator('article :is(h2, h3)[id]:not([data-toc-group])')
+					.evaluateAll((all) => all.map((h) => h.id));
+				const ids = links
+					.filter((l) => l.startsWith(`${path}#`))
+					.map((l) => decodeURIComponent(l.split('#')[1]));
+				expect(headings.filter((id) => ids.includes(id))).toEqual(ids);
+				for (const id of ids) await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+			}
+		});
+	}
+});

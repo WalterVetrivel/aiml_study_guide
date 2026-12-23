@@ -5,7 +5,7 @@
 import { glossary } from '#lib/data/glossary';
 import { pages, readyTopics, topicPath, unitByNumber, units } from '#lib/data/nav';
 import { labPath, labs } from '#lib/data/labs';
-import { headingText, slugify } from './slug';
+import { pageSections } from './sections';
 import type { SearchEntry } from './types';
 
 export function buildIndex(sources: Record<string, string>): SearchEntry[] {
@@ -28,11 +28,8 @@ export function buildIndex(sources: Record<string, string>): SearchEntry[] {
 	const addSections = (path: string, context: string) => {
 		const src = sources[`/src/routes${path}/+page.svx`];
 		if (!src) return;
-		// Python comments in code blocks also start with #
-		for (const m of src.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{2,3} (.+)$/gm)) {
-			const text = headingText(m[1]);
-			entries.push({ kind: 'section', title: text, context, path: `${path}#${slugify(text)}` });
-		}
+		for (const { text, id } of pageSections(src))
+			entries.push({ kind: 'section', title: text, context, path: `${path}#${id}` });
 	};
 
 	for (const topic of readyTopics()) {

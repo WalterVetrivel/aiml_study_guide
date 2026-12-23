@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const pages = [
@@ -71,6 +71,12 @@ const pages = [
 	'/unit-5/gaussian-mixture-models'
 ];
 
+/** Opens every topic on a unit page, so that the checks also see its sections */
+const openTopics = (page: Page) =>
+	page
+		.locator('.topic-list details')
+		.evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')));
+
 const looks = [
 	{ palette: 'sunset', theme: 'light' },
 	{ palette: 'sunset', theme: 'dark' },
@@ -89,6 +95,7 @@ for (const { palette, theme } of looks) {
 				if (m.type() === 'error') errors.push(m.text());
 			});
 			await page.goto(path);
+			await openTopics(page);
 			const results = await new AxeBuilder({ page })
 				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
 				.analyze();
@@ -103,6 +110,7 @@ for (const path of pages) {
 		await page.setViewportSize({ width: 320, height: 700 });
 		// Floating tooltips are kept on screen by script, so wait for the page to hydrate
 		await page.goto(path, { waitUntil: 'networkidle' });
+		await openTopics(page);
 		await page.evaluate(() => document.fonts.ready);
 		const overflow = await page.evaluate(
 			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
