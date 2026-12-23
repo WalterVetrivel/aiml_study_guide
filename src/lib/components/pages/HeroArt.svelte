@@ -3,6 +3,11 @@
 	 * Home page illustration: a search tree growing in a paper-cut landscape, with
 	 * the path from the start S to the goal G in blue. Decorative only.
 	 */
+	import { hills } from './hills';
+
+	/** The hills are drawn lower and the tree smaller, so the wide, short picture shows all of it */
+	const low = 'translate(0 176) scale(1 .6)';
+
 	const nodes = [
 		{ x: 850, y: 318, name: 'S', on: true },
 		{ x: 760, y: 232, name: 'A', on: false },
@@ -33,28 +38,24 @@
 	aria-hidden="true"
 	focusable="false"
 >
-	<circle class="cut sun" cx="610" cy="96" r="46" />
-	<path
-		class="cut hill-1"
-		d="M0 250C120 190 210 170 330 215S560 120 700 190 930 150 1100 205V440H0z"
-	/>
-	<path
-		class="cut hill-2"
-		d="M0 300C160 250 300 300 440 272S700 230 830 285 1010 240 1100 262V440H0z"
-	/>
-	<path class="cut hill-3" d="M0 362C200 300 380 372 560 340S880 320 1100 338V440H0z" />
-	<g class="cut bark">
-		<path class="trunk" d="M850 420V318" />
-		{#each branches as b (b.d)}<path class:thick={b.thick} d={b.d} />{/each}
-	</g>
-	{#each nodes as n (n.name)}
-		<g class="cut node" class:on={n.on}>
-			<circle cx={n.x} cy={n.y} r="31" />
-			<circle class="ring" cx={n.x} cy={n.y} r="26" />
-			<text x={n.x} y={n.y + 9} text-anchor="middle">{n.name}</text>
-		</g>
+	<circle class="cut sun" cx="630" cy="268" r="20" />
+	{#each hills.slice(0, 3) as d, i (d)}
+		<path class="cut hill-{i + 1}" transform={low} {d} />
 	{/each}
-	<path class="cut hill-4" d="M0 418C230 372 470 420 690 398S960 384 1100 402V440H0z" />
+	<g transform="translate(408 201) scale(.52)">
+		<g class="cut bark">
+			<path class="trunk" d="M850 420V318" />
+			{#each branches as b (b.d)}<path class:thick={b.thick} d={b.d} />{/each}
+		</g>
+		{#each nodes as n (n.name)}
+			<g class="cut node" class:on={n.on}>
+				<circle cx={n.x} cy={n.y} r="31" />
+				<circle class="ring" cx={n.x} cy={n.y} r="26" />
+				<text x={n.x} y={n.y + 9} text-anchor="middle">{n.name}</text>
+			</g>
+		{/each}
+	</g>
+	<path class="cut hill-4" transform={low} d={hills[3]} />
 </svg>
 
 <style>

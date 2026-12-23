@@ -149,3 +149,17 @@ test.describe('unit folders on the home page', () => {
 		await expect(page.getByRole('link', { name: 'Unit 5: Ensemble' })).toBeFocused();
 	});
 });
+
+test('the page background hills never catch a click or reach a screen reader', async ({ page }) => {
+	await open(page, '/unit-1/informed-search');
+	const hills = page.locator('svg.landscape');
+	await expect(hills).toHaveAttribute('aria-hidden', 'true');
+	await expect(hills).toHaveCSS('pointer-events', 'none');
+	await page.emulateMedia({ media: 'print' });
+	await expect(hills).toBeHidden();
+});
+
+test('the home page shows the units before how to use the guide', async ({ page }) => {
+	await open(page, '/');
+	await expect(page.locator('main h2')).toHaveText(['Units', 'Using this guide', 'Disclaimer']);
+});
