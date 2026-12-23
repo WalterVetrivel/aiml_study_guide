@@ -73,7 +73,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't06-q7',
 		type: 'single',
-		prompt: 'What are the first values of α and β?',
+		prompt: 'What are the first values of α and β in alpha-beta pruning?',
 		options: ['α = 0, β = 0', 'α = +∞, β = −∞', 'α = −∞, β = +∞', 'α = 1, β = −1'],
 		answer: 2,
 		explanation:
@@ -83,7 +83,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't06-q8',
 		type: 'single',
-		prompt: 'When do we prune?',
+		prompt: 'In alpha-beta pruning, when do we prune?',
 		options: ['When α < β', 'When α ≥ β', 'At every MAX node', 'When a leaf has value 0'],
 		answer: 1,
 		explanation: 'When α ≥ β, the other children of the node cannot change the decision.',

@@ -32,7 +32,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't31-q3',
 		type: 'single',
-		prompt: 'What is chosen at random at each split?',
+		prompt: 'What is chosen at random at each split in a random forest?',
 		options: [
 			'A subset of the features',
 			'The class label',

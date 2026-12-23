@@ -32,7 +32,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't29-q3',
 		type: 'numeric',
-		prompt: 'The length of w is 4. What is the margin?',
+		prompt: 'In an SVM, the length of w is 4. What is the margin?',
 		answer: 0.5,
 		tolerance: 0.001,
 		explanation: 'Margin = 2 ÷ 4 = 0.5.',
@@ -41,7 +41,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't29-q4',
 		type: 'single',
-		prompt: 'What is the job of the slack variables ξ?',
+		prompt: 'What is the job of the slack variables ξ in an SVM?',
 		options: [
 			'They allow some points to be inside the margin or on the wrong side',
 			'They add new features',
@@ -55,7 +55,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't29-q5',
 		type: 'single',
-		prompt: 'C is very large. What do we expect?',
+		prompt: 'In a soft margin SVM, C is very large. What do we expect?',
 		options: [
 			'A wide margin and many errors',
 			'No support vectors',
@@ -69,7 +69,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't29-q6',
 		type: 'single',
-		prompt: 'One class is a ring around the other. Which kernel is a good choice?',
+		prompt: 'One class is a ring around the other. Which kernel is a good choice for an SVM?',
 		options: ['Linear', 'RBF', 'No kernel', 'Any kernel gives the same result'],
 		answer: 1,
 		explanation:

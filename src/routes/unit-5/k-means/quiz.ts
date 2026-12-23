@@ -49,7 +49,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't38-q5',
 		type: 'single',
-		prompt: 'The centroids are 3 and 11. To which centroid does the point 6 belong?',
+		prompt: 'In k-means, the centroids are 3 and 11. To which centroid does the point 6 belong?',
 		options: ['3', '11', 'Both', 'None'],
 		answer: 0,
 		explanation: 'The distances are 3 and 5. The nearest centroid is 3.',
@@ -95,7 +95,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't38-q9',
 		type: 'single',
-		prompt: 'The centroids are (1, 1) and (5, 7). To which cluster does the point (1.5, 2) belong?',
+		prompt:
+			'In k-means, the centroids are (1, 1) and (5, 7). To which cluster does the point (1.5, 2) belong?',
 		options: ['The cluster of (1, 1)', 'The cluster of (5, 7)', 'Both clusters', 'Neither cluster'],
 		answer: 0,
 		explanation: 'Its distance to (1, 1) is 1.12, and its distance to (5, 7) is 6.10.',

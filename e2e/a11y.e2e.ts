@@ -33,6 +33,7 @@ const pages = [
 	'/labs/k-means',
 	'/labs/hierarchical-clustering',
 	'/labs/dbscan',
+	'/quiz',
 	'/questions',
 	'/about',
 	'/styleguide',
@@ -170,4 +171,44 @@ test('a revision sheet prints without the menus, in dark text on white', async (
 	await expect(page.locator('.footer')).toBeHidden();
 	await expect(page.getByRole('button', { name: 'Print' })).toBeHidden();
 	await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(28, 18, 25)');
+});
+
+test('the master quiz asks from the chosen units and gives a score for each', async ({ page }) => {
+	await page.goto('/quiz', { waitUntil: 'networkidle' });
+	await page.getByRole('button', { name: 'Clear all units' }).click();
+	await expect(page.getByRole('button', { name: 'Start the quiz' })).toBeDisabled();
+	await page.getByRole('checkbox', { name: 'Unit 2' }).check();
+	await page.getByRole('checkbox', { name: 'Unit 5' }).check();
+	await page.getByRole('radio', { name: '10', exact: true }).check();
+	await expect(page.getByText('10 questions: 5 from Unit 2 and 5 from Unit 5.')).toBeVisible();
+	await page.getByRole('button', { name: 'Start the quiz' }).click();
+
+	for (let n = 1; n <= 10; n++) {
+		await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
+		const option = page.locator('.quiz .option input').first();
+		const number = page.locator('.quiz .numeric input');
+		if (await option.count()) await option.check();
+		else if (await number.count()) await number.fill('1');
+		await page.getByRole('button', { name: 'Check answer' }).click();
+		// The keyboard stays in the quiz
+		await expect(page.getByRole('button', { name: /Next question|See my score/ })).toBeFocused();
+		await page.keyboard.press('Enter');
+	}
+
+	await expect(page.getByText(/You scored \d+ out of 10/)).toBeVisible();
+	await expect(page.getByRole('row')).toHaveCount(2);
+	const review = page.getByRole('link', { name: /^Review/ });
+	if (await review.count())
+		await expect(review.first()).toHaveAttribute('href', /unit-[25]\/[\w-]+#./);
+	const results = await new AxeBuilder({ page }).analyze();
+	expect(results.violations.map((v) => v.id)).toEqual([]);
+	await page.getByRole('button', { name: 'Make a new quiz' }).click();
+	await expect(page.getByRole('button', { name: 'Start the quiz' })).toBeVisible();
+});
+
+test('a unit page opens the master quiz with its unit chosen', async ({ page }) => {
+	await page.goto('/unit-3', { waitUntil: 'networkidle' });
+	await page.locator('main').getByRole('link', { name: 'Quiz' }).click();
+	await expect(page.getByText('20 questions from Unit 3.')).toBeVisible();
+	await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(1);
 });

@@ -68,7 +68,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't39-q7',
 		type: 'single',
-		prompt: 'Which part decides which examples to keep?',
+		prompt: 'Which part of an instance-based learner decides which examples to keep?',
 		options: [
 			'Similarity function',
 			'Classification function',

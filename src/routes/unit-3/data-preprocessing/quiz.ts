@@ -4,7 +4,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't21-q1',
 		type: 'single',
-		prompt: 'Which step removes duplicate rows?',
+		prompt: 'Which step of data preprocessing removes duplicate rows?',
 		options: ['Data splitting', 'Data cleaning', 'Data reduction', 'Data collection'],
 		answer: 1,
 		explanation: 'Cleaning handles missing values, duplicates, outliers and noise.',

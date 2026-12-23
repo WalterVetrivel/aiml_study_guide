@@ -32,7 +32,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't37-q3',
 		type: 'single',
-		prompt: 'In the original algorithm, d1 and d2 disagree. What happens?',
+		prompt:
+			'The original boosting algorithm trains three learners: d1, d2 and d3. For a new example, d1 and d2 disagree. What happens?',
 		options: [
 			'The answer of d1 is used',
 			'There is no answer',
@@ -62,7 +63,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't37-q6',
 		type: 'single',
-		prompt: 'What happens to the weight of a wrongly classified example after normalising?',
+		prompt:
+			'In AdaBoost, what happens to the weight of a wrongly classified example after normalising?',
 		options: ['It becomes 0', 'It increases', 'It decreases', 'It stays the same'],
 		answer: 1,
 		explanation: 'The correct examples become smaller, so the wrong ones have a larger share.',

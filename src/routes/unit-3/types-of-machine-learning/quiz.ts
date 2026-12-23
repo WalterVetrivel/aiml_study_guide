@@ -82,7 +82,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't17-q7',
 		type: 'order',
-		prompt: 'Put these steps in order.',
+		prompt: 'Put the steps to train a supervised model in order.',
 		options: [
 			'Split it into training and test sets',
 			'Evaluate on the test set',

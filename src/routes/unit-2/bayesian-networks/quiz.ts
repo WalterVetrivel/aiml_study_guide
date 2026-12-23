@@ -18,7 +18,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't13-q2',
 		type: 'single',
-		prompt: 'What does an arrow from X to Y mean?',
+		prompt: 'In a Bayesian network, what does an arrow from X to Y mean?',
 		options: [
 			'X has a direct influence on Y',
 			'Y is the parent of X',

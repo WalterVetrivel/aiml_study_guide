@@ -4,7 +4,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't05-q1',
 		type: 'single',
-		prompt: 'What does h(n) mean?',
+		prompt: 'In informed search, what does h(n) mean?',
 		options: [
 			'The actual cost from the start to n',
 			'The estimated cost from n to the goal',

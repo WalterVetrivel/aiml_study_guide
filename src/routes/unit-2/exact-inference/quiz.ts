@@ -46,7 +46,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't14-q4',
 		type: 'single',
-		prompt: 'To find P(Burglary | JohnCalls = true), which variable can we ignore?',
+		prompt:
+			'In the burglary network, which variable can we ignore to find P(Burglary | JohnCalls = true)?',
 		options: ['Alarm', 'Earthquake', 'MaryCalls', 'JohnCalls'],
 		answer: 2,
 		explanation: 'MaryCalls is not an ancestor of the query variable or the evidence variable.',
@@ -116,7 +117,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't14-q10',
 		type: 'single',
-		prompt: 'What changes when we eliminate the variables in a different order?',
+		prompt:
+			'In variable elimination, what changes when we eliminate the variables in a different order?',
 		options: ['The amount of work', 'The answer', 'The evidence', 'The network'],
 		answer: 0,
 		explanation:

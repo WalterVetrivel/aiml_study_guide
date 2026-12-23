@@ -87,7 +87,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't20-q8',
 		type: 'order',
-		prompt: 'Put the steps of one interaction in order.',
+		prompt: 'Put the steps of one interaction between an RL agent and its environment in order.',
 		options: [
 			'The agent chooses an action',
 			'The agent updates its Q-values or policy',

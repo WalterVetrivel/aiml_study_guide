@@ -41,7 +41,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't40-q4',
 		type: 'single',
-		prompt: 'What does the E-step calculate?',
+		prompt: 'What does the E-step of the EM algorithm calculate?',
 		options: [
 			'The responsibility of each component for each point',
 			'The new means',
@@ -55,7 +55,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't40-q5',
 		type: 'single',
-		prompt: 'What does the M-step do?',
+		prompt: 'What does the M-step of the EM algorithm do?',
 		options: [
 			'It chooses K',
 			'It deletes outliers',
@@ -70,7 +70,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't40-q6',
 		type: 'numeric',
 		prompt:
-			'For one point, the values of π × N are 0.03 for component 1 and 0.01 for component 2. What is the responsibility of component 1?',
+			'In a Gaussian mixture model, the values of π × N for one point are 0.03 for component 1 and 0.01 for component 2. What is the responsibility of component 1?',
 		answer: 0.75,
 		explanation: '0.03 ÷ (0.03 + 0.01) = 0.75.',
 		section: '#e-step'
@@ -116,7 +116,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't40-q10',
 		type: 'numeric',
 		prompt:
-			'The responsibilities of component 1 for four points add up to 2.482. What is its new mixing coefficient? Give two decimal places.',
+			'In the M-step of EM, the responsibilities of component 1 for four points add up to 2.482. What is its new mixing coefficient? Give two decimal places.',
 		answer: 0.62,
 		tolerance: 0.01,
 		explanation: '2.482 ÷ 4 = 0.62.',
@@ -140,7 +140,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't40-q12',
 		type: 'single',
 		prompt:
-			'A component shrinks to one single point, and the likelihood goes to infinity. What is this problem called?',
+			'A component of a Gaussian mixture shrinks to one single point, and the likelihood goes to infinity. What is this problem called?',
 		options: ['Identifiability', 'Singularity', 'Overlapping', 'Saddle point'],
 		answer: 1,
 		explanation:
@@ -175,7 +175,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't40-q15',
 		type: 'numeric',
 		prompt:
-			'A component has the responsibilities 1, 0.5 and 0 for the points 2, 4 and 9. What is its new mean? Give two decimal places.',
+			'In the M-step of EM, a component has the responsibilities 1, 0.5 and 0 for the points 2, 4 and 9. What is its new mean? Give two decimal places.',
 		answer: 2.67,
 		tolerance: 0.01,
 		explanation: '(1 × 2 + 0.5 × 4 + 0 × 9) ÷ 1.5 = 4 ÷ 1.5 = 2.67.',

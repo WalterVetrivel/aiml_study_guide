@@ -24,7 +24,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't03-q3',
 		type: 'single',
-		prompt: 'What does RESULT(s, a) give?',
+		prompt: 'In a search problem, what does RESULT(s, a) give?',
 		options: [
 			'The cost of action a',
 			'All actions in state s',
@@ -66,7 +66,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't03-q7',
 		type: 'single',
-		prompt: 'What does the explored set do?',
+		prompt: 'In graph search, what does the explored set do?',
 		options: [
 			'Stores nodes that are already expanded, so they are not expanded again',
 			'Stores the goal states',

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick, type Snippet } from 'svelte';
 	import {
 		ListChecks,
 		Check,
@@ -8,12 +9,30 @@
 		CircleCheck,
 		CircleX,
 		ChevronUp,
-		ChevronDown
+		ChevronDown,
+		Settings2
 	} from '@lucide/svelte';
 	import type { QuizQuestion } from './types';
 	import { grade, type Response } from './grade';
 
-	let { questions }: { questions: QuizQuestion[] } = $props();
+	interface Props {
+		questions: QuizQuestion[];
+		title?: string;
+		/** What to say when every answer is right */
+		praise?: string;
+		/** Given by the master quiz. Section links then open in a new tab, so that the quiz is not lost. */
+		onnew?: () => void;
+		/** More about the score, after the last question */
+		details?: Snippet<[boolean[]]>;
+	}
+
+	let {
+		questions,
+		title = 'Quiz',
+		praise = 'Well done. You have this topic covered.',
+		onnew,
+		details
+	}: Props = $props();
 	const uid = $props.id();
 
 	let index = $state(0);
@@ -38,14 +57,23 @@
 		reset();
 	});
 
-	function check() {
+	let actions: HTMLElement | undefined = $state();
+	let legend: HTMLElement | undefined = $state();
+	let summary: HTMLElement | undefined = $state();
+
+	async function check() {
 		checked = true;
 		results[index] = grade(q, q.type === 'order' ? order : response);
+		// The button that was pressed is gone, so keep the keyboard in the quiz
+		await tick();
+		actions?.querySelector('button')?.focus();
 	}
 
-	function next() {
+	async function next() {
 		if (index < questions.length - 1) index += 1;
 		else finished = true;
+		await tick();
+		(finished ? summary : legend)?.focus();
 	}
 
 	function restart() {
@@ -87,7 +115,8 @@
 
 <section class="quiz" aria-labelledby="quiz">
 	<h2 id="quiz" data-toc-group="revise" data-toc-label="Quiz">
-		<ListChecks size={24} aria-hidden="true" /> Quiz
+		<ListChecks size={24} aria-hidden="true" />
+		{title}
 	</h2>
 
 	<div class="window">
@@ -99,13 +128,14 @@
 		</div>
 		<div class="body">
 			{#if finished}
-				<div class="summary" role="status">
+				<div class="summary" role="status" tabindex="-1" bind:this={summary}>
 					<p class="score">You scored {score} out of {questions.length}.</p>
 					<p>
 						{score === questions.length
-							? 'Well done. You have this topic covered.'
+							? praise
 							: 'Read the sections for the questions you missed, then try again.'}
 					</p>
+					{@render details?.(results)}
 					<ol class="review">
 						{#each questions as item, i (item.id)}
 							<li class={results[i] ? 'ok' : 'bad'}>
@@ -114,17 +144,32 @@
 										aria-hidden="true"
 									/>{/if}
 								<span>{item.prompt}</span>
-								{#if !results[i] && item.section}<a href={item.section}>Review</a>{/if}
+								{#if !results[i] && item.section}<a
+										href={item.section}
+										target={onnew && '_blank'}
+										rel={onnew && 'noopener'}
+									>
+										Review<span class="visually-hidden">
+											: {item.prompt}{onnew ? ' (opens in a new tab)' : ''}
+										</span>
+									</a>{/if}
 							</li>
 						{/each}
 					</ol>
-					<button type="button" class="btn primary" onclick={restart}>
-						<RotateCcw size={18} aria-hidden="true" /> Start again
-					</button>
+					<div class="actions">
+						{#if onnew}
+							<button type="button" class="btn primary" onclick={onnew}>
+								<Settings2 size={18} aria-hidden="true" /> Make a new quiz
+							</button>
+						{/if}
+						<button type="button" class="btn" class:primary={!onnew} onclick={restart}>
+							<RotateCcw size={18} aria-hidden="true" /> Start again
+						</button>
+					</div>
 				</div>
 			{:else}
 				<fieldset disabled={checked}>
-					<legend>{q.prompt}</legend>
+					<legend tabindex="-1" bind:this={legend}>{q.prompt}</legend>
 
 					{#if q.type === 'single'}
 						<div class="options">
@@ -211,12 +256,18 @@
 							{#if q.type === 'numeric' && !correct}
 								<p>The answer is {q.answer}.</p>
 							{/if}
-							{#if q.section}<p><a href={q.section}>Read the section again</a></p>{/if}
+							{#if q.section}<p>
+									<a href={q.section} target={onnew && '_blank'} rel={onnew && 'noopener'}>
+										Read the section again{#if onnew}<span class="visually-hidden">
+												(opens in a new tab)
+											</span>{/if}
+									</a>
+								</p>{/if}
 						</div>
 					{/if}
 				</div>
 
-				<div class="actions">
+				<div class="actions" bind:this={actions}>
 					{#if !checked}
 						<button type="button" class="btn primary" onclick={check} disabled={!canCheck}>
 							<Check size={18} aria-hidden="true" /> Check answer
@@ -227,9 +278,15 @@
 							{index < questions.length - 1 ? 'Next question' : 'See my score'}
 						</button>
 					{/if}
-					<button type="button" class="btn" onclick={restart}>
-						<RotateCcw size={18} aria-hidden="true" /> Start again
-					</button>
+					{#if onnew}
+						<button type="button" class="btn" onclick={onnew}>
+							<Settings2 size={18} aria-hidden="true" /> Leave this quiz
+						</button>
+					{:else}
+						<button type="button" class="btn" onclick={restart}>
+							<RotateCcw size={18} aria-hidden="true" /> Start again
+						</button>
+					{/if}
 				</div>
 			{/if}
 		</div>
@@ -573,6 +630,11 @@
 		display: grid;
 		gap: var(--space-4);
 		justify-items: start;
+	}
+
+	legend:focus:not(:focus-visible),
+	.summary:focus:not(:focus-visible) {
+		outline: none;
 	}
 
 	.score {

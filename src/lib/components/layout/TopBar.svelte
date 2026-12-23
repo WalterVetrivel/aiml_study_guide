@@ -11,11 +11,12 @@
 	/** Site-wide pages. Units and topics are in the sidebar and the search. */
 	const links = [
 		{ path: '/', label: 'Home' },
-		{ path: '/revision', label: 'Revision sheets' },
-		{ path: '/problems', label: 'Worked problems' },
-		{ path: '/glossary', label: 'Glossary' },
+		{ path: '/revision', label: 'Revision' },
+		{ path: '/problems', label: 'Problems' },
+		{ path: '/quiz', label: 'Quiz' },
+		{ path: '/labs', label: 'Labs' },
 		{ path: '/questions', label: 'Question bank' },
-		{ path: '/labs', label: 'Labs' }
+		{ path: '/glossary', label: 'Glossary' }
 	];
 
 	// The route id has no base path, so this works the same before and after hydration
@@ -199,7 +200,7 @@
 		display: none;
 	}
 
-	@media (max-width: 1339px) {
+	@media (max-width: 1459px) {
 		.pages {
 			display: none;
 		}

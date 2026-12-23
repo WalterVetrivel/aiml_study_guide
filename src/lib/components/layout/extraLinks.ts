@@ -4,6 +4,7 @@ import {
 	FileQuestionMark,
 	FlaskConical,
 	Info,
+	ListChecks,
 	NotebookPen,
 	ScrollText
 } from '@lucide/svelte';
@@ -18,6 +19,7 @@ export interface ExtraLink {
 export const extraLinks: ExtraLink[] = [
 	{ path: '/revision', label: 'Revision sheets', icon: ScrollText },
 	{ path: '/problems', label: 'Worked problems', icon: NotebookPen },
+	{ path: '/quiz', label: 'Master quiz', icon: ListChecks },
 	{ path: '/glossary', label: 'Glossary', icon: BookA },
 	{ path: '/questions', label: 'Question bank', icon: FileQuestionMark },
 	{ path: '/labs', label: 'Labs', icon: FlaskConical },
