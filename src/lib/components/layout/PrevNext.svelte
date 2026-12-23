@@ -1,26 +1,32 @@
 <script lang="ts">
 	import { ArrowLeft, ArrowRight } from '@lucide/svelte';
-	import { prevNext, topicPath } from '#lib/data/nav';
+	import type { PageLink } from '#lib/data/labs';
 	import { href } from '#lib/paths';
 
-	let { id }: { id: string } = $props();
-	const links = $derived(prevNext(id));
+	interface Props {
+		prev?: PageLink;
+		next?: PageLink;
+		/** What the pages are, for the navigation's name */
+		kind?: string;
+	}
+
+	let { prev, next, kind = 'topics' }: Props = $props();
 </script>
 
-{#if links.prev || links.next}
-	<nav class="prevnext" aria-label="Previous and next topics">
-		{#if links.prev}
-			<a class="card prev" href={href(topicPath(links.prev))}>
+{#if prev || next}
+	<nav class="prevnext" aria-label={`Previous and next ${kind}`}>
+		{#if prev}
+			<a class="card prev" href={href(prev.path)}>
 				<span class="dir"><ArrowLeft size={18} aria-hidden="true" /> Previous</span>
-				<span class="title">{links.prev.title}</span>
+				<span class="title">{prev.title}</span>
 			</a>
 		{:else}
 			<span></span>
 		{/if}
-		{#if links.next}
-			<a class="card next" href={href(topicPath(links.next))}>
+		{#if next}
+			<a class="card next" href={href(next.path)}>
 				<span class="dir">Next <ArrowRight size={18} aria-hidden="true" /></span>
-				<span class="title">{links.next.title}</span>
+				<span class="title">{next.title}</span>
 			</a>
 		{/if}
 	</nav>

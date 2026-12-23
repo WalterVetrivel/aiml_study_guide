@@ -1,0 +1,187 @@
+---
+lab: linear-regression
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import plot1 from './plot1.webp';
+	import plot2 from './plot2.webp';
+</script>
+
+## Aim
+
+To write a program to implement a Linear Regression model using Python.
+
+## Algorithm
+
+1. Import the required libraries:
+   - pandas for data handling
+   - numpy for mathematical processing
+   - matplotlib for data visualisation
+   - sklearn for splitting the data and applying regression algorithms
+2. Read the dataset into a pandas DataFrame.
+3. Separate the independent variable (years of experience) and the dependent variable (salary).
+4. Split the dataset into training and testing sets using the `train_test_split` function from sklearn.
+5. Create a LinearRegression object for the regression model.
+6. Use the fit method of the LinearRegression object to train the model on the training data.
+7. Use the predict method of the LinearRegression object to predict the target values of the testing set.
+8. Visualise the results using a scatter plot from matplotlib.
+
+## Program: prepare the data
+
+### Read the dataset
+
+The file has 30 employees with their years of experience and their salary.
+
+<Code>
+
+```python
+# Importing the dataset
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+dataset = pd.read_csv('../Datasets/Salary_Data.csv')
+dataset.head()
+```
+
+</Code>
+
+<Output title="First five rows">
+
+```text
+   YearsExperience   Salary
+0              1.1  39343.0
+1              1.3  46205.0
+2              1.5  37731.0
+3              2.0  43525.0
+4              2.2  39891.0
+```
+
+</Output>
+
+### Separate and split the data
+
+*X* is the input (experience) and *y* is the output (salary). The model learns from 20 employees, and we test it on the other 10.
+
+<Code>
+
+```python
+# Data preprocessing
+X = dataset.iloc[:, :-1].values   # independent variable array
+y = dataset.iloc[:, 1].values     # dependent variable vector
+
+# Splitting the dataset
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=1/3, random_state=0)
+```
+
+</Code>
+
+## Program: train the model
+
+`fit` finds the line with the smallest <Term id="least-squares">sum of squared errors</Term>. `predict` then uses the line to find the salary for each test employee.
+
+<Code>
+
+```python
+# Fitting the regression model
+from sklearn.linear_model import LinearRegression
+
+regressor = LinearRegression()
+regressor.fit(X_train, y_train)   # produces the linear equation for the data
+
+# Predicting the test set results
+y_pred = regressor.predict(X_test)
+print('Actual salaries:\n', y_test)
+print('Predicted salaries:\n', y_pred.round(2))
+```
+
+</Code>
+
+<Output>
+
+```text
+Actual salaries:
+ [ 37731. 122391.  57081.  63218. 116969. 109431. 112635.  55794.  83088.
+ 101302.]
+Predicted salaries:
+ [ 40835.11 123079.4   65134.56  63265.37 115602.65 108125.89 116537.24
+  64199.96  76349.69 100649.14]
+```
+
+</Output>
+
+### Reading the output
+
+Compare the two lists by position. The first test employee earns 37,731, and the model predicts 40,835.11. The error is about 3,104.
+
+The line that the model learned is:
+
+*salary = 26,816 + 9,346 × years of experience*
+
+So the predicted salary goes up by about 9,346 for each extra year. You can see these numbers with `regressor.intercept_` and `regressor.coef_`.
+
+## Program: plot the results
+
+### Training set
+
+The red points are the real salaries, and the blue line is the model.
+
+<Code>
+
+```python
+# Plot for the training set
+plt.scatter(X_train, y_train, color='red')   # plotting the observations
+plt.plot(X_train, regressor.predict(X_train), color='blue')   # regression line
+plt.title("Salary vs Experience (Training set)")
+plt.xlabel("Years of experience")
+plt.ylabel("Salaries")
+plt.show()
+```
+
+</Code>
+
+<Output title="Training set" src={plot1} alt="Scatter plot of salary against years of experience for the training set. The red points lie close to a rising blue line." width={1195} height={925} />
+
+### Testing set
+
+The points are new, but the line is the *same line*. That is why the code uses `X_train` to draw it.
+
+<Code>
+
+```python
+# Plot for the testing set
+plt.scatter(X_test, y_test, color='red')
+plt.plot(X_train, regressor.predict(X_train), color='blue')   # regression line
+plt.title("Salary vs Experience (Testing set)")
+plt.xlabel("Years of experience")
+plt.ylabel("Salaries")
+plt.show()
+```
+
+</Code>
+
+<Output title="Testing set" src={plot2} alt="Scatter plot of salary against years of experience for the testing set. The red points lie close to the same rising blue line." width={1195} height={925} />
+
+### Reading the plots
+
+In both plots the points are close to the line and go up with it. The test points are about as close as the training points, so the model works well on new data and is not <Term id="overfitting">overfitting</Term>.
+
+## Result
+
+Thus, a Linear Regression model was implemented using Python, and the salaries were predicted and visualised successfully.
+
+<KeyPoints>
+
+- Linear regression finds the *straight line* with the smallest squared error.
+- `coef_` is the *slope* and `intercept_` is the value at *zero years*.
+- Train on one part of the data, and test on *another part*.
+- Plot the test points with the line from *training*.
+
+</KeyPoints>

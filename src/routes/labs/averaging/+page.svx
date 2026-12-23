@@ -1,0 +1,193 @@
+---
+lab: averaging
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import plot1 from './plot1.webp';
+</script>
+
+## Aim
+
+To write a program to implement the averaging ensembling technique using Python.
+
+## Algorithm
+
+1. Load the iris dataset using the sklearn.datasets module.
+2. Split the dataset into training and testing sets using the `train_test_split` function from the sklearn.`model_selection` module, selecting only the sepal data.
+3. Create an instance of the BaggingClassifier class from the sklearn.ensemble module, with KNeighborsClassifier as the base estimator.
+4. Fit the BaggingClassifier instance to the training data.
+5. Calculate the score of the BaggingClassifier on the testing data.
+6. Create an instance of the KNeighborsClassifier class and fit it to the training data.
+7. Calculate the score of the KNeighborsClassifier on the testing data.
+8. Define the `make_meshgrid` function to create a meshgrid for plotting the decision boundaries.
+9. Define the `plot_contours` function to plot the decision boundaries.
+10. Get the sepal length and sepal width data from the iris dataset.
+11. Create the meshgrid using the `make_meshgrid` function.
+12. Plot the decision boundaries using the `plot_contours` function and the BaggingClassifier instance.
+13. Plot the actual data points of the three classes using the scatter function.
+14. Show the plot.
+
+## Program: train the ensemble
+
+### Load and split the data
+
+The iris dataset has 150 flowers of three classes: setosa, versicolor and virginica. The program uses only the first two features, the *sepal length* and *sepal width*, so that we can draw the result. The test set has 38 flowers.
+
+<Code>
+
+```python
+# Load the iris dataset
+from sklearn import datasets
+
+iris = datasets.load_iris()
+
+# Split into training and testing datasets, using just the sepal data
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    iris.data[:, 0:2], iris.target, random_state=0)
+```
+
+</Code>
+
+### Bagging with KNN
+
+<Term id="bagging">Bagging</Term> trains many copies of one model on different random samples, and then combines their answers. Here each model is a <Term id="knn">KNN</Term> classifier. There are 100 of them (`n_estimators`), and each one sees only 10 flowers (`max_samples`).
+
+<Code>
+
+```python
+# Model the dataset using the Bagging Classifier
+from sklearn.ensemble import BaggingClassifier
+from sklearn.neighbors import KNeighborsClassifier
+
+classifier = BaggingClassifier(estimator=KNeighborsClassifier(),
+                               max_samples=10,
+                               n_estimators=100,
+                               random_state=0)
+classifier.fit(X_train, y_train)
+
+# Calculate the score
+classifier.score(X_test, y_test)
+```
+
+</Code>
+
+<Output title="Score of the ensemble">
+
+```text
+0.631578947368421
+```
+
+</Output>
+
+### Compare with one KNN
+
+<Code>
+
+```python
+# Compare with a single KNN classifier
+classifier_knn = KNeighborsClassifier()
+classifier_knn.fit(X_train, y_train)
+classifier_knn.score(X_test, y_test)
+```
+
+</Code>
+
+<Output title="Score of a single KNN">
+
+```text
+0.7631578947368421
+```
+
+</Output>
+
+### Reading the scores
+
+The score is the accuracy on the test set. The ensemble gets 24 of the 38 flowers right (63.2%), and the single KNN gets 29 right (76.3%).
+
+So the ensemble is *worse* here. The single KNN uses all 112 training flowers, but each model in the ensemble sees only 10. Bagging helps most with <Term id="unstable-learner">unstable learners</Term>, such as deep decision trees, because averaging reduces the variance. KNN is a stable learner, so bagging has little to improve.
+
+*Try it:* make `max_samples` larger, and see how the score of the ensemble changes.
+
+## Program: plot the decision regions
+
+### Two helper functions
+
+- `make_meshgrid` makes a grid of points that covers the whole chart, with a distance of 0.02 between the points.
+- `plot_contours` predicts the class of every point in the grid, and colours the regions.
+
+<Code>
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+def make_meshgrid(x, y, h=.02):
+    x_min, x_max = x.min() - 1, x.max() + 1
+    y_min, y_max = y.min() - 1, y.max() + 1
+    xx, yy = np.meshgrid(np.arange(x_min, x_max, h),
+                         np.arange(y_min, y_max, h))
+
+    return xx, yy
+
+def plot_contours(ax, clf, xx, yy, **params):
+    Z = clf.predict(np.c_[xx.ravel(), yy.ravel()])
+    Z = Z.reshape(xx.shape)
+    out = ax.contourf(xx, yy, Z, **params)
+
+    return out
+```
+
+</Code>
+
+### Draw the regions
+
+The program makes the grid, draws the regions of the ensemble, and then draws the 150 flowers on top.
+
+<Code>
+
+```python
+# make_meshgrid finds the minimum and maximum points to draw the grid
+X0, X1 = iris.data[:, 0], iris.data[:, 1]
+xx, yy = make_meshgrid(X0, X1)
+
+# Plot the decision regions
+plot_contours(plt, classifier, xx, yy,
+              cmap=plt.cm.coolwarm,
+              alpha=0.8)
+
+# Plot the actual data points of the three classes
+plt.scatter(X0, X1, c=iris.target,
+            cmap=plt.cm.coolwarm,
+            s=20, edgecolors='k',
+            alpha=0.2)
+plt.xlabel('Sepal length (cm)')
+plt.ylabel('Sepal width (cm)')
+plt.show()
+```
+
+</Code>
+
+<Output title="Decision regions of the ensemble" src={plot1} alt="Decision regions of the bagging ensemble for sepal length and sepal width. Setosa is the region on the left, versicolor is a wedge at the bottom centre and virginica is the region on the right." width={1138} height={876} />
+
+### Reading the plot
+
+Blue is setosa, light grey is versicolor and red is virginica. Setosa is separated well from the others. Versicolor and virginica *overlap*, because their sepals have similar sizes. Most of the errors are there, and no model can separate them well with only these two features.
+
+## Result
+
+Thus, the averaging ensembling technique was implemented using Python, and its score was compared with that of a single KNN classifier successfully.
+
+<KeyPoints>
+
+- Bagging trains many models on *random samples* and combines their predictions.
+- It reduces the *variance*, so it helps unstable models the most.
+- An ensemble is *not always better* than a single model.
+- `max_samples` is the number of examples that *each model* sees.
+
+</KeyPoints>

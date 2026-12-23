@@ -1,0 +1,385 @@
+---
+lab: informed-search
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+</script>
+
+## Aim
+
+To write a program to implement the informed search algorithms A\* and memory-bounded A\* (SMA\*) using Python.
+
+## Algorithm
+
+### (a) A\* search
+
+1. Initialise the open set with the start node and the closed set as empty.
+2. Set the g value of `start_node` to 0 and the parent of `start_node` to itself.
+3. While the open set is not empty, do the following:
+   - Select the node with the lowest f(n) = g(n) + h(n) from the open set.
+   - If this node is the stop node, construct the path from start to stop using the parent nodes and return the path.
+   - For each neighbour of the current node, if it is in neither the open set nor the closed set, add it to the open set, set its parent to the current node, and calculate its g value.
+   - If the neighbour is already in one of the sets and its g value is greater than the g value of the current node plus the weight of the edge between them, update its g value and parent. If it is in the closed set, move it back to the open set.
+   - Remove the current node from the open set and add it to the closed set.
+4. If the open set becomes empty, there is no path between the start and stop nodes.
+
+### (b) Memory-bounded A\* search (SMA\*)
+
+1. Set the maximum number of nodes that can be held in memory and store the start node in memory.
+2. Select the node in memory that has the successor with the lowest f value. If this value is infinity, no path fits in the available memory.
+3. If the memory is full, drop the leaf node with the highest f value and store its f value in its parent, so that it can be generated again if needed.
+4. Generate the best successor of the selected node, calculate its g value, and add it to memory.
+5. If the successor is the stop node, return the path. Otherwise, repeat from Step 2.
+
+## The graph
+
+The program searches this graph. Each edge has a cost, and each node has a heuristic value h(n), the estimated cost from that node to the goal *J*.
+
+| Node | h(n) | Neighbours and edge costs |
+| --- | --- | --- |
+| A (start) | 10 | B 6, F 3 |
+| B | 6 | A 6, C 3, D 2 |
+| C | 5 | B 3, D 1, E 5 |
+| D | 7 | B 2, C 1, E 8 |
+| E | 3 | C 5, D 8, I 5, J 5 |
+| F | 6 | A 3, G 1, H 7 |
+| G | 5 | F 1, I 3 |
+| H | 3 | F 7, I 2 |
+| I | 1 | E 5, G 3, H 2, J 3 |
+| J (goal) | 0 | |
+
+## Program: the graph
+
+The graph is a dictionary. Each key is a node, and its value is a list of neighbours with their edge costs.
+
+<Code>
+
+```python
+# Graph: each node is mapped to its neighbours and the edge weights
+Graph_nodes = {
+    'A': [('B', 6), ('F', 3)],
+    'B': [('A', 6), ('C', 3), ('D', 2)],
+    'C': [('B', 3), ('D', 1), ('E', 5)],
+    'D': [('B', 2), ('C', 1), ('E', 8)],
+    'E': [('C', 5), ('D', 8), ('I', 5), ('J', 5)],
+    'F': [('A', 3), ('G', 1), ('H', 7)],
+    'G': [('F', 1), ('I', 3)],
+    'H': [('F', 7), ('I', 2)],
+    'I': [('E', 5), ('G', 3), ('H', 2), ('J', 3)],
+}
+```
+
+</Code>
+
+Two small functions read the problem. `get_neighbors` returns the neighbours of a node, or an empty list if it has none. J has no entry in the dictionary because the search stops there. `heuristic` returns h(n).
+
+<Code>
+
+```python
+# Return the neighbours of a node and their distances
+def get_neighbors(v):
+    return Graph_nodes.get(v, [])
+
+# Return the estimated distance from a node to the goal node J
+def heuristic(n):
+    H_dist = {
+        'A': 10,
+        'B': 6,
+        'C': 5,
+        'D': 7,
+        'E': 3,
+        'F': 6,
+        'G': 5,
+        'H': 3,
+        'I': 1,
+        'J': 0
+    }
+
+    return H_dist[n]
+```
+
+</Code>
+
+<Callout type="remember">
+
+A\* finds the cheapest path when the heuristic is <Term id="admissible">admissible</Term>, which means that it never overestimates. The real cost from A to J is 10, so h(A) must be 10 or less.
+
+</Callout>
+
+## Program: A\* search
+
+### Set up the search
+
+`open_set` holds the nodes that wait to be expanded, and `closed_set` holds the nodes that are finished. `g` stores the cost from the start to each node. `parents` stores where we came from, so that we can find the path at the end.
+
+<Code>
+
+```python
+# (a) A* search
+def aStarAlgo(start_node, stop_node):
+    open_set = {start_node}
+    closed_set = set()
+    g = {start_node: 0}                 # distance from the start node
+    parents = {start_node: start_node}  # parent of each node
+```
+
+</Code>
+
+### Choose the best node
+
+Each time the loop runs, it chooses the node with the lowest *f(n) = g(n) + h(n)* from the open set.
+
+<Code>
+
+```python
+    while len(open_set) > 0:
+        n = None
+
+        # Find the node with the lowest f(n) = g(n) + h(n)
+        for v in open_set:
+            if n is None or g[v] + heuristic(v) < g[n] + heuristic(n):
+                n = v
+```
+
+</Code>
+
+### Stop at the goal
+
+If the chosen node is the goal, the program follows the parents back to the start. This gives the path in reverse order, so `path.reverse()` corrects it.
+
+<Code>
+
+```python
+        # If the goal is reached, reconstruct the path back to the start
+        if n == stop_node:
+            path = []
+
+            while parents[n] != n:
+                path.append(n)
+                n = parents[n]
+
+            path.append(start_node)
+            path.reverse()
+            print('Path found: {}'.format(path))
+            print('Path cost:', g[stop_node])
+            return path
+```
+
+</Code>
+
+### Look at the neighbours
+
+For each neighbour, there are two cases:
+
+- *The neighbour is new.* Add it to the open set, and store its parent and its cost.
+- *The neighbour is already known, but the path through n is cheaper.* Update its cost and its parent. If it was finished, open it again.
+
+<Code>
+
+```python
+        for (m, weight) in get_neighbors(n):
+            # A node seen for the first time is added to the open set
+            if m not in open_set and m not in closed_set:
+                open_set.add(m)
+                parents[m] = n
+                g[m] = g[n] + weight
+
+            # Otherwise, check if the path through n is shorter
+            elif g[m] > g[n] + weight:
+                g[m] = g[n] + weight
+                parents[m] = n
+
+                if m in closed_set:
+                    closed_set.remove(m)
+                    open_set.add(m)
+```
+
+</Code>
+
+After all the neighbours are checked, the node moves to the closed set. If the open set becomes empty, there is no path.
+
+<Code>
+
+```python
+        # All the neighbours of n have been inspected
+        open_set.remove(n)
+        closed_set.add(n)
+
+    print('Path does not exist!')
+    return None
+
+path = aStarAlgo('A', 'J')
+```
+
+</Code>
+
+<Output>
+
+```text
+Path found: ['A', 'F', 'G', 'I', 'J']
+Path cost: 10
+```
+
+</Output>
+
+### Reading the output
+
+The path A, F, G, I, J costs 3 + 1 + 3 + 3 = *10*. The other way out of A goes through B, which already costs 6. The cheapest path from A to J through B costs 6 + 3 + 5 + 5 = 19, so A\* never needs to follow it to the end.
+
+## Program: memory-bounded A\*
+
+A\* keeps every node that it finds, so it can run out of memory on large problems. *SMA\** (simplified memory-bounded A\*) keeps only a fixed number of nodes. When the memory is full, it drops the worst leaf node, but its parent remembers the f value. The node can then be generated again if it is needed.
+
+### The Node class
+
+Each node stores its path and a dictionary called `pending`. This holds the f value of each successor that is *not in memory now*, because it has not been generated yet or because it was dropped. If a longer path does not fit in the memory, the node gets no successors.
+
+<Code>
+
+```python
+# (b) Memory-bounded A* search (SMA*)
+class Node:
+    def __init__(self, state, parent, g, f, max_nodes):
+        self.state = state
+        self.parent = parent
+        self.g = g
+        self.path = (parent.path if parent else []) + [state]
+        self.pending = {}   # f values of the successors not in memory
+
+        # Look at the successors only if a longer path fits in memory
+        if len(self.path) < max_nodes:
+            for (m, weight) in get_neighbors(state):
+                if m not in self.path:
+                    self.pending[m] = max(f, g + weight + heuristic(m))
+
+    # Lowest f value among the successors that are not in memory
+    def f(self):
+        return min(self.pending.values(), default=float('inf'))
+```
+
+</Code>
+
+The line `max(f, ...)` makes sure that the f value of a successor is never lower than the f value of its parent. The function `f()` returns the lowest value in `pending`. If nothing is left to try, it returns infinity.
+
+### Choose the best node
+
+The search starts with only the root in memory. Each time, it chooses the node with the most promising successor. If two nodes have the same value, it chooses the deeper one. If the best value is infinity, no path fits in the memory.
+
+<Code>
+
+```python
+def smaStarAlgo(start_node, stop_node, max_nodes):
+    root = Node(start_node, None, 0, heuristic(start_node), max_nodes)
+    memory = [root]
+
+    while True:
+        # Select the node with the most promising successor
+        best = min(memory, key=lambda n: (n.f(), -len(n.path)))
+
+        if best.f() == float('inf'):
+            print('No path fits in a memory of', max_nodes, 'nodes!')
+            return None
+```
+
+</Code>
+
+### Drop the worst leaf
+
+If the memory is full, the program finds the leaf with the highest f value and removes it. The last lines save its f value in the parent.
+
+<Code>
+
+```python
+        # If the memory is full, drop the worst leaf node
+        if len(memory) == max_nodes:
+            parents = [n.parent for n in memory]
+            leaves = [n for n in memory if n not in parents and n != best]
+            worst = max(leaves, key=lambda n: (n.f(), -len(n.path)))
+            memory.remove(worst)
+
+            # The parent remembers the f value of the dropped node
+            worst.parent.pending[worst.state] = worst.f()
+            print('Memory full: dropped', worst.state, 'with f =', worst.f())
+```
+
+</Code>
+
+### Add the best successor
+
+The program generates only *one* successor at a time, the best one. If this is the goal, the search is finished.
+
+<Code>
+
+```python
+        # Generate the best successor and add it to the memory
+        m = min(best.pending, key=best.pending.get)
+        f = best.pending.pop(m)
+        g = best.g + dict(get_neighbors(best.state))[m]
+        child = Node(m, best, g, f, max_nodes)
+        memory.append(child)
+
+        if m == stop_node:
+            print('Path found: {}'.format(child.path))
+            print('Path cost:', g)
+            return child.path
+
+path = smaStarAlgo('A', 'J', max_nodes=5)
+```
+
+</Code>
+
+<Output title="From A to J, with a memory of 5 nodes">
+
+```text
+Path found: ['A', 'F', 'G', 'I', 'J']
+Path cost: 10
+```
+
+</Output>
+
+Next, the same function searches from C with a memory of only 4 nodes.
+
+<Code>
+
+```python
+# From C, the memory of 4 nodes fills up before the goal is reached
+path = smaStarAlgo('C', 'J', max_nodes=4)
+```
+
+</Code>
+
+<Output title="From C to J, with a memory of 4 nodes">
+
+```text
+Memory full: dropped B with f = 19
+Memory full: dropped D with f = 12
+Path found: ['C', 'E', 'J']
+Path cost: 10
+```
+
+</Output>
+
+### Reading the output
+
+- *From A to J:* the best path has exactly 5 nodes, and the heuristic leads straight to the goal. The memory never overflows, so nothing is dropped.
+- *From C to J:* the memory fills up. The program drops B and D, the worst leaves, and still finds the best path C, E, J with cost 5 + 5 = *10*.
+- If you change `max_nodes` to 4 in the first search, the program prints "No path fits in a memory of 4 nodes!", because the best path needs 5 nodes and no other path is short enough.
+
+## Result
+
+Thus, the A\* and memory-bounded A\* search algorithms were implemented using Python, and the shortest path was found successfully.
+
+<KeyPoints>
+
+- A\* expands the node with the lowest *f(n) = g(n) + h(n)*.
+- With an admissible heuristic, the first path that A\* returns is the *cheapest*.
+- A\* keeps all its nodes in memory. SMA\* keeps only a *fixed number* of nodes.
+- SMA\* drops the *leaf with the highest f value* and saves that value in the parent.
+- SMA\* finds the best path that *fits in the memory*.
+
+</KeyPoints>

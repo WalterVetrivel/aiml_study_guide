@@ -4,6 +4,7 @@
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { extraLinks } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
+	import { labPath, labs } from '#lib/data/labs';
 	import { href } from '#lib/paths';
 
 	interface Props {
@@ -21,6 +22,10 @@
 	let open = $state<Record<number, boolean>>({});
 	const isOpen = (n: number) => open[n] ?? n === currentUnit;
 	const toggle = (n: number) => (open = { ...open, [n]: !isOpen(n) });
+
+	const inLabs = $derived(path.startsWith(href('/labs')));
+	let labsChoice = $state<boolean>();
+	const labsOpen = $derived(labsChoice ?? inLabs);
 </script>
 
 {#if rail}
@@ -49,7 +54,9 @@
 					href={href(link.path)}
 					title={link.label}
 					aria-label={link.label}
-					aria-current={path === href(link.path) ? 'true' : undefined}
+					aria-current={path === href(link.path) || (link.path === '/labs' && inLabs)
+						? 'true'
+						: undefined}
 					onclick={onnavigate}
 				>
 					<link.icon size={20} aria-hidden="true" />
@@ -124,15 +131,48 @@
 		<li class="divider" aria-hidden="true"></li>
 		{#each extraLinks as link (link.path)}
 			<li>
-				<a
-					class="plain"
-					href={href(link.path)}
-					aria-current={path === href(link.path) ? 'page' : undefined}
-					onclick={onnavigate}
-				>
-					<link.icon size={20} aria-hidden="true" />
-					{link.label}
-				</a>
+				<div class="unit-row">
+					<a
+						class="plain"
+						href={href(link.path)}
+						aria-current={path === href(link.path) ? 'page' : undefined}
+						onclick={onnavigate}
+					>
+						<link.icon size={20} aria-hidden="true" />
+						{link.label}
+					</a>
+					{#if link.path === '/labs'}
+						<button
+							type="button"
+							class="expander"
+							aria-expanded={labsOpen}
+							aria-controls="nav-labs"
+							aria-label={`${labsOpen ? 'Hide' : 'Show'} lab exercises`}
+							onclick={() => (labsChoice = !labsOpen)}
+						>
+							{#if labsOpen}<ChevronDown size={18} aria-hidden="true" />{:else}<ChevronRight
+									size={18}
+									aria-hidden="true"
+								/>{/if}
+						</button>
+					{/if}
+				</div>
+				{#if link.path === '/labs'}
+					<ul id="nav-labs" class="topics" hidden={!labsOpen}>
+						{#each labs as lab (lab.slug)}
+							<li>
+								<a
+									href={href(labPath(lab))}
+									aria-current={path === href(labPath(lab)) ? 'page' : undefined}
+									onclick={onnavigate}
+								>
+									<span class="lab-no">{lab.no}</span>
+									<span>{lab.title}</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
 			</li>
 		{/each}
 	</ul>
@@ -190,7 +230,7 @@
 		align-items: stretch;
 	}
 
-	.unit {
+	.unit-row > a {
 		flex: 1;
 		min-width: 0;
 	}
@@ -227,6 +267,12 @@
 
 	.soon {
 		color: var(--ink-muted);
+	}
+
+	.lab-no {
+		flex: none;
+		width: 2.2em;
+		font-weight: 600;
 	}
 
 	.divider {

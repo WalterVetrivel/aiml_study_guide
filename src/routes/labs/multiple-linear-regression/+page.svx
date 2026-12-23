@@ -1,0 +1,164 @@
+---
+lab: multiple-linear-regression
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+</script>
+
+## Aim
+
+To write a program to implement a Multiple Linear Regression model using Python.
+
+## Algorithm
+
+1. Import the required libraries:
+   - pandas for data handling
+   - numpy for mathematical processing
+   - sklearn for splitting the data and applying regression algorithms
+   - LabelEncoder and OneHotEncoder from sklearn.preprocessing
+2. Read the dataset into a pandas DataFrame.
+3. Split the dataset into features and target using the iloc method.
+4. Encode the categorical feature in the feature set using the LabelEncoder and OneHotEncoder methods.
+5. Split the dataset into training and testing sets using the `train_test_split` function from sklearn.
+6. Create a LinearRegression object and use its fit method to train the model on the training data.
+7. Use the predict method of the LinearRegression object to predict the target values of the testing set.
+8. Print the actual and predicted target values using the `y_test` and `y_pred` variables.
+
+## Program: prepare the data
+
+### Read the dataset
+
+The file has 50 startups. Four columns are inputs: three kinds of spending and the state. The last column, *Profit*, is the output.
+
+<Code>
+
+```python
+import numpy as np
+import pandas as pd
+
+dataset = pd.read_csv('../Datasets/50_Startups.csv')
+dataset.head()
+```
+
+</Code>
+
+<Output title="First five rows">
+
+```text
+   R&D Spend  Administration  Marketing Spend       State     Profit
+0  165349.20       136897.80        471784.10    New York  192261.83
+1  162597.70       151377.59        443898.53  California  191792.06
+2  153441.51       101145.55        407934.54     Florida  191050.39
+3  144372.41       118671.85        383199.62    New York  182901.99
+4  142107.34        91391.77        366168.42     Florida  166187.94
+```
+
+</Output>
+
+<Code>
+
+```python
+# Data preprocessing
+X = dataset.iloc[:, :-1].values
+y = dataset.iloc[:, 4].values
+```
+
+</Code>
+
+### Encode the state
+
+The model needs numbers, but the state is text.
+
+1. `LabelEncoder` changes the names to numbers: California is 0, Florida is 1 and New York is 2.
+2. These numbers have an order that means nothing, because New York is not "more" than Florida. So `OneHotEncoder` makes *one column for each state*, with 1 for the correct state and 0 for the others.
+3. The last line drops the first of these columns.
+
+<Code>
+
+```python
+# Encoding the categorical feature (State)
+from sklearn.preprocessing import LabelEncoder, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+
+labelEncoder_X = LabelEncoder()
+X[:, 3] = labelEncoder_X.fit_transform(X[:, 3])
+
+ct = ColumnTransformer(
+    [('encoder', OneHotEncoder(), [3])], remainder='passthrough')
+X = np.array(ct.fit_transform(X), dtype=np.float64)
+X = X[:, 1:]   # drop one encoded column to avoid the dummy variable trap
+```
+
+</Code>
+
+<Callout type="remember" title="Dummy variable trap">
+
+The three state columns always add up to 1. If we know two of them, we know the third, so one column is not needed. Keeping it causes <Term id="multicollinearity">multicollinearity</Term>.
+
+</Callout>
+
+`ColumnTransformer` puts the encoded columns first. After one is dropped, the columns are: Florida, New York, R&D spend, administration and marketing spend.
+
+## Program: train and test the model
+
+The model learns from 40 startups and is tested on 10.
+
+<Code>
+
+```python
+# Splitting the dataset
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0)
+
+# Fitting the model
+from sklearn.linear_model import LinearRegression
+
+regressor = LinearRegression()
+regressor.fit(X_train, y_train)
+
+# Predicting the test set results
+y_pred = regressor.predict(X_test)
+print('Actual profits:\n', y_test)
+print('Predicted profits:\n', y_pred.round(2))
+```
+
+</Code>
+
+<Output>
+
+```text
+Actual profits:
+ [103282.38 144259.4  146121.95  77798.83 191050.39 105008.31  81229.06
+  97483.56 110352.25 166187.94]
+Predicted profits:
+ [103015.2  132582.28 132447.74  71976.1  178537.48 116161.24  67851.69
+  98791.73 113969.44 167921.07]
+```
+
+</Output>
+
+### Reading the output
+
+Compare the two lists by position. Some predictions are very close: for the first startup, the actual profit is 103,282.38 and the prediction is 103,015.20. The largest error is about 13,700, for the third startup.
+
+The learned coefficients show what matters. If R&D spending goes up by 1 and the other inputs stay the same, the predicted profit goes up by about 0.77. The coefficients of administration and marketing are much smaller, about 0.03 and 0.04. You can see them with `regressor.coef_`.
+
+## Result
+
+Thus, a Multiple Linear Regression model was implemented using Python, and the profits were predicted successfully.
+
+<KeyPoints>
+
+- Multiple linear regression uses *two or more inputs*.
+- Text categories need *one-hot encoding* before training.
+- Drop one encoded column to avoid the *dummy variable trap*.
+- A coefficient shows how the output changes when *one input goes up by 1* and the others stay the same.
+
+</KeyPoints>

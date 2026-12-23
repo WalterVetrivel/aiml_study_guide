@@ -1,0 +1,114 @@
+---
+lab: hierarchical-clustering
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+</script>
+
+## Aim
+
+To write a program to implement the Hierarchical clustering algorithm using Python.
+
+## Algorithm
+
+1. Import AgglomerativeClustering from sklearn.cluster, and pandas for data manipulation.
+2. Read the CSV file containing the animal data into a DataFrame called data.
+3. Initialise AgglomerativeClustering with the desired number of clusters (2).
+4. Call the `fit()` method on the AgglomerativeClustering object to perform the clustering.
+5. Get the cluster labels using the `labels_` attribute of the fitted AgglomerativeClustering object.
+6. Store the cluster labels in a variable called labels.
+7. Print the labels variable to display the cluster label of each data point.
+8. Use the resulting cluster labels for further analysis or business decisions.
+
+## Program: read the data
+
+Each row is an animal. The value is 1 if the animal has the feature and 0 if it does not.
+
+<Code>
+
+```python
+from sklearn.cluster import AgglomerativeClustering
+import pandas as pd
+
+# Read the data
+data = pd.read_csv('../Datasets/animals.csv')
+data
+```
+
+</Code>
+
+<Output title="The dataset">
+
+```text
+   Hair  Feathers  Eggs  Milk
+0     1         0     0     1
+1     1         0     0     1
+2     0         1     1     0
+3     0         1     1     0
+4     1         0     0     1
+5     0         0     1     0
+```
+
+</Output>
+
+## Program: find the clusters
+
+`AgglomerativeClustering` works *from the bottom up*. At the start, each animal is its own cluster. Then the two closest clusters are merged, again and again, until only 2 are left.
+
+There is no `predict` step here. The labels are ready after `fit`, in `labels_`.
+
+<Code>
+
+```python
+# Initialize AgglomerativeClustering
+hierarchical = AgglomerativeClustering(n_clusters=2)
+
+# Fit AgglomerativeClustering
+hierarchical.fit(data)
+
+# Get the cluster labels
+labels = hierarchical.labels_
+
+# Print the cluster labels
+print(labels)
+```
+
+</Code>
+
+<Output title="Cluster labels">
+
+```text
+[1 1 0 0 1 0]
+```
+
+</Output>
+
+### Reading the output
+
+| Animals (row) | Features | Cluster |
+| --- | --- | --- |
+| 0, 1, 4 | Hair and milk | 1 |
+| 2, 3 | Feathers and eggs | 0 |
+| 5 | Eggs only | 0 |
+
+- Cluster 1 looks like *mammals*: they have hair and give milk.
+- Cluster 0 has the animals that *lay eggs*.
+- Animal 5 has no feathers, but it is still closer to the birds. It is different from them in only *one* feature, and different from the mammals in *three*.
+
+The algorithm does not know the words "mammal" or "bird". It only compares the numbers, and we give the clusters their meaning.
+
+## Result
+
+Thus, the Hierarchical clustering algorithm was implemented using Python, and the animals were divided into two clusters successfully.
+
+<KeyPoints>
+
+- Agglomerative clustering starts with *one cluster for each point* and merges the closest ones.
+- The merges make a *tree of clusters*, called a dendrogram.
+- The labels are in `labels_` after `fit`.
+- It has no random start, so the result is *the same every time*.
+
+</KeyPoints>

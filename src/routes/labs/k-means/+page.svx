@@ -1,0 +1,118 @@
+---
+lab: k-means
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+</script>
+
+## Aim
+
+To write a program to implement the K-Means clustering algorithm using Python.
+
+## Algorithm
+
+1. Import KMeans from sklearn.cluster, and pandas for data manipulation.
+2. Read the CSV file containing the customer purchase data into a DataFrame called data.
+3. Create a KMeans object with the desired number of clusters (2).
+4. Call the `fit()` method on the KMeans object to perform the clustering.
+5. Call the `predict()` method on the fitted KMeans object to assign the data points to clusters.
+6. Store the predicted cluster labels in a variable called labels.
+7. Print the labels variable to display the cluster label of each data point.
+8. Use the resulting cluster labels for further analysis or business decisions.
+
+## Program: read the data
+
+Each row is a customer. *Amount* is the money spent, and *Frequency* is the number of visits to the store. There are no labels, so this is <Term id="unsupervised-learning">unsupervised learning</Term>.
+
+<Code>
+
+```python
+from sklearn.cluster import KMeans
+import pandas as pd
+
+# Read the data
+data = pd.read_csv('../Datasets/customer_purchases.csv')
+data
+```
+
+</Code>
+
+<Output title="The dataset">
+
+```text
+   Amount  Frequency
+0      20          2
+1      25          2
+2      30          1
+3      40          1
+4      50          3
+5      60          4
+6      70          3
+7      80          2
+8      90          1
+```
+
+</Output>
+
+## Program: find the clusters
+
+`n_clusters=2` is K, the number of clusters. We must choose it before training. K-means starts from random <Term id="centroid">centroids</Term>, and `random_state=0` makes the start the same every time.
+
+<Code>
+
+```python
+# Initialize KMeans
+kmeans = KMeans(n_clusters=2, random_state=0)
+
+# Fit KMeans
+kmeans.fit(data)
+
+# Predict the cluster labels
+labels = kmeans.predict(data)
+
+# Print the cluster labels
+print(labels)
+```
+
+</Code>
+
+<Output title="Cluster labels">
+
+```text
+[0 0 0 0 0 1 1 1 1]
+```
+
+</Output>
+
+### Reading the output
+
+There is one label for each customer, in the same order as the dataset.
+
+| Cluster | Customers (amount) | Centroid |
+| --- | --- | --- |
+| 0 | 20, 25, 30, 40, 50 | Amount 33, frequency 1.8 |
+| 1 | 60, 70, 80, 90 | Amount 75, frequency 2.5 |
+
+- Cluster 0 has the customers who spend *50 or less*, and cluster 1 has those who spend *60 or more*.
+- The numbers 0 and 1 are only *names*. With another random start, the same groups can have the opposite numbers.
+- The amount decides the groups. It goes from 20 to 90, but the frequency only goes from 1 to 4. To give both features a fair effect, scale the data first.
+- The customer who spends 50 is near the middle of the two groups. With another random start, this customer can move to the other cluster.
+
+*Use:* the store can send different offers to the two groups.
+
+## Result
+
+Thus, the K-Means clustering algorithm was implemented using Python, and the customers were divided into two clusters successfully.
+
+<KeyPoints>
+
+- K-means puts each point in the cluster with the *nearest centroid*.
+- You must choose *K* before you start.
+- The label numbers have *no meaning*. Only the groups matter.
+- The result can depend on the *random start* and on the *scale* of the features.
+
+</KeyPoints>

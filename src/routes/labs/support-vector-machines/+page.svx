@@ -1,0 +1,237 @@
+---
+lab: support-vector-machines
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import plot1 from './plot1.webp';
+</script>
+
+## Aim
+
+To write a program to implement a Support Vector Machine (SVM) model using Python.
+
+## Algorithm
+
+1. Import the necessary libraries: pandas, numpy, matplotlib.pyplot, and sklearn.
+2. Load the dataset using the pandas `read_csv` function and store it in the variable 'data'.
+3. Split the dataset into training and test samples using the `train_test_split` function from sklearn. Store them in the variables '`training_set`' and '`test_set`'.
+4. Separate the predictors and the target. Extract the first two columns as the predictors and the last column as the target variable. Store them in '`X_train`' and '`Y_train`' for the training set, and in '`X_test`' and '`Y_test`' for the test set.
+5. Encode the target variable using LabelEncoder from sklearn. Store the encoder in the variable 'le'.
+6. Initialise the SVM classifier using SVC from sklearn with the kernel type 'rbf' and `random_state` as 1.
+7. Fit the training data to the classifier using the `fit()` function.
+8. Predict the classes for the test set using the `predict()` function and store them in the variable '`Y_pred`'.
+9. Attach the predictions to the test set for comparison.
+10. Calculate the accuracy of the predictions using `confusion_matrix` from sklearn.
+11. Visualise the classifier using matplotlib. Use ListedColormap to colour the decision regions, and plot the training data with a legend using a scatter plot.
+
+## Program: read the data
+
+The file has 20 fruits: 10 apples and 10 oranges. Each one has a weight and a size.
+
+<Code>
+
+```python
+# Importing the dataset
+import pandas as pd
+
+data = pd.read_csv('../Datasets/apples_and_oranges.csv')
+data.head()
+```
+
+</Code>
+
+<Output title="First five rows">
+
+```text
+   Weight In Grams  Size in cm   Class
+0              120         6.0  Orange
+1              130         6.2  Orange
+2              140         6.4  Orange
+3              150         6.6  Orange
+4              160         6.8  Orange
+```
+
+</Output>
+
+## Program: train and test the SVM
+
+### Split the data
+
+16 fruits are for training and 4 are for testing. The first two columns are the inputs, and the third column is the class.
+
+<Code>
+
+```python
+# Splitting the dataset into training and test samples
+from sklearn.model_selection import train_test_split
+
+training_set, test_set = train_test_split(data, test_size=0.2, random_state=1)
+
+# Separating the predictors and the target
+X_train = training_set.iloc[:, 0:2].values
+Y_train = training_set.iloc[:, 2].values
+X_test = test_set.iloc[:, 0:2].values
+Y_test = test_set.iloc[:, 2].values
+```
+
+</Code>
+
+### Encode the classes
+
+`LabelEncoder` changes the class names to numbers in alphabetical order: Apple is 0 and Orange is 1. The program needs numbers later to draw the plot.
+
+<Code>
+
+```python
+# Encoding the target classes 'Apple' and 'Orange' as numbers
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+Y_train = le.fit_transform(Y_train)
+Y_test = le.transform(Y_test)
+```
+
+</Code>
+
+### Train the classifier
+
+`SVC` is the support vector classifier. The `rbf` <Term id="kernel">kernel</Term> allows curved boundaries.
+
+<Code>
+
+```python
+# Initializing the Support Vector Machine and fitting the training data
+from sklearn.svm import SVC
+
+classifier = SVC(kernel='rbf', random_state=1)
+classifier.fit(X_train, Y_train)
+```
+
+</Code>
+
+### Predict and compare
+
+The program predicts the class of each test fruit. `inverse_transform` changes the numbers back to names. The accuracy is the sum of the diagonal of the <Term id="confusion-matrix">confusion matrix</Term>, which holds the correct predictions, divided by the number of test fruits.
+
+<Code>
+
+```python
+# Predicting the classes for the test set
+Y_pred = classifier.predict(X_test)
+
+# Attaching the predictions to the test set for comparison
+test_set["Predictions"] = le.inverse_transform(Y_pred)
+print(test_set)
+
+# Calculating the accuracy of the predictions using the confusion matrix
+from sklearn.metrics import confusion_matrix
+
+cm = confusion_matrix(Y_test, Y_pred)
+accuracy = float(cm.diagonal().sum()) / len(Y_test)
+print("\nAccuracy of SVM for the given dataset:", accuracy)
+```
+
+</Code>
+
+<Output>
+
+```text
+    Weight In Grams  Size in cm   Class Predictions
+3               150         6.6  Orange      Orange
+16              175         7.1   Apple       Apple
+6               180         7.2   Apple       Apple
+10              115         5.9  Orange      Orange
+
+Accuracy of SVM for the given dataset: 1.0
+```
+
+</Output>
+
+### Reading the output
+
+The *Class* and *Predictions* columns are the same in all four rows, so the accuracy is 1.0 (100%). This is a very easy problem: every orange in the data is lighter and smaller than every apple. The test set has only 4 fruits, so do not expect 100% on real data.
+
+## Program: plot the decision regions
+
+### Predict every point of a grid
+
+`np.meshgrid` makes a grid of points that covers the whole chart. The classifier predicts the class of *every* point in the grid.
+
+<Code>
+
+```python
+# Visualizing the classifier
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+
+plt.figure(figsize=(7, 7))
+X_set, y_set = X_train, Y_train
+
+X1, X2 = np.meshgrid(
+    np.arange(X_set[:, 0].min() - 1, X_set[:, 0].max() + 1, step=0.1),
+    np.arange(X_set[:, 1].min() - 1, X_set[:, 1].max() + 1, step=0.01)
+)
+Z = classifier.predict(np.array([X1.ravel(), X2.ravel()]).T)
+```
+
+</Code>
+
+### Draw the regions and the fruits
+
+`contourf` colours each point of the grid by its predicted class: black for apple and white for orange. Then the training fruits are drawn on top, one class at a time.
+
+<Code>
+
+```python
+plt.contourf(X1, X2, Z.reshape(X1.shape), alpha=0.75,
+             cmap=ListedColormap(('black', 'white')))
+plt.xlim(X1.min(), X1.max())
+plt.ylim(X2.min(), X2.max())
+
+colors = ('red', 'orange')
+
+for i, j in enumerate(np.unique(y_set)):
+    plt.scatter(X_set[y_set == j, 0], X_set[y_set == j, 1],
+                color=colors[i], label=le.classes_[j])
+
+plt.title('Apples Vs Oranges')
+plt.xlabel('Weight in grams')
+plt.ylabel('Size in cm')
+plt.legend()
+plt.show()
+```
+
+</Code>
+
+<Output title="Decision regions" src={plot1} alt="Decision regions of the SVM. Below about 165 grams the region is white for oranges, and above it the region is black for apples. All the training points lie in the correct region." width={1230} height={1264} />
+
+### Reading the plot
+
+- The place where the colour changes is the <Term id="decision-boundary">decision boundary</Term>, at about 165 grams.
+- All the orange points are in the white region and all the red points (apples) are in the black region, so there are no training errors.
+- The boundary is almost *vertical*. The weights go from 115 to 210, but the sizes only go from 5.9 to 7.8. The weight has much larger numbers, so it decides almost everything.
+
+<Callout type="remember">
+
+An SVM uses distances. When the features have very different ranges, use <Term id="standardisation">standardisation</Term> first, for example with `StandardScaler`, so that each feature has a fair effect.
+
+</Callout>
+
+## Result
+
+Thus, an SVM model was implemented using Python to classify apples and oranges, and its decision regions were visualised successfully.
+
+<KeyPoints>
+
+- An SVM finds the boundary with the *largest margin* between the classes.
+- The *RBF kernel* allows a curved boundary.
+- To plot the regions, predict the class of *every point in a grid*.
+- *Scale the features* when their ranges are very different.
+
+</KeyPoints>

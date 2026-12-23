@@ -1,0 +1,141 @@
+---
+lab: decision-trees
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import plot1 from './plot1.webp';
+</script>
+
+## Aim
+
+To write a program to implement a Decision Tree model using Python.
+
+## Algorithm
+
+1. Import the required libraries:
+   - pandas for data handling
+   - DecisionTreeClassifier from sklearn.tree
+   - `plot_tree` from sklearn.tree for plotting the decision tree
+   - matplotlib for displaying the plot
+2. Create the input data and store it in a pandas DataFrame.
+3. Split the data into features and target.
+4. Create a DecisionTreeClassifier object with Gini impurity as the criterion.
+5. Use the fit method to train the model on the data.
+6. Visualise the result using the `plot_tree` method.
+
+## Program: create the data
+
+The dataset is small, so the program creates it. Each column of the table has 10 people. *eligible* is the class: 1 means yes and 0 means no.
+
+<Code>
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.tree import plot_tree
+
+# Create the input data
+data = {
+    'income': [20, 30, 40, 50, 60, 70, 80, 90, 100, 110],
+    'credit_score': [50, 60, 70, 80, 90, 100, 110, 120, 130, 140],
+    'eligible': [0, 0, 0, 1, 1, 1, 1, 1, 1, 1]
+}
+
+df = pd.DataFrame(data)
+df.head()
+```
+
+</Code>
+
+<Output title="First five rows">
+
+```text
+   income  credit_score  eligible
+0      20            50         0
+1      30            60         0
+2      40            70         0
+3      50            80         1
+4      60            90         1
+```
+
+</Output>
+
+## Program: train and draw the tree
+
+The inputs *X* are the income and the credit score, and the target *y* is `eligible`. The option `criterion='gini'` tells the tree to choose the split with the lowest <Term id="gini">Gini impurity</Term>.
+
+<Code>
+
+```python
+# Split the data into features and target
+X = df.drop(['eligible'], axis=1)
+y = df['eligible']
+
+# Create a decision tree classifier with Gini impurity
+clf = DecisionTreeClassifier(criterion='gini', random_state=0)
+
+# Fit the classifier to the data
+clf.fit(X, y)
+```
+
+</Code>
+
+`plot_tree` draws the tree. With `filled=True`, the colour of a box shows its class, and a strong colour means a pure node.
+
+<Code>
+
+```python
+# Plot the decision tree
+plot_tree(
+    clf,
+    feature_names=X.columns,
+    class_names=['Not eligible', 'Eligible'],
+    filled=True
+)
+plt.show()
+```
+
+</Code>
+
+<Output title="Decision tree" src={plot1} alt="Decision tree with one split. The root asks if the credit score is at most 75. The true branch leads to the class Not eligible with 3 samples, and the false branch leads to Eligible with 7 samples." width={1032} height={779} />
+
+## Reading the tree
+
+Each box shows these lines:
+
+| Line | Meaning in the root box |
+| --- | --- |
+| `credit_score <= 75.0` | The question. If the answer is yes, go left (True). If not, go right (False). |
+| `gini = 0.42` | How mixed the classes are. 0 means only one class. |
+| `samples = 10` | The number of people in this node |
+| `value = [3, 7]` | 3 people are not eligible and 7 are eligible |
+| `class = Eligible` | The class with the most people |
+
+The Gini impurity of the root is 1 − (0.3² + 0.7²) = *0.42*. Both leaves have a Gini impurity of 0, so one question is enough to separate the classes.
+
+<Callout type="remember">
+
+In this data, the income separates the classes equally well: `income <= 45` gives the same two groups. When two splits are equally good, scikit-learn chooses one at random. The option `random_state=0` makes it choose the same one every time.
+
+</Callout>
+
+*Example:* a new person has a credit score of 72. This is not more than 75, so the tree predicts *Not eligible*.
+
+## Result
+
+Thus, a Decision Tree model was implemented and visualised using Python successfully.
+
+<KeyPoints>
+
+- A decision tree asks one question in each *internal node* and gives the class in each *leaf*.
+- *Gini impurity* is 0 when a node has only one class.
+- The tree chooses the split that makes the child nodes *as pure as possible*.
+- `value` shows the number of samples *of each class*.
+
+</KeyPoints>
