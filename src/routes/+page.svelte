@@ -35,6 +35,25 @@
 		</div>
 	</header>
 
+	<section aria-labelledby="units">
+		<h2 id="units">Units</h2>
+		<UnitFolders />
+		<div class="tools">
+			<a class="card more" href={href('/syllabus')}>
+				<span class="icon" aria-hidden="true"><Map size={22} /></span>
+				<span class="title">Syllabus map</span>
+				<span class="tag">All units</span>
+				<span class="desc">Every syllabus line, linked to the page that teaches it.</span>
+			</a>
+			<a class="card more" href={href('/labs')}>
+				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
+				<span class="title">Labs</span>
+				<span class="tag">{labs.length} exercises</span>
+				<span class="desc">The lab programs, explained part by part, with their outputs.</span>
+			</a>
+		</div>
+	</section>
+
 	<section class="how" aria-labelledby="how">
 		<h2 id="how">Using this guide</h2>
 		<ol class="steps">
@@ -63,23 +82,6 @@
 		</ol>
 	</section>
 
-	<section aria-labelledby="units">
-		<h2 id="units">Units</h2>
-		<UnitFolders />
-		<a class="card more" href={href('/syllabus')}>
-			<span class="icon" aria-hidden="true"><Map size={22} /></span>
-			<span class="title">Syllabus map</span>
-			<span class="tag">All units</span>
-			<span class="desc">Every syllabus line, linked to the page that teaches it.</span>
-		</a>
-		<a class="card more" href={href('/labs')}>
-			<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
-			<span class="title">Labs</span>
-			<span class="tag">{labs.length} exercises</span>
-			<span class="desc">The lab programs, explained part by part, with their outputs.</span>
-		</a>
-	</section>
-
 	<section class="disclaimer" aria-labelledby="disclaimer">
 		<h2 id="disclaimer">Disclaimer</h2>
 		<p>
@@ -102,8 +104,8 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		min-height: 380px;
-		padding: var(--space-6);
+		min-height: 232px;
+		padding: var(--space-4) var(--space-6);
 		overflow: hidden;
 		border: var(--border);
 		border-radius: var(--radius);
@@ -120,9 +122,9 @@
 		position: relative;
 		z-index: 1;
 		display: grid;
-		gap: var(--space-5);
+		gap: var(--space-3);
 		justify-items: start;
-		padding: var(--space-6);
+		padding: var(--space-4) var(--space-5);
 		border: var(--border);
 		border-radius: var(--radius);
 		background: var(--surface);
@@ -130,7 +132,7 @@
 	}
 
 	h1 {
-		font-size: clamp(2rem, 5vw, 3rem);
+		font-size: clamp(1.75rem, 4vw, 2.375rem);
 		line-height: 1.1;
 	}
 
@@ -179,6 +181,12 @@
 	.steps li:nth-child(even) .icon,
 	.more .icon {
 		background: var(--blue-tint);
+	}
+
+	.tools {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		gap: var(--space-4);
 	}
 
 	.more {
@@ -244,16 +252,12 @@
 		.hero {
 			display: block;
 			min-height: 0;
-			padding: var(--space-4) var(--space-4) 230px;
+			padding: var(--space-4) var(--space-4) 130px;
 		}
 
 		.hero-art {
 			top: auto;
-			height: 250px;
-		}
-
-		.hero-text {
-			padding: var(--space-5);
+			height: 150px;
 		}
 	}
 </style>

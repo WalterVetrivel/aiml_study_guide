@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Lightbulb } from '@lucide/svelte';
+	import { KeyRound } from '@lucide/svelte';
 
 	let { children }: { children: Snippet } = $props();
 </script>
 
 <section class="keypoints" aria-labelledby="key-points">
 	<h2 id="key-points" data-toc-group="revise" data-toc-label="Key points">
-		<Lightbulb size={24} aria-hidden="true" /> Key points
+		<KeyRound size={24} aria-hidden="true" /> Key points
 	</h2>
 	<div class="body">{@render children()}</div>
 </section>

@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import '#lib/design/base.css';
 	import { page } from '$app/state';
+	import Landscape from '#lib/components/layout/Landscape.svelte';
 	import TopBar from '#lib/components/layout/TopBar.svelte';
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
 	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
@@ -25,6 +26,7 @@
 
 <div class="site {accent}">
 	<a class="skip" href="#main">Skip to content</a>
+	<Landscape />
 	<TopBar />
 	<div class="shell" class:collapsed={ui.sidebarCollapsed}>
 		<Sidebar />

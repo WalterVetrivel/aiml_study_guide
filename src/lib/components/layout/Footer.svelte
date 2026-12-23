@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { href } from '#lib/paths';
-	import { SITE_NAME } from '#lib/data/nav';
 	import { extraLinks } from './extraLinks';
 	import { CodeXml } from '@lucide/svelte';
 </script>
@@ -23,9 +22,6 @@
 				</a>
 			</li>
 		</ul>
-		<p class="small">
-			{SITE_NAME}. Content is based on the unit notes, Russell and Norvig, and Alpaydin.
-		</p>
 	</div>
 </footer>
 
@@ -68,10 +64,5 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-1);
-	}
-
-	.small {
-		font-size: var(--text-small);
-		color: var(--ink-muted);
 	}
 </style>

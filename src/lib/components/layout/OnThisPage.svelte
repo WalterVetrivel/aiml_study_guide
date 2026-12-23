@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		KeyRound,
 		Lightbulb,
 		ListChecks,
 		BookOpen,
@@ -25,7 +26,7 @@
 
 	const iconFor = (id: string) =>
 		id === 'key-points'
-			? Lightbulb
+			? KeyRound
 			: id === 'quiz'
 				? ListChecks
 				: id === 'further-reading'
@@ -93,18 +94,14 @@
 		gap: 6px;
 		padding: 1px var(--space-2);
 		margin-bottom: var(--space-1);
-		border-radius: var(--radius);
-		background: var(--green-tint);
-		font-weight: 500;
+		color: var(--green-ink);
+		font-weight: 700;
 	}
 
-	.revise .group-label {
-		background: var(--note);
-	}
-
+	.revise .group-label,
 	.practise .group-label,
 	.explore .group-label {
-		background: var(--blue-tint);
+		color: var(--blue-ink);
 	}
 
 	ul {
