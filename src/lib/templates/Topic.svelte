@@ -11,10 +11,14 @@
 	 * for pages that are not topics, such as the style guide. An optional
 	 * `reading` list adds Further reading after the quiz. Related videos come
 	 * from src/lib/data/videos.ts, keyed by topic id.
+	 * Lab pages set `lab` (a slug from labs.ts) instead of id.
 	 */
 	import type { Snippet } from 'svelte';
 	import { onDestroy } from 'svelte';
-	import { topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
+	import { prevNext, topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
+	import { labBySlug, labsForTopic, labTopics, prevNextLab, topicLink } from '#lib/data/labs';
+	import LabLinks from '#lib/components/labs/LabLinks.svelte';
+	import LabSource from '#lib/components/labs/LabSource.svelte';
 	import TextbookRefs from '#lib/components/content/TextbookRefs.svelte';
 	import DisclaimerNote from '#lib/components/content/DisclaimerNote.svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
@@ -25,6 +29,7 @@
 
 	interface Props {
 		id?: string;
+		lab?: string;
 		title?: string;
 		summary?: string;
 		refs?: TextbookRef[];
@@ -32,12 +37,23 @@
 		children: Snippet;
 	}
 
-	let { id, title, summary, refs, reading, children }: Props = $props();
+	let { id, lab: labSlug, title, summary, refs, reading, children }: Props = $props();
 
 	const topic = $derived(id ? topicById(id) : undefined);
+	const lab = $derived(labSlug ? labBySlug(labSlug) : undefined);
 	const unit = $derived(topic ? unitByNumber(topic.unit) : undefined);
-	const pageTitle = $derived(topic?.title ?? title ?? '');
-	const pageSummary = $derived(topic?.summary ?? summary ?? '');
+	// A lab takes the colour of the unit that teaches it
+	const accent = $derived(
+		unit?.accent ?? (lab && unitByNumber(labTopics(lab)[0].unit).accent) ?? ''
+	);
+	const pageTitle = $derived(topic?.title ?? lab?.title ?? title ?? '');
+	const pageSummary = $derived(topic?.summary ?? lab?.summary ?? summary ?? '');
+	const relatedLabs = $derived(id ? labsForTopic(id) : []);
+	const links = $derived.by(() => {
+		if (labSlug) return prevNextLab(labSlug);
+		const { prev, next } = id ? prevNext(id) : {};
+		return { prev: prev && topicLink(prev), next: next && topicLink(next) };
+	});
 	const pageRefs = $derived(topic?.refs ?? refs ?? []);
 	const videos = $derived(videosFor(id));
 
@@ -51,16 +67,18 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle} | {SITE_NAME}</title>
+	<title>{pageTitle}{lab ? ' lab' : ''} | {SITE_NAME}</title>
 	{#if pageSummary}<meta name="description" content={pageSummary} />{/if}
 </svelte:head>
 
-<div class="topic {unit?.accent ?? ''}">
+<div class="topic {accent}">
 	<header class="header">
 		{#if unit}<p class="tag filled">Unit {unit.number}: {unit.title}</p>{/if}
+		{#if lab}<p class="tag filled">Exercise {lab.no}</p>{/if}
 		<h1>{pageTitle}</h1>
 		{#if pageSummary}<p class="summary">{pageSummary}</p>{/if}
 		<TextbookRefs refs={pageRefs} />
+		{#if lab}<LabSource {lab} />{/if}
 	</header>
 
 	<div class="layout">
@@ -70,7 +88,8 @@
 				{@render children()}
 				<ExploreFurther {reading} {videos} />
 			</article>
-			{#if topic}<PrevNext id={topic.id} />{/if}
+			{#if relatedLabs.length}<LabLinks labs={relatedLabs} />{/if}
+			<PrevNext {...links} kind={lab ? 'exercises' : 'topics'} />
 		</div>
 		<aside class="rightnav">
 			<OnThisPage />

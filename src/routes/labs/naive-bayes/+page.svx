@@ -1,0 +1,513 @@
+---
+lab: naive-bayes
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+</script>
+
+## Aim
+
+To write a program to implement a naive Bayes model using Python.
+
+## Algorithm
+
+1. Import the required libraries:
+   - pandas for data handling
+   - sklearn for splitting the data and applying classification algorithms
+   - CountVectoriser for vectorising the text data
+   - MultinomialNB for the naive Bayes algorithm
+   - metrics for evaluating the model
+2. Read the dataset into a pandas DataFrame.
+3. Rename the columns to appropriate names.
+4. Remove any unnecessary columns from the DataFrame.
+5. Convert the class labels to numeric values (0 for ham and 1 for spam) using a lambda function.
+6. Split the dataset into training and testing sets using the `train_test_split` function from sklearn.
+7. Create a CountVectoriser object to convert the text data into vectors.
+8. Use the `fit_transform` method of the CountVectoriser object to transform the training set into feature vectors.
+9. Use the transform method of the CountVectoriser object to transform the testing set into feature vectors.
+10. Create a MultinomialNB object for naive Bayes classification.
+11. Use the fit method of the MultinomialNB object to train the model on the training data.
+12. Use the predict method of the MultinomialNB object to predict the class labels of the testing set.
+13. Use the metrics from sklearn to evaluate the performance of the model:
+   - Use `accuracy_score` to calculate the accuracy of the model.
+   - Use `confusion_matrix` to calculate the confusion matrix of the model.
+   - Use `classification_report` to generate a report on the precision, recall, and F1-score of the model.
+
+## Program: prepare the data
+
+### Read the dataset
+
+The file has 5,572 text messages. Column `v1` is the class, and column `v2` is the message. *Ham* means a normal message.
+
+<Code>
+
+```python
+import pandas as pd
+
+df = pd.read_csv('../Datasets/spam.csv', encoding='utf-8')
+df
+```
+
+</Code>
+
+<Output>
+
+```text
+        v1                                                 v2 Unnamed: 2  \
+0      ham  Go until jurong point, crazy.. Available only ...        NaN
+1      ham                      Ok lar... Joking wif u oni...        NaN
+2     spam  Free entry in 2 a wkly comp to win FA Cup fina...        NaN
+3      ham  U dun say so early hor... U c already then say...        NaN
+4      ham  Nah I don't think he goes to usf, he lives aro...        NaN
+...    ...                                                ...        ...
+5567  spam  This is the 2nd time we have tried 2 contact u...        NaN
+5568   ham              Will Ì_ b going to esplanade fr home?        NaN
+5569   ham  Pity, * was in mood for that. So...any other s...        NaN
+5570   ham  The guy did some bitching but I acted like i'd...        NaN
+5571   ham                         Rofl. Its true to its name        NaN
+
+     Unnamed: 3 Unnamed: 4
+0           NaN        NaN
+1           NaN        NaN
+2           NaN        NaN
+3           NaN        NaN
+4           NaN        NaN
+...         ...        ...
+5567        NaN        NaN
+5568        NaN        NaN
+5569        NaN        NaN
+5570        NaN        NaN
+5571        NaN        NaN
+
+[5572 rows x 5 columns]
+```
+
+</Output>
+
+The mark `\\` at the end of the first line means that the table is too wide, so pandas prints the other columns below. `NaN` means that the cell is empty.
+
+### Clean the columns
+
+First, give the two useful columns clear names.
+
+<Code>
+
+```python
+df = df.rename(columns={"v1": "class_label", "v2": "message"})
+df
+```
+
+</Code>
+
+<Output>
+
+```text
+     class_label                                            message  \
+0            ham  Go until jurong point, crazy.. Available only ...
+1            ham                      Ok lar... Joking wif u oni...
+2           spam  Free entry in 2 a wkly comp to win FA Cup fina...
+3            ham  U dun say so early hor... U c already then say...
+4            ham  Nah I don't think he goes to usf, he lives aro...
+...          ...                                                ...
+5567        spam  This is the 2nd time we have tried 2 contact u...
+5568         ham              Will Ì_ b going to esplanade fr home?
+5569         ham  Pity, * was in mood for that. So...any other s...
+5570         ham  The guy did some bitching but I acted like i'd...
+5571         ham                         Rofl. Its true to its name
+
+     Unnamed: 2 Unnamed: 3 Unnamed: 4
+0           NaN        NaN        NaN
+1           NaN        NaN        NaN
+2           NaN        NaN        NaN
+3           NaN        NaN        NaN
+4           NaN        NaN        NaN
+...         ...        ...        ...
+5567        NaN        NaN        NaN
+5568        NaN        NaN        NaN
+5569        NaN        NaN        NaN
+5570        NaN        NaN        NaN
+5571        NaN        NaN        NaN
+
+[5572 rows x 5 columns]
+```
+
+</Output>
+
+The other three columns are almost empty, so drop them.
+
+<Code>
+
+```python
+df = df.drop(['Unnamed: 2', 'Unnamed: 3', 'Unnamed: 4'], axis=1)
+df
+```
+
+</Code>
+
+<Output>
+
+```text
+     class_label                                            message
+0            ham  Go until jurong point, crazy.. Available only ...
+1            ham                      Ok lar... Joking wif u oni...
+2           spam  Free entry in 2 a wkly comp to win FA Cup fina...
+3            ham  U dun say so early hor... U c already then say...
+4            ham  Nah I don't think he goes to usf, he lives aro...
+...          ...                                                ...
+5567        spam  This is the 2nd time we have tried 2 contact u...
+5568         ham              Will Ì_ b going to esplanade fr home?
+5569         ham  Pity, * was in mood for that. So...any other s...
+5570         ham  The guy did some bitching but I acted like i'd...
+5571         ham                         Rofl. Its true to its name
+
+[5572 rows x 2 columns]
+```
+
+</Output>
+
+### Count the classes
+
+<Code>
+
+```python
+df.class_label.value_counts()
+```
+
+</Code>
+
+<Output>
+
+```text
+class_label
+ham     4825
+spam     747
+Name: count, dtype: int64
+```
+
+</Output>
+
+Only 747 of the 5,572 messages (about 13%) are spam. The classes are *imbalanced*. A model that always says "ham" would be right for 87% of the messages, so accuracy alone is not enough to judge a model here.
+
+### Convert the labels to numbers
+
+The model needs numbers, so spam becomes 1 and ham becomes 0.
+
+<Code>
+
+```python
+# Convert the class label from string to numeric
+df["class_label"] = df["class_label"].apply(lambda x: 1 if x == "spam" else 0)
+df
+```
+
+</Code>
+
+<Output>
+
+```text
+      class_label                                            message
+0               0  Go until jurong point, crazy.. Available only ...
+1               0                      Ok lar... Joking wif u oni...
+2               1  Free entry in 2 a wkly comp to win FA Cup fina...
+3               0  U dun say so early hor... U c already then say...
+4               0  Nah I don't think he goes to usf, he lives aro...
+...           ...                                                ...
+5567            1  This is the 2nd time we have tried 2 contact u...
+5568            0              Will Ì_ b going to esplanade fr home?
+5569            0  Pity, * was in mood for that. So...any other s...
+5570            0  The guy did some bitching but I acted like i'd...
+5571            0                         Rofl. Its true to its name
+
+[5572 rows x 2 columns]
+```
+
+</Output>
+
+### Split the data
+
+The model learns from 70% of the messages. We keep 30% to test it on messages that it has not seen. With `random_state=0`, the split is the same every time.
+
+<Code>
+
+```python
+from sklearn.model_selection import train_test_split
+
+x_train, x_test, y_train, y_test = train_test_split(
+    df['message'],
+    df['class_label'],
+    test_size=0.3,
+    random_state=0
+)
+
+y_train.value_counts()
+```
+
+</Code>
+
+<Output title="Training set">
+
+```text
+class_label
+0    3391
+1     509
+Name: count, dtype: int64
+```
+
+</Output>
+
+<Code>
+
+```python
+y_test.value_counts()
+```
+
+</Code>
+
+<Output title="Testing set">
+
+```text
+class_label
+0    1434
+1     238
+Name: count, dtype: int64
+```
+
+</Output>
+
+## Program: turn words into numbers
+
+`CountVectorizer` makes a list of all the words in the training messages. Each message then becomes a row of word counts. *Stop words* are common words such as "the" and "is". They say little about the class, so they are removed.
+
+<Code>
+
+```python
+from sklearn.feature_extraction.text import CountVectorizer
+
+vectorizer = CountVectorizer(
+    lowercase=True,        # convert to lowercase before tokenizing
+    stop_words='english'   # remove stop words
+)
+
+x_train_transformed = vectorizer.fit_transform(x_train)
+x_test_transformed = vectorizer.transform(x_test)
+x_train_transformed
+```
+
+</Code>
+
+<Output>
+
+```text
+<Compressed Sparse Row sparse matrix of dtype 'int64'
+        with 30363 stored elements and shape (3900, 6839)>
+```
+
+</Output>
+
+<Callout type="remember">
+
+Use `fit_transform` on the training data, but only `transform` on the testing data. The words must come from the training data alone, or the test is not fair.
+
+</Callout>
+
+The output shows 3,900 messages (rows) and 6,839 different words (columns). Most counts are 0, so only the 30,363 counts that are not 0 are stored. This is a *sparse matrix*. `toarray()` shows it as a normal array.
+
+<Code>
+
+```python
+x_train_transformed.toarray()
+```
+
+</Code>
+
+<Output>
+
+```text
+array([[0, 0, 0, ..., 0, 0, 0],
+       [0, 0, 0, ..., 0, 0, 0],
+       [0, 0, 0, ..., 0, 0, 0],
+       ...,
+       [0, 0, 0, ..., 0, 0, 0],
+       [0, 0, 0, ..., 0, 0, 0],
+       [0, 0, 0, ..., 0, 0, 0]], shape=(3900, 6839))
+```
+
+</Output>
+
+We see only zeros because NumPy prints just the corners of a large array.
+
+## Program: train and test the model
+
+`MultinomialNB` is the naive Bayes model for counts. `fit` learns how often each word appears in spam and in ham. `predict` then chooses the more probable class for each test message.
+
+<Code>
+
+```python
+from sklearn.naive_bayes import MultinomialNB
+
+classifier = MultinomialNB()
+classifier.fit(x_train_transformed, y_train)
+
+ytest_predicted_labels = classifier.predict(x_test_transformed)
+ytest_predicted_labels   # predicted labels for the test dataset
+```
+
+</Code>
+
+<Output>
+
+```text
+array([0, 0, 0, ..., 0, 0, 0], shape=(1672,))
+```
+
+</Output>
+
+<Code>
+
+```python
+print(y_test.count())
+```
+
+</Code>
+
+<Output>
+
+```text
+1672
+```
+
+</Output>
+
+<Code>
+
+```python
+y_test   # actual labels in the test dataset
+```
+
+</Code>
+
+<Output>
+
+```text
+4456    0
+690     0
+944     0
+3768    0
+1189    0
+       ..
+4833    0
+3006    0
+509     0
+1761    0
+1525    0
+Name: class_label, Length: 1672, dtype: int64
+```
+
+</Output>
+
+This last output shows the correct labels. The numbers on the left are the row numbers of the messages in the dataset.
+
+## Program: evaluate the model
+
+### Accuracy
+
+<Code>
+
+```python
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import classification_report
+
+print('Accuracy Score :', accuracy_score(y_test, ytest_predicted_labels))
+```
+
+</Code>
+
+<Output>
+
+```text
+Accuracy Score : 0.9850478468899522
+```
+
+</Output>
+
+The model is right for 98.5% of the test messages. This is much better than the 87% that we get by always saying "ham".
+
+### Confusion matrix
+
+<Code>
+
+```python
+results = confusion_matrix(y_test, ytest_predicted_labels)
+print(results)
+```
+
+</Code>
+
+<Output>
+
+```text
+[[1423   11]
+ [  14  224]]
+```
+
+</Output>
+
+In the output, each row is an actual class and each column is a predicted class:
+
+| | Predicted ham | Predicted spam |
+| --- | --- | --- |
+| *Actual ham* | 1,423 correct | 11 good messages marked as spam |
+| *Actual spam* | 14 spam messages missed | 224 correct |
+
+### Classification report
+
+<Code>
+
+```python
+print(classification_report(y_test, ytest_predicted_labels))
+```
+
+</Code>
+
+<Output>
+
+```text
+              precision    recall  f1-score   support
+
+           0       0.99      0.99      0.99      1434
+           1       0.95      0.94      0.95       238
+
+    accuracy                           0.99      1672
+   macro avg       0.97      0.97      0.97      1672
+weighted avg       0.98      0.99      0.99      1672
+```
+
+</Output>
+
+Read the row for class 1 (spam):
+
+- <Term id="precision">Precision</Term> is 0.95. When the model says "spam", it is right 95% of the time: 224 ÷ (224 + 11).
+- <Term id="recall">Recall</Term> is 0.94. The model finds 94% of all the spam: 224 ÷ (224 + 14).
+- <Term id="f1-score">F1-score</Term> is 0.95. It combines precision and recall.
+- *Support* is the number of test messages in the class.
+
+For a spam filter, precision is important, because users do not want to lose good messages.
+
+## Result
+
+Thus, a naive Bayes model was implemented using Python to classify messages as ham or spam, and its performance was evaluated successfully.
+
+<KeyPoints>
+
+- Text must become numbers first. `CountVectorizer` *counts the words* in each message.
+- `fit_transform` is for the *training data*, and `transform` is for the *testing data*.
+- `MultinomialNB` learns the probability of each word in each class.
+- With imbalanced classes, look at *precision, recall and the confusion matrix*, and not only at the accuracy.
+
+</KeyPoints>

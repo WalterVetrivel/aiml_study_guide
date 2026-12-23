@@ -1,0 +1,176 @@
+---
+lab: gradient-boosting
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import { href } from '#lib/paths';
+</script>
+
+## Aim
+
+To write a program to implement the Gradient Boosting ensembling technique using Python.
+
+## Algorithm
+
+1. Import the necessary libraries.
+2. Read the Boston Housing dataset from the boston.csv file.
+3. Select the CRIM, NOX, and RM features, and split the dataset into training and testing sets using the `train_test_split` method from the `model_selection` module.
+4. Instantiate a Gradient Boosting Regressor model from the ensemble module.
+5. Train the Gradient Boosting Regressor model on the training data using the fit method.
+6. Get the feature importance scores of the trained model using `feature_importances_`.
+7. Evaluate the performance of the model on the test data using the score method, which calculates the R-squared value.
+8. Instantiate a Linear Regression model from the `linear_model` module and fit it to the training data.
+9. Evaluate the performance of the Linear Regression model on the test data using the score method, and compare the two R-squared values.
+
+## Gradient boosting
+
+Gradient Boosting combines many decision trees, where each new tree is trained to reduce the residuals (errors) of the trees before it, using gradient descent to minimise the loss. It is a good fit for regression problems, and it can also be adapted to classification problems by using the logistic function, as in Logistic Regression. This exercise uses it for a regression problem, the Boston Housing dataset.
+
+*Example:* the real price is 24 and the first tree predicts 20. The residual is 4. The second tree learns to predict this 4, so that the sum gets closer to 24.
+
+## Program: read the data
+
+This part is in the same notebook as exercises 7.i and 7.ii, but it does not need them. It uses the Boston Housing dataset, the same as in <a href={href('/labs/random-forests')}>exercise 5.ii</a>.
+
+<Code>
+
+```python
+import pandas as pd
+
+boston = pd.read_csv('../Datasets/boston.csv')
+boston.columns
+```
+
+</Code>
+
+<Output title="Column names">
+
+```text
+Index(['CRIM', 'ZN', 'INDUS', 'CHAS', 'NOX', 'RM', 'AGE', 'DIS', 'RAD', 'TAX',
+       'PTRATIO', 'B', 'LSTAT', 'MEDV'],
+      dtype='str')
+```
+
+</Output>
+
+## Program: train the model
+
+### Choose the features
+
+The program uses only three inputs: the crime rate (`CRIM`), the nitric oxides in the air (`NOX`) and the average number of rooms (`RM`). The target is the median house price (`MEDV`).
+
+<Code>
+
+```python
+from sklearn.model_selection import train_test_split
+
+X = boston[['CRIM', 'NOX', 'RM']]
+y = boston['MEDV']
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=100)
+```
+
+</Code>
+
+### Train the trees
+
+The model has 100 trees with a depth of at most 4. The learning rate of 0.05 makes each tree correct only a small part of the error.
+
+<Code>
+
+```python
+from sklearn.ensemble import GradientBoostingRegressor
+
+regressor = GradientBoostingRegressor(n_estimators=100,
+                                      max_depth=4,
+                                      learning_rate=0.05,
+                                      random_state=100)
+regressor.fit(X_train, y_train)
+regressor.feature_importances_
+```
+
+</Code>
+
+<Output title="Feature importances">
+
+```text
+array([0.12887397, 0.20238912, 0.66873691])
+```
+
+</Output>
+
+The three importances are in the same order as the columns: CRIM 0.13, NOX 0.20 and RM 0.67. So the *number of rooms* is the most useful feature.
+
+## Program: compare two models
+
+### Score of gradient boosting
+
+For regression, `score` returns the <Term id="r-squared">R-squared</Term> value.
+
+<Code>
+
+```python
+# R2 score of the Gradient Boosting model
+regressor.score(X_test, y_test)
+```
+
+</Code>
+
+<Output>
+
+```text
+0.8100733829261386
+```
+
+</Output>
+
+### Score of linear regression
+
+<Code>
+
+```python
+from sklearn.linear_model import LinearRegression
+
+# R2 score of the Linear Regression model
+regressor_lin = LinearRegression().fit(X_train, y_train)
+regressor_lin.score(X_test, y_test)
+```
+
+</Code>
+
+<Output>
+
+```text
+0.5941434559407395
+```
+
+</Output>
+
+### Reading the scores
+
+R-squared tells us how much of the change in the prices the model explains. A value of 1 is perfect, and 0 is as good as always predicting the average price.
+
+| Model | R-squared | Meaning |
+| --- | --- | --- |
+| Gradient boosting | 0.81 | Explains about 81% of the variation |
+| Linear regression | 0.59 | Explains about 59% of the variation |
+
+Linear regression can only fit a flat plane. Trees can also learn relations that are *not straight*, so gradient boosting fits this data better.
+
+## Result
+
+Thus, the Gradient Boosting ensembling technique was implemented using Python, and its performance was compared with that of Linear Regression successfully.
+
+<KeyPoints>
+
+- Each new tree learns the *residuals* of the trees before it.
+- *Gradient descent* on the loss decides what each new tree must correct.
+- The *learning rate* controls how much each tree adds.
+- For regression, `score` returns *R-squared*, and not the accuracy.
+
+</KeyPoints>

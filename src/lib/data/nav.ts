@@ -729,7 +729,8 @@ export function breadcrumbs(pathname: string): Crumb[] {
 		return crumbs;
 	}
 
-	crumbs.push({ label: pages[clean] ?? humanise(first), href: clean });
+	crumbs.push({ label: pages[`/${first}`] ?? humanise(first), href: `/${first}` });
+	if (second) crumbs.push({ label: pages[clean] ?? humanise(second), href: clean });
 	return crumbs;
 }
 

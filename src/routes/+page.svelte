@@ -1,6 +1,15 @@
 <script lang="ts">
-	import { ArrowRight, BookOpen, Lightbulb, ListChecks, Hand, Map } from '@lucide/svelte';
+	import {
+		ArrowRight,
+		BookOpen,
+		FlaskConical,
+		Lightbulb,
+		ListChecks,
+		Hand,
+		Map
+	} from '@lucide/svelte';
 	import { SITE_NAME } from '#lib/data/nav';
+	import { labs } from '#lib/data/labs';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
 	import HeroArt from '#lib/components/pages/HeroArt.svelte';
 	import { href } from '#lib/paths';
@@ -57,11 +66,17 @@
 	<section aria-labelledby="units">
 		<h2 id="units">Units</h2>
 		<UnitFolders />
-		<a class="card syllabus" href={href('/syllabus')}>
+		<a class="card more" href={href('/syllabus')}>
 			<span class="icon" aria-hidden="true"><Map size={22} /></span>
 			<span class="title">Syllabus map</span>
 			<span class="tag">All units</span>
 			<span class="desc">Every syllabus line, linked to the page that teaches it.</span>
+		</a>
+		<a class="card more" href={href('/labs')}>
+			<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
+			<span class="title">Labs</span>
+			<span class="tag">{labs.length} exercises</span>
+			<span class="desc">The lab programs, explained part by part, with their outputs.</span>
 		</a>
 	</section>
 
@@ -162,11 +177,11 @@
 	}
 
 	.steps li:nth-child(even) .icon,
-	.syllabus .icon {
+	.more .icon {
 		background: var(--blue-tint);
 	}
 
-	.syllabus {
+	.more {
 		display: grid;
 		grid-template-columns: auto auto minmax(0, 1fr);
 		align-items: center;
@@ -177,12 +192,12 @@
 		transition: box-shadow var(--dur-hover) var(--ease);
 	}
 
-	.syllabus:hover {
+	.more:hover {
 		background: var(--button-hover);
 		color: var(--ink);
 	}
 
-	.syllabus .icon {
+	.more .icon {
 		grid-row: span 2;
 	}
 
@@ -192,7 +207,7 @@
 		font-weight: 600;
 	}
 
-	.syllabus .tag {
+	.more .tag {
 		justify-self: start;
 	}
 

@@ -19,7 +19,8 @@
 	];
 
 	// The route id has no base path, so this works the same before and after hydration
-	const isCurrent = (path: string) => page.route.id === path;
+	const isCurrent = (path: string) =>
+		page.route.id === path || (path === '/labs' && !!page.route.id?.startsWith('/labs/'));
 </script>
 
 <header class="topbar">

@@ -1,0 +1,123 @@
+---
+lab: adaboost
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import { href } from '#lib/paths';
+	import plot1 from './plot1.webp';
+</script>
+
+## Aim
+
+To write a program to implement the AdaBoost ensembling technique using Python.
+
+## Algorithm
+
+1. Import the necessary libraries.
+2. Use the training and testing sets of the iris dataset created in Ex. No. 7.i.
+3. Create an instance of the AdaBoost classifier.
+4. Train the classifier on the training data.
+5. Calculate and display the accuracy of the classifier on the test data.
+6. Plot the decision boundaries using the meshgrid and the `plot_contours` function defined in Ex. No. 7.i.
+7. Plot the actual data points of the three classes using the scatter function.
+
+<Callout type="remember">
+
+This program continues from <a href={href('/labs/averaging')}>exercise 7.i</a>, in the same notebook. Run that part first. It creates the training and testing sets, the grid and the function `plot_contours`.
+
+</Callout>
+
+## Program: train the classifier
+
+<Term id="adaboost">AdaBoost</Term> trains weak learners *one after another*. Each new learner gives more attention to the flowers that the earlier ones got wrong. By default, each weak learner is a <Term id="decision-stump">decision stump</Term>, a tree with only one split.
+
+- `n_estimators=100` is the largest number of weak learners.
+- `learning_rate=0.1` makes the effect of each learner smaller.
+
+<Code>
+
+```python
+from sklearn.ensemble import AdaBoostClassifier
+
+classifier_adb = AdaBoostClassifier(n_estimators=100,
+                                    random_state=100,
+                                    learning_rate=0.1)
+classifier_adb.fit(X_train, y_train)
+
+# Calculate the score
+classifier_adb.score(X_test, y_test)
+```
+
+</Code>
+
+<Output title="Score of AdaBoost">
+
+```text
+0.5789473684210527
+```
+
+</Output>
+
+### Reading the score
+
+AdaBoost gets 22 of the 38 test flowers right (57.9%). Compare the three models, which all use the same test set:
+
+| Model | Correct | Score |
+| --- | --- | --- |
+| Single KNN | 29 of 38 | 76.3% |
+| Bagging with KNN | 24 of 38 | 63.2% |
+| AdaBoost | 22 of 38 | 57.9% |
+
+AdaBoost is the lowest here. It has only two features, two of the classes overlap, and the learning rate is low.
+
+*Try it:* change the learning rate to 1.0, or use all four features, and compare the scores.
+
+## Program: plot the decision regions
+
+The code is the same as in exercise 7.i, but it uses the new classifier.
+
+<Code>
+
+```python
+# Plot the decision regions
+plot_contours(plt, classifier_adb, xx, yy,
+              cmap=plt.cm.coolwarm,
+              alpha=0.8)
+
+# Plot the actual data points of the three classes
+plt.scatter(X0, X1, c=iris.target,
+            cmap=plt.cm.coolwarm,
+            s=20, edgecolors='k',
+            alpha=0.2)
+plt.xlabel('Sepal length (cm)')
+plt.ylabel('Sepal width (cm)')
+plt.show()
+```
+
+</Code>
+
+<Output title="Decision regions of AdaBoost" src={plot1} alt="Decision regions of AdaBoost for sepal length and sepal width. The regions have straight horizontal and vertical borders. Versicolor is a narrow rectangle at the bottom between setosa on the left and virginica on the right." width={1138} height={876} />
+
+### Reading the plot
+
+All the borders are *straight lines*, horizontal or vertical. Each stump asks one question about one feature, such as "is the sepal length less than 5.45?". Many of these questions together make regions with corners. Compare this with the smoother borders of the KNN ensemble in exercise 7.i.
+
+Many versicolor flowers are in the red region, so AdaBoost predicts them as virginica.
+
+## Result
+
+Thus, the AdaBoost ensembling technique was implemented using Python, and its decision regions were visualised successfully.
+
+<KeyPoints>
+
+- AdaBoost trains weak learners *in sequence*. Bagging trains them *independently*.
+- Each new learner gives more weight to the examples that were *wrong before*.
+- With decision stumps, the borders are *horizontal and vertical lines*.
+- A lower *learning rate* needs more learners.
+
+</KeyPoints>

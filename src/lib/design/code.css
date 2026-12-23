@@ -12,10 +12,6 @@ pre.code {
 	tab-size: 4;
 }
 
-pre.twinkleplop .l {
-	display: block;
-}
-
 .tok.keyword {
 	font-weight: 600;
 	color: var(--code-keyword);

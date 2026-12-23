@@ -100,6 +100,14 @@ Every algorithm has an interactive `Figure` with a step-through or chart, and a 
 - No course codes anywhere. The content check fails on anything that looks like one.
 - No em dashes, emoji, exclamation marks or filler phrases.
 
+## Lab pages
+
+Each lab exercise is a page at `src/routes/labs/<slug>/+page.svx`. Its frontmatter has one line, `lab: <slug>`. The title, notebook, datasets and linked topics come from `src/lib/data/labs.ts`.
+
+- Sections: Aim, Algorithm, Program (one or more), Result, Key points.
+- Put each part of the program in `<Code>` with a `python` fence, and each output in `<Output>` with a `text` fence. For a plot, use `<Output src={plot1} alt="..." width={...} height={...} />` and describe what the plot shows in `alt`.
+- Copy the code and outputs from the notebooks in the lab repository without changes. If a notebook changes, update the page too.
+
 ## Sources
 
 The unit notes and slides come first. They decide what a page covers, how deep it goes and which examples it uses. The textbooks come second: use them to check that everything is correct and to fill small gaps. Do not reproduce them. Put useful extra detail from a textbook in a short `<Expandable>`, or leave it out. Textbook sections are listed in each topic's `refs` in `nav.ts`.

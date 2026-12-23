@@ -1,0 +1,250 @@
+---
+lab: bayesian-networks
+---
+
+<script>
+	import Code from '#lib/components/labs/Code.svelte';
+	import Output from '#lib/components/labs/Output.svelte';
+	import Callout from '#lib/components/content/Callout.svelte';
+	import Term from '#lib/components/content/Term.svelte';
+	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+</script>
+
+## Aim
+
+To write a program to implement a Bayesian Network using Python.
+
+## Algorithm
+
+1. Import the required libraries, such as numpy and pandas, along with DiscreteBayesianNetwork, DiscreteMLE, and VariableElimination from pgmpy.
+2. Read the heart.csv file using pandas and rename the 'diagnosis' column to 'heartdisease'.
+3. Replace the missing values '?' with NaN and drop the rows that contain them.
+4. Display sample instances from the dataset, along with its attributes and data types.
+5. Define a DiscreteBayesianNetwork object with its nodes and edges.
+6. Learn the Conditional Probability Distributions (CPDs) from the dataset using the fit function of the model object with the maximum likelihood estimator, DiscreteMLE.
+7. Use the VariableElimination class to perform inference with the Bayesian network using the query function.
+8. Print the probability of heart disease given the evidence restecg, and then given the evidence cp.
+
+## Dataset
+
+The dataset has records of 303 heart patients. The network uses these columns:
+
+| Column | Meaning |
+| --- | --- |
+| `age`, `sex` | Age in years; 1 is male and 0 is female |
+| `cp` | Type of chest pain, from 1 to 4. Type 2 is atypical angina. |
+| `exang` | 1 if exercise causes chest pain, or else 0 |
+| `restecg` | Result of the heart test (ECG) at rest: 0 is normal, 1 and 2 are not normal |
+| `chol` | Cholesterol level |
+| `heartdisease` | 0 is no disease. The numbers 1 to 4 mean that disease is present. |
+
+## Program: prepare the data
+
+### Import the libraries
+
+The library *pgmpy* builds Bayesian networks. The first two lines hide its messages about future changes, so that the output is easier to read.
+
+<Code>
+
+```python
+import warnings
+warnings.filterwarnings('ignore', category=FutureWarning)
+
+import numpy as np
+import pandas as pd
+from pgmpy.models import DiscreteBayesianNetwork
+from pgmpy.parameter_estimator import DiscreteMLE
+from pgmpy.inference import VariableElimination
+```
+
+</Code>
+
+### Read and clean the data
+
+The column names in the file have a space before them, and `skipinitialspace=True` removes it. Missing values are written as "?". The program changes them to `NaN` and drops those 6 rows, so 297 patients are left.
+
+<Code>
+
+```python
+# Read the dataset
+heartDisease = pd.read_csv('../Datasets/heart.csv', skipinitialspace=True)
+heartDisease = heartDisease.rename(columns={'diagnosis': 'heartdisease'})
+
+# Replace the missing values '?' with NaN and drop those rows
+heartDisease = heartDisease.replace('?', np.nan)
+heartDisease = heartDisease.dropna()
+
+print('Sample instances from the dataset are given below')
+print(heartDisease.head())
+
+print('\nAttributes and datatypes')
+print(heartDisease.dtypes)
+```
+
+</Code>
+
+<Output>
+
+```text
+Sample instances from the dataset are given below
+   age  sex  cp  trestbps  chol  fbs  restecg  thalach  exang  oldpeak  slope  \
+0   63    1   1       145   233    1        2      150      0      2.3      3
+1   67    1   4       160   286    0        2      108      1      1.5      2
+2   67    1   4       120   229    0        2      129      1      2.6      2
+3   37    1   3       130   250    0        0      187      0      3.5      3
+4   41    0   2       130   204    0        2      172      0      1.4      1
+
+    ca thal  heartdisease
+0  0.0  6.0             0
+1  3.0  3.0             2
+2  2.0  7.0             1
+3  0.0  3.0             0
+4  0.0  3.0             0
+
+Attributes and datatypes
+age               int64
+sex               int64
+cp                int64
+trestbps          int64
+chol              int64
+fbs               int64
+restecg           int64
+thalach           int64
+exang             int64
+oldpeak         float64
+slope             int64
+ca                  str
+thal                str
+heartdisease      int64
+dtype: object
+```
+
+</Output>
+
+`ca` and `thal` have the type `str` (text) because they had "?" values. This is not a problem, because the network does not use them.
+
+## Program: build the network
+
+### Define the structure
+
+Each pair is an arrow from a *parent* to a *child*. Age, sex, chest pain and exercise pain point to heart disease. Heart disease points to the ECG result and the cholesterol level.
+
+<Code>
+
+```python
+# Define the structure of the Bayesian network
+model = DiscreteBayesianNetwork([
+    ('age', 'heartdisease'),
+    ('sex', 'heartdisease'),
+    ('exang', 'heartdisease'),
+    ('cp', 'heartdisease'),
+    ('heartdisease', 'restecg'),
+    ('heartdisease', 'chol')
+])
+```
+
+</Code>
+
+### Learn the probabilities
+
+`fit` fills the <Term id="cpt">conditional probability table</Term> of each node. `DiscreteMLE` uses <Term id="mle">maximum likelihood</Term>: it counts how often each value appears in the data.
+
+<Code>
+
+```python
+# Learn the CPDs using only the columns that are in the network
+print('Learning CPD using Maximum likelihood estimators')
+model.fit(heartDisease[list(model.nodes())], estimator=DiscreteMLE())
+```
+
+</Code>
+
+### Ask questions
+
+<Term id="variable-elimination">Variable elimination</Term> calculates the exact answer to a query. The *evidence* is what we know about the patient. The first query knows the ECG result, and the second knows the type of chest pain.
+
+<Code>
+
+```python
+print('\nInferencing with Bayesian Network:')
+HeartDiseasetest_infer = VariableElimination(model)
+
+print('\n1. Probability of HeartDisease given evidence restecg = 1')
+q1 = HeartDiseasetest_infer.query(
+    variables=['heartdisease'], evidence={'restecg': 1})
+print(q1)
+
+print('\n2. Probability of HeartDisease given evidence cp = 2')
+q2 = HeartDiseasetest_infer.query(
+    variables=['heartdisease'], evidence={'cp': 2})
+print(q2)
+```
+
+</Code>
+
+<Output>
+
+```text
+Learning CPD using Maximum likelihood estimators
+
+Inferencing with Bayesian Network:
+
+1. Probability of HeartDisease given evidence restecg = 1
++-----------------+---------------------+
+| heartdisease    |   phi(heartdisease) |
++=================+=====================+
+| heartdisease(0) |              0.1012 |
++-----------------+---------------------+
+| heartdisease(1) |              0.0000 |
++-----------------+---------------------+
+| heartdisease(2) |              0.2392 |
++-----------------+---------------------+
+| heartdisease(3) |              0.2015 |
++-----------------+---------------------+
+| heartdisease(4) |              0.4581 |
++-----------------+---------------------+
+
+2. Probability of HeartDisease given evidence cp = 2
++-----------------+---------------------+
+| heartdisease    |   phi(heartdisease) |
++=================+=====================+
+| heartdisease(0) |              0.3610 |
++-----------------+---------------------+
+| heartdisease(1) |              0.2159 |
++-----------------+---------------------+
+| heartdisease(2) |              0.1373 |
++-----------------+---------------------+
+| heartdisease(3) |              0.1537 |
++-----------------+---------------------+
+| heartdisease(4) |              0.1321 |
++-----------------+---------------------+
+```
+
+</Output>
+
+## Reading the output
+
+`phi(heartdisease)` is the probability of each value, and each table adds up to 1.
+
+- *Query 1, restecg = 1:* heartdisease(0) is 0.1012. So the probability of *some* heart disease is 1 − 0.1012 = *0.8988*, about 90%.
+- *Query 2, cp = 2:* heartdisease(0) is 0.3610. So the probability of some heart disease is 1 − 0.3610 = *0.6390*, about 64%.
+
+<Callout type="remember">
+
+Do not use these numbers as medical facts. Only 4 of the 297 patients have restecg = 1, so the first answer comes from very little data. In the second query, 40 of the 49 patients with cp = 2 have no disease, but the network gives only 0.36. The reason is the table for heart disease: it needs a probability for every combination of age, sex, chest pain and exercise pain. Most combinations never appear in the data, and the library gives all five values the same probability, 0.2, for them.
+
+</Callout>
+
+## Result
+
+Thus, a Bayesian Network was implemented using Python, and the probability of heart disease was inferred from the given evidence successfully.
+
+<KeyPoints>
+
+- The *structure* of the network is a list of arrows from parents to children.
+- `fit` learns the *conditional probability tables* from the data.
+- `VariableElimination` answers a query with *exact inference*.
+- The probability of disease is *1 minus the probability of value 0*.
+- A node with many parents needs *a lot of data*.
+
+</KeyPoints>

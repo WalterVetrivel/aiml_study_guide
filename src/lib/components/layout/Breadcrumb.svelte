@@ -1,11 +1,16 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { ArrowLeft } from '@lucide/svelte';
+	import { labBySlug } from '#lib/data/labs';
 	import { breadcrumbs } from '#lib/data/nav';
 	import { href } from '#lib/paths';
 
-	const base = $derived(href('/').replace(/\/$/, ''));
-	const crumbs = $derived(breadcrumbs(page.url.pathname.slice(base.length) || '/'));
+	// The route id never has the site's sub-folder in it, also while the page is being built
+	const id = $derived(page.route.id ?? '/');
+	const lab = $derived(id.startsWith('/labs/') ? labBySlug(id.slice(6)) : undefined);
+	const crumbs = $derived(
+		breadcrumbs(id).map((c) => (lab && c.href === id ? { ...c, label: lab.title } : c))
+	);
 	const parent = $derived(crumbs.at(-2));
 </script>
 

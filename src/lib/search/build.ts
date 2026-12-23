@@ -4,6 +4,7 @@
  */
 import { glossary } from '#lib/data/glossary';
 import { pages, readyTopics, topicPath, unitByNumber, units } from '#lib/data/nav';
+import { labPath, labs } from '#lib/data/labs';
 import { headingText, slugify } from './slug';
 import type { SearchEntry } from './types';
 
@@ -23,6 +24,17 @@ export function buildIndex(sources: Record<string, string>): SearchEntry[] {
 		entries.push({ kind: 'page', title, context: 'Page', path });
 	}
 
+	/** Adds an entry for each ## and ### heading of a Markdown page */
+	const addSections = (path: string, context: string) => {
+		const src = sources[`/src/routes${path}/+page.svx`];
+		if (!src) return;
+		// Python comments in code blocks also start with #
+		for (const m of src.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{2,3} (.+)$/gm)) {
+			const text = headingText(m[1]);
+			entries.push({ kind: 'section', title: text, context, path: `${path}#${slugify(text)}` });
+		}
+	};
+
 	for (const topic of readyTopics()) {
 		const path = topicPath(topic);
 		const unit = unitByNumber(topic.unit);
@@ -32,17 +44,18 @@ export function buildIndex(sources: Record<string, string>): SearchEntry[] {
 			context: `Unit ${unit.number} · ${topic.summary}`,
 			path
 		});
-		const src = sources[`/src/routes${path}/+page.svx`];
-		if (!src) continue;
-		for (const m of src.matchAll(/^#{2,3} (.+)$/gm)) {
-			const text = headingText(m[1]);
-			entries.push({
-				kind: 'section',
-				title: text,
-				context: `${topic.title} · Unit ${unit.number}`,
-				path: `${path}#${slugify(text)}`
-			});
-		}
+		addSections(path, `${topic.title} · Unit ${unit.number}`);
+	}
+
+	for (const lab of labs) {
+		const path = labPath(lab);
+		entries.push({
+			kind: 'topic',
+			title: `${lab.title} lab`,
+			context: `Exercise ${lab.no} · ${lab.summary}`,
+			path
+		});
+		addSections(path, `${lab.title} · Exercise ${lab.no}`);
 	}
 
 	for (const g of glossary) {
