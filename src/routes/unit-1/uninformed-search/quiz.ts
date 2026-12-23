@@ -18,7 +18,7 @@ export const quiz: QuizQuestion[] = [
 		options: ['A', 'S', 'C', 'B', 'D'],
 		answer: [1, 0, 3, 2, 4],
 		explanation: 'BFS visits S, then A and B, then C and D.',
-		section: '#worked-example-2-a-tree-level-by-level'
+		section: '#bfs-example-1-a-tree'
 	},
 	{
 		id: 't04-q3',
@@ -101,7 +101,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't04-q9',
 		type: 'numeric',
-		prompt: 'What is the cost of the path that uniform-cost search finds from Sibiu to Bucharest?',
+		prompt:
+			'The roads are Sibiu to Rimnicu Vilcea 80, Rimnicu Vilcea to Pitesti 97, Pitesti to Bucharest 101, Sibiu to Fagaras 99 and Fagaras to Bucharest 211. What is the cost of the path that uniform-cost search finds from Sibiu to Bucharest?',
 		answer: 278,
 		explanation: 'Sibiu → Rimnicu Vilcea → Pitesti → Bucharest: 80 + 97 + 101 = 278.',
 		section: '#uniform-cost-search'
@@ -120,5 +121,56 @@ export const quiz: QuizQuestion[] = [
 		answer: 2,
 		explanation: 'It is complete like BFS and needs little memory like DFS.',
 		section: '#iterative-deepening-search'
+	},
+	{
+		id: 't04-q11',
+		type: 'single',
+		prompt: 'When does uniform-cost search check if a node is the goal?',
+		options: [
+			'When the node is added to the queue',
+			'When the node is removed from the queue',
+			'Before the search starts',
+			'It never checks'
+		],
+		answer: 1,
+		explanation:
+			'A cheaper path to the goal may still be found while the goal is waiting in the queue.',
+		section: '#uniform-cost-search'
+	},
+	{
+		id: 't04-q12',
+		type: 'numeric',
+		prompt:
+			'The branching factor is 10 and the goal is at depth 2. Iterative deepening search generates level 1 two times and level 2 one time. How many nodes does it generate, without the root?',
+		answer: 120,
+		explanation: '2(10) + 1(100) = 120. Breadth-first search generates 10 + 100 = 110.',
+		section: '#ids-example-2-the-cost-of-repeating'
+	},
+	{
+		id: 't04-q13',
+		type: 'order',
+		prompt:
+			'S has children A and H. A has children B and C. H has children I and J. Depth-limited search runs with limit 2 and takes the left child first. Put the first five nodes that it visits in order.',
+		options: ['S', 'B', 'A', 'H', 'C'],
+		answer: [0, 2, 1, 4, 3],
+		explanation:
+			'It goes S, A, B. B is at the limit, so it goes back to A and visits C. Then it visits H.',
+		section: '#ids-example-1-raising-the-limit'
+	},
+	{
+		id: 't04-q14',
+		type: 'single',
+		prompt:
+			'You want the smallest number of links between two people in a social network. Which search is best?',
+		options: [
+			'Breadth-first search',
+			'Depth-first search',
+			'Depth-limited search',
+			'None of these'
+		],
+		answer: 0,
+		explanation:
+			'Every link counts as one step, and breadth-first search finds the path with the fewest steps.',
+		section: '#applications-of-uninformed-search'
 	}
 ];

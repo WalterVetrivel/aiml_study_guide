@@ -10,7 +10,7 @@ export type Book = 'aima' | 'alpaydin';
 
 export interface TextbookRef {
 	book: Book;
-	/** Section number(s) in the 3rd edition, for example "3.5" or "3.5 to 3.6" */
+	/** Section number(s) in the edition named in BOOKS, for example "3.5" or "3.5 to 3.6" */
 	sections: string;
 	/** Section title(s), so readers of other editions can find them */
 	title: string;
@@ -46,7 +46,7 @@ export interface Topic {
 }
 
 export const BOOKS: Record<Book, string> = {
-	aima: 'Russell and Norvig, Artificial Intelligence: A Modern Approach (3rd ed.)',
+	aima: 'Russell and Norvig, Artificial Intelligence: A Modern Approach (4th ed.)',
 	alpaydin: 'Alpaydin, Introduction to Machine Learning (3rd ed.)'
 };
 
@@ -206,8 +206,8 @@ export const topics: Topic[] = [
 	t('t01', 1, 'what-is-ai', 'What is AI', 'Definitions, history, types of AI and applications.', [
 		{
 			book: 'aima',
-			sections: '1.1 to 1.4',
-			title: 'What Is AI?; Foundations; History; State of the Art'
+			sections: '1.1, 1.3, 1.4',
+			title: 'What Is AI?; The History of AI; The State of the Art'
 		}
 	]),
 	t(
@@ -234,7 +234,7 @@ export const topics: Topic[] = [
 			{
 				book: 'aima',
 				sections: '3.1 to 3.3',
-				title: 'Problem-Solving Agents; Example Problems; Searching for Solutions'
+				title: 'Problem-Solving Agents; Example Problems; Search Algorithms'
 			}
 		]
 	),
@@ -267,7 +267,7 @@ export const topics: Topic[] = [
 			{
 				book: 'aima',
 				sections: '5.1 to 5.3',
-				title: 'Games; Optimal Decisions in Games; Alpha-Beta Pruning'
+				title: 'Game Theory; Optimal Decisions in Games; Alpha-Beta Tree Search'
 			}
 		]
 	),
@@ -339,7 +339,7 @@ export const topics: Topic[] = [
 		[
 			{
 				book: 'aima',
-				sections: '13.1 to 13.5',
+				sections: '12.1 to 12.5',
 				title: 'Acting under Uncertainty to Bayes Rule and Its Use'
 			}
 		]
@@ -353,8 +353,8 @@ export const topics: Topic[] = [
 		[
 			{
 				book: 'aima',
-				sections: '14.1 to 14.3',
-				title: 'Representing Knowledge in an Uncertain Domain to Efficient Representation'
+				sections: '13.1 to 13.2',
+				title: 'Representing Knowledge in an Uncertain Domain; The Semantics of Bayesian Networks'
 			}
 		]
 	),
@@ -364,7 +364,7 @@ export const topics: Topic[] = [
 		'exact-inference',
 		'Exact inference in Bayesian networks',
 		'Enumeration, variable elimination, junction trees and belief propagation.',
-		[{ book: 'aima', sections: '14.4', title: 'Exact Inference in Bayesian Networks' }]
+		[{ book: 'aima', sections: '13.3', title: 'Exact Inference in Bayesian Networks' }]
 	),
 	t(
 		't15',
@@ -372,7 +372,7 @@ export const topics: Topic[] = [
 		'approximate-inference',
 		'Approximate inference in Bayesian networks',
 		'Sampling, MCMC, variational inference and loopy belief propagation.',
-		[{ book: 'aima', sections: '14.5', title: 'Approximate Inference in Bayesian Networks' }]
+		[{ book: 'aima', sections: '13.4', title: 'Approximate Inference in Bayesian Networks' }]
 	),
 	// Unit 3
 	t(
@@ -469,7 +469,7 @@ export const topics: Topic[] = [
 		'Cost functions, learning rate, batch, stochastic and mini-batch descent.',
 		[
 			{ book: 'alpaydin', sections: '10.6', title: 'Gradient Descent' },
-			{ book: 'aima', sections: '18.6', title: 'Regression and Classification with Linear Models' }
+			{ book: 'aima', sections: '19.6', title: 'Linear Regression and Classification' }
 		]
 	),
 	// Unit 4
@@ -481,7 +481,7 @@ export const topics: Topic[] = [
 		'Fitting a line, the normal equation and multiple variables.',
 		[
 			{ book: 'alpaydin', sections: '2.6, 4.6, 5.8', title: 'Regression; Multivariate Regression' },
-			{ book: 'aima', sections: '18.6', title: 'Regression and Classification with Linear Models' }
+			{ book: 'aima', sections: '19.6', title: 'Linear Regression and Classification' }
 		]
 	),
 	t(
@@ -493,8 +493,8 @@ export const topics: Topic[] = [
 		[
 			{
 				book: 'aima',
-				sections: '18.4, 18.6',
-				title: 'Evaluating and Choosing the Best Hypothesis; Linear Models'
+				sections: '19.4, 19.6',
+				title: 'Model Selection and Optimization; Linear Regression and Classification'
 			}
 		]
 	),
@@ -534,7 +534,7 @@ export const topics: Topic[] = [
 		'A probabilistic generative classifier with an independence assumption.',
 		[
 			{ book: 'alpaydin', sections: 'Ch. 3', title: 'Bayesian Decision Theory' },
-			{ book: 'aima', sections: '13.5', title: 'Bayes Rule and Its Use' }
+			{ book: 'aima', sections: '12.5', title: 'Bayes Rule and Its Use' }
 		]
 	),
 	t(
@@ -549,7 +549,7 @@ export const topics: Topic[] = [
 				sections: '13.1 to 13.5',
 				title: 'Kernel Machines: Optimal Separating Hyperplane to Kernel Trick'
 			},
-			{ book: 'aima', sections: '18.9', title: 'Support Vector Machines' }
+			{ book: 'aima', sections: '19.7', title: 'Nonparametric Models (Support Vector Machines)' }
 		]
 	),
 	t(
@@ -564,7 +564,7 @@ export const topics: Topic[] = [
 				sections: '9.1 to 9.3',
 				title: 'Decision Trees: Introduction; Univariate Trees; Pruning'
 			},
-			{ book: 'aima', sections: '18.3', title: 'Learning Decision Trees' }
+			{ book: 'aima', sections: '19.3', title: 'Learning Decision Trees' }
 		]
 	),
 	t('t31', 4, 'random-forests', 'Random forests', 'Many randomised trees voting together.', [
@@ -582,7 +582,7 @@ export const topics: Topic[] = [
 				sections: '2.7, 4.7 to 4.8, 19.6',
 				title: 'Model Selection and Generalization; Cross-Validation'
 			},
-			{ book: 'aima', sections: '18.4', title: 'Evaluating and Choosing the Best Hypothesis' }
+			{ book: 'aima', sections: '19.4', title: 'Model Selection and Optimization' }
 		]
 	),
 	t(
@@ -624,7 +624,7 @@ export const topics: Topic[] = [
 		'Combining several models into one stronger model.',
 		[
 			{ book: 'alpaydin', sections: '17.1 to 17.6, 17.9', title: 'Combining Multiple Learners' },
-			{ book: 'aima', sections: '18.10', title: 'Ensemble Learning' }
+			{ book: 'aima', sections: '19.8', title: 'Ensemble Learning' }
 		]
 	),
 	t(
@@ -650,7 +650,7 @@ export const topics: Topic[] = [
 		'Classifying a point by its closest stored examples.',
 		[
 			{ book: 'alpaydin', sections: '8.4', title: 'Nonparametric Classification' },
-			{ book: 'aima', sections: '18.8', title: 'Nonparametric Models' }
+			{ book: 'aima', sections: '19.7', title: 'Nonparametric Models' }
 		]
 	),
 	t(

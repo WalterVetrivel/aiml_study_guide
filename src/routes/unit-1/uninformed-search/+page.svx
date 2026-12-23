@@ -9,10 +9,18 @@ id: t04
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import GridSearchFigure from '#lib/engines/search/GridSearchFigure.svelte';
-	import { bfs, dfs, dls } from './pseudocode';
-	import { slidesGraph, exampleTree, sibiuBucharest } from './graphs';
+	import { bfs, dfs, dls, ids, ucs } from './pseudocode';
+	import BfsTree from '#lib/examples/unit-1/bfs-tree.svx';
+	import BfsGraph from '#lib/examples/unit-1/bfs-graph.svx';
+	import DfsTree from '#lib/examples/unit-1/dfs-tree.svx';
+	import DfsGraph from '#lib/examples/unit-1/dfs-graph.svx';
+	import DfsTree2 from '#lib/examples/unit-1/dfs-tree-2.svx';
+	import DepthLimited from '#lib/examples/unit-1/depth-limited.svx';
+	import UniformCost from '#lib/examples/unit-1/uniform-cost.svx';
+	import IterativeDeepening from '#lib/examples/unit-1/iterative-deepening.svx';
+	import IterativeDeepeningCost from '#lib/examples/unit-1/iterative-deepening-cost.svx';
+	import Revision from '#lib/revision/unit-1/uninformed-search.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -28,7 +36,14 @@ It can do only two things: generate the successors of a state, and check if a st
 
 All uninformed algorithms use the same search steps. The difference is *the order in which they expand nodes*. The nodes waiting to be expanded are called the <Term id="frontier">frontier</Term>.
 
-This page explains breadth-first, depth-first and depth-limited search in detail. Then it explains three other strategies in brief.
+| Strategy | Which node it expands next |
+| --- | --- |
+| *Breadth-first search* | The shallowest node |
+| *Uniform-cost search* | The node with the lowest path cost |
+| *Depth-first search* | The deepest node |
+| *Depth-limited search* | The deepest node that is not below a fixed limit |
+| *Iterative deepening search* | Like depth-limited search, with a larger limit each time |
+| *Bidirectional search* | It searches from the start and from the goal at the same time |
 
 ## Breadth-first search
 
@@ -48,32 +63,13 @@ You lose your keys. You first check all the places near you. Then you check plac
 
 <Pseudocode title="Breadth-first search" code={bfs} />
 
-### Worked example 1: a directed graph
+### BFS example 1: a tree
 
-Start at node 0. The goal is node 3. Node 0 has two successors, 5 and 2, in that order.
+<BfsTree />
 
-| Step | Remove from queue | Is it the goal? | Add to queue | Queue now |
-| --- | --- | --- | --- | --- |
-| 1 | | | 0 | [0] |
-| 2 | 0 | No | 5, 2 | [5, 2] |
-| 3 | 5 | No | 4 | [2, 4] |
-| 4 | 2 | No | 3 (4 is already visited) | [4, 3] |
-| 5 | 4 | No | 1 (2 is already visited) | [3, 1] |
-| 6 | 3 | *Yes* | | |
+### BFS example 2: a graph
 
-The solution is *0 → 2 → 3*.
-
-The figure below checks for the goal a little earlier, when a node is added to the queue. So it stops sooner, but the solution is the same.
-
-<GraphSearchFigure title="BFS and DFS on the class example" map={slidesGraph} start="0" goal="3" algorithm="bfs" choices={['bfs', 'dfs']} showCosts={false} pickStart={false} />
-
-### Worked example 2: a tree, level by level
-
-Search from S to K. BFS visits each level from left to right:
-
-*S → A → B → C → D → G → H → E → F → I → K*
-
-<GraphSearchFigure title="BFS, DFS and DLS on a tree" map={exampleTree} start="S" goal="K" algorithm="bfs" choices={['bfs', 'dfs', 'dls']} showCosts={false} pickStart={false} />
+<BfsGraph />
 
 ### Properties of BFS
 
@@ -126,28 +122,17 @@ In a maze, you follow one path until it ends. Then you go back to the last turni
 
 DFS is often written as a *recursive* function.
 
-### Worked example 1: the directed graph
+### DFS example 1: a tree
 
-Use the same graph. Start at node 0. The goal is node 3.
+<DfsTree />
 
-| Step | Visit | What happens |
-| --- | --- | --- |
-| 1 | 0 | Not the goal. Go to its first successor, 5. |
-| 2 | 5 | Not the goal. Go to 4. |
-| 3 | 4 | Not the goal. Its successors are 1 and 2. Go to 1. |
-| 4 | 1 | Not the goal. It has no unvisited successors, so *backtrack* to 4. |
-| 5 | 2 | Not the goal. 4 is already visited, so go to 3. |
-| 6 | 3 | *This is the goal.* |
+### DFS example 2: a graph
 
-The solution is *0 → 5 → 4 → 2 → 3*. It has 4 steps. BFS found a solution with only 2 steps. So DFS does *not* always find the shortest path.
+<DfsGraph />
 
-### Worked example 2: the tree
+### DFS example 3: the BFS tree
 
-DFS follows the left branch to the bottom first:
-
-*S → A → C → E → F → D → B → G → I → H → K*
-
-Choose "Depth-first search" in the tree figure above to see each step.
+<DfsTree2 />
 
 ### Properties of DFS
 
@@ -210,7 +195,9 @@ It can end in three ways:
 - *Failure*: there is no solution.
 - *Cutoff*: there is no solution within the limit, but there may be one deeper.
 
-*Example:* in the tree above, the goal K is at depth 3. With l = 2, the search returns *cutoff*. With l = 3, it finds K. Try both limits in the tree figure.
+### DLS example: two limits
+
+<DepthLimited />
 
 ### Properties of DLS
 
@@ -221,40 +208,82 @@ It can end in three ways:
 | *Time* | *O(b<sup>l</sup>)* |
 | *Space* | *O(bl)* |
 
-## Other uninformed strategies
+## Uniform-cost search
 
-### Uniform-cost search
+<Callout type="definition" title="Uniform-cost search (UCS)">
 
-<Term id="ucs">Uniform-cost search</Term> expands the node with the *lowest path cost g(n)*. It uses a *priority queue*. It is useful when the steps have different costs.
+<Term id="ucs">Uniform-cost search</Term> expands the node with the *lowest path cost g(n)*. It uses a *priority queue*. It is also known as *Dijkstra's algorithm*.
 
-*Example:* go from Sibiu to Bucharest with the lowest distance.
+</Callout>
 
-| Step | Expand (cost) | Frontier (cost) |
-| --- | --- | --- |
-| 1 | Sibiu (0) | Rimnicu Vilcea (80), Fagaras (99) |
-| 2 | Rimnicu Vilcea (80) | Fagaras (99), Pitesti (177) |
-| 3 | Fagaras (99) | Pitesti (177), Bucharest (310) |
-| 4 | Pitesti (177) | Bucharest (*278*). This path is cheaper, so it replaces 310. |
-| 5 | Bucharest (278) | Goal reached |
+BFS finds the path with the fewest steps. When the steps have different costs, that path may not be the cheapest. Uniform-cost search solves this problem.
 
-The solution is *Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*, with cost *278*.
+### Algorithm
 
-The search does not stop at step 3, when Bucharest is first added. It stops only when Bucharest is *selected to be expanded*. This is why it finds the cheaper path.
+<Pseudocode title="Uniform-cost search" code={ucs} />
 
-<GraphSearchFigure title="Uniform-cost search from Sibiu" map={sibiuBucharest} start="Sibiu" goal="Bucharest" algorithm="ucs" choices={['ucs', 'bfs']} pickStart={false} />
+<Callout type="remember">
 
-### Iterative deepening search
+Check for the goal when a node is *removed* from the queue, not when it is added. A cheaper path to the goal may still be found before that.
 
-<Term id="ids">Iterative deepening search</Term> runs depth-limited search again and again. The limit starts at 0 and increases by 1 each time: 0, 1, 2, 3 and so on. It stops when the goal is found.
+</Callout>
+
+### UCS example: Sibiu to Bucharest
+
+<UniformCost />
+
+### Properties of uniform-cost search
+
+Here, C* is the cost of the optimal solution and ε is the smallest step cost.
+
+| Property | Uniform-cost search |
+| --- | --- |
+| *Complete?* | *Yes*, if every step costs at least a small positive amount ε |
+| *Optimal?* | *Yes* |
+| *Time and space* | *O(b<sup>1+⌊C*/ε⌋</sup>)*. This can be larger than O(b<sup>d</sup>). |
+
+| Advantages | Disadvantages |
+| --- | --- |
+| Always finds the cheapest path when step costs are positive | Needs a lot of memory, because it stores all the generated nodes |
+| Works when the steps have different costs | Explores in all directions, because it does not know where the goal is |
+
+## Iterative deepening search
+
+<Callout type="definition" title="Iterative deepening search (IDS)">
+
+<Term id="ids">Iterative deepening search</Term> runs *depth-limited search again and again*. The limit is 0, then 1, then 2 and so on, until the goal is found. It is also called iterative deepening depth-first search (IDDFS).
+
+</Callout>
 
 It has the benefits of both BFS and DFS:
 
-- Like BFS, it is *complete*, and it is optimal when all steps cost the same.
+- Like BFS, it finds the *shallowest* goal.
 - Like DFS, it needs *little memory*.
 
 It is the best uninformed method when the search space is large and we do not know the depth of the solution.
 
-### Bidirectional search
+### Algorithm
+
+<Pseudocode title="Iterative deepening search" code={ids} />
+
+### IDS example 1: raising the limit
+
+<IterativeDeepening />
+
+### IDS example 2: the cost of repeating
+
+<IterativeDeepeningCost />
+
+### Properties of iterative deepening search
+
+| Property | Iterative deepening search |
+| --- | --- |
+| *Complete?* | *Yes*, if b is finite |
+| *Optimal?* | *Yes, if all actions have the same cost* |
+| *Time* | *O(b<sup>d</sup>)* |
+| *Space* | *O(bd)* |
+
+## Bidirectional search
 
 This runs *two searches at the same time*. One goes forward from the start and one goes backward from the goal. The search stops when they meet. Two small searches are much faster than one large search. But it works only if we can search backward from the goal.
 
@@ -278,15 +307,18 @@ Click cells in the grid to add walls. Then compare the algorithms.
 
 <GridSearchFigure title="Uninformed search on a grid" algorithm="bfs" choices={['bfs', 'ucs', 'dfs', 'ids']} />
 
+## Applications of uninformed search
+
+| Strategy | Used for |
+| --- | --- |
+| *BFS* | Finding the smallest number of links between two people in a social network. Web crawlers use it to visit pages level by level. |
+| *DFS* | Solving mazes and puzzles. Finding an order for tasks that depend on each other. |
+| *Uniform-cost search* | Finding the cheapest route in a road network or a computer network |
+| *Iterative deepening search* | Game programs. They search one level deeper each time, until the time runs out. |
+
 <KeyPoints>
 
-- *Uninformed search* (blind search) uses only the problem definition.
-- *BFS* goes level by level with a *FIFO queue*. It is complete, and optimal when all steps cost the same. It needs a lot of memory: O(b<sup>d</sup>).
-- *DFS* goes deep first with a *stack* and *backtracks* at dead ends. It needs little memory, O(bm), but it is not optimal and can loop for ever.
-- *DLS* is DFS with a depth limit l. It returns a solution, failure or cutoff.
-- *Uniform-cost search* expands the node with the lowest path cost g(n). It is optimal.
-- *Iterative deepening* repeats DLS with limits 0, 1, 2 and so on.
-- *Bidirectional search* searches from the start and from the goal at the same time.
+<Revision />
 
 </KeyPoints>
 

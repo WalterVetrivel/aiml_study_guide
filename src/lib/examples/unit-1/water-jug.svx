@@ -1,0 +1,66 @@
+---
+title: 'The water jug problem'
+topic: t03
+section: 'worked-example-measuring-4-litres'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import WaterJugFigure from '#lib/engines/search/WaterJugFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+You have a 3-litre jug and a 5-litre jug with no marks. Both are empty. How can you get *exactly 4 litres*?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Write a state as *(x, y)*: x litres in the 3-litre jug and y litres in the 5-litre jug. In each step, fill a jug, empty a jug, or pour one jug into the other.
+
+When you pour, stop when the first jug is empty or the second jug is full. We show a solution by hand first. Then *breadth-first search* (BFS) finds the shortest one.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+*A solution by hand, in 8 steps:*
+
+| Step | Action | State |
+| --- | --- | --- |
+| Start | Both jugs are empty | (0,&nbsp;0) |
+| 1 | Fill the 3-litre jug | (3,&nbsp;0) |
+| 2 | Pour it into the 5-litre jug | (0,&nbsp;3) |
+| 3 | Fill the 3-litre jug | (3,&nbsp;3) |
+| 4 | Pour into the 5-litre jug until it is full. It takes 5 − 3 = 2 litres. | (1,&nbsp;5) |
+| 5 | Empty the 5-litre jug | (1,&nbsp;0) |
+| 6 | Pour the 1 litre into the 5-litre jug | (0,&nbsp;1) |
+| 7 | Fill the 3-litre jug | (3,&nbsp;1) |
+| 8 | Pour it into the 5-litre jug: 1 + 3 = 4 litres | *(0,&nbsp;4)* |
+
+*The shortest solution, found by BFS.* BFS tries every action on every state, one level at a time. States already seen are left out.
+
+| Level | New states |
+| --- | --- |
+| 0 | (0,&nbsp;0) |
+| 1 | (3,&nbsp;0), (0,&nbsp;5) |
+| 2 | (3,&nbsp;5), (0,&nbsp;3), (3,&nbsp;2) |
+| 3 | (3,&nbsp;3), (0,&nbsp;2) |
+| 4 | (1,&nbsp;5), (2,&nbsp;0) |
+| 5 | (1,&nbsp;0), (2,&nbsp;5) |
+| 6 | (0,&nbsp;1), *(3,&nbsp;4)* |
+
+The state (3, 4) has 4 litres in the 5-litre jug, so it is a goal. Trace back from it to the start to get the path.
+
+</ExamplePart>
+
+<WaterJugFigure />
+
+<ExamplePart kind="answer">
+
+The shortest solution has *6 steps*: (0, 0) → (0, 5) → (3, 2) → (0, 2) → (2, 0) → (2, 5) → *(3, 4)*.
+
+In words: fill the 5-litre jug, pour into the 3-litre jug, empty the 3-litre jug, pour the 2 litres into it, fill the 5-litre jug, and pour into the 3-litre jug until it is full.
+
+</ExamplePart>

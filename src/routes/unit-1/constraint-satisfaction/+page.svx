@@ -9,9 +9,19 @@ id: t07
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
-	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
-	import CryptarithmeticFigure from './CryptarithmeticFigure.svelte';
 	import { ac3 } from './pseudocode';
+	import MapColouring from '#lib/examples/unit-1/map-colouring.svx';
+	import Timetable from '#lib/examples/unit-1/timetable.svx';
+	import ToGo from '#lib/examples/unit-1/to-go.svx';
+	import SendMore from '#lib/examples/unit-1/send-more.svx';
+	import EatThat from '#lib/examples/unit-1/eat-that.svx';
+	import BaseBall from '#lib/examples/unit-1/base-ball.svx';
+	import SomeTime from '#lib/examples/unit-1/some-time.svx';
+	import CrossRoads from '#lib/examples/unit-1/cross-roads.svx';
+	import ArcSquare from '#lib/examples/unit-1/arc-square.svx';
+	import ArcGreater from '#lib/examples/unit-1/arc-greater.svx';
+	import Ac3Chain from '#lib/examples/unit-1/ac3-chain.svx';
+	import Revision from '#lib/revision/unit-1/constraint-satisfaction.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -31,14 +41,22 @@ A CSP has *three components*, written as (X, D, C):
 | *D: domains* | The possible values of each variable: D = &#123;D₁, D₂, ..., Dₙ&#125; | The time slots |
 | *C: constraints* | The rules about which values are allowed: C = &#123;C₁, C₂, ..., Cₘ&#125; | Two classes with the same teacher cannot be at the same time |
 
-Giving values to variables is called an *assignment*.
+### Properties of a CSP
 
-| Term | Meaning |
-| --- | --- |
-| *Consistent assignment* | Does not break any constraint |
-| *Complete assignment* | Every variable has a value |
-| *Partial assignment* | Only some variables have values |
-| *Solution* | An assignment that is *both complete and consistent* |
+Giving values to variables is called an *assignment*. Each *state* of a CSP is an assignment.
+
+| Term | Meaning | Example: map colouring |
+| --- | --- | --- |
+| *Consistent assignment* | Does not break any constraint | &#123;WA = red, NT = green&#125; |
+| *Complete assignment* | Every variable has a value | All seven regions have a colour |
+| *Partial assignment* | Only some variables have values | &#123;WA = red&#125; |
+| *Solution* | An assignment that is *both complete and consistent* | All regions have a colour, and no neighbours have the same colour |
+
+CSPs have three useful properties:
+
+1. The *order* of the variables does not change the result. So we can give a value to one variable at a time.
+2. If a partial assignment breaks a constraint, we can reject *every assignment that adds to it*. This removes large parts of the search space.
+3. The *same algorithm* works for every CSP. We need only the variables, domains and constraints.
 
 ## Example: map colouring
 
@@ -50,11 +68,11 @@ Colour the map of Australia using *red, green and blue*. *Regions that share a b
 | *Domains* | Dᵢ = &#123;red, green, blue&#125; for every region |
 | *Constraints* | C = &#123;SA ≠ WA, SA ≠ NT, SA ≠ Q, SA ≠ NSW, SA ≠ V, WA ≠ NT, NT ≠ Q, Q ≠ NSW, NSW ≠ V&#125; |
 
-One solution is &#123;WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red&#125;.
-
 We can draw a CSP as a <Term id="constraint-graph">constraint graph</Term>. The *nodes* are variables. An *edge* joins two variables that have a constraint between them. T (Tasmania) has no edges, so it can have any colour.
 
-<CspFigure title="Map colouring as a CSP" problem="australia" algorithm="backtracking" choices={['australia', 'timetable', 'chain']} />
+### Worked example: colouring Australia
+
+<MapColouring />
 
 ## Example: timetable scheduling
 
@@ -68,38 +86,53 @@ Put five classes (AI, ML, DB, OS and CN) into three time slots (9, 10 and 11).
 | *Order* | AI must be before OS: AI < OS |
 | *Teacher not free* | ML cannot be at 9: ML ≠ 9 |
 
-One solution is *AI = 9, ML = 10, DB = 11, OS = 11, CN = 9*. Choose "Timetable scheduling" in the figure above to see each step.
+### Worked example: finding a timetable
+
+<Timetable />
 
 ## Example: cryptarithmetic puzzles
 
 In a *cryptarithmetic puzzle*, each letter is a digit. We must find the digits that make the sum correct.
 
+| Component | Cryptarithmetic puzzle |
+| --- | --- |
+| *Variables* | The letters, and the carries c₁, c₂, c₃ and so on |
+| *Domains* | &#123;0, 1, 2, ..., 9&#125; for a letter and &#123;0, 1&#125; for a carry |
+| *Constraints* | Each letter is a *different* digit. A number cannot start with 0. Each column of the sum must be correct. |
+
 ### Worked example: TO + GO = OUT
 
-| Component | TO + GO = OUT |
-| --- | --- |
-| *Variables* | X = &#123;T, O, G, U&#125; |
-| *Domains* | Dᵢ = &#123;0, 1, 2, ..., 9&#125; |
-| *Constraints* | Each letter is a *different* digit. A number cannot start with 0, so T, G and O are not 0. The sum must be correct. |
+<ToGo />
 
-Solve it one column at a time:
+### Worked example: SEND + MORE = MONEY
 
-1. *Left column.* O is the carry from adding two digits. A carry is at most 1, and O is not 0. So *O = 1*.
-2. *Right column.* O + O = T, and 1 + 1 = 2. So *T = 2*, with no carry.
-3. *Middle column.* T + G must give a carry of 1, so 2 + G = U + 10. G must be 8 or 9.
-4. If G = 9, then U = 1. But O is already 1. So *G = 8* and *U = 0*.
+<SendMore />
 
-Check: *21 + 81 = 102*.
+### More letter puzzles
 
-| T | O | G | U |
-| --- | --- | --- | --- |
-| 2 | 1 | 8 | 0 |
+Try each puzzle on paper first. Then open it to check your steps.
 
-<Expandable title="A harder puzzle: SEND + MORE = MONEY">
+<Expandable title="EAT + THAT = APPLE">
 
-The method is the same: solve one column at a time and use the carries. The answer is *9567 + 1085 = 10652*. Step through it below.
+<EatThat />
 
-<CryptarithmeticFigure />
+</Expandable>
+
+<Expandable title="BASE + BALL = GAMES">
+
+<BaseBall />
+
+</Expandable>
+
+<Expandable title="SOME + TIME = SPENT">
+
+<SomeTime />
+
+</Expandable>
+
+<Expandable title="CROSS + ROADS = DANGER">
+
+<CrossRoads />
 
 </Expandable>
 
@@ -119,7 +152,10 @@ The rule "all these variables must be different" is called an *All-diff* constra
 | --- | --- | --- |
 | *Unary constraint* | *One* | ML ≠ 9 |
 | *Binary constraint* | *Two* | SA ≠ WA |
-| *Higher-order constraint* | *Three or more* | All-diff in Sudoku, or the sum of a column in a puzzle |
+| *Higher-order constraint* | *Three or more* | The sum of a column in a letter puzzle |
+| *Global constraint* | *Any number* | All-diff: the nine cells in a row of a Sudoku have different values |
+
+A *preference constraint* is different. It says which solutions are *better*. It may be broken, but at a cost. *Example:* a teacher prefers morning classes.
 
 ## Inference in CSPs: constraint propagation
 
@@ -147,18 +183,15 @@ X is <Term id="arc-consistency">arc-consistent</Term> with Y if, for *every valu
 
 If a value of X has no matching value in Y, we remove it.
 
-<Callout type="example">
-
-The constraint is *X > Y*. The domains are X = &#123;1, 5, 11&#125; and Y = &#123;3, 8, 15&#125;.
-
-- X = 1 is not greater than any value of Y. Remove 1.
-- Y = 15 is not smaller than any value of X. Remove 15.
-
-Now X = &#123;5, 11&#125; and Y = &#123;3, 8&#125;. Every value has a match.
-
-</Callout>
-
 Removing a value from one variable can affect other variables. So we repeat the check until nothing changes.
+
+### Arc consistency example 1: Y = X²
+
+<ArcSquare />
+
+### Arc consistency example 2: X > Y
+
+<ArcGreater />
 
 ### The AC-3 algorithm
 
@@ -177,17 +210,7 @@ With c constraints and at most d values in each domain, AC-3 takes *O(c d³)* ti
 
 ### Worked example: AC-3 on X < Y < Z
 
-Each variable starts with &#123;1, 2, 3&#125;. The constraints are X < Y and Y < Z.
-
-| Step | Arc | Remove | Why | Domains now |
-| --- | --- | --- | --- | --- |
-| 1 | (X, Y) | 3 from X | No Y is greater than 3 | X &#123;1, 2&#125;, Y &#123;1, 2, 3&#125;, Z &#123;1, 2, 3&#125; |
-| 2 | (Y, X) | 1 from Y | No X is less than 1 | X &#123;1, 2&#125;, Y &#123;2, 3&#125;, Z &#123;1, 2, 3&#125; |
-| 3 | (Y, Z) | 3 from Y | No Z is greater than 3 | X &#123;1, 2&#125;, Y &#123;2&#125;, Z &#123;1, 2, 3&#125; |
-| 4 | (Z, Y) | 1 and 2 from Z | Z must be greater than 2 | X &#123;1, 2&#125;, Y &#123;2&#125;, Z &#123;3&#125; |
-| 5 | (X, Y) | 2 from X | X must be less than 2 | X &#123;1&#125;, Y &#123;2&#125;, Z &#123;3&#125; |
-
-The answer is *X = 1, Y = 2, Z = 3*. AC-3 found it without any search. To see the steps, choose "X < Y < Z" and "AC-3 (arc consistency)" in the map figure.
+<Ac3Chain />
 
 AC-3 does not always solve the problem. Often we must also use [backtracking search](./backtracking-search).
 
@@ -202,20 +225,16 @@ AC-3 does not always solve the problem. Often we must also use [backtracking sea
 
 ## Applications of CSPs
 
-- Timetable scheduling
-- Resource allocation, such as rooms, staff and machines
-- Checking circuit designs
-- Natural language processing, such as parsing sentences
+| Area | How constraints are used |
+| --- | --- |
+| *Timetable scheduling* | Classes, teachers and rooms get time slots, and no two classes clash |
+| *Resource allocation* | Tasks share machines or staff without breaking any limits |
+| *Circuit design checking* | The rules of a circuit are written as constraints, to check that the design works |
+| *Natural language processing* | Grammar rules are constraints that help to find the structure of a sentence |
 
 <KeyPoints>
 
-- A *CSP* has *variables* (X), *domains* (D) and *constraints* (C).
-- A *solution* is a complete and consistent assignment.
-- A *constraint graph* shows variables as nodes and constraints as edges.
-- Examples: *map colouring*, *timetable scheduling*, *cryptarithmetic puzzles* and *Sudoku*.
-- Constraints can be *unary* (one variable), *binary* (two) or *higher-order* (three or more).
-- *Inference* reduces the search space. The techniques are *forward checking*, *arc consistency* and *constraint propagation*.
-- *AC-3* removes values that have no match, until nothing changes. If a domain becomes empty, there is no solution.
+<Revision />
 
 </KeyPoints>
 

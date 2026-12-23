@@ -31,8 +31,8 @@
 		<li><strong>Other sources,</strong> only to fill gaps, and always cited on the page.</li>
 	</ol>
 	<p>
-		The guide cites the third editions of both textbooks. It gives section titles as well as
-		numbers, so you can find the same material in other editions.
+		The guide gives section titles as well as numbers, so you can find the same material in other
+		editions of the textbooks.
 	</p>
 
 	<h2 id="errors">Reporting mistakes</h2>

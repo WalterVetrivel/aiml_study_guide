@@ -1,0 +1,9 @@
+- *Backtracking search* is a depth-first search that gives a value to one variable at a time. It goes back when no value fits.
+- Plain backtracking finds some failures too late.
+- *MRV* chooses the variable with the fewest values left.
+- The *degree heuristic* breaks ties. It chooses the variable with the most constraints on other unassigned variables.
+- *LCV* tries the value that leaves the most choices for the neighbours.
+- *Forward checking* removes values that do not fit from the connected variables. If a variable has no values left, this is a *domain wipe-out* and the search backtracks.
+- Forward checking is often about 100 times faster than plain backtracking. With MRV, it is often about 10,000 times faster.
+- *Constraint propagation* (MAC) checks arcs between unassigned variables too. It finds more failures than forward checking.
+- *Back-jumping* goes back to the variable that caused the failure, using the *conflict set*.

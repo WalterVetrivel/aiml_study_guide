@@ -1,0 +1,9 @@
+- *AI* is the simulation of human intelligence processes by machines: learning, reasoning and self-correction.
+- The *four approaches* are thinking humanly, thinking rationally, acting humanly and acting rationally.
+- The *Turing test* needs natural language processing, knowledge representation, automated reasoning and machine learning. The *total Turing test* adds computer vision and robotics.
+- A *rational agent* acts to get the best outcome, or the best expected outcome.
+- Deep learning is a part of machine learning, which is a part of AI.
+- The *characteristics of AI* are learning, reasoning, problem solving, perception, language understanding and autonomy.
+- Key dates: *1950* Turing test, *1956* the name "artificial intelligence", *1997* Deep Blue, *2016* AlphaGo and *2022* ChatGPT.
+- By *capability*: ANI, AGI and ASI. Only ANI exists.
+- By *functionality*: reactive machines, limited memory and theory of mind. Only the first two exist.

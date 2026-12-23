@@ -1,0 +1,8 @@
+- An *agent* perceives its environment through *sensors* and acts on it through *actuators*.
+- The *agent function* maps percept sequences to actions. The *agent program* is the code that implements it.
+- A *rational agent* selects the action expected to maximise its *performance measure*.
+- Rationality depends on the performance measure, prior knowledge, possible actions and percept sequence.
+- A rational agent is *not a perfect agent*. It does not know the real result before it acts.
+- *PEAS* means Performance measure, Environment, Actuators and Sensors.
+- Environments can be fully or partially observable, single or multi-agent, deterministic or stochastic, episodic or sequential, static or dynamic, discrete or continuous, and known or unknown.
+- The five agent types are *simple reflex*, *model-based reflex*, *goal-based*, *utility-based* and *learning* agents.

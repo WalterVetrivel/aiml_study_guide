@@ -1,0 +1,36 @@
+---
+title: 'SEND + MORE = MONEY'
+topic: t07
+section: 'worked-example-send--more--money'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+SEND + MORE = MONEY. Find the digit for each letter.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Solve *one column at a time*. Column 1 is the units column. c₁ is the carry from column 1, c₂ is the carry from column 2, and so on. When two numbers are added, a carry is only 0 or 1. Different letters have different digits, and no number starts with 0.
+
+</ExamplePart>
+
+<LetterPuzzleFigure puzzle="send-more" />
+
+<ExamplePart kind="check">
+
+9567 + 1085 = 10652.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*S = 9, E = 5, N = 6, D = 7, M = 1, O = 0, R = 8 and Y = 2*. This is the only solution.
+
+</ExamplePart>

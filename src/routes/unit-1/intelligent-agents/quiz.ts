@@ -36,7 +36,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't02-q3',
 		type: 'single',
 		prompt:
-			'The vacuum agent now loses one point for each move. It keeps moving after both squares are clean. Is it rational?',
+			'A vacuum agent loses one point for each move. It keeps moving after both squares are clean. Is it rational?',
 		options: [
 			'Yes, because it cleans every dirty square',
 			'No, because a better agent would stop when both squares are clean',
@@ -126,5 +126,30 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'The critic gives feedback. The learning element uses the feedback to improve the performance element.',
 		section: '#learning-agents'
+	},
+	{
+		id: 't02-q11',
+		type: 'single',
+		prompt: 'How is a rational agent different from a perfect agent?',
+		options: [
+			'A rational agent chooses the best expected action, but it does not know the real result',
+			'A rational agent never makes a mistake',
+			'A rational agent does not use sensors',
+			'There is no difference'
+		],
+		answer: 0,
+		explanation:
+			'A rational agent uses the information it has. It cannot know the real result of an action before it acts.',
+		section: '#what-rationality-depends-on'
+	},
+	{
+		id: 't02-q12',
+		type: 'multiple',
+		prompt: 'Which properties describe the environment of a medical diagnosis system?',
+		options: ['Partially observable', 'Episodic', 'Stochastic', 'Dynamic'],
+		answer: [0, 2, 3],
+		explanation:
+			'The system cannot see everything about the patient, the results are not certain, and the patient can change while it thinks. Each decision affects later ones, so it is sequential.',
+		section: '#examples-of-task-environments'
 	}
 ];

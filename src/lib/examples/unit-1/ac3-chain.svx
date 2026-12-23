@@ -1,0 +1,42 @@
+---
+title: 'AC-3 on X < Y < Z'
+topic: t07
+section: 'worked-example-ac-3-on-x--y--z'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Each of X, Y and Z starts with &#123;1, 2, 3&#125;. The constraints are X < Y and Y < Z. Use AC-3 to reduce the domains.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Take one arc at a time from the queue. Delete each value that has no match. When a domain changes, put the arcs to that variable back in the queue.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Arc | Delete | Why | Domains now |
+| --- | --- | --- | --- | --- |
+| 1 | (X,&nbsp;Y) | 3 from X | No Y is greater than 3 | X &#123;1, 2&#125;, Y &#123;1, 2, 3&#125;, Z &#123;1, 2, 3&#125; |
+| 2 | (Y,&nbsp;X) | 1 from Y | No X is less than 1 | X &#123;1, 2&#125;, Y &#123;2, 3&#125;, Z &#123;1, 2, 3&#125; |
+| 3 | (Y,&nbsp;Z) | 3 from Y | No Z is greater than 3 | X &#123;1, 2&#125;, Y &#123;2&#125;, Z &#123;1, 2, 3&#125; |
+| 4 | (Z,&nbsp;Y) | 1 and 2 from Z | Z must be greater than 2 | X &#123;1, 2&#125;, Y &#123;2&#125;, Z &#123;3&#125; |
+| 5 | (X,&nbsp;Y) | 2 from X | X must be less than 2 | X &#123;1&#125;, Y &#123;2&#125;, Z &#123;3&#125; |
+
+</ExamplePart>
+
+<CspFigure title="AC-3 on X < Y < Z" problem="chain" algorithm="ac3" choices={['chain']} />
+
+<ExamplePart kind="answer">
+
+*X = 1, Y = 2 and Z = 3*. AC-3 found the answer without any search.
+
+</ExamplePart>

@@ -100,6 +100,21 @@ Every algorithm has an interactive `Figure` with a step-through or chart, and a 
 - No course codes anywhere. The content check fails on anything that looks like one.
 - No em dashes, emoji, exclamation marks or filler phrases.
 
+## Worked examples
+
+Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The topic page imports it and shows it under its own `###` heading, so the text is written only once.
+
+- Frontmatter: `title`, `topic` (the topic id) and `section` (the id of the heading above it on the topic page).
+- Put every part in `<ExamplePart kind="...">`, in this order: `question`, `method`, `derivation` (when a formula needs one), `steps`, then the figure, `check` (optional) and `answer`.
+- Steps are numbered, with one calculation in each. Put the numbers into the formula before you give the result.
+- Draw a figure from the numbers of the example, and give the same information as text or a table.
+- Show the example from the notes first. Keep other correct examples after it.
+- Add a test for every numeric answer in `src/lib/examples/unit-N/examples.test.ts`.
+
+## Key points
+
+The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`.
+
 ## Lab pages
 
 Each lab exercise is a page at `src/routes/labs/<slug>/+page.svx`. Its frontmatter has one line, `lab: <slug>`. The title, notebook, datasets and linked topics come from `src/lib/data/labs.ts`.

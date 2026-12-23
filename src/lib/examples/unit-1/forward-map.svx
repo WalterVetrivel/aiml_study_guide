@@ -1,0 +1,48 @@
+---
+title: 'Forward checking on the map'
+topic: t08
+section: 'forward-checking-example-1-map-colouring'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
+	import { forwardSteps } from './maps';
+</script>
+
+<ExamplePart kind="question">
+
+Set WA = red, then Q = green, then V = blue. Use forward checking after each step. What happens?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+When a region gets a colour, delete that colour from its neighbours that have no colour yet. If a region has no colours left, *backtrack*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+R is red, G is green and B is blue.
+
+| After | WA | NT | Q | NSW | V | SA | T |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Start | R G B | R G B | R G B | R G B | R G B | R G B | R G B |
+| WA = red | *R* | G B | R G B | R G B | R G B | G B | R G B |
+| Q = green | *R* | B | *G* | R B | R G B | B | R G B |
+| V = blue | *R* | B | *G* | R | *B* | *empty* | R G B |
+
+1. WA = red deletes red from NT and SA.
+2. Q = green deletes green from NT, NSW and SA.
+3. V = blue deletes blue from NSW and SA. SA has no colour left.
+
+</ExamplePart>
+
+<MapStepsFigure title="Forward checking on the map" steps={forwardSteps} />
+
+<ExamplePart kind="answer">
+
+After V = blue, *SA has no legal colour*. This is a domain wipe-out. The search backtracks immediately, without trying the other regions.
+
+</ExamplePart>

@@ -1,0 +1,38 @@
+---
+title: 'Depth-limited search'
+topic: t04
+section: 'dls-example-two-limits'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { exampleTree } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+In the tree from BFS example 1, the goal K is at depth 3. What does depth-limited search return with the limit l = 2, and with l = 3?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use DFS, but do not go below depth l. If the search stops because of the limit, it returns *cutoff*, not failure.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. *l = 2.* The search visits S, A, C, D, B, G and H. C, G and H have children at depth 3, but the limit does not allow them. No goal is found.
+2. *l = 3.* The search can now go to depth 3. It visits S, A, C, E, F, D, B, G, I, H and then K.
+
+</ExamplePart>
+
+<GraphSearchFigure title="Depth-limited search on a tree" map={exampleTree} start="S" goal="K" algorithm="dls" choices={['dls']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+With l = 2, the result is *cutoff*. With l = 3, the search finds K by the path *S → B → H → K*.
+
+</ExamplePart>

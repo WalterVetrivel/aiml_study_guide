@@ -243,7 +243,9 @@
 		{/if}
 	{/snippet}
 	{#snippet controls()}
-		<Select label="Problem" bind:value={problem} options={problemOptions} />
+		{#if problemOptions.length > 1}
+			<Select label="Problem" bind:value={problem} options={problemOptions} />
+		{/if}
 		<Select
 			label="Algorithm"
 			bind:value={algorithm}

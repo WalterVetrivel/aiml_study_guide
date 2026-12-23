@@ -1,0 +1,44 @@
+---
+title: 'DFS on a graph'
+topic: t04
+section: 'dfs-example-2-a-graph'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { slidesGraph } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Use DFS on the same graph as BFS example 2. Start at node 0. The goal is node 3. Is the path as short as the BFS path?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Visit the first successor that is not yet visited. At a dead end, *backtrack*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Visit | What happens |
+| --- | --- | --- |
+| 1 | 0 | Not the goal. Go to its first successor, 5. |
+| 2 | 5 | Not the goal. Go to 4. |
+| 3 | 4 | Not the goal. Its successors are 1 and 2. Go to 1. |
+| 4 | 1 | Not the goal. It has no unvisited successors, so *backtrack* to 4. |
+| 5 | 2 | Not the goal. 4 is already visited, so go to 3. |
+| 6 | 3 | *This is the goal.* |
+
+</ExamplePart>
+
+<GraphSearchFigure title="DFS on a graph" map={slidesGraph} start="0" goal="3" algorithm="dfs" choices={['dfs', 'bfs']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The path is *0 → 5 → 4 → 2 → 3*, with 4 steps. BFS found a path with only 2 steps. So DFS does *not* always find the shortest path.
+
+</ExamplePart>

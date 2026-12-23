@@ -1,0 +1,36 @@
+---
+title: 'BASE + BALL = GAMES'
+topic: t07
+section: 'more-letter-puzzles'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+BASE + BALL = GAMES. Find the digit for each letter.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Solve *one column at a time*. Column 1 is the units column. c₁ is the carry from column 1, c₂ is the carry from column 2, and so on. When two numbers are added, a carry is only 0 or 1. Different letters have different digits, and no number starts with 0.
+
+</ExamplePart>
+
+<LetterPuzzleFigure puzzle="base-ball" />
+
+<ExamplePart kind="check">
+
+7483 + 7455 = 14938.
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*B = 7, A = 4, S = 8, E = 3, L = 5, G = 1 and M = 9*. This is the only solution.
+
+</ExamplePart>

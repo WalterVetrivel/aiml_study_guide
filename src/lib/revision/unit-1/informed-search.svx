@@ -1,0 +1,14 @@
+- *Informed search* uses a *heuristic* h(n): the estimated cost from n to the goal.
+- *Greedy best-first search* uses f(n) = h(n). It is fast, but it is not complete and not optimal.
+- *A\** uses f(n) = g(n) + h(n): the cost so far plus the estimated cost to the goal.
+- A\* stops when the goal is removed from the open list, not when it is added.
+- An *admissible* heuristic never overestimates the real cost.
+- A\* is optimal with an admissible heuristic (tree search) or a consistent heuristic (graph search). It needs a lot of memory.
+- For the 8-puzzle, h1 is the number of misplaced tiles and h2 is the Manhattan distance. h2 is better.
+
+### Formulas to remember
+
+- Greedy best-first search: *f(n) = h(n)*
+- A\* search: *f(n) = g(n) + h(n)*
+- Admissible: *h(n) ≤ the real cost from n to the goal*
+- Consistent: *h(n) ≤ c(n, a, n') + h(n')*

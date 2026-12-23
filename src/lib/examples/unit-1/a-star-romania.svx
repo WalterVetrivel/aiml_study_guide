@@ -1,0 +1,55 @@
+---
+title: 'A* search from Arad to Bucharest'
+topic: t05
+section: 'a-example-2-arad-to-bucharest'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+Find the shortest route from Arad to Bucharest with A\*. The heuristic h(n) is the *straight-line distance* to Bucharest.
+
+| City | h | City | h |
+| --- | --- | --- | --- |
+| Arad | 366 | Pitesti | 100 |
+| Bucharest | 0 | Rimnicu Vilcea | 193 |
+| Craiova | 160 | Sibiu | 253 |
+| Fagaras | 176 | Timisoara | 329 |
+| Oradea | 380 | Zerind | 374 |
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For each city, add the road distance from Arad, g, and the straight-line distance, h. Expand the city with the lowest f = g + h.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Expand (f) | Add to the open list: f = g + h |
+| --- | --- | --- |
+| 1 | Arad (366) | *Sibiu 393* = 140 + 253, Timisoara 447 = 118 + 329, Zerind 449 = 75 + 374 |
+| 2 | Sibiu (393) | *Rimnicu Vilcea 413* = 220 + 193, Fagaras 415 = 239 + 176, Oradea 671 = 291 + 380 |
+| 3 | Rimnicu Vilcea (413) | Pitesti 417 = 317 + 100, Craiova 526 = 366 + 160 |
+| 4 | Fagaras (415) | Bucharest 450 = 450 + 0 |
+| 5 | Pitesti (417) | *Bucharest 418* = 418 + 0. This is cheaper, so it replaces 450. |
+| 6 | Bucharest (418) | Goal reached |
+
+At step 4, Bucharest is in the open list with f = 450. A\* does not stop, because Pitesti has a lower f (417).
+
+</ExamplePart>
+
+<GraphSearchFigure title="A* and greedy search on the Romania map" algorithm="astar" choices={['astar', 'greedy', 'ucs']} />
+
+<ExamplePart kind="answer">
+
+The shortest route is *Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*. Its length is 140 + 80 + 97 + 101 = *418 km*.
+
+Greedy search goes through Fagaras instead. Its route is 140 + 99 + 211 = 450 km.
+
+</ExamplePart>

@@ -55,7 +55,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't07-q6',
 		type: 'numeric',
-		prompt: 'In TO + GO = OUT, what digit is G?',
+		prompt:
+			'In the letter puzzle TO + GO = OUT, each letter is a different digit. What digit is G?',
 		answer: 8,
 		explanation: 'O = 1, T = 2, G = 8 and U = 0. Check: 21 + 81 = 102.',
 		section: '#worked-example-to--go--out'
@@ -111,5 +112,55 @@ export const quiz: QuizQuestion[] = [
 		answer: [0, 1, 2],
 		explanation: 'CSPs are used where many rules must be satisfied at the same time.',
 		section: '#applications-of-csps'
+	},
+	{
+		id: 't07-q11',
+		type: 'numeric',
+		prompt:
+			'In the letter puzzle SEND + MORE = MONEY, each letter is a different digit. What digit is M?',
+		answer: 1,
+		explanation:
+			'M is the carry from the last column. When two numbers are added, a carry is at most 1. M cannot be 0, so M = 1.',
+		section: '#worked-example-send--more--money'
+	},
+	{
+		id: 't07-q12',
+		type: 'single',
+		prompt:
+			'A teacher prefers morning classes, but afternoon classes are possible. What kind of constraint is this?',
+		options: [
+			'Unary constraint',
+			'Binary constraint',
+			'Global constraint',
+			'Preference constraint'
+		],
+		answer: 3,
+		explanation:
+			'A preference constraint says which solutions are better. It may be broken, but at a cost.',
+		section: '#types-of-constraints'
+	},
+	{
+		id: 't07-q13',
+		type: 'numeric',
+		prompt:
+			'X and Y are digits from 0 to 9, and Y = X². After arc consistency, how many values are left in the domain of X?',
+		answer: 4,
+		explanation: 'Only 0, 1, 2 and 3 have a square that is a digit.',
+		section: '#arc-consistency-example-1-y--x'
+	},
+	{
+		id: 't07-q14',
+		type: 'single',
+		prompt: 'What is a partial assignment?',
+		options: [
+			'Every variable has a value',
+			'Only some variables have values',
+			'No constraint is broken',
+			'Every variable has the same value'
+		],
+		answer: 1,
+		explanation:
+			'Only some of the variables have values. A solution must be complete and consistent.',
+		section: '#properties-of-a-csp'
 	}
 ];

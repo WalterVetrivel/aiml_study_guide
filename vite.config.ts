@@ -20,7 +20,12 @@ export default defineConfig({
 			extensions: ['.svx'],
 			heading_ids: true,
 			math,
-			templates: { default: '/src/lib/templates/Topic.svelte' }
+			templates: {
+				default: '/src/lib/templates/Topic.svelte',
+				part: '/src/lib/templates/PagePart.svelte'
+			},
+			// Worked examples and key points are pieces that pages include, not pages
+			select_template: (filename) => (filename?.includes('/src/lib/') ? 'part' : undefined)
 		}),
 		sveltekit({
 			extensions: ['.svelte', '.svx'],

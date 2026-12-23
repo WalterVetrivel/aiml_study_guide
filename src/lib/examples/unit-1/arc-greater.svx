@@ -1,0 +1,40 @@
+---
+title: 'Arc consistency for X > Y'
+topic: t07
+section: 'arc-consistency-example-2-x--y'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+The constraint is *X > Y*. The domains are X = &#123;1, 5, 11&#125; and Y = &#123;3, 8, 15&#125;. Make both variables arc-consistent.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+For each value of X, look for a smaller value of Y. Then, for each value of Y, look for a larger value of X.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Value | Match | Result |
+| --- | --- | --- |
+| X = 1 | No Y is less than 1 | *Delete 1* |
+| X = 5 | Y = 3 | Keep |
+| X = 11 | Y = 3 or 8 | Keep |
+| Y = 3 | X = 5 or 11 | Keep |
+| Y = 8 | X = 11 | Keep |
+| Y = 15 | No X is greater than 15 | *Delete 15* |
+
+</ExamplePart>
+
+<ExamplePart kind="answer">
+
+*X = &#123;5, 11&#125;* and *Y = &#123;3, 8&#125;*. Every value now has a match.
+
+</ExamplePart>

@@ -1,0 +1,54 @@
+---
+title: 'Greedy search and A* on one graph'
+topic: t05
+section: 'greedy-example-2-better-h-values'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { admissibleGraph } from './informed';
+</script>
+
+<ExamplePart kind="question">
+
+In example 1, h(C) = 6, h(R) = 8 and h(E) = 3. The real costs from these nodes to S are 7, 6 and 1. So h(R) and h(E) are too high. The graph below uses h(C) = 5, h(R) = 6 and h(E) = 1, so no value is too high. Does greedy search now find the cheapest path? Does A\* find it?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Greedy search expands the node with the lowest h(n). A\* expands the node with the lowest f(n) = g(n) + h(n). A\* needs an h that never overestimates. So use this graph for A\*, not the graph in example 1.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+*Greedy best-first search:*
+
+| Step | Expand (h) | Frontier (h) |
+| --- | --- | --- |
+| 1 | P (10) | A (11), *C (5)*, R (6) |
+| 2 | C (5) | A (11), R (6), M (9), *U (4)* |
+| 3 | U (4) | A (11), R (6), M (9), N (6), *S (0)* |
+| 4 | S (0) | Goal reached, with cost 11 |
+
+*A\* search:*
+
+| Step | Expand (f) | Add to the frontier: f = g + h |
+| --- | --- | --- |
+| 1 | P (10) | A = 4 + 11 = 15, *C = 4 + 5 = 9*, R = 4 + 6 = 10 |
+| 2 | C (9) | M = 10 + 9 = 19, U = 7 + 4 = 11. R through C is 6 + 6 = 12, which is worse than 10. |
+| 3 | R (10) | *E = 9 + 1 = 10* |
+| 4 | E (10) | *S = 10 + 0 = 10*. U through E is 14 + 4 = 18, which is worse than 11. |
+| 5 | S (10) | Goal reached, with cost 10 |
+
+</ExamplePart>
+
+<GraphSearchFigure title="Greedy search and A* from P to S" map={admissibleGraph} start="P" goal="S" algorithm="astar" choices={['astar', 'greedy', 'ucs']} pickStart={false} showH="always" />
+
+<ExamplePart kind="answer">
+
+Greedy search still finds *P → C → U → S*, with cost *11*. A\* finds the cheapest path, *P → R → E → S*, with cost *10*.
+
+</ExamplePart>

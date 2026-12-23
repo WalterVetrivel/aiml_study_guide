@@ -1,0 +1,51 @@
+---
+title: 'BFS on a tree'
+topic: t04
+section: 'bfs-example-1-a-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
+	import { exampleTree } from './uninformed';
+</script>
+
+<ExamplePart kind="question">
+
+Use BFS to search the tree below from the root S to the goal K. Write the order in which the nodes are visited.
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Use a *FIFO queue*. Remove the node at the front. If it is not the goal, add its children to the back, from left to right.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+| Step | Remove from queue | Add to queue | Queue now |
+| --- | --- | --- | --- |
+| 1 | S | A, B | [A, B] |
+| 2 | A | C, D | [B, C, D] |
+| 3 | B | G, H | [C, D, G, H] |
+| 4 | C | E, F | [D, G, H, E, F] |
+| 5 | D | Nothing | [G, H, E, F] |
+| 6 | G | I | [H, E, F, I] |
+| 7 | H | K | [E, F, I, K] |
+| 8 | E | Nothing | [F, I, K] |
+| 9 | F | Nothing | [I, K] |
+| 10 | I | Nothing | [K] |
+| 11 | K | *This is the goal.* | [ ] |
+
+The figure checks for the goal a little earlier, when a node is added to the queue. So it stops sooner, but the path is the same.
+
+</ExamplePart>
+
+<GraphSearchFigure title="BFS on a tree" map={exampleTree} start="S" goal="K" algorithm="bfs" choices={['bfs', 'dfs', 'dls']} showCosts={false} pickStart={false} />
+
+<ExamplePart kind="answer">
+
+The order is *S → A → B → C → D → G → H → E → F → I → K*. The path to the goal is *S → B → H → K*.
+
+</ExamplePart>

@@ -1,0 +1,18 @@
+- *Uninformed search* (blind search) uses only the problem definition.
+- *BFS* goes level by level with a *FIFO queue*. It is complete, and optimal when all steps cost the same. It needs a lot of memory: O(b<sup>d</sup>).
+- *DFS* goes deep first with a *stack* and *backtracks* at dead ends. It needs little memory, O(bm), but it is not optimal and can loop for ever.
+- *DLS* is DFS with a depth limit l. It returns a solution, failure or cutoff.
+- *Uniform-cost search* expands the node with the lowest path cost g(n), using a *priority queue*. It is optimal. It checks for the goal when a node is *removed* from the queue.
+- *Iterative deepening* repeats DLS with limits 0, 1, 2 and so on. It finds the shallowest goal, like BFS, and needs little memory, like DFS.
+- *Bidirectional search* searches from the start and from the goal at the same time.
+
+### Formulas to remember
+
+| Search | Time | Space |
+| --- | --- | --- |
+| *BFS* | O(b<sup>d</sup>) | O(b<sup>d</sup>) |
+| *DFS* | O(b<sup>m</sup>) | O(bm) |
+| *Depth-limited* | O(b<sup>l</sup>) | O(bl) |
+| *Uniform-cost* | O(b<sup>1+⌊C*/ε⌋</sup>) | O(b<sup>1+⌊C*/ε⌋</sup>) |
+| *Iterative deepening* | O(b<sup>d</sup>) | O(bd) |
+| *Bidirectional* | O(b<sup>d/2</sup>) | O(b<sup>d/2</sup>) |

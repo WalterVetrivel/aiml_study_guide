@@ -1,0 +1,39 @@
+---
+title: 'Minimax on a two-level tree'
+topic: t06
+section: 'minimax-example-1-a-two-level-tree'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
+</script>
+
+<ExamplePart kind="question">
+
+MAX moves first, at A, and has three moves: a₁, a₂ and a₃. They lead to B, C and D, where MIN moves. The utilities below them are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2. Which move should MAX choose?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+Start at the bottom. At a MIN node, take the *minimum* of the children. At a MAX node, take the *maximum*.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. Node B (MIN): min(3, 12, 8) = 3.
+2. Node C (MIN): min(2, 4, 6) = 2.
+3. Node D (MIN): min(14, 5, 2) = 2.
+4. Root A (MAX): max(3, 2, 2) = 3.
+
+</ExamplePart>
+
+<GameTreeFigure title="Minimax step by step" algorithm="minimax" tree="textbook" />
+
+<ExamplePart kind="answer">
+
+MAX should play *a₁*, which leads to B. The value of the game is *3*. The value 14 under D looks good, but MIN will never allow it.
+
+</ExamplePart>

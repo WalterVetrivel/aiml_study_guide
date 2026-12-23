@@ -34,6 +34,10 @@
 		color: var(--first-ink);
 	}
 
+	.body :global(h3) {
+		margin-bottom: var(--space-2);
+	}
+
 	.body :global(ul) {
 		margin: 0;
 		padding-left: var(--space-5);

@@ -1,0 +1,39 @@
+---
+title: 'Back-jumping on the map'
+topic: t08
+section: 'worked-example-back-jumping-on-the-map'
+---
+
+<script>
+	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
+	import { backJumpSteps } from './maps';
+</script>
+
+<ExamplePart kind="question">
+
+Colour the map in the order Q, NSW, V, T, SA. The first choices are Q = red, NSW = green, V = blue and T = red. Where does the search go back to?
+
+</ExamplePart>
+
+<ExamplePart kind="method">
+
+When a region has no legal colour, write its *conflict set*: the earlier regions that caused the failure. Go back to the most recent region in this set.
+
+</ExamplePart>
+
+<ExamplePart kind="steps">
+
+1. SA touches Q (red), NSW (green) and V (blue). So SA has no colour left.
+2. Plain backtracking goes back to T, the most recent region. T does not touch SA, so a new colour for T does not help.
+3. The conflict set of SA is &#123;Q, NSW, V&#125;. The most recent region in it is V.
+
+</ExamplePart>
+
+<MapStepsFigure title="A failure at SA" steps={backJumpSteps} />
+
+<ExamplePart kind="answer">
+
+Back-jumping skips T and goes back to *V*.
+
+</ExamplePart>
