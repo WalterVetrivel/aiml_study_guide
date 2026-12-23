@@ -60,7 +60,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't34-q6',
 		type: 'single',
-		prompt: 'Which method uses the results of earlier trials to choose the next one?',
+		prompt:
+			'Which method of hyperparameter tuning uses the results of earlier trials to choose the next one?',
 		options: ['Grid search', 'Random search', 'Hold-out', 'Bayesian optimisation'],
 		answer: 3,
 		explanation: 'It builds a probability model of the score.',

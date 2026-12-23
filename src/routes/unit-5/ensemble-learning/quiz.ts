@@ -68,7 +68,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't36-q7',
 		type: 'single',
-		prompt: 'What does the meta-model learn from?',
+		prompt: 'In stacking, what does the meta-model learn from?',
 		options: [
 			'The raw images only',
 			'The bootstrap samples',

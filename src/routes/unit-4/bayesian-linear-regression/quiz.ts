@@ -13,7 +13,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't26-q2',
 		type: 'single',
-		prompt: 'What is the prior?',
+		prompt: 'What is the prior in Bayesian linear regression?',
 		options: [
 			'The prediction for a new input',
 			'The noise in the data',
@@ -27,7 +27,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't26-q3',
 		type: 'single',
-		prompt: 'Which formula is correct?',
+		prompt: 'Which formula connects the posterior, the likelihood and the prior?',
 		options: [
 			'Posterior ∝ likelihood × prior',
 			'Prior ∝ posterior × likelihood',
@@ -41,7 +41,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't26-q4',
 		type: 'single',
-		prompt: 'What happens to the uncertainty of the weights when we add more data?',
+		prompt:
+			'In Bayesian linear regression, what happens to the uncertainty of the weights when we add more data?',
 		options: [
 			'It becomes larger',
 			'It does not change',
@@ -56,7 +57,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't26-q5',
 		type: 'numeric',
 		prompt:
-			'y = wx, Σx² = 9, Σxy = 20, the noise variance is 1 and the prior variance is 1. What is the posterior mean of w?',
+			'In Bayesian linear regression, y = wx, Σx² = 9, Σxy = 20, the noise variance is 1, and the prior of w has mean 0 and variance 1. What is the posterior mean of w?',
 		answer: 2,
 		tolerance: 0.001,
 		explanation: '20 ÷ (9 + 1) = 2.',
@@ -65,7 +66,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't26-q6',
 		type: 'single',
-		prompt: 'The posterior mean is the same as the solution of which method?',
+		prompt:
+			'In Bayesian linear regression, the posterior mean is the same as the solution of which method?',
 		options: ['Lasso', 'Ridge regression', 'K-means', 'Logistic regression'],
 		answer: 1,
 		explanation:
@@ -75,7 +77,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't26-q7',
 		type: 'single',
-		prompt: 'Which part of the prediction variance stays, even with a lot of data?',
+		prompt:
+			'In Bayesian linear regression, which part of the prediction variance stays, even with a lot of data?',
 		options: ['The uncertainty of the weights', 'The prior', 'The noise variance σ²', 'None'],
 		answer: 2,
 		explanation: 'More data cannot remove the noise in the measurements.',

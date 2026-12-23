@@ -64,7 +64,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't25-q6',
 		type: 'single',
-		prompt: 'λ is very large. What do we expect?',
+		prompt: 'In ridge regression, λ is very large. What do we expect?',
 		options: [
 			'Overfitting',
 			'Underfitting, because the weights are almost 0',
@@ -87,7 +87,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't25-q8',
 		type: 'single',
-		prompt: 'When λ increases, what happens to bias and variance?',
+		prompt: 'In regularisation, λ increases. What happens to bias and variance?',
 		options: [
 			'Both go down',
 			'Bias goes down and variance goes up',

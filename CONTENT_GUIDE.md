@@ -113,6 +113,15 @@ Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The top
 - Show the example from the notes first. Keep other correct examples after it.
 - Add a test for every numeric answer in `src/lib/examples/unit-N/examples.test.ts`.
 
+## Quiz questions
+
+The questions of a topic are in `quiz.ts` next to its page. The master quiz at `/quiz` uses the same questions.
+
+- Each question must make sense by itself, because the master quiz shows it without its topic page. Name the algorithm, the network or the data that it is about.
+- Do not refer to an option by its letter or its position. The master quiz shows the options in a new order each time.
+- Give each question a `section`, so that a student can go to the part that teaches it.
+- Keep at least 75 questions in each unit, so that a quiz of 50 questions on one unit is different each time.
+
 ## Key points
 
 The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`, and the unit's revision sheet shows it with the other topics. The PDF is made from the sheet, so there is nothing else to edit. Keep tables to four short columns, so that they fit the printed page.

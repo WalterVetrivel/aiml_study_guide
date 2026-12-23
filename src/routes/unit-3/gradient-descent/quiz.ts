@@ -27,7 +27,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't23-q3',
 		type: 'single',
-		prompt: 'The cost goes up in every step. What is the most likely reason?',
+		prompt: 'In gradient descent, the cost goes up in every step. What is the most likely reason?',
 		options: [
 			'The learning rate is too small',
 			'The learning rate is too large',
@@ -51,7 +51,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't23-q5',
 		type: 'single',
-		prompt: 'Which type uses one training example for each update?',
+		prompt: 'Which type of gradient descent uses one training example for each update?',
 		options: [
 			'Batch gradient descent',
 			'Mini-batch gradient descent',

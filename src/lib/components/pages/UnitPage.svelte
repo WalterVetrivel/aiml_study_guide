@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, ChevronRight, NotebookPen, ScrollText } from '@lucide/svelte';
+	import { ArrowRight, ChevronRight, ListChecks, NotebookPen, ScrollText } from '@lucide/svelte';
 	import { unitByNumber, topicsForUnit, topicPath, SITE_NAME } from '#lib/data/nav';
 	import type { Section } from '#lib/search/sections';
 	import { href } from '#lib/paths';
@@ -60,6 +60,9 @@
 			</a>
 			<a class="btn" href={href(`/problems/${unit.slug}`)}>
 				<NotebookPen size={18} aria-hidden="true" /> Worked problems
+			</a>
+			<a class="btn" href={`${href('/quiz')}?unit=${unit.number}`}>
+				<ListChecks size={18} aria-hidden="true" /> Quiz
 			</a>
 		</div>
 	</section>

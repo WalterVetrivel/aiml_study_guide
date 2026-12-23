@@ -57,6 +57,12 @@
 				<span class="tag">{data.problems} problems</span>
 				<span class="desc">Try a problem, then show the solution step by step.</span>
 			</a>
+			<a class="card more" href={href('/quiz')}>
+				<span class="icon" aria-hidden="true"><ListChecks size={22} /></span>
+				<span class="title">Master quiz</span>
+				<span class="tag">{data.questions} questions</span>
+				<span class="desc">Choose your units and up to 50 questions, and see your score.</span>
+			</a>
 			<a class="card more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
 				<span class="title">Labs</span>
@@ -89,7 +95,10 @@
 			</li>
 			<li>
 				<span class="icon" aria-hidden="true"><ListChecks size={22} /></span>
-				<span><strong>Check</strong> yourself with the quiz at the end of each topic.</span>
+				<span>
+					<strong>Check</strong> yourself with the quiz at the end of each topic, and then with the master
+					quiz.
+				</span>
 			</li>
 		</ol>
 	</section>
@@ -199,11 +208,6 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
 		gap: var(--space-4);
-	}
-
-	/* An odd card at the end fills its row */
-	.more:last-child:nth-child(odd) {
-		grid-column: 1 / -1;
 	}
 
 	.more {

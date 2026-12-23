@@ -17,6 +17,7 @@ const PAGES = [
 	'/revision/unit-1',
 	'/problems',
 	'/problems/unit-1',
+	'/quiz',
 	'/glossary',
 	'/labs',
 	'/questions',

@@ -46,7 +46,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't16-q4',
 		type: 'single',
-		prompt: 'Which statement is correct?',
+		prompt: 'Which statement about AI, ML and DL is correct?',
 		options: [
 			'AI is a subset of ML',
 			'ML is a subset of DL',

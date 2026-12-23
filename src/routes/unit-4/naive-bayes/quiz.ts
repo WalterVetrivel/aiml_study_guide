@@ -43,7 +43,7 @@ export const quiz: QuizQuestion[] = [
 		id: 't28-q4',
 		type: 'numeric',
 		prompt:
-			'For a new example, the results are 0.03 for Spam and 0.01 for Not spam. What is the probability of Spam?',
+			'For a new example, naive Bayes gives 0.03 for Spam and 0.01 for Not spam. What is the probability of Spam?',
 		answer: 0.75,
 		tolerance: 0.001,
 		explanation: '0.03 ÷ (0.03 + 0.01) = 0.75.',
@@ -52,7 +52,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't28-q5',
 		type: 'single',
-		prompt: 'Which type fits word counts in a document?',
+		prompt: 'Which type of naive Bayes fits word counts in a document?',
 		options: ['Gaussian', 'Multinomial', 'Linear', 'Bernoulli'],
 		answer: 1,
 		explanation: 'Multinomial naive Bayes works with counts.',
@@ -75,7 +75,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't28-q7',
 		type: 'single',
-		prompt: 'Why can we leave out P(x) when we choose the class?',
+		prompt: 'Why can naive Bayes leave out P(x) when it chooses the class?',
 		options: [
 			'It is always 1',
 			'It is always 0',

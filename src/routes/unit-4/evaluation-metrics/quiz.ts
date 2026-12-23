@@ -63,7 +63,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't33-q7',
 		type: 'single',
-		prompt: 'We lower the threshold from 0.5 to 0.3. What happens to recall?',
+		prompt: 'We lower the threshold of a classifier from 0.5 to 0.3. What happens to recall?',
 		options: [
 			'It goes up or stays the same',
 			'It always goes down',

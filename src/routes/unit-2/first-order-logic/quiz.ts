@@ -51,7 +51,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't11-q5',
 		type: 'single',
-		prompt: 'What does an interpretation do?',
+		prompt: 'What does an interpretation do in first-order logic?',
 		options: [
 			'It removes the quantifiers',
 			'It gives a domain and a meaning to the symbols',

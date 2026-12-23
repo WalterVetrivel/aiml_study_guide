@@ -53,7 +53,7 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't32-q6',
 		type: 'single',
-		prompt: 'Only 5% of the examples are positive. Which method is best?',
+		prompt: 'Only 5% of the examples are positive. Which method is best for splitting the data?',
 		options: ['Hold-out', 'Time series cross-validation', 'Stratified K-fold', 'No testing'],
 		answer: 2,
 		explanation: 'It keeps the same share of positive examples in each fold.',

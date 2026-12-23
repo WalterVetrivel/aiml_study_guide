@@ -53,7 +53,8 @@ export const quiz: QuizQuestion[] = [
 	{
 		id: 't30-q6',
 		type: 'single',
-		prompt: 'Why does the Overcast branch become a leaf?',
+		prompt:
+			'In the play tennis tree, all 4 Overcast days are Yes. Why does the Overcast branch become a leaf?',
 		options: [
 			'It has the most examples',
 			'All its examples are Yes',
