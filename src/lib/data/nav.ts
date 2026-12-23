@@ -1,6 +1,6 @@
 /**
  * The single source of truth for site navigation. The top bar, sidebar,
- * breadcrumbs, unit pages, syllabus map and previous/next links all read
+ * breadcrumbs, unit pages and previous/next links all read
  * from this file. To publish a topic, add its folder under src/routes and
  * change its status here to 'ready'.
  */
@@ -16,6 +16,12 @@ export interface TextbookRef {
 	title: string;
 }
 
+/** Part of a unit's syllabus: an optional heading and the topics under it */
+export interface SyllabusPart {
+	group?: string;
+	items: string[];
+}
+
 export interface Unit {
 	id: string;
 	number: number;
@@ -25,6 +31,8 @@ export interface Unit {
 	accent: string;
 	summary: string;
 	overview: string;
+	/** The syllabus of the unit, in the syllabus's own words and order */
+	syllabus: SyllabusPart[];
 }
 
 export interface Topic {
@@ -35,8 +43,6 @@ export interface Topic {
 	summary: string;
 	status: Status;
 	refs: TextbookRef[];
-	/** Topics in the same unit that this one builds on (for the concept map) */
-	after: string[];
 }
 
 export const BOOKS: Record<Book, string> = {
@@ -57,7 +63,19 @@ export const units: Unit[] = [
 		accent: 'accent-unit-1',
 		summary: 'Agents, search algorithms, games and constraint satisfaction.',
 		overview:
-			'This unit shows how an AI agent solves a problem by searching. You start with what AI is and how agents work. Then you learn to describe a problem as states and actions, and to search for a solution with uninformed and informed search. Games add an opponent, so you learn minimax and alpha-beta pruning. Finally, constraint satisfaction problems use constraints to cut the search down.'
+			'This unit shows how an AI agent solves a problem by searching. You start with what AI is and how agents work. Then you learn to describe a problem as states and actions, and to search for a solution with uninformed and informed search. Games add an opponent, so you learn minimax and alpha-beta pruning. Finally, constraint satisfaction problems use constraints to cut the search down.',
+		syllabus: [
+			{ items: ['Introduction to AI', 'AI Applications', 'Problem Solving Agents'] },
+			{
+				group: 'Search Algorithms',
+				items: ['Informed Search Strategies', 'Uninformed Search Strategies']
+			},
+			{ group: 'Adversarial Search', items: ['Alpha-Beta Pruning'] },
+			{
+				group: 'Constraint Satisfaction Problems (CSP)',
+				items: ['Backtracking Search for CSP', 'Inference in CSP']
+			}
+		]
 	},
 	{
 		id: 'unit-2',
@@ -68,7 +86,19 @@ export const units: Unit[] = [
 		accent: 'accent-unit-2',
 		summary: 'Logic, probability, Bayes rule and Bayesian networks.',
 		overview:
-			'This unit shows how an agent stores what it knows and reasons with it. Logic gives exact true or false answers. Probability handles uncertainty. Bayesian networks store probabilities in a compact graph, and inference answers questions with it, either exactly or by sampling.'
+			'This unit shows how an agent stores what it knows and reasons with it. Logic gives exact true or false answers. Probability handles uncertainty. Bayesian networks store probabilities in a compact graph, and inference answers questions with it, either exactly or by sampling.',
+		syllabus: [
+			{ group: 'Knowledge Representation', items: ['First-Order Logic', 'Propositional Logic'] },
+			{
+				group: 'Probabilistic Reasoning',
+				items: [
+					'Bayes Rule',
+					'Bayesian Networks (BN)',
+					'Exact Inference in BN',
+					'Approximate Inference in BN'
+				]
+			}
+		]
 	},
 	{
 		id: 'unit-3',
@@ -79,7 +109,29 @@ export const units: Unit[] = [
 		accent: 'accent-unit-3',
 		summary: 'What ML is, its types, data preparation and the maths behind it.',
 		overview:
-			'This unit introduces machine learning. You learn what ML is, how it differs from AI and deep learning, and the main types of learning. You then prepare data for a model, and learn the probability, statistics and optimisation that every learning algorithm uses.'
+			'This unit introduces machine learning. You learn what ML is, how it differs from AI and deep learning, and the main types of learning. You then prepare data for a model, and learn the probability, statistics and optimisation that every learning algorithm uses.',
+		syllabus: [
+			{
+				group: 'Fundamentals of ML',
+				items: [
+					'Definition and Significance',
+					'Differences between AI, ML and Deep Learning',
+					'Applications'
+				]
+			},
+			{
+				group: 'Types of Machine Learning',
+				items: ['Supervised Learning', 'Unsupervised Learning', 'Reinforcement Learning']
+			},
+			{ group: 'Data Preprocessing and Feature Engineering', items: [] },
+			{
+				group: 'Mathematical Foundations for ML',
+				items: [
+					'Probability and Statistics for ML',
+					'Optimization Techniques (Gradient Descent, Stochastic Gradient Descent)'
+				]
+			}
+		]
 	},
 	{
 		id: 'unit-4',
@@ -90,7 +142,34 @@ export const units: Unit[] = [
 		accent: 'accent-unit-4',
 		summary: 'Regression, classification models and how to evaluate them.',
 		overview:
-			'This unit covers models that learn from labelled examples. Regression models predict numbers. Classification models predict classes, from logistic regression to decision trees and random forests. The unit ends with how to measure, tune and explain a model.'
+			'This unit covers models that learn from labelled examples. Regression models predict numbers. Classification models predict classes, from logistic regression to decision trees and random forests. The unit ends with how to measure, tune and explain a model.',
+		syllabus: [
+			{
+				group: 'Supervised learning',
+				items: [
+					'Linear Regression Models',
+					'Least Squares, Single & Multiple Variables',
+					'Bayesian Linear Regression',
+					'Gradient Descent'
+				]
+			},
+			{ group: 'Linear Classification Models', items: ['Discriminant Function'] },
+			{
+				group: 'Logistic regression',
+				items: [
+					'Naive Bayes (Probabilistic Generative Model), Support Vector Machine (Maximum Margin Classifier)',
+					'Decision Tree',
+					'Random forests'
+				]
+			},
+			{
+				group: 'Model Evaluation Techniques',
+				items: [
+					'Overfitting, Cross-validation, and Hyperparameter Tuning',
+					'Interpretability in Supervised Learning'
+				]
+			}
+		]
 	},
 	{
 		id: 'unit-5',
@@ -101,7 +180,15 @@ export const units: Unit[] = [
 		accent: 'accent-unit-5',
 		summary: 'Combining models, clustering and instance-based learning.',
 		overview:
-			'This unit shows how to combine many models into a stronger one with voting, bagging, boosting and stacking. It then covers learning without labels using k-means clustering and Gaussian mixture models, and learning by comparing with stored examples using k-nearest neighbours.'
+			'This unit shows how to combine many models into a stronger one with voting, bagging, boosting and stacking. It then covers learning without labels using k-means clustering and Gaussian mixture models, and learning by comparing with stored examples using k-nearest neighbours.',
+		syllabus: [
+			{ group: 'Ensemble Learning', items: ['Voting', 'Bagging', 'Boosting', 'Stacking'] },
+			{ group: 'Unsupervised learning', items: ['K-means Clustering'] },
+			{
+				group: 'Instance Based Learning',
+				items: ['K-Nearest Neighbors (KNN)', 'Gaussian Mixture Models and Expectation Maximization']
+			}
+		]
 	}
 ];
 
@@ -111,9 +198,8 @@ const t = (
 	slug: string,
 	title: string,
 	summary: string,
-	refs: TextbookRef[],
-	after: string[] = []
-): Topic => ({ id, unit, slug, title, summary, refs, after, status: 'planned' });
+	refs: TextbookRef[]
+): Topic => ({ id, unit, slug, title, summary, refs, status: 'planned' });
 
 export const topics: Topic[] = [
 	// Unit 1
@@ -136,8 +222,7 @@ export const topics: Topic[] = [
 				sections: '2.1 to 2.4',
 				title: 'Agents and Environments to The Structure of Agents'
 			}
-		],
-		['t01']
+		]
 	),
 	t(
 		't03',
@@ -151,8 +236,7 @@ export const topics: Topic[] = [
 				sections: '3.1 to 3.3',
 				title: 'Problem-Solving Agents; Example Problems; Searching for Solutions'
 			}
-		],
-		['t02']
+		]
 	),
 	t(
 		't04',
@@ -160,8 +244,7 @@ export const topics: Topic[] = [
 		'uninformed-search',
 		'Uninformed search',
 		'BFS, DFS, uniform-cost, depth-limited, iterative deepening and bidirectional search.',
-		[{ book: 'aima', sections: '3.4', title: 'Uninformed Search Strategies' }],
-		['t03']
+		[{ book: 'aima', sections: '3.4', title: 'Uninformed Search Strategies' }]
 	),
 	t(
 		't05',
@@ -172,8 +255,7 @@ export const topics: Topic[] = [
 		[
 			{ book: 'aima', sections: '3.5', title: 'Informed (Heuristic) Search Strategies' },
 			{ book: 'aima', sections: '3.6', title: 'Heuristic Functions' }
-		],
-		['t04']
+		]
 	),
 	t(
 		't06',
@@ -187,8 +269,7 @@ export const topics: Topic[] = [
 				sections: '5.1 to 5.3',
 				title: 'Games; Optimal Decisions in Games; Alpha-Beta Pruning'
 			}
-		],
-		['t03']
+		]
 	),
 	t(
 		't07',
@@ -199,8 +280,7 @@ export const topics: Topic[] = [
 		[
 			{ book: 'aima', sections: '6.1', title: 'Defining Constraint Satisfaction Problems' },
 			{ book: 'aima', sections: '6.2', title: 'Constraint Propagation: Inference in CSPs' }
-		],
-		['t03']
+		]
 	),
 	t(
 		't08',
@@ -208,8 +288,7 @@ export const topics: Topic[] = [
 		'backtracking-search',
 		'Backtracking search for CSPs',
 		'Backtracking with heuristics, forward checking and back-jumping.',
-		[{ book: 'aima', sections: '6.3', title: 'Backtracking Search for CSPs' }],
-		['t07', 't04']
+		[{ book: 'aima', sections: '6.3', title: 'Backtracking Search for CSPs' }]
 	),
 	// Unit 2
 	t(
@@ -235,8 +314,7 @@ export const topics: Topic[] = [
 				sections: '7.3 to 7.5',
 				title: 'Logic; Propositional Logic; Propositional Theorem Proving'
 			}
-		],
-		['t09']
+		]
 	),
 	t(
 		't11',
@@ -250,8 +328,7 @@ export const topics: Topic[] = [
 				sections: '8.1 to 8.3',
 				title: 'Representation Revisited to Using First-Order Logic'
 			}
-		],
-		['t10']
+		]
 	),
 	t(
 		't12',
@@ -265,8 +342,7 @@ export const topics: Topic[] = [
 				sections: '13.1 to 13.5',
 				title: 'Acting under Uncertainty to Bayes Rule and Its Use'
 			}
-		],
-		['t09']
+		]
 	),
 	t(
 		't13',
@@ -280,8 +356,7 @@ export const topics: Topic[] = [
 				sections: '14.1 to 14.3',
 				title: 'Representing Knowledge in an Uncertain Domain to Efficient Representation'
 			}
-		],
-		['t12']
+		]
 	),
 	t(
 		't14',
@@ -289,8 +364,7 @@ export const topics: Topic[] = [
 		'exact-inference',
 		'Exact inference in Bayesian networks',
 		'Enumeration, variable elimination, junction trees and belief propagation.',
-		[{ book: 'aima', sections: '14.4', title: 'Exact Inference in Bayesian Networks' }],
-		['t13']
+		[{ book: 'aima', sections: '14.4', title: 'Exact Inference in Bayesian Networks' }]
 	),
 	t(
 		't15',
@@ -298,8 +372,7 @@ export const topics: Topic[] = [
 		'approximate-inference',
 		'Approximate inference in Bayesian networks',
 		'Sampling, MCMC, variational inference and loopy belief propagation.',
-		[{ book: 'aima', sections: '14.5', title: 'Approximate Inference in Bayesian Networks' }],
-		['t13']
+		[{ book: 'aima', sections: '14.5', title: 'Approximate Inference in Bayesian Networks' }]
 	),
 	// Unit 3
 	t(
@@ -322,8 +395,7 @@ export const topics: Topic[] = [
 		'types-of-machine-learning',
 		'Types of machine learning',
 		'Supervised, unsupervised, semi-supervised and reinforcement learning.',
-		[{ book: 'alpaydin', sections: '1.2', title: 'Examples of Machine Learning Applications' }],
-		['t16']
+		[{ book: 'alpaydin', sections: '1.2', title: 'Examples of Machine Learning Applications' }]
 	),
 	t(
 		't18',
@@ -337,8 +409,7 @@ export const topics: Topic[] = [
 				sections: '2.1, 2.5, 2.6',
 				title: 'Learning a Class from Examples; Learning Multiple Classes; Regression'
 			}
-		],
-		['t17']
+		]
 	),
 	t(
 		't19',
@@ -349,8 +420,7 @@ export const topics: Topic[] = [
 		[
 			{ book: 'alpaydin', sections: '6.3', title: 'Principal Component Analysis' },
 			{ book: 'alpaydin', sections: '7.1', title: 'Clustering: Introduction' }
-		],
-		['t17']
+		]
 	),
 	t(
 		't20',
@@ -364,8 +434,7 @@ export const topics: Topic[] = [
 				sections: '18.1 to 18.5',
 				title: 'Reinforcement Learning: Introduction to Temporal Difference Learning'
 			}
-		],
-		['t17']
+		]
 	),
 	t(
 		't21',
@@ -379,8 +448,7 @@ export const topics: Topic[] = [
 				sections: '6.1 to 6.3',
 				title: 'Dimensionality Reduction: Introduction; Subset Selection; PCA'
 			}
-		],
-		['t16']
+		]
 	),
 	t(
 		't22',
@@ -391,8 +459,7 @@ export const topics: Topic[] = [
 		[
 			{ book: 'alpaydin', sections: 'Ch. 3', title: 'Bayesian Decision Theory' },
 			{ book: 'alpaydin', sections: 'Ch. 4', title: 'Parametric Methods' }
-		],
-		['t16']
+		]
 	),
 	t(
 		't23',
@@ -403,8 +470,7 @@ export const topics: Topic[] = [
 		[
 			{ book: 'alpaydin', sections: '10.6', title: 'Gradient Descent' },
 			{ book: 'aima', sections: '18.6', title: 'Regression and Classification with Linear Models' }
-		],
-		['t22']
+		]
 	),
 	// Unit 4
 	t(
@@ -430,8 +496,7 @@ export const topics: Topic[] = [
 				sections: '18.4, 18.6',
 				title: 'Evaluating and Choosing the Best Hypothesis; Linear Models'
 			}
-		],
-		['t24']
+		]
 	),
 	t(
 		't26',
@@ -445,8 +510,7 @@ export const topics: Topic[] = [
 				sections: '16.4',
 				title: 'Bayesian Estimation of the Parameters of a Function'
 			}
-		],
-		['t24', 't25']
+		]
 	),
 	t(
 		't27',
@@ -460,8 +524,7 @@ export const topics: Topic[] = [
 				sections: '10.1 to 10.7',
 				title: 'Linear Discrimination to Logistic Discrimination'
 			}
-		],
-		['t24']
+		]
 	),
 	t(
 		't28',
@@ -472,8 +535,7 @@ export const topics: Topic[] = [
 		[
 			{ book: 'alpaydin', sections: 'Ch. 3', title: 'Bayesian Decision Theory' },
 			{ book: 'aima', sections: '13.5', title: 'Bayes Rule and Its Use' }
-		],
-		['t27']
+		]
 	),
 	t(
 		't29',
@@ -488,8 +550,7 @@ export const topics: Topic[] = [
 				title: 'Kernel Machines: Optimal Separating Hyperplane to Kernel Trick'
 			},
 			{ book: 'aima', sections: '18.9', title: 'Support Vector Machines' }
-		],
-		['t27']
+		]
 	),
 	t(
 		't30',
@@ -506,15 +567,9 @@ export const topics: Topic[] = [
 			{ book: 'aima', sections: '18.3', title: 'Learning Decision Trees' }
 		]
 	),
-	t(
-		't31',
-		4,
-		'random-forests',
-		'Random forests',
-		'Many randomised trees voting together.',
-		[{ book: 'alpaydin', sections: '17.6', title: 'Bagging' }],
-		['t30']
-	),
+	t('t31', 4, 'random-forests', 'Random forests', 'Many randomised trees voting together.', [
+		{ book: 'alpaydin', sections: '17.6', title: 'Bagging' }
+	]),
 	t(
 		't32',
 		4,
@@ -528,8 +583,7 @@ export const topics: Topic[] = [
 				title: 'Model Selection and Generalization; Cross-Validation'
 			},
 			{ book: 'aima', sections: '18.4', title: 'Evaluating and Choosing the Best Hypothesis' }
-		],
-		['t24']
+		]
 	),
 	t(
 		't33',
@@ -537,8 +591,7 @@ export const topics: Topic[] = [
 		'evaluation-metrics',
 		'Evaluation metrics',
 		'Confusion matrix, precision, recall, F1, ROC-AUC and error measures.',
-		[{ book: 'alpaydin', sections: '19.7', title: 'Measuring Classifier Performance' }],
-		['t32']
+		[{ book: 'alpaydin', sections: '19.7', title: 'Measuring Classifier Performance' }]
 	),
 	t(
 		't34',
@@ -552,8 +605,7 @@ export const topics: Topic[] = [
 				sections: '19.2 to 19.6',
 				title: 'Design and Analysis of Machine Learning Experiments'
 			}
-		],
-		['t32']
+		]
 	),
 	t(
 		't35',
@@ -561,8 +613,7 @@ export const topics: Topic[] = [
 		'interpretability',
 		'Interpretability',
 		'Coefficients, decision paths, feature importance, PDP, SHAP and LIME.',
-		[],
-		['t30', 't32']
+		[]
 	),
 	// Unit 5
 	t(
@@ -582,8 +633,7 @@ export const topics: Topic[] = [
 		'boosting',
 		'Boosting',
 		'Weak learners trained in sequence, with AdaBoost step by step.',
-		[{ book: 'alpaydin', sections: '17.7', title: 'Boosting' }],
-		['t36']
+		[{ book: 'alpaydin', sections: '17.7', title: 'Boosting' }]
 	),
 	t('t38', 5, 'k-means', 'K-means clustering', 'Grouping unlabelled points around k centres.', [
 		{
@@ -616,8 +666,7 @@ export const topics: Topic[] = [
 				title: 'Mixture Densities; Expectation-Maximization Algorithm'
 			},
 			{ book: 'aima', sections: '20.3', title: 'Learning with Hidden Variables: The EM Algorithm' }
-		],
-		['t38']
+		]
 	)
 ];
 

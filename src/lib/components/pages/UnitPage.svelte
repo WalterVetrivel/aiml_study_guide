@@ -1,15 +1,31 @@
 <script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
+	import { ArrowRight, ChevronRight } from '@lucide/svelte';
 	import { unitByNumber, topicsForUnit, topicPath, SITE_NAME } from '#lib/data/nav';
+	import type { Section } from '#lib/search/sections';
 	import { href } from '#lib/paths';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import DisclaimerNote from '#lib/components/content/DisclaimerNote.svelte';
-	import ConceptMap from './ConceptMap.svelte';
 
-	let { number }: { number: number } = $props();
+	interface Props {
+		number: number;
+		/** Topic id to the sections of its page */
+		sections: Record<string, Section[]>;
+	}
+
+	let { number, sections }: Props = $props();
 	const unit = $derived(unitByNumber(number));
 	const topics = $derived(topicsForUnit(number));
-	const readyCount = $derived(topics.filter((t) => t.status === 'ready').length);
+
+	/** Puts each sub-section under the section before it */
+	function grouped(list: Section[]) {
+		const groups: { section: Section; subs: Section[] }[] = [];
+		for (const section of list) {
+			const last = groups.at(-1);
+			if (section.level === 3 && last) last.subs.push(section);
+			else groups.push({ section, subs: [] });
+		}
+		return groups;
+	}
 </script>
 
 <svelte:head>
@@ -19,11 +35,17 @@
 
 <div class="unit-page {unit.accent}">
 	<header class="hero">
-		<FolderIcon size={120} mark={unit.number} open />
+		<FolderIcon size={88} mark={unit.number} open />
 		<div>
 			<p class="tag">Unit {unit.number}</p>
 			<h1>{unit.title}</h1>
-			<p class="summary">{unit.summary}</p>
+			<p class="syllabus">
+				{#each unit.syllabus as part, i (i)}
+					{i ? ' – ' : ''}{#if part.group}<strong>
+							{part.group}{part.items.length ? ':' : ''}
+						</strong>{part.items.length ? ' ' : ''}{/if}{part.items.join(' – ')}
+				{/each}
+			</p>
 		</div>
 	</header>
 
@@ -34,31 +56,44 @@
 		<p>{unit.overview}</p>
 	</section>
 
-	<section aria-labelledby="map">
-		<h2 id="map">Topic map</h2>
-		<p class="hint">
-			Arrows point from a topic to the topics that build on it. Solid boxes are ready to read.
-		</p>
-		<ConceptMap {topics} label={`Concept map of Unit ${unit.number} topics`} />
-	</section>
-
 	<section aria-labelledby="topics">
 		<h2 id="topics">Topics</h2>
-		<p class="hint">{readyCount} of {topics.length} topics are ready. The rest are coming soon.</p>
+		<p class="hint">Open a topic to see its sections. Choose a section to go straight to it.</p>
 		<ol class="topic-list">
 			{#each topics as topic, i (topic.id)}
-				{@const ready = topic.status === 'ready'}
+				{@const path = href(topicPath(topic))}
 				<li>
-					{#if ready}
-						<a class="row" href={href(topicPath(topic))}>
-							<span class="index">{i + 1}</span>
-							<span class="text">
-								<span class="title">{topic.title}</span>
-								<span class="desc">{topic.summary}</span>
-							</span>
-							<span class="tag filled">Ready</span>
-							<ArrowRight size={20} aria-hidden="true" />
-						</a>
+					{#if topic.status === 'ready'}
+						<details>
+							<summary class="row">
+								<ChevronRight size={20} aria-hidden="true" />
+								<span class="index">{i + 1}</span>
+								<span class="text">
+									<span class="title">{topic.title}</span>
+									<span class="desc">{topic.summary}</span>
+								</span>
+							</summary>
+							<div class="panel">
+								<a class="btn" href={path}>
+									Read the whole topic<span class="visually-hidden">: {topic.title}</span>
+									<ArrowRight size={18} aria-hidden="true" />
+								</a>
+								<ul class="sections">
+									{#each grouped(sections[topic.id]) as { section, subs } (section.id)}
+										<li>
+											<a href={`${path}#${section.id}`}>{section.text}</a>
+											{#if subs.length}
+												<ul>
+													{#each subs as sub (sub.id)}
+														<li><a href={`${path}#${sub.id}`}>{sub.text}</a></li>
+													{/each}
+												</ul>
+											{/if}
+										</li>
+									{/each}
+								</ul>
+							</div>
+						</details>
 					{:else}
 						<div class="row planned">
 							<span class="index">{i + 1}</span>
@@ -78,14 +113,15 @@
 <style>
 	.unit-page {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-6);
 		padding-bottom: var(--space-6);
 	}
 
 	.hero {
 		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: var(--space-5) var(--space-6);
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-4) var(--space-6);
 		align-items: center;
 		padding: var(--space-5) var(--space-6);
 		border: var(--border);
@@ -99,16 +135,17 @@
 	}
 
 	h1 {
-		font-size: var(--text-display);
+		font-size: var(--text-section);
 		margin: var(--space-2) 0;
 	}
 
-	.summary {
-		font-size: var(--text-sub);
+	.syllabus {
+		max-width: 92ch;
 	}
 
 	section {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 	}
 
@@ -128,35 +165,46 @@
 		box-shadow: var(--shadow-card);
 	}
 
-	.topic-list li + li {
+	.topic-list > li + li {
 		border-top: var(--border-small);
 	}
 
 	.row {
 		display: grid;
-		grid-template-columns: 40px 1fr auto auto;
-		gap: var(--space-4);
+		grid-template-columns: 20px 36px minmax(0, 1fr);
+		gap: var(--space-3);
 		align-items: center;
 		padding: var(--space-3) var(--space-4);
-		text-decoration: none;
 	}
 
-	a.row:focus-visible {
+	summary {
+		list-style: none;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover {
+		background: var(--accent);
+	}
+
+	summary:focus-visible {
 		outline-offset: -3px;
 	}
 
-	.row.planned .index {
-		background: var(--surface-muted);
+	summary > :global(svg) {
+		transition: transform var(--dur-step) var(--ease);
+	}
+
+	details[open] > summary > :global(svg) {
+		transform: rotate(90deg);
 	}
 
 	.row.planned {
-		grid-template-columns: 40px 1fr auto;
+		grid-template-columns: 36px minmax(0, 1fr) auto;
 		color: var(--ink-muted);
-	}
-
-	a.row:hover {
-		background: var(--accent);
-		color: var(--ink);
 	}
 
 	.index {
@@ -168,6 +216,10 @@
 		background: var(--accent);
 		color: var(--ink);
 		font-weight: 600;
+	}
+
+	.row.planned .index {
+		background: var(--surface-muted);
 	}
 
 	.text {
@@ -183,36 +235,60 @@
 		font-size: var(--text-small);
 	}
 
-	@media (max-width: 639px) {
-		.hero {
-			grid-template-columns: 1fr;
-		}
-		h1 {
-			font-size: var(--text-page);
-		}
-		.row,
-		a.row:focus-visible {
-			outline-offset: -3px;
-		}
-
-		.row.planned .index {
-			background: var(--surface-muted);
-		}
-
-		.row.planned {
-			grid-template-columns: 36px 1fr;
-		}
-		.row .tag,
-		.row :global(svg) {
-			grid-column: 2;
-			justify-self: start;
-		}
+	/* Lines up with the topic title above it */
+	.panel {
+		display: grid;
+		gap: var(--space-3);
+		justify-items: start;
+		padding: var(--space-3) var(--space-4) var(--space-5)
+			calc(56px + var(--space-3) * 2 + var(--space-4));
 	}
 
-	/* Long words such as "representation" must fit on the smallest phones */
-	@media (max-width: 399px) {
-		h1 {
-			font-size: var(--text-section);
+	.sections {
+		list-style: none;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		columns: 2;
+		column-gap: var(--space-6);
+	}
+
+	/* A section and its sub-sections stay in one column */
+	.sections > li {
+		break-inside: avoid;
+		font-weight: 500;
+	}
+
+	.sections ul {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 var(--space-4);
+		font-size: var(--text-small);
+		font-weight: 400;
+	}
+
+	/* Tall enough to tap */
+	.sections a {
+		display: inline-block;
+		padding: 4px 0;
+	}
+
+	@media (max-width: 639px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr);
+			padding: var(--space-4);
+		}
+
+		.row {
+			padding: var(--space-3);
+		}
+
+		.panel {
+			padding: var(--space-3) var(--space-4) var(--space-4);
+		}
+
+		.sections {
+			columns: 1;
 		}
 	}
 </style>
