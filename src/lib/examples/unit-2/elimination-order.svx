@@ -6,13 +6,24 @@ section: 'worked-example-3-another-order'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Burglary from '#lib/examples/given/Burglary.svx';
 </script>
 
 <ExamplePart kind="question">
 
 Find P(B | j) again. This time, eliminate Earthquake *before* Alarm. Does the answer change?
 
+<Given>
+
+<Burglary />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +60,5 @@ The order changes the *factors*, but not the answer. A good rule is to eliminate
 P(b | j) ≈ *0.016*, the same as before. *The order does not change the answer.*
 
 </ExamplePart>
+
+</Solution>

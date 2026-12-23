@@ -6,6 +6,7 @@ section: 'minimax-example-1-a-two-level-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'minimax-example-1-a-two-level-tree'
 MAX moves first, at A, and has three moves: a₁, a₂ and a₃. They lead to B, C and D, where MIN moves. The utilities below them are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2. Which move should MAX choose?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +40,5 @@ Start at the bottom. At a MIN node, take the *minimum* of the children. At a MAX
 MAX should play *a₁*, which leads to B. The value of the game is *3*. The value 14 under D looks good, but MIN will never allow it.
 
 </ExamplePart>
+
+</Solution>

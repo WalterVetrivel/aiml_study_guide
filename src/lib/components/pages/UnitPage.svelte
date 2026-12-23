@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, ChevronRight } from '@lucide/svelte';
+	import { ArrowRight, ChevronRight, NotebookPen, ScrollText } from '@lucide/svelte';
 	import { unitByNumber, topicsForUnit, topicPath, SITE_NAME } from '#lib/data/nav';
 	import type { Section } from '#lib/search/sections';
 	import { href } from '#lib/paths';
@@ -54,6 +54,14 @@
 	<section class="overview" aria-labelledby="overview">
 		<h2 id="overview">Overview</h2>
 		<p>{unit.overview}</p>
+		<div class="links">
+			<a class="btn" href={href(`/revision/${unit.slug}`)}>
+				<ScrollText size={18} aria-hidden="true" /> Revision sheet
+			</a>
+			<a class="btn" href={href(`/problems/${unit.slug}`)}>
+				<NotebookPen size={18} aria-hidden="true" /> Worked problems
+			</a>
+		</div>
 	</section>
 
 	<section aria-labelledby="topics">
@@ -147,6 +155,12 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	.hint {

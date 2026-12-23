@@ -6,6 +6,7 @@ section: 'worked-example-seven-points'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-seven-points'
 Divide the points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5) into two clusters. The starting centroids are C₁ = (1, 1) and C₂ = (5, 7).
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -69,3 +72,5 @@ The point (3, 4) is equally far from both centroids. Here, the tie goes to clust
 Cluster 1 is *(1, 1) and (1.5, 2)*. Cluster 2 is *(3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3.5, 4.5)*. The final centroids are *(1.25, 1.5)* and *(3.9, 5.1)*.
 
 </ExamplePart>
+
+</Solution>

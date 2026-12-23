@@ -6,6 +6,7 @@ section: 'worked-example-three-points'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-three-points'
 A classifier uses g(x) = 2x₁ − x₂ − 1. Classify the points (3, 2), (1, 3) and (1, 1). How far is (3, 2) from the boundary?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -45,3 +48,5 @@ The distance of a point from the boundary is |g(x)| ÷ ‖w‖. Here w = (2, −
 (3, 2) is in class *+1*, (1, 3) is in class *−1*, and (1, 1) is *on the boundary*. The point (3, 2) is *1.34* from the boundary.
 
 </ExamplePart>
+
+</Solution>

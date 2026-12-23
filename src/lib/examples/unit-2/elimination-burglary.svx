@@ -6,6 +6,7 @@ section: 'worked-example-2-john-calls'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -22,6 +23,8 @@ John has called. How likely is it that there was a burglary? Find P(B | j) in th
 | MaryCalls | P(m &#124; a) = 0.70, P(m &#124; ¬a) = 0.01 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -66,3 +69,5 @@ Here α is the number that makes the answers add up to 1.
 P(b | j) ≈ *0.016*, or 1.6%. John's call makes a burglary 16 times as likely as before (0.1%). It is still unlikely, because John also calls by mistake 5% of the time. If Mary calls too, the probability rises to 0.284.
 
 </ExamplePart>
+
+</Solution>

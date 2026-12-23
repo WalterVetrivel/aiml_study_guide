@@ -6,13 +6,24 @@ section: 'worked-example-laplace-smoothing'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Tennis from '#lib/examples/given/Tennis.svx';
 </script>
 
 <ExamplePart kind="question">
 
 In the play tennis data, Outlook is never Overcast on a No day. What is P(Overcast | No) without smoothing and with Laplace smoothing?
 
+<Given>
+
+<Tennis />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -41,3 +52,5 @@ The smoothed values for No are Sunny 4/8, Overcast 1/8 and Rain 3/8. They add up
 The probability changes from *0* to *0.125*. It is small, but it no longer makes the whole product zero.
 
 </ExamplePart>
+
+</Solution>

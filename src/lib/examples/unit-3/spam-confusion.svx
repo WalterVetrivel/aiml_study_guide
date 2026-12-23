@@ -6,6 +6,7 @@ section: 'worked-example-spam-confusion-matrix'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -19,6 +20,8 @@ A spam filter is tested on 100 emails. Find the accuracy, precision, recall and 
 | *Actual: not spam* | 5 | 45 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +52,5 @@ Then use the formulas in the table of metrics.
 Accuracy = *0.85*, precision = *0.889*, recall = *0.80* and F1-score = *0.842*. The filter misses 10 of the 50 spam emails. Accuracy alone does not show this, but recall does.
 
 </ExamplePart>
+
+</Solution>

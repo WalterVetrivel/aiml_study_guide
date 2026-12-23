@@ -6,6 +6,7 @@ section: 'worked-example-combining-three-learners'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import CombineFigure from '#lib/engines/ml/CombineFigure.svelte';
 </script>
 
@@ -20,6 +21,8 @@ Three learners give their outputs for three classes. Combine them with the sum, 
 | Learner 3 | 0.4 | 0.4 | 0.2 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -50,3 +53,5 @@ For each class, combine the three outputs in its column. Then choose the class w
 Every rule chooses *Class 2*. In the product rule, Learner 2 gives 0 to Class 1, so Class 1 cannot win. This is a *veto*. After some rules, the results do not add up to 1. The weighted sum for Class 2 is *0.51*.
 
 </ExamplePart>
+
+</Solution>

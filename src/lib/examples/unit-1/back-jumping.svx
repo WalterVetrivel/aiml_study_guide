@@ -6,6 +6,9 @@ section: 'worked-example-back-jumping-on-the-map'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Australia from '#lib/examples/given/Australia.svelte';
 	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
 	import { backJumpSteps } from './maps';
 </script>
@@ -14,7 +17,15 @@ section: 'worked-example-back-jumping-on-the-map'
 
 Colour the map in the order Q, NSW, V, T, SA. The first choices are Q = red, NSW = green, V = blue and T = red. Where does the search go back to?
 
+<Given>
+
+<Australia />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +48,5 @@ When a region has no legal colour, write its *conflict set*: the earlier regions
 Back-jumping skips T and goes back to *V*.
 
 </ExamplePart>
+
+</Solution>

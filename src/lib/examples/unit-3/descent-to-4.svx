@@ -6,6 +6,7 @@ section: 'worked-example-three-steps-towards-4'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { descentPlot } from '#lib/engines/ml/descent';
 	
@@ -17,6 +18,8 @@ section: 'worked-example-three-steps-towards-4'
 Minimise the cost function *J(w) = (w − 4)²* by gradient descent. Start from w = 0 with α = 0.1, and do three steps.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +55,5 @@ w ← w − 0.1 × 2(w − 4)
 After three steps, *w = 1.952*. The cost has fallen from 16 to *4.1943*. With more steps, w moves towards *4*, where the cost is 0.
 
 </ExamplePart>
+
+</Solution>

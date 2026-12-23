@@ -6,6 +6,8 @@ section: 'forward-checking-example-2-4-queens'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import QueensTreeFigure from '#lib/engines/csp/QueensTreeFigure.svelte';
 </script>
 
@@ -13,7 +15,15 @@ section: 'forward-checking-example-2-4-queens'
 
 Solve the 4-queens problem again, now with forward checking. How many values are tried?
 
+<Given>
+
+Place 4 queens on a 4 × 4 board so that no queen attacks another. A queen attacks along its row, its column and its diagonals.
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -43,3 +53,5 @@ When a queen is placed, delete the rows it attacks from the columns that are sti
 The solution is *[2, 4, 1, 3]*. Forward checking tries only *8* values. Plain backtracking tries *26*.
 
 </ExamplePart>
+
+</Solution>

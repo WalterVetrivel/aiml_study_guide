@@ -6,6 +6,7 @@ section: 'worked-example-gradient-descent'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-gradient-descent'
 Fit the line ŷ = w₀ + w₁x to the hours (1, 2, 3, 4, 5) and marks (42, 50, 50, 68, 70) with gradient descent. Start with w₀ = w₁ = 0 and use α = 0.05. Do the first step.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -56,3 +59,5 @@ The cost is J = (1 ÷ 2n) Σ(ŷ − y)², with ŷ = w₀ + w₁x. By the chain r
 After one step, *w₀ = 2.8* and *w₁ = 9.14*. The cost falls quickly at first, and then more slowly. After many steps, it reaches its minimum, 6.04, at *w₀ = 33.8* and *w₁ = 7.4*. These are the least squares values.
 
 </ExamplePart>
+
+</Solution>

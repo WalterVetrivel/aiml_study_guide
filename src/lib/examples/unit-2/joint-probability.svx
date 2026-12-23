@@ -6,13 +6,24 @@ section: 'worked-example-a-joint-probability'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Burglary from '#lib/examples/given/Burglary.svx';
 </script>
 
 <ExamplePart kind="question">
 
-In the burglary network, find the probability that the *alarm sounds*, there is *no burglary* and *no earthquake*, and *both John and Mary call*. The figure in the section above shows the CPTs.
+In the burglary network, find the probability that the *alarm sounds*, there is *no burglary* and *no earthquake*, and *both John and Mary call*. Use the CPTs of the network.
+
+<Given>
+
+<Burglary />
+
+</Given>
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -43,3 +54,5 @@ Multiply them: 0.90 × 0.70 × 0.001 × 0.999 × 0.998 = 0.000628.
 P(j, m, a, ¬b, ¬e) = *0.000628*. This is about 6 times in 10,000.
 
 </ExamplePart>
+
+</Solution>

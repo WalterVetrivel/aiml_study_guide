@@ -6,6 +6,7 @@ section: 'worked-example-grid-search'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -18,6 +19,8 @@ A grid search tries the depths 3, 5 and 7, and the learning rates 0.01 and 0.1. 
 | *Learning rate 0.1* | 84% | 89% | 85% |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +43,5 @@ A grid search tries the depths 3, 5 and 7, and the learning rates 0.01 and 0.1. 
 The model is trained *30 times*. The best combination is *depth 5 and learning rate 0.1*. With 4 hyperparameters and 5 values each, there would be 5 × 5 × 5 × 5 = 625 combinations. So grid search is slow for many hyperparameters.
 
 </ExamplePart>
+
+</Solution>

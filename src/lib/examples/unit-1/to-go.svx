@@ -6,6 +6,7 @@ section: 'worked-example-to--go--out'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-to--go--out'
 TO + GO = OUT. Find the digit for each letter.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -34,3 +37,5 @@ Solve *one column at a time*. Column 1 is the units column. c₁ is the carry fr
 *T = 2, O = 1, G = 8 and U = 0*.
 
 </ExamplePart>
+
+</Solution>

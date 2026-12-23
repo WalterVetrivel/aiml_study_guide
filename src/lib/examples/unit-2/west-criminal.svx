@@ -6,6 +6,7 @@ section: 'worked-example-colonel-west-is-a-criminal'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import CrimeProofFigure from '#lib/engines/logic/CrimeProofFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-colonel-west-is-a-criminal'
 The law says that it is a crime for an American to sell weapons to hostile nations. The country Nono, an enemy of America, has some missiles. All of its missiles were sold to it by Colonel West, who is American. *Prove that Colonel West is a criminal.*
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -51,3 +54,5 @@ The variables in the rules mean "for all". Nono has some missile, so give it a n
 All four conditions of rule 1 are true. So `Criminal(West)` is true, and *Colonel West is a criminal*.
 
 </ExamplePart>
+
+</Solution>

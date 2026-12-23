@@ -6,6 +6,7 @@ section: 'worked-example-meningitis'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-meningitis'
 Meningitis causes a stiff neck 70% of the time. The prior probability of meningitis is 1/50,000. The prior probability of a stiff neck is 0.01. A patient has a stiff neck. What is the probability of meningitis?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +45,5 @@ P(m \mid s) = \frac{P(s \mid m) \, P(m)}{P(s)}
 P(m | s) = *0.0014*, or about 1 in 700. The disease is very rare. So the posterior stays small, even though the likelihood is high.
 
 </ExamplePart>
+
+</Solution>

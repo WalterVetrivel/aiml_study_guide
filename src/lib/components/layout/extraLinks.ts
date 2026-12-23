@@ -1,5 +1,12 @@
 import type { Component } from 'svelte';
-import { BookA, FileQuestionMark, FlaskConical, Info, Map } from '@lucide/svelte';
+import {
+	BookA,
+	FileQuestionMark,
+	FlaskConical,
+	Info,
+	NotebookPen,
+	ScrollText
+} from '@lucide/svelte';
 
 /** Site pages that are not units or topics, in the order they appear in the sidebar and footer */
 export interface ExtraLink {
@@ -9,7 +16,8 @@ export interface ExtraLink {
 }
 
 export const extraLinks: ExtraLink[] = [
-	{ path: '/syllabus', label: 'Syllabus map', icon: Map },
+	{ path: '/revision', label: 'Revision sheets', icon: ScrollText },
+	{ path: '/problems', label: 'Worked problems', icon: NotebookPen },
 	{ path: '/glossary', label: 'Glossary', icon: BookA },
 	{ path: '/questions', label: 'Question bank', icon: FileQuestionMark },
 	{ path: '/labs', label: 'Labs', icon: FlaskConical },

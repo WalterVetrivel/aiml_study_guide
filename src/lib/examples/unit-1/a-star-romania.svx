@@ -6,6 +6,10 @@ section: 'a-example-2-arad-to-bucharest'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
+	import { romania } from '#lib/engines/search';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 </script>
 
@@ -21,7 +25,15 @@ Find the shortest route from Arad to Bucharest with A\*. The heuristic h(n) is t
 | Fagaras | 176 | Timisoara | 329 |
 | Oradea | 380 | Zerind | 374 |
 
+<Given>
+
+<GraphDrawing map={romania} start="Arad" goal="Bucharest" showCosts />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -53,3 +65,5 @@ The shortest route is *Arad → Sibiu → Rimnicu Vilcea → Pitesti → Buchare
 Greedy search goes through Fagaras instead. Its route is 140 + 99 + 211 = 450 km.
 
 </ExamplePart>
+
+</Solution>

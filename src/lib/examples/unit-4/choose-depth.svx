@@ -6,6 +6,7 @@ section: 'worked-example-choosing-the-depth-of-a-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -20,6 +21,8 @@ Three decision trees are compared with cross-validation. The numbers are only fo
 | Depth 20 | 0.83 | 0.05 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +45,5 @@ Choose the model with the *best average score*. Also look at the standard deviat
 Choose *depth 5*. Then train this tree on all the data except the test set, and test it once.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-four-points'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	
@@ -20,6 +21,8 @@ section: 'worked-example-four-points'
 The data points are 1, 2, 3 and 5. Fit a mixture of two Gaussians. Start with the means μ₁ = 1 and μ₂ = 5, both variances equal to 1, and both mixing coefficients equal to 0.5. Do one round of EM.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -66,3 +69,5 @@ The data points are 1, 2, 3 and 5. Fit a mixture of two Gaussians. Start with th
 After one round, the means are *1.80* and *4.30*. The point 3 is in the middle, so it belongs *half* to each component. The log likelihood rises from *−8.236 to −6.769*, and to −6.745 after the next round. We repeat until it stops changing.
 
 </ExamplePart>
+
+</Solution>

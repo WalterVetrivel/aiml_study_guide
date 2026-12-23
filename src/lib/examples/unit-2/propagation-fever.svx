@@ -6,6 +6,7 @@ section: 'worked-example-w--s--f'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-w--s--f'
 In the network W → S → F, we observe a *fever* (F = 1). What is the probability of sickness? The values are P(W = 1) = 0.3, P(S = 1 | W = 1) = 0.4, P(S = 1 | W = 0) = 0.1, P(F = 1 | S = 1) = 0.8 and P(F = 1 | S = 0) = 0.05.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -43,3 +46,5 @@ S receives one message from W and one message from F. *Multiply* the two message
 P(S = 1 | F = 1) = *0.79*. The fever raises the probability of sickness from 0.19 to 0.79.
 
 </ExamplePart>
+
+</Solution>

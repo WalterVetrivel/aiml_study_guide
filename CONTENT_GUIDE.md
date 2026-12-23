@@ -107,13 +107,15 @@ Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The top
 - Frontmatter: `title`, `topic` (the topic id) and `section` (the id of the heading above it on the topic page).
 - Put every part in `<ExamplePart kind="...">`, in this order: `question`, `method`, `derivation` (when a formula needs one), `steps`, then the figure, `check` (optional) and `answer`.
 - Steps are numbered, with one calculation in each. Put the numbers into the formula before you give the result.
+- Put everything after the question inside `<Solution>`. The topic page shows it straight away, and the Worked problems page keeps it closed.
+- The question must make sense by itself on the Worked problems page. If it needs a table or a graph from another part of the topic page, add it inside the question with `<Given>`. Only the Worked problems page shows it. `src/lib/examples/given` has the data that several examples share.
 - Draw a figure from the numbers of the example, and give the same information as text or a table.
 - Show the example from the notes first. Keep other correct examples after it.
 - Add a test for every numeric answer in `src/lib/examples/unit-N/examples.test.ts`.
 
 ## Key points
 
-The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`.
+The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`, and the unit's revision sheet shows it with the other topics. The PDF is made from the sheet, so there is nothing else to edit. Keep tables to four short columns, so that they fit the printed page.
 
 ## Lab pages
 

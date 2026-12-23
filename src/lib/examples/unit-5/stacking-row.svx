@@ -6,6 +6,7 @@ section: 'worked-example-one-row-for-the-meta-model'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-one-row-for-the-meta-model'
 The base models are a decision tree, an SVM and KNN. For one training example, they predict 1, 0 and 1. The true class is 1. What does the meta-model receive? How does it make the final decision?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ The predictions of the base models become the *features* of the meta-model. The 
 The meta-model receives the features *(1, 0, 1)* and the target *1*. After many such rows, it learns *which base model to trust more*.
 
 </ExamplePart>
+
+</Solution>

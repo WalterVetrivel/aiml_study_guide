@@ -6,6 +6,9 @@ section: 'worked-example-rejection-sampling'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Sprinkler from '#lib/examples/given/Sprinkler.svx';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -13,7 +16,15 @@ section: 'worked-example-rejection-sampling'
 
 Estimate P(Rain = true | Sprinkler = true). We generate 100 samples. In 73 of them, Sprinkler is false. In the other 27, Rain is true in 8 and false in 19.
 
+<Given>
+
+<Sprinkler />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +48,5 @@ Estimate P(Rain = true | Sprinkler = true). We generate 100 samples. In 73 of th
 P(Rain = true | Sprinkler = true) ≈ *0.296*. The exact value is 0.3. We used only 27 of the 100 samples, so *73 samples were wasted*.
 
 </ExamplePart>
+
+</Solution>

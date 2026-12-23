@@ -6,6 +6,7 @@ section: 'worked-example-five-transactions'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -22,6 +23,8 @@ A shop has five transactions. Find the support, confidence and lift of the rule 
 | T5 | bread, butter, jam |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +52,5 @@ Count the transactions with bread, with butter, and with both. Then use the form
 Support = *0.6*, confidence = *0.75* and lift = *1.25*. The lift is more than 1, so buying bread makes buying butter *more likely*.
 
 </ExamplePart>
+
+</Solution>

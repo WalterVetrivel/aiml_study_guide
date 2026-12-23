@@ -6,6 +6,7 @@ section: 'worked-example-an-email-with-discount'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-an-email-with-discount'
 A dataset has 500 spam emails and 1,000 other emails. The word "discount" is in 300 of the spam emails and in 100 of the other emails. A new email has the word "discount". Is it spam?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +52,5 @@ The word is in 300 + 100 = 400 emails, and 300 of them are spam. 300 ÷ 400 = 0.
 P(spam | discount) = *0.75*. This is more than 0.25, so the email is classified as *spam*.
 
 </ExamplePart>
+
+</Solution>

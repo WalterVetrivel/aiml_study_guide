@@ -6,6 +6,7 @@ section: 'ids-example-2-the-cost-of-repeating'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'ids-example-2-the-cost-of-repeating'
 Iterative deepening visits the upper levels again and again. How many more nodes does it generate than BFS, when b = 10 and d = 5?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +40,5 @@ BFS generates every level once. Iterative deepening generates level 1 five times
 Iterative deepening generates only about *11% more* nodes than BFS. Most nodes are in the last level, so repeating the upper levels costs little.
 
 </ExamplePart>
+
+</Solution>

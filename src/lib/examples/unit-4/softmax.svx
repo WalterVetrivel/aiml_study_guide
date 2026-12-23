@@ -6,6 +6,7 @@ section: 'worked-example-softmax'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-softmax'
 The scores for cat, dog and cow are 2, 1 and 0. Find the probability of each class with softmax.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ Find eᶻ for each score z. Then divide each one by the total, so that the proba
 The probabilities are *0.665*, *0.245* and *0.090*. So the answer is *cat*.
 
 </ExamplePart>
+
+</Solution>

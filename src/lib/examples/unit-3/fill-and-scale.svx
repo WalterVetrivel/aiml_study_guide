@@ -6,6 +6,7 @@ section: 'worked-example-filling-and-scaling'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-filling-and-scaling'
 The ages in a dataset are 20, ?, 30, 40 and 50. Replace the missing value with the mean. Then normalise and standardise the values.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -51,3 +54,5 @@ The standardised values add up to −1.5 + 0 − 0.5 + 0.5 + 1.5 = 0, so their m
 The missing age is *35*. After normalisation, all values are from *0 to 1*. After standardisation, the mean is *0* and the standard deviation is *1*. Here σ divides by N. For the *sample* standard deviation, divide by N − 1.
 
 </ExamplePart>
+
+</Solution>

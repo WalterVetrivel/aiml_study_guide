@@ -6,6 +6,7 @@ section: 'worked-example-a-missing-value'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-a-missing-value'
 Five patients have these glucose values: 90, 110, *missing*, 100, 180. Which value should we fill in?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -33,3 +36,5 @@ Find the mean and the median of the known values. If there is an *outlier*, choo
 Fill in the *median, 105*. It is a better choice here because of the outlier 180. For categories, such as blood group, use the *mode*, the most common value.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-a-contingency'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-a-contingency'
 Is *P → (P ∧ Q)* a tautology, a contradiction or a contingency?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ Build the truth table one column at a time, starting with the smallest parts. Th
 The last column has both T and F, so the statement is a *contingency*. It is false only when P is true and Q is false.
 
 </ExamplePart>
+
+</Solution>

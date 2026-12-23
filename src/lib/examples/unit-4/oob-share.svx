@@ -6,6 +6,7 @@ section: 'worked-example-rows-left-out'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-rows-left-out'
 What share of the rows does a bootstrap sample leave out, on average? Find it for n = 5 rows and for n = 1000 rows.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -35,3 +38,5 @@ In one choice, a given row is *not* chosen with probability 1 − 1/n. There are
 For a large dataset, each tree misses about *37%* of the rows.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,9 @@ section: 'ucs-example-sibiu-to-bucharest'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { sibiuBucharest } from './uninformed';
 </script>
@@ -14,7 +17,15 @@ section: 'ucs-example-sibiu-to-bucharest'
 
 Find the cheapest route from Sibiu to Bucharest. Use only the roads in the figure.
 
+<Given>
+
+<GraphDrawing map={sibiuBucharest} start="Sibiu" goal="Bucharest" showCosts />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -45,3 +56,5 @@ The cheapest route is *Sibiu → Rimnicu Vilcea → Pitesti → Bucharest*, with
 BFS chooses Sibiu → Fagaras → Bucharest. It has fewer steps, but it costs 99 + 211 = 310.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-one-weight'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-one-weight'
 Use the model y = wx, with noise variance σ² = 1 and the prior w ~ N(0, 1). The data points are (1, 2) and (2, 3). Find the posterior of w, and predict y for x = 3.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +55,5 @@ The posterior mean is the ridge solution with λ = σ² ÷ $`\sigma_w^2`$ = 1: 8
 The posterior of w has mean *1.33* and variance *0.167*. For x = 3, the prediction is *4*, with variance *2.5*. The part 1.5 comes from the weight, and the part 1 comes from the noise. Least squares gives w = 8 ÷ 5 = 1.6. The prior pulls the weight towards 0.
 
 </ExamplePart>
+
+</Solution>

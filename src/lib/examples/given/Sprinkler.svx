@@ -1,0 +1,30 @@
+<script>
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
+
+	const network = {
+		nodes: { C: [160, 40], S: [70, 110], R: [250, 110], W: [160, 180] },
+		edges: [
+			['C', 'S', 1],
+			['C', 'R', 1],
+			['S', 'W', 1],
+			['R', 'W', 1]
+		],
+		directed: true
+	};
+</script>
+
+The sprinkler network has the nodes Cloudy (C), Sprinkler (S), Rain (R) and WetGrass (W). P(Cloudy = true) = 0.5.
+
+<GraphDrawing map={network} />
+
+| Cloudy | P(Sprinkler = true) | P(Rain = true) |
+| --- | --- | --- |
+| true | 0.1 | 0.8 |
+| false | 0.5 | 0.2 |
+
+| Sprinkler | Rain | P(WetGrass = true) |
+| --- | --- | --- |
+| true | true | 0.99 |
+| true | false | 0.90 |
+| false | true | 0.90 |
+| false | false | 0.00 |

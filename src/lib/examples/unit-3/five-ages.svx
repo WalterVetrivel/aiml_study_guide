@@ -6,6 +6,7 @@ section: 'worked-example-scaling-five-ages'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import ScalingFigure from '#lib/engines/ml/ScalingFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-scaling-five-ages'
 The ages are 20, 30, 40, 50 and 60. Normalise and standardise them.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -43,3 +46,5 @@ Use x′ = (x − min) ÷ (max − min) and z = (x − μ) ÷ σ.
 Age 40 is the mean, so it becomes *0.5* after normalisation and *0* after standardisation. In the figure, change the largest age and see what an outlier does.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-impurity-of-a-node'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	
@@ -19,6 +20,8 @@ section: 'worked-example-impurity-of-a-node'
 A node has 6 Yes samples and 2 No samples. Find its entropy and its Gini index.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -47,3 +50,5 @@ On a calculator, log₂ p = ln p ÷ ln 2.
 The entropy is *0.811* and the Gini index is *0.375*. The node is mixed, but it is not as mixed as a node with equal classes, which has the values 1 and 0.5.
 
 </ExamplePart>
+
+</Solution>

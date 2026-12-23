@@ -1,0 +1,26 @@
+<script>
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
+
+	const network = {
+		nodes: { B: [70, 40], E: [250, 40], A: [160, 110], J: [70, 180], M: [250, 180] },
+		edges: [
+			['B', 'A', 1],
+			['E', 'A', 1],
+			['A', 'J', 1],
+			['A', 'M', 1]
+		],
+		directed: true
+	};
+</script>
+
+The burglary network has the nodes Burglary (B), Earthquake (E), Alarm (A), JohnCalls (J) and MaryCalls (M).
+
+<GraphDrawing map={network} />
+
+| Node | CPT |
+| --- | --- |
+| Burglary | P(b) = 0.001 |
+| Earthquake | P(e) = 0.002 |
+| Alarm | P(a &#124; b, e) = 0.95, P(a &#124; b, ¬e) = 0.94, P(a &#124; ¬b, e) = 0.29, P(a &#124; ¬b, ¬e) = 0.001 |
+| JohnCalls | P(j &#124; a) = 0.90, P(j &#124; ¬a) = 0.05 |
+| MaryCalls | P(m &#124; a) = 0.70, P(m &#124; ¬a) = 0.01 |

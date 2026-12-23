@@ -6,13 +6,25 @@ section: 'worked-example-salaries-with-the-normal-equation'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
 
 Find the line for the experience and salary data again. This time, use the normal equation w = (XᵀX)⁻¹Xᵀy.
 
+<Given>
+
+| Experience x (years) | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Salary y (lakh rupees per year) | 2 | 4 | 5 | 4 | 5 |
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +54,5 @@ w = \frac{1}{50} \begin{bmatrix} 55 & -15 \\ -15 & 5 \end{bmatrix} \begin{bmatri
 *w₀ = 2.2* and *w₁ = 0.6*, the same line as before.
 
 </ExamplePart>
+
+</Solution>

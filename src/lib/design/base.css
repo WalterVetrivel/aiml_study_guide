@@ -342,6 +342,34 @@ svg text {
 	background: var(--accent);
 }
 
+/* On paper: only the page itself, on white. tokens.css has the colours for paper. */
+@page {
+	size: A4;
+	margin: 14mm 14mm 16mm;
+}
+
+@media print {
+	body {
+		background: none;
+	}
+
+	.site > :not(.shell),
+	.sidebar,
+	.breadcrumb,
+	.rightnav,
+	.prevnext {
+		display: none !important;
+	}
+
+	.shell,
+	.content,
+	main {
+		display: block !important;
+		max-width: none !important;
+		padding: 0 !important;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	:root:not([data-motion='full']) * {
 		transition-duration: 0ms !important;

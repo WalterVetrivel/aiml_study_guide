@@ -6,6 +6,9 @@ section: 'worked-example-likelihood-weighting'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Sprinkler from '#lib/examples/given/Sprinkler.svx';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -20,7 +23,15 @@ Estimate P(Rain = true | Sprinkler = true, WetGrass = true) from 10 weighted sam
 | false | true | 1 |
 | false | false | 4 |
 
+<Given>
+
+<Sprinkler />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -54,3 +65,5 @@ Then add the weights, not the number of samples.
 P(Rain = true | Sprinkler = true, WetGrass = true) ≈ *0.32*. The exact value is also 0.32. *No samples were wasted.*
 
 </ExamplePart>
+
+</Solution>

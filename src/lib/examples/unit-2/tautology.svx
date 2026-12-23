@@ -6,6 +6,7 @@ section: 'worked-example-a-tautology'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-a-tautology'
 Is *(P → Q) ↔ (¬P ∨ Q)* a tautology, a contradiction or a contingency?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -41,3 +44,5 @@ Build the truth table one column at a time, starting with the smallest parts. Th
 The last column is always true, so the statement is a *tautology*. This also proves that P → Q and ¬P ∨ Q are *logically equivalent*.
 
 </ExamplePart>
+
+</Solution>

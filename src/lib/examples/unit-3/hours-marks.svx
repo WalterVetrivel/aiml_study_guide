@@ -6,6 +6,7 @@ section: 'worked-example-hours-and-marks'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -18,6 +19,8 @@ The table shows the hours studied by five students and their marks. Find the cov
 | Marks y | 42 | 50 | 50 | 68 | 70 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -57,3 +60,5 @@ Here x̄ and ȳ are the means, and σ is the standard deviation of each variable
 The covariance is *14.8* and the correlation is *0.949*. This is close to +1, so the marks increase strongly with the hours studied.
 
 </ExamplePart>
+
+</Solution>

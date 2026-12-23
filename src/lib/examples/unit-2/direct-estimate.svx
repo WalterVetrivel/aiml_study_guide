@@ -6,13 +6,24 @@ section: 'worked-example-estimating-prain'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Sprinkler from '#lib/examples/given/Sprinkler.svx';
 </script>
 
 <ExamplePart kind="question">
 
 We generate 1,000 samples from the sprinkler network. Rain is true in 511 of them. Estimate P(Rain = true), and compare it with the exact value.
 
+<Given>
+
+<Sprinkler />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -32,3 +43,5 @@ Count the samples that match, and divide by the total number of samples.
 The estimate is *0.511*. The exact value is *0.5*, so the error is only 0.011.
 
 </ExamplePart>
+
+</Solution>

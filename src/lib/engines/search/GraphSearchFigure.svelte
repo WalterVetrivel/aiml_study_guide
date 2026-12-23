@@ -9,6 +9,7 @@
 	import Select from '#lib/viz/core/Select.svelte';
 	import Slider from '#lib/viz/core/Slider.svelte';
 	import { Stepper } from '#lib/viz/core/stepper.svelte';
+	import GraphDrawing from './GraphDrawing.svelte';
 	import TreeView, { type TreeViewNode } from '#lib/engines/tree/TreeView.svelte';
 	import { algorithms, algorithmById, type AlgorithmId } from './algorithms';
 	import { graphProblem, romania, type GraphMap } from './problems/romania';
@@ -44,7 +45,6 @@
 		showH: showHProp = 'informed',
 		pickStart = true
 	}: Props = $props();
-	const uid = $props.id();
 
 	// Local copies so the controls can change them
 	// svelte-ignore state_referenced_locally
@@ -84,24 +84,6 @@
 		if (s.explored.includes(city) || s.back?.explored.includes(city)) return 'explored';
 		return '';
 	};
-	const onPath = (a: string, b: string) => {
-		const p = s?.path;
-		if (!p) return false;
-		const i = p.indexOf(a);
-		return i >= 0 && (p[i + 1] === b || p[i - 1] === b);
-	};
-
-	const xs = $derived(Object.values(map.nodes).map((p) => p[0]));
-	const ys = $derived(Object.values(map.nodes).map((p) => p[1]));
-	// Short names (such as 0 or S) go inside larger nodes; city names go above
-	const inside = $derived(Object.keys(map.nodes).every((k) => k.length <= 2));
-	const r = $derived(inside ? 15 : 10);
-	// City names need room at the sides; short names sit inside the nodes
-	const padX = $derived(inside ? 30 : 70);
-	const vb = $derived(
-		`${Math.min(...xs) - padX} ${Math.min(...ys) - 30} ${Math.max(...xs) - Math.min(...xs) + padX * 2} ${Math.max(...ys) - Math.min(...ys) + 66}`
-	);
-
 	const treeNodes = $derived.by((): TreeViewNode[] => {
 		if (!s) return [];
 		// Local to this derivation, so it does not need to be reactive
@@ -147,81 +129,16 @@
 				nodeSize={20}
 			/>
 		{:else}
-			<svg
-				class="map"
-				class:big-text={inside}
-				viewBox={vb}
-				role="img"
-				aria-label={`Road map. ${s?.caption ?? ''}`}
-			>
-				{#if map.directed}
-					<defs>
-						<marker
-							id={`${uid}-arrow`}
-							viewBox="0 0 10 10"
-							refX="10"
-							refY="5"
-							markerWidth="11"
-							markerHeight="11"
-							markerUnits="userSpaceOnUse"
-							orient="auto"
-						>
-							<path d="M0,0 L10,5 L0,10 z" class="arrowhead" />
-						</marker>
-					</defs>
-				{/if}
-				{#each map.edges as [a, b, cost] (a + b)}
-					{@const p = map.nodes[a]}
-					{@const q = map.nodes[b]}
-					{@const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1}
-					{@const trim = map.directed ? (r + 4) / len : 0}
-					<line
-						class="road"
-						class:on-path={onPath(a, b)}
-						x1={p[0]}
-						y1={p[1]}
-						x2={q[0] - (q[0] - p[0]) * trim}
-						y2={q[1] - (q[1] - p[1]) * trim}
-						marker-end={map.directed ? `url(#${uid}-arrow)` : undefined}
-					/>
-					{#if showCosts}
-						<text
-							class="cost halo"
-							x={(p[0] + q[0]) / 2}
-							y={(p[1] + q[1]) / 2}
-							dy="0.32em"
-							text-anchor="middle"
-						>
-							{cost}
-						</text>
-					{/if}
-				{/each}
-				{#each Object.entries(map.nodes) as [city, [x, y]] (city)}
-					{@const st = cityState(city)}
-					<g
-						class="city {st}"
-						class:start={city === start}
-						class:goal={city === goal}
-						transform={`translate(${x},${y})`}
-					>
-						{#if city === goal}
-							<rect x={-r} y={-r} width={r * 2} height={r * 2} />
-						{:else}
-							<circle {r} />
-						{/if}
-						{#if inside}
-							{#if st === 'explored'}<path class="tick" d="M12,-20 l3,3 l6,-6" />{/if}
-							<text class="name inside-label" dy="0.35em" text-anchor="middle">{city}</text>
-						{:else}
-							{#if st === 'explored'}<path class="tick" d="M-4,0 l3,3 l6,-6" />{/if}
-							<text class="name halo" y="-16" text-anchor="middle">{city}</text>
-						{/if}
-						{#if showH && map.h && map.h[city] !== undefined}
-							<text class="hval halo" y={r + 14} text-anchor="middle">h={map.h[city]}</text>
-						{/if}
-					</g>
-				{/each}
-			</svg>
+			<GraphDrawing
+				{map}
+				{start}
+				{goal}
+				{showCosts}
+				{showH}
+				label={`Road map. ${s?.caption ?? ''}`}
+				stateOf={cityState}
+				path={s?.path}
+			/>
 		{/if}
 		<div class="legend" aria-hidden="true">
 			<span><i class="key current"></i>Being expanded</span>
@@ -325,105 +242,6 @@
 </Figure>
 
 <style>
-	.map {
-		display: block;
-		width: 100%;
-		height: auto;
-		max-height: 26rem;
-		font-family: var(--font-sans);
-	}
-
-	.road {
-		stroke: var(--ink-muted);
-		stroke-width: 2;
-	}
-
-	.arrowhead {
-		fill: var(--ink-muted);
-	}
-
-	.road.on-path {
-		stroke: var(--first-ink);
-		stroke-width: 6;
-	}
-
-	.cost {
-		font-size: 11px;
-		font-weight: 600;
-	}
-
-	.map.big-text .cost {
-		font-size: 14px;
-		font-weight: 600;
-	}
-
-	.city circle,
-	.city rect {
-		fill: var(--surface);
-		stroke: var(--ink-muted);
-		stroke-width: 2;
-	}
-
-	.city.start circle {
-		stroke-width: 4;
-	}
-
-	.city.frontier circle,
-	.city.frontier rect {
-		fill: var(--second-tint);
-		stroke: var(--second-ink);
-		stroke-width: 2.5;
-		stroke-dasharray: 5 3;
-	}
-
-	.city.current circle,
-	.city.current rect {
-		fill: var(--second-strong);
-		stroke: var(--ink);
-		stroke-width: 4;
-	}
-
-	.city.explored circle,
-	.city.explored rect {
-		fill: var(--first-tint);
-		stroke: var(--first-ink);
-		stroke-width: 2;
-	}
-
-	.city.path circle,
-	.city.path rect {
-		fill: var(--first-strong);
-		stroke: var(--ink);
-		stroke-width: 3;
-	}
-
-	.inside-label {
-		font-size: 14px;
-		fill: var(--ink);
-	}
-
-	.city.current .inside-label,
-	.city.path .inside-label {
-		fill: var(--on-strong);
-	}
-
-	.tick {
-		fill: none;
-		stroke: var(--first-ink);
-		stroke-width: 2.5;
-	}
-
-	.name {
-		font-size: 12px;
-		font-weight: 600;
-	}
-
-	.hval {
-		font-size: 12px;
-		font-weight: 600;
-		fill: var(--ink-muted);
-	}
-
 	.legend {
 		display: flex;
 		flex-wrap: wrap;

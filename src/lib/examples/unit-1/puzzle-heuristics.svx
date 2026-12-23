@@ -6,6 +6,7 @@ section: 'worked-example-computing-h1-and-h2'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import EightPuzzleHeuristicsFigure from '#lib/engines/search/EightPuzzleHeuristicsFigure.svelte';
 </script>
 
@@ -20,6 +21,8 @@ Find *h1* (misplaced tiles) and *h2* (Manhattan distance) for this start state.
 | 8 | 3 | 1 | | 6 | 7 | 8 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +52,5 @@ For h1, count the tiles that are not in their goal position. For h2, add the row
 *h1 = 8* and *h2 = 18*. The shortest solution has 26 moves. Both values are less than 26, so they do not overestimate. h2 is closer to 26, so it is the better heuristic.
 
 </ExamplePart>
+
+</Solution>

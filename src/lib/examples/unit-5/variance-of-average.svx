@@ -6,6 +6,7 @@ section: 'worked-example-averaging-ten-learners'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-averaging-ten-learners'
 Each learner has a variance of 0.04. We take the average of 10 independent learners. What is the variance of the result?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +45,5 @@ The average is y = (d₁ + d₂ + ... + $`d_L`$) ÷ L.
 The variance falls from 0.04 to *0.004*. The expected value does not change, so the bias stays the same.
 
 </ExamplePart>
+
+</Solution>

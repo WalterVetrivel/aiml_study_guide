@@ -6,6 +6,7 @@ section: 'worked-example-when-accuracy-misleads'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-when-accuracy-misleads'
 In a bank, 990 of 1000 transactions are normal and 10 are fraud. A model always says "normal". Find its accuracy and its recall for fraud.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -36,3 +39,5 @@ Fraud is the positive class. The model never says "fraud", so TP = 0 and FP = 0.
 The accuracy is *99%*, but the recall is *0*. The model finds no fraud, so it is useless. For *imbalanced* data, use precision, recall and F1-score.
 
 </ExamplePart>
+
+</Solution>

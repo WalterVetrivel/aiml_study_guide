@@ -6,6 +6,7 @@ section: 'worked-example-a-minimum-cost-of-1'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { descentPlot } from '#lib/engines/ml/descent';
 	
@@ -17,6 +18,8 @@ section: 'worked-example-a-minimum-cost-of-1'
 Minimise *J(w) = (w − 3)² + 1* by gradient descent. Start from w = 0 with α = 0.2, and do three steps.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +55,5 @@ w ← w − 0.2 × 2(w − 3)
 After three steps, *w = 2.352*. It moves towards *3*. The minimum cost is *1, not 0*. Training stops when the *gradient* is zero, not when the cost is zero.
 
 </ExamplePart>
+
+</Solution>

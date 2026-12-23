@@ -6,6 +6,7 @@ section: 'a-example-3-the-8-puzzle'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PuzzleMoves from '#lib/engines/search/PuzzleMoves.svelte';
 	import { puzzleGoal, puzzleMoves, puzzleStart } from './informed';
 </script>
@@ -21,6 +22,8 @@ Solve this 8-puzzle with A\*. Use *h1*, the number of misplaced tiles, as the he
 | 7 | blank | 5 | | 7 | 6 | 5 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -53,3 +56,5 @@ After step 2, two states have f = 5. You may expand either one first.
 The solution is *Up, Up, Left, Down, Right* (moves of the blank), with cost *5*.
 
 </ExamplePart>
+
+</Solution>

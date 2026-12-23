@@ -6,6 +6,7 @@ section: 'worked-example-experience-and-salary'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import LeastSquaresFigure from '#lib/engines/ml/LeastSquaresFigure.svelte';
 </script>
 
@@ -18,6 +19,8 @@ The table shows the years of experience (x) and the salary (y, in lakh rupees pe
 | Salary y | 2 | 4 | 5 | 4 | 5 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +55,5 @@ Use the same formulas: w₁ = Σ(x − x̄)(y − ȳ) ÷ Σ(x − x̄)² and w�
 The line is *ŷ = 2.2 + 0.6x*, and the prediction is *5.8 lakh*. Each extra year adds 0.6 lakh. The SSE of this line is 2.4. Try to find the line yourself in the figure.
 
 </ExamplePart>
+
+</Solution>

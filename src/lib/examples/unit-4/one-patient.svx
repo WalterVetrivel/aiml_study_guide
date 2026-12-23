@@ -6,6 +6,7 @@ section: 'worked-example-one-patient'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import ExplainFigure from '#lib/engines/ml/ExplainFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-one-patient'
 A linear model of the risk of diabetes is z = −8 + 0.04 × glucose + 0.05 × BMI + 0.02 × age. The average patient has glucose 120, BMI 30 and age 40. A new patient has glucose 160, BMI 35 and age 50. Explain the prediction with SHAP values. The numbers are made up for this page.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -53,3 +56,5 @@ Put the values into the model: −8 + 6.4 + 1.75 + 1.0 = 1.15.
 The risk goes up from *0.29* to *0.76*, mainly because of the *glucose level*. Change the values in the figure and see how the explanation changes.
 
 </ExamplePart>
+
+</Solution>

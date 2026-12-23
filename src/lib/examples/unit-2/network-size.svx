@@ -6,13 +6,24 @@ section: 'worked-example-counting-the-numbers'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Burglary from '#lib/examples/given/Burglary.svx';
 </script>
 
 <ExamplePart kind="question">
 
 How many numbers does the full joint distribution of the burglary network need? How many does the network need? What about 30 true/false variables with at most 5 parents each?
 
+<Given>
+
+<Burglary />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -35,3 +46,5 @@ With n true/false variables, the full joint distribution needs *2ⁿ − 1* numb
 The burglary network needs *10* numbers, not 31. With 30 variables, a network needs at most *960* numbers, not more than one billion.
 
 </ExamplePart>
+
+</Solution>

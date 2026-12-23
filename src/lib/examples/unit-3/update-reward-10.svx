@@ -6,6 +6,7 @@ section: 'worked-example-an-update-with-a-large-reward'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-an-update-with-a-large-reward'
 Suppose Q(s, a) = 2, R = 10, α = 0.5 and γ = 0.9. In the next state, the best Q-value is 5. But the action chosen by the current policy has a Q-value of 3. Find the new Q(s, a) with Q-learning and with SARSA.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -44,3 +47,5 @@ Both rules start with the old value and move it by α × (target − old value).
 Q-learning gives *8.25* and SARSA gives *7.35*. Q-learning is more *optimistic*, because it always uses the best next value. SARSA is more *cautious*.
 
 </ExamplePart>
+
+</Solution>

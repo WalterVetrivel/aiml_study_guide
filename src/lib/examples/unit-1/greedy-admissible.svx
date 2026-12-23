@@ -6,6 +6,9 @@ section: 'greedy-example-2-better-h-values'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { admissibleGraph } from './informed';
 </script>
@@ -14,7 +17,15 @@ section: 'greedy-example-2-better-h-values'
 
 In example 1, h(C) = 6, h(R) = 8 and h(E) = 3. The real costs from these nodes to S are 7, 6 and 1. So h(R) and h(E) are too high. The graph below uses h(C) = 5, h(R) = 6 and h(E) = 1, so no value is too high. Does greedy search now find the cheapest path? Does A\* find it?
 
+<Given>
+
+<GraphDrawing map={admissibleGraph} start="P" goal="S" showCosts showH />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +63,5 @@ Greedy search expands the node with the lowest h(n). A\* expands the node with t
 Greedy search still finds *P → C → U → S*, with cost *11*. A\* finds the cheapest path, *P → R → E → S*, with cost *10*.
 
 </ExamplePart>
+
+</Solution>

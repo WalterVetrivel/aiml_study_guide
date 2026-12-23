@@ -6,6 +6,7 @@ section: 'worked-example-ac-3-on-x--y--z'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-ac-3-on-x--y--z'
 Each of X, Y and Z starts with &#123;1, 2, 3&#125;. The constraints are X < Y and Y < Z. Use AC-3 to reduce the domains.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +43,5 @@ Take one arc at a time from the queue. Delete each value that has no match. When
 *X = 1, Y = 2 and Z = 3*. AC-3 found the answer without any search.
 
 </ExamplePart>
+
+</Solution>

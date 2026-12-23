@@ -6,6 +6,7 @@ section: 'worked-example-hours-of-study'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	import { sigmoid } from '#lib/engines/ml';
@@ -18,6 +19,8 @@ section: 'worked-example-hours-of-study'
 A model predicts if a student passes: z = 1.5 × hours − 6. Find the prediction for 3, 4 and 5 hours. Find the loss for the student with 5 hours, if the student passes and if the student fails.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -47,3 +50,5 @@ For the student with 5 hours:
 The model predicts *fail* for 3 hours and *pass* for 5 hours. The boundary is at 4 hours. The loss is small (*0.20*) when the model is right, and large (*1.71*) when it is wrong.
 
 </ExamplePart>
+
+</Solution>

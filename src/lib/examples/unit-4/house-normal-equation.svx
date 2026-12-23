@@ -6,6 +6,7 @@ section: 'worked-example-house-prices'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -22,6 +23,8 @@ Fit a model that predicts the price of a house from its size and its number of b
 | 3 | 3 | 65 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -65,3 +68,5 @@ Use the third equation: 9 × 20 + 22 × 10 + 19 × 5 = 180 + 220 + 95 = 495.
 The model is *ŷ = 20 + 10x₁ + 5x₂*. The house costs about *60 lakhs of rupees*. For the same number of bedrooms, each extra 1,000 sq. ft. adds 10 lakhs.
 
 </ExamplePart>
+
+</Solution>

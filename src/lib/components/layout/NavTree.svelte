@@ -14,16 +14,22 @@
 	}
 
 	let { rail = false, onnavigate }: Props = $props();
+	// The sidebar and the phone menu are both on the page
+	const uid = $props.id();
 
 	const path = $derived(page.url.pathname);
-	const currentUnit = $derived(units.find((u) => path.includes(`/${u.slug}`))?.number);
+	const currentUnit = $derived(
+		units.find((u) => `${path}/`.startsWith(`${href(`/${u.slug}`)}/`))?.number
+	);
 
 	// Units start open when they hold the current page
 	let open = $state<Record<number, boolean>>({});
 	const isOpen = (n: number) => open[n] ?? n === currentUnit;
 	const toggle = (n: number) => (open = { ...open, [n]: !isOpen(n) });
 
-	const inLabs = $derived(path.startsWith(href('/labs')));
+	/** True on a page and on the pages in its folder */
+	const inside = (folder: string) => `${path}/`.startsWith(`${href(folder)}/`);
+	const inLabs = $derived(inside('/labs'));
 	let labsChoice = $state<boolean>();
 	const labsOpen = $derived(labsChoice ?? inLabs);
 </script>
@@ -54,9 +60,7 @@
 					href={href(link.path)}
 					title={link.label}
 					aria-label={link.label}
-					aria-current={path === href(link.path) || (link.path === '/labs' && inLabs)
-						? 'true'
-						: undefined}
+					aria-current={inside(link.path) ? 'true' : undefined}
 					onclick={onnavigate}
 				>
 					<link.icon size={20} aria-hidden="true" />
@@ -94,7 +98,7 @@
 						type="button"
 						class="expander"
 						aria-expanded={expanded}
-						aria-controls={`nav-unit-${unit.number}`}
+						aria-controls={`${uid}-unit-${unit.number}`}
 						aria-label={`${expanded ? 'Hide' : 'Show'} Unit ${unit.number} topics`}
 						onclick={() => toggle(unit.number)}
 					>
@@ -104,7 +108,7 @@
 							/>{/if}
 					</button>
 				</div>
-				<ul id={`nav-unit-${unit.number}`} class="topics" hidden={!expanded}>
+				<ul id={`${uid}-unit-${unit.number}`} class="topics" hidden={!expanded}>
 					{#each topicsForUnit(unit.number) as topic (topic.id)}
 						{@const ready = topic.status === 'ready'}
 						<li>
@@ -135,7 +139,11 @@
 					<a
 						class="plain"
 						href={href(link.path)}
-						aria-current={path === href(link.path) ? 'page' : undefined}
+						aria-current={path === href(link.path)
+							? 'page'
+							: inside(link.path)
+								? 'true'
+								: undefined}
 						onclick={onnavigate}
 					>
 						<link.icon size={20} aria-hidden="true" />
@@ -146,7 +154,7 @@
 							type="button"
 							class="expander"
 							aria-expanded={labsOpen}
-							aria-controls="nav-labs"
+							aria-controls={`${uid}-labs`}
 							aria-label={`${labsOpen ? 'Hide' : 'Show'} lab exercises`}
 							onclick={() => (labsChoice = !labsOpen)}
 						>
@@ -158,7 +166,7 @@
 					{/if}
 				</div>
 				{#if link.path === '/labs'}
-					<ul id="nav-labs" class="topics" hidden={!labsOpen}>
+					<ul id={`${uid}-labs`} class="topics" hidden={!labsOpen}>
 						{#each labs as lab (lab.slug)}
 							<li>
 								<a
@@ -219,7 +227,7 @@
 		background: var(--accent);
 	}
 
-	.tree a[aria-current='page'] {
+	.tree a[aria-current] {
 		background: var(--accent-strong);
 		color: var(--on-strong);
 		font-weight: 500;

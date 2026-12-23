@@ -6,6 +6,7 @@ section: 'worked-example-glucose-level'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	import { sigmoid } from '#lib/engines/ml';
@@ -18,6 +19,8 @@ section: 'worked-example-glucose-level'
 A model predicts diabetes with z = 0.05 × glucose − 6. Find the prediction for glucose levels of 100, 120 and 140. Then find the loss for the patient with 140, if the patient is diabetic and if not. The numbers are only for illustration, and not for medical use.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -50,3 +53,5 @@ For the patient with 140:
 The probabilities are *0.269*, *0.500* and *0.731*. The decision boundary is at a glucose level of 120. A wrong prediction gets a *higher loss* (1.313) than a correct one (0.313).
 
 </ExamplePart>
+
+</Solution>

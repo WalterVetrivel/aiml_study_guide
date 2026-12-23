@@ -6,13 +6,24 @@ section: 'worked-example-a-split-with-the-gini-index'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Tennis from '#lib/examples/given/Tennis.svx';
 </script>
 
 <ExamplePart kind="question">
 
 In the play tennis data, how much does a split on Outlook reduce the Gini index?
 
+<Given>
+
+<Tennis />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -36,3 +47,5 @@ Find the Gini index before the split, and the weighted average after it. The dif
 The split reduces the Gini index by *0.116*. The Gini index needs no logarithms, so it is a little faster than entropy. Both usually choose similar splits.
 
 </ExamplePart>
+
+</Solution>

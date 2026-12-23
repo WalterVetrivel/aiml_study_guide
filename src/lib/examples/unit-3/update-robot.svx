@@ -6,6 +6,7 @@ section: 'worked-example-an-update-with-a-small-reward'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-an-update-with-a-small-reward'
 A robot is in state s and takes action a. The old value is Q(s, a) = 2, the reward is R = 1, α = 0.5 and γ = 0.9. In the next state, Q(s′, left) = 3 and Q(s′, right) = 5. The robot will explore next, so its next action is *left*. Find the new Q(s, a) with Q-learning and with SARSA.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -44,3 +47,5 @@ Both rules start with the old value and move it by α × (target − old value).
 Q-learning gives *3.75* and SARSA gives *2.85*. The reward is small, so both values change less than in the first example.
 
 </ExamplePart>
+
+</Solution>

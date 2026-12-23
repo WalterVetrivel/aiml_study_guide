@@ -6,6 +6,7 @@ section: 'worked-example-one-weight'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	
@@ -17,6 +18,8 @@ section: 'worked-example-one-weight'
 For the experience and salary data, Σ(x − x̄)(y − ȳ) = 6 and Σ(x − x̄)² = 10. Find the slope with ridge and with lasso for λ = 0, 2, 10 and 12.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -56,3 +59,5 @@ Use the centred data, so that only the slope w is left. The error part of the co
 Ridge divides by a larger number, so the slope becomes *smaller but never 0*. Lasso subtracts, so the slope becomes *exactly 0* at λ = 12.
 
 </ExamplePart>
+
+</Solution>

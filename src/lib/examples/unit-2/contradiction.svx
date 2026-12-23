@@ -6,6 +6,7 @@ section: 'worked-example-a-contradiction'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-a-contradiction'
 Is *(P ∧ Q) ∧ ¬P* a tautology, a contradiction or a contingency?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +43,5 @@ Build the truth table one column at a time, starting with the smallest parts. Th
 The last column is always false, so the statement is a *contradiction*. P and ¬P cannot both be true.
 
 </ExamplePart>
+
+</Solution>

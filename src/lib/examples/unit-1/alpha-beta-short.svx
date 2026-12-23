@@ -6,6 +6,8 @@ section: 'alpha-beta-example-1-a-two-level-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
 </script>
 
@@ -13,7 +15,15 @@ section: 'alpha-beta-example-1-a-two-level-tree'
 
 Use alpha-beta pruning on the tree from the minimax example. The leaves are B: 3, 12, 8, C: 2, 4, 6 and D: 14, 5, 2. Which leaves are not checked?
 
+<Given>
+
+A is a MAX node. Its children B, C and D are MIN nodes.
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +47,5 @@ Search from left to right. α is the best value found so far for MAX, and β is 
 The value is *3*, the same as minimax. Only *7 of the 9 leaves* were checked. The leaves 4 and 6 were pruned.
 
 </ExamplePart>
+
+</Solution>

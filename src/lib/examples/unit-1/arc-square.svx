@@ -6,6 +6,7 @@ section: 'arc-consistency-example-1-y--x'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'arc-consistency-example-1-y--x'
 X and Y are digits from 0 to 9. The constraint is *Y = X²*. Make X arc-consistent with Y, and Y arc-consistent with X.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +40,5 @@ For each value of one variable, look for a matching value in the other variable.
 *X = &#123;0, 1, 2, 3&#125;* and *Y = &#123;0, 1, 4, 9&#125;*. The number of pairs to try falls from 10 × 10 = 100 to 4 × 4 = 16.
 
 </ExamplePart>
+
+</Solution>

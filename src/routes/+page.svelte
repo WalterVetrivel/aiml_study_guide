@@ -6,13 +6,17 @@
 		Lightbulb,
 		ListChecks,
 		Hand,
-		Map
+		NotebookPen,
+		ScrollText
 	} from '@lucide/svelte';
-	import { SITE_NAME } from '#lib/data/nav';
+	import { SITE_NAME, units } from '#lib/data/nav';
 	import { labs } from '#lib/data/labs';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
 	import HeroArt from '#lib/components/pages/HeroArt.svelte';
 	import { href } from '#lib/paths';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -39,11 +43,19 @@
 		<h2 id="units">Units</h2>
 		<UnitFolders />
 		<div class="tools">
-			<a class="card more" href={href('/syllabus')}>
-				<span class="icon" aria-hidden="true"><Map size={22} /></span>
-				<span class="title">Syllabus map</span>
-				<span class="tag">All units</span>
-				<span class="desc">Every syllabus line, linked to the page that teaches it.</span>
+			<a class="card more" href={href('/revision')}>
+				<span class="icon" aria-hidden="true"><ScrollText size={22} /></span>
+				<span class="title">Revision sheets</span>
+				<span class="tag">{units.length} sheets</span>
+				<span class="desc">
+					The key points and formulas of each unit, to read, print or download.
+				</span>
+			</a>
+			<a class="card more" href={href('/problems')}>
+				<span class="icon" aria-hidden="true"><NotebookPen size={22} /></span>
+				<span class="title">Worked problems</span>
+				<span class="tag">{data.problems} problems</span>
+				<span class="desc">Try a problem, then show the solution step by step.</span>
 			</a>
 			<a class="card more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
@@ -185,8 +197,13 @@
 
 	.tools {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
 		gap: var(--space-4);
+	}
+
+	/* An odd card at the end fills its row */
+	.more:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 
 	.more {
@@ -245,6 +262,18 @@
 	@media (max-width: 639px) {
 		.steps {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* The number goes under the title */
+	@media (max-width: 479px) {
+		.more .icon {
+			grid-row: span 3;
+			align-self: start;
+		}
+
+		.more .tag {
+			grid-column: 2 / -1;
 		}
 	}
 

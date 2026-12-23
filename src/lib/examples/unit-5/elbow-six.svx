@@ -6,6 +6,7 @@ section: 'worked-example-six-numbers-and-the-elbow'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-six-numbers-and-the-elbow'
 For the numbers 2, 3, 4, 10, 11 and 12, the smallest errors are 100 for K = 1, 4 for K = 2, 2.5 for K = 3 and 1 for K = 4. Which K should we choose?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -33,3 +36,5 @@ Look for the *bend* in the curve of the error.
 The error falls a lot from K = 1 to K = 2, and only a little after that. Choose *K = 2*.
 
 </ExamplePart>
+
+</Solution>

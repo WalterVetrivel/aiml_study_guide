@@ -6,6 +6,7 @@ section: 'worked-example-three-steps-towards-3'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { descentPlot } from '#lib/engines/ml/descent';
 	
@@ -17,6 +18,8 @@ section: 'worked-example-three-steps-towards-3'
 Minimise *J(w) = (w − 3)²* by gradient descent. Start from w = 0 with α = 0.1, and do three steps.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +55,5 @@ w ← w − 0.1 × 2(w − 3)
 After three steps, *w = 1.464*, and the cost has fallen from 9 to *2.36*. The section on the learning rate has a figure with this cost function.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-is-the-vacuum-agent-rational'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -16,6 +17,8 @@ Both squares are dirty and the agent starts in A. It sucks up dirt when the squa
 2. The same, but the agent loses one point for each move.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -46,3 +49,5 @@ With measure 1, no agent gets more than 10, so the agent is *rational*. With mea
 Try this in the vacuum world figure. Add a penalty for each move and watch the score.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-a-spam-filter'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-a-spam-filter'
 A spam filter learns to find spam. What are its task T, performance measure P and experience E?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ Use Mitchell's definition. Ask three questions:
 The spam filter *learns* if its percentage of correct emails (P) at classifying emails (T) improves when it sees more labelled emails (E).
 
 </ExamplePart>
+
+</Solution>

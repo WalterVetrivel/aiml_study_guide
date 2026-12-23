@@ -6,6 +6,7 @@ section: 'worked-example-silhouette-score'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-silhouette-score'
 The clusters are 2, 3, 4 and 10, 11, 12. Find the silhouette score of the point 4.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -35,3 +38,5 @@ The clusters are 2, 3, 4 and 10, 11, 12. Find the silhouette score of the point 
 The score is *0.79*. It is close to 1, so the point 4 is in the correct cluster.
 
 </ExamplePart>
+
+</Solution>
