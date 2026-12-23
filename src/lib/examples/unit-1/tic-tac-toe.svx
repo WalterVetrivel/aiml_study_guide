@@ -6,6 +6,7 @@ section: 'minimax-example-2-tic-tac-toe'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import TicTacToeTree from '#lib/engines/games/TicTacToeTree.svelte';
 </script>
 
@@ -19,6 +20,8 @@ X is MAX and O is MIN. The utility is +1 if X wins, −1 if O wins and 0 for a d
 | 7 | 8 | 9 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +45,5 @@ Draw the tree of all moves until the game is over. Give each finished game its u
 X should play *square 9* and win. The value of the root is *+1*.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-a-semantic-network'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import SemanticNetworkFigure from '#lib/engines/logic/SemanticNetworkFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-a-semantic-network'
 Tom is a cat. A cat is a mammal. A mammal is an animal. A mammal has fur. Draw the semantic network. What can we conclude about Tom?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ Draw each concept as a node and each relationship as an arrow with a name. To fi
 *Tom is a mammal and an animal, and Tom has fur.* The network never says this about Tom directly. Tom inherits it.
 
 </ExamplePart>
+
+</Solution>

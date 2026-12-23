@@ -6,6 +6,7 @@ section: 'worked-example-crossing-the-river'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import RiverCrossingFigure from '#lib/engines/search/RiverCrossingFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-crossing-the-river'
 Three missionaries and three cannibals are on the left bank of a river. One boat can carry *one or two people*. If the cannibals are ever *more than* the missionaries on a bank, the missionaries there are eaten. How can everyone cross safely?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -57,3 +60,5 @@ A state is allowed only if, on both banks, M ≥ C or M = 0.
 Everyone crosses safely in *11 crossings*. No solution has fewer crossings.
 
 </ExamplePart>
+
+</Solution>

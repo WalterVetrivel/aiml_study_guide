@@ -6,6 +6,9 @@ section: 'dfs-example-1-a-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { depthTree } from './uninformed';
 </script>
@@ -14,7 +17,15 @@ section: 'dfs-example-1-a-tree'
 
 Use DFS to search the tree below from the root S to the goal G. Take the left child first.
 
+<Given>
+
+<GraphDrawing map={depthTree} start="S" goal="G" />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -45,3 +56,5 @@ The nodes H, I, J and K are never visited.
 The order is *S → A → B → D → E → C → G*. The path to the goal is *S → A → C → G*.
 
 </ExamplePart>
+
+</Solution>

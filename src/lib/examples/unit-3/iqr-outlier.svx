@@ -6,6 +6,7 @@ section: 'worked-example-an-outlier'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-an-outlier'
 The marks of seven students are 12, 14, 15, 16, 18, 19 and 45. Is any mark an outlier? Use the IQR.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +45,5 @@ The marks of seven students are 12, 14, 15, 16, 18, 19 and 45. Is any mark an ou
 *45 is an outlier.* Check it before you remove it. It may be a typing mistake, or it may be a real mark.
 
 </ExamplePart>
+
+</Solution>

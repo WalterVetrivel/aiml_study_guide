@@ -6,6 +6,7 @@ section: 'worked-example-encoding-cities'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-encoding-cities'
 A feature "city" has the values Salem, Erode and Chennai. Encode it. Why should we not use 1, 2 and 3?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ Ask if the categories have a natural *order*. If they do, use label encoding. If
 Salem is *(1, 0, 0)*, Erode is *(0, 1, 0)* and Chennai is *(0, 0, 1)*. With 1, 2 and 3, the model may wrongly learn that Chennai is *greater than* Salem.
 
 </ExamplePart>
+
+</Solution>

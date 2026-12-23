@@ -6,6 +6,7 @@ section: 'worked-example-bootstrap-sample'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-bootstrap-sample'
 The training data has 5 rows: A, B, C, D and E. Make three bootstrap samples. Which rows are out of the bag for each one?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -35,3 +38,5 @@ Choose 5 rows at random, and *put each row back* before the next choice. So a ro
 The out-of-bag rows are *B and D*, *C*, and *A and D*. Each tree learns from a slightly different dataset, and we can test it on the rows that it did not see.
 
 </ExamplePart>
+
+</Solution>

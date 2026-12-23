@@ -6,6 +6,7 @@ section: 'more-letter-puzzles'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'more-letter-puzzles'
 SOME + TIME = SPENT. Find the digit for each letter.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -34,3 +37,5 @@ Solve *one column at a time*. Column 1 is the units column. c₁ is the carry fr
 *S = 1, O = 9, M = 3, E = 4, T = 8, I = 5, P = 0 and N = 6*. O and I are in the same column, so they can change places. So this puzzle has *two solutions*.
 
 </ExamplePart>
+
+</Solution>

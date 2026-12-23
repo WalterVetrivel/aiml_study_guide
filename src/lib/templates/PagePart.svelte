@@ -1,7 +1,8 @@
 <script lang="ts" module>
 	// Markdown elements that a component replaces, as in Topic.svelte
 	import Table from '#lib/components/content/Table.svelte';
-	export { Table as table };
+	import PartHeading from '#lib/components/content/PartHeading.svelte';
+	export { Table as table, PartHeading as h3 };
 </script>
 
 <script lang="ts">

@@ -6,6 +6,9 @@ section: 'worked-example-the-root-node'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Tennis from '#lib/examples/given/Tennis.svx';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 	import { href } from '#lib/paths';
 </script>
@@ -14,7 +17,15 @@ section: 'worked-example-the-root-node'
 
 The play tennis data has 14 days: 9 Yes and 5 No. The <a href={href('/unit-4/naive-bayes')}>naive Bayes</a> page shows the table. Which feature should be at the root? Use information gain, and then check with the gain ratio.
 
+<Given>
+
+<Tennis />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -58,3 +69,5 @@ The play tennis data has 14 days: 9 Yes and 5 No. The <a href={href('/unit-4/nai
 *Outlook* has the highest gain and the highest gain ratio, so it is the *root*. The Overcast group is pure, so it becomes a leaf: Yes.
 
 </ExamplePart>
+
+</Solution>

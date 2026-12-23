@@ -6,6 +6,7 @@ section: 'worked-example-hours-of-study-and-marks'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -18,6 +19,8 @@ The table shows the hours studied by five students and their marks. Find the lea
 | Marks y | 42 | 50 | 50 | 68 | 70 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -76,3 +79,5 @@ The residuals of a least squares line add up to 0: 0.8 + 1.4 − 6 + 4.6 − 0.8
 The line is *ŷ = 33.8 + 7.4x*. Each extra hour adds about 7.4 marks. For 6 hours, the prediction is *78.2 marks*. The line explains about *90%* of the variation in the marks.
 
 </ExamplePart>
+
+</Solution>

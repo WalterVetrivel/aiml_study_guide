@@ -6,6 +6,7 @@ section: 'worked-example-estimating-π'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PiFigure from '#lib/engines/bayes/PiFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-estimating-π'
 We put 1,000 random points in a square of side 1. A quarter circle of radius 1 is inside it. 785 points are inside the quarter circle. Estimate π.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -37,3 +40,5 @@ The area of the square is 1. The area of the quarter circle is π/4. So the frac
 π ≈ *3.14*. More points give a better estimate. Try it in the figure.
 
 </ExamplePart>
+
+</Solution>

@@ -6,15 +6,26 @@ section: 'a-example-1-from-s-to-g'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { astarGraph } from './informed';
 </script>
 
 <ExamplePart kind="question">
 
-Find the shortest path from S to G with A\*. The numbers on the edges are costs. The value h is written under each node.
+Find the shortest path from S to G with A\*. The numbers on the edges are costs. The value h is written next to each node.
+
+<Given>
+
+<GraphDrawing map={astarGraph} start="S" goal="G" showCosts showH />
+
+</Given>
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +60,5 @@ The shortest path is *S → A → D → F → G*. Its cost is 4 + 5 + 1 + 13 = *
 The class notes use h(H) = 7. The real cost from H to G is 1 + 5 = 6, so this page uses h(H) = 6, which does not overestimate. The path is the same with both values.
 
 </ExamplePart>
+
+</Solution>

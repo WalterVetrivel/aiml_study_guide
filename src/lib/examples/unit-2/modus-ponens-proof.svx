@@ -6,6 +6,7 @@ section: 'worked-example-checking-modus-ponens'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import TruthTableFigure from '#lib/engines/logic/TruthTableFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-checking-modus-ponens'
 We know P → Q and P. Prove with a truth table that Q must be true.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -46,3 +49,5 @@ To check *modus tollens*, change the second line of the knowledge base to `¬Q` 
 Q is true in every row where the knowledge base is true. So *&#123;P → Q, P&#125; ⊨ Q*, and modus ponens is correct.
 
 </ExamplePart>
+
+</Solution>

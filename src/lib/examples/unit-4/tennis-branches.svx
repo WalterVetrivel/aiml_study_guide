@@ -6,6 +6,9 @@ section: 'worked-example-the-complete-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Tennis from '#lib/examples/given/Tennis.svx';
 	import DecisionTreeFigure from '#lib/engines/ml/DecisionTreeFigure.svelte';
 </script>
 
@@ -13,7 +16,15 @@ section: 'worked-example-the-complete-tree'
 
 Outlook is the root of the play tennis tree. Complete the Sunny and Rain branches. What does the tree predict for a sunny day with high humidity?
 
+<Given>
+
+<Tennis />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -46,3 +57,5 @@ Use *only the days that reach the branch*. Find the information gain of the othe
 The tree predicts *No*. Go through the steps in the figure. You can also choose C4.5 or CART.
 
 </ExamplePart>
+
+</Solution>

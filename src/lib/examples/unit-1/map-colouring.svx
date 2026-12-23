@@ -6,6 +6,9 @@ section: 'worked-example-colouring-australia'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Australia from '#lib/examples/given/Australia.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
 </script>
 
@@ -13,7 +16,15 @@ section: 'worked-example-colouring-australia'
 
 Colour the map of Australia with red, green and blue, so that no two neighbouring regions have the same colour.
 
+<Given>
+
+<Australia />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -53,3 +64,5 @@ The figure solves the same problem with a search. It uses the order WA, NT, Q an
 One solution is *&#123;WA = red, NT = green, Q = red, NSW = green, V = red, SA = blue, T = red&#125;*. There are other solutions too.
 
 </ExamplePart>
+
+</Solution>

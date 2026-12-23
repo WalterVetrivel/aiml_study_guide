@@ -5,7 +5,18 @@ const pages = [
 	'/',
 	'/unit-1',
 	'/unit-4',
-	'/syllabus',
+	'/revision',
+	'/problems',
+	'/revision/unit-1',
+	'/problems/unit-1',
+	'/revision/unit-2',
+	'/problems/unit-2',
+	'/revision/unit-3',
+	'/problems/unit-3',
+	'/revision/unit-4',
+	'/problems/unit-4',
+	'/revision/unit-5',
+	'/problems/unit-5',
 	'/glossary',
 	'/labs',
 	'/labs/informed-search',
@@ -71,11 +82,9 @@ const pages = [
 	'/unit-5/gaussian-mixture-models'
 ];
 
-/** Opens every topic on a unit page, so that the checks also see its sections */
-const openTopics = (page: Page) =>
-	page
-		.locator('.topic-list details')
-		.evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')));
+/** Opens every topic on a unit page and every solution, so that the checks also see them */
+const openAll = (page: Page) =>
+	page.locator('main details').evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')));
 
 const looks = [
 	{ palette: 'sunset', theme: 'light' },
@@ -95,7 +104,7 @@ for (const { palette, theme } of looks) {
 				if (m.type() === 'error') errors.push(m.text());
 			});
 			await page.goto(path);
-			await openTopics(page);
+			await openAll(page);
 			const results = await new AxeBuilder({ page })
 				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
 				.analyze();
@@ -110,7 +119,7 @@ for (const path of pages) {
 		await page.setViewportSize({ width: 320, height: 700 });
 		// Floating tooltips are kept on screen by script, so wait for the page to hydrate
 		await page.goto(path, { waitUntil: 'networkidle' });
-		await openTopics(page);
+		await openAll(page);
 		await page.evaluate(() => document.fonts.ready);
 		const overflow = await page.evaluate(
 			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -129,4 +138,36 @@ test('search finds a topic section and opens it', async ({ page }) => {
 	await expect(page.getByRole('option').first()).toContainText('Turing test');
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL(/what-is-ai#acting-humanly/);
+});
+
+test('a worked problem shows its solution when asked', async ({ page }) => {
+	await page.goto('/problems/unit-1');
+	const problem = page.getByRole('article', { name: 'BFS on a tree' });
+	await expect(problem.getByText('Write the order in which')).toBeVisible();
+	await expect(problem.getByRole('img', { name: /S to A; S to B/ })).toBeVisible();
+	await expect(problem.getByText('Method')).toBeHidden();
+	await problem.getByText('Show the solution').click();
+	await expect(problem.getByText('Method')).toBeVisible();
+	await problem.getByText('Hide the solution').click();
+	await expect(problem.getByText('Method')).toBeHidden();
+});
+
+test('the old syllabus address opens the revision sheets', async ({ page }) => {
+	await page.goto('/syllabus');
+	await expect(page).toHaveURL(/\/revision$/);
+});
+
+test('a revision sheet prints without the menus, in dark text on white', async ({ page }) => {
+	await page.emulateMedia({ colorScheme: 'dark' });
+	await page.goto('/revision/unit-1');
+	await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute(
+		'href',
+		'/pdf/unit-1-revision-sheet.pdf'
+	);
+	await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+	await expect(page.locator('.topbar')).toBeHidden();
+	await expect(page.locator('.sidebar')).toBeHidden();
+	await expect(page.locator('.footer')).toBeHidden();
+	await expect(page.getByRole('button', { name: 'Print' })).toBeHidden();
+	await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(28, 18, 25)');
 });

@@ -6,6 +6,7 @@ section: 'worked-example-regression'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-regression'
 The three nearest houses to a new house cost 40, 44 and 48 lakh. What price does KNN predict for K = 3?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -32,3 +35,5 @@ For regression, KNN predicts the *average* of the values of the K neighbours.
 The predicted price is *44 lakh*.
 
 </ExamplePart>
+
+</Solution>

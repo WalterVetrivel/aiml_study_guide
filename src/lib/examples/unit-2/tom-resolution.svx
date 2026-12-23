@@ -6,6 +6,8 @@ section: 'worked-example-tom-by-resolution'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import ResolutionFigure from '#lib/engines/logic/ResolutionFigure.svelte';
 	import { tomKb } from '#lib/engines/logic/proof';
 </script>
@@ -14,7 +16,19 @@ section: 'worked-example-tom-by-resolution'
 
 Prove `Animal(Tom)` by *resolution*. Use the knowledge base from the Tom example.
 
+<Given>
+
+The knowledge base has these sentences:
+
+1. `∀x (Cat(x) → Mammal(x))`: all cats are mammals.
+2. `∀x (Mammal(x) → Animal(x))`: all mammals are animals.
+3. `Cat(Tom)`: Tom is a cat.
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -48,3 +62,5 @@ The figure writes → as ⇒.
 The empty clause is a contradiction. So `¬Animal(Tom)` is false, and *`Animal(Tom)` is true*.
 
 </ExamplePart>
+
+</Solution>

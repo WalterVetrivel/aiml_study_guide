@@ -6,6 +6,7 @@ section: 'worked-example-four-english-sentences'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -18,6 +19,8 @@ Write these sentences in first-order logic:
 4. If a professor teaches a course, then the professor is an expert in that subject.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -57,3 +60,5 @@ Write these sentences in first-order logic:
 | 4 | ∀x ∀y | → |
 
 </ExamplePart>
+
+</Solution>

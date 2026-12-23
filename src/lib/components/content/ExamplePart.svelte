@@ -64,6 +64,10 @@
 		border-radius: var(--radius);
 	}
 
+	.part > :global(:last-child) {
+		margin-bottom: 0;
+	}
+
 	.question {
 		background: var(--second-tint);
 	}

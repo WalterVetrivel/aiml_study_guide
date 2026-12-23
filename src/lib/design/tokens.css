@@ -333,6 +333,23 @@
 	--move: 0;
 }
 
+/* On paper every theme is the same: dark text on white, with the Sunset section colours */
+@media print {
+	:root {
+		color-scheme: light !important;
+		--paper: #ffffff !important;
+		--surface: #ffffff !important;
+		--surface-muted: #f3f1ef !important;
+		--ink: #1c1219 !important;
+		--ink-muted: #4d4048 !important;
+		--line: #b9b0aa !important;
+		--first-ink: #b0390f !important;
+		--first-tint: #fde4da !important;
+		--second-ink: #77216f !important;
+		--second-tint: #f3e2f0 !important;
+	}
+}
+
 /* On phones, page titles are smaller */
 @media (max-width: 639px) {
 	:root {

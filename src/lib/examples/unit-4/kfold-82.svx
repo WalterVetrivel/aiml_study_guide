@@ -6,6 +6,7 @@ section: 'worked-example-folds-and-rounds'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-folds-and-rounds'
 In 5-fold cross-validation, the accuracies are 80%, 85%, 90%, 75% and 80%. Which folds are used in each round? What is the final accuracy?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -39,3 +42,5 @@ Average = (80 + 85 + 90 + 75 + 80) ÷ 5 = 410 ÷ 5 = 82.
 The final accuracy is *82%*. Every example is tested exactly once.
 
 </ExamplePart>
+
+</Solution>

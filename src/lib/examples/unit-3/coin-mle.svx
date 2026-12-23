@@ -6,6 +6,7 @@ section: 'worked-example-a-coin'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	
@@ -17,6 +18,8 @@ section: 'worked-example-a-coin'
 A coin is tossed 10 times and shows 7 heads. Estimate p, the probability of a head, by maximum likelihood.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -50,3 +53,5 @@ Try some values in L(p). For p = 0.5, L = 0.00098. For p = 0.7, L = 0.00222. For
 The maximum likelihood estimate is *p = 0.7*. It is the share of heads in the data.
 
 </ExamplePart>
+
+</Solution>

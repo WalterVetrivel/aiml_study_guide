@@ -6,6 +6,7 @@ section: 'worked-example-weather-sickness-and-fever'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -24,6 +25,8 @@ The network is W → S → F: the weather influences sickness, and sickness infl
 | 0 | 0.05 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -52,3 +55,5 @@ The figure also needs the prior P(W = 1) = 0.3 when the weather is not observed.
 P(F = 1 | W = 0) = *0.125*, or 12.5%.
 
 </ExamplePart>
+
+</Solution>

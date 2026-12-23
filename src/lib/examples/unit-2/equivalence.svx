@@ -6,6 +6,7 @@ section: 'worked-example-s--t--s--t'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-s--t--s--t'
 Show that *S → T ≡ ¬S ∨ T*.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -36,3 +39,5 @@ Build one truth table with both statements. They are equivalent if their columns
 The two columns are the same, so *S → T ≡ ¬S ∨ T*. We can always replace → with ¬ and ∨.
 
 </ExamplePart>
+
+</Solution>

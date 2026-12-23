@@ -6,6 +6,7 @@ section: 'worked-example-4-queens'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import QueensTreeFigure from '#lib/engines/csp/QueensTreeFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-4-queens'
 Place 4 queens on a 4 × 4 board so that *no queen attacks another*. A queen attacks along its row, its column and its diagonals.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -51,3 +54,5 @@ Write a state as a list of rows. [2, 4] means Q1 = 2 and Q2 = 4.
 One solution is *[2, 4, 1, 3]*. The only other solution is its mirror image, *[3, 1, 4, 2]*. For 8 queens, there are 92 solutions.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-updates-in-one-epoch'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-updates-in-one-epoch'
 We have 1000 training examples, and the mini-batch size is 100. How many updates does each type of gradient descent make in one epoch?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -33,3 +36,5 @@ Updates in one epoch = number of examples ÷ examples for one update.
 In one epoch, batch gradient descent makes *1* update, SGD makes *1000* and mini-batch makes *10*.
 
 </ExamplePart>
+
+</Solution>

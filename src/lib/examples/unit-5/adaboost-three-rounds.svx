@@ -6,6 +6,7 @@ section: 'worked-example-three-rounds'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BoostFigure from '#lib/engines/ml/BoostFigure.svelte';
 </script>
 
@@ -18,6 +19,8 @@ There are ten examples, x = 0 to 9, in two classes. No single split can separate
 | *Class* | + | + | + | − | − | − | + | + | + | − |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -53,3 +56,5 @@ In each round, choose the stump with the *smallest weighted error*. Find ε, β 
 The answer for x = 4 is *−*, which is correct. Each stump makes at least three mistakes, but the three together make *no mistakes*.
 
 </ExamplePart>
+
+</Solution>

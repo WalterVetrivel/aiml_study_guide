@@ -6,6 +6,7 @@ section: 'worked-example-seven-points-and-the-elbow'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -18,6 +19,8 @@ For the seven points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) and (3
 | *WCSS* | 37.07 | 8.53 | 2.50 | 1.29 | 0.67 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -41,3 +44,5 @@ Find how much the WCSS falls each time K increases by 1. Choose the K where the 
 Choose *K = 2*. The lowest WCSS is not useful, because the WCSS is 0 when every point is its own cluster.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-play-tennis'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import NaiveBayesFigure from '#lib/engines/ml/NaiveBayesFigure.svelte';
 </script>
 
@@ -31,6 +32,8 @@ The table shows 14 days, and if a person played tennis on each day. Today is *su
 | 14 | Rain | Mild | High | Strong | No |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -67,3 +70,5 @@ The table shows 14 days, and if a person played tennis on each day. Today is *su
 The prediction is *No, do not play*, with probability *0.795*, or about 0.80. Try other days in the figure.
 
 </ExamplePart>
+
+</Solution>

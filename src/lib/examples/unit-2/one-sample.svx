@@ -6,13 +6,24 @@ section: 'worked-example-one-sample'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Sprinkler from '#lib/examples/given/Sprinkler.svx';
 </script>
 
 <ExamplePart kind="question">
 
 Generate one sample from the sprinkler network by direct sampling. What is the probability of getting this sample?
 
+<Given>
+
+<Sprinkler />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -38,3 +49,5 @@ Multiply: 0.5 × 0.9 × 0.8 × 0.9 = 0.324.
 The sample is *[true, false, true, true]*. Its probability is *0.324*, so about 32.4% of all samples will be this one.
 
 </ExamplePart>
+
+</Solution>

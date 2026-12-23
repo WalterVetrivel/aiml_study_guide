@@ -6,6 +6,7 @@ section: 'worked-example-majority-vote'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-majority-vote'
 A forest has 5 trees. For a new email, they predict Spam, Not spam, Spam, Spam and Not spam. What does the forest predict? In a regression problem, the trees predict 50, 54 and 52. What does the forest predict?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -32,3 +35,5 @@ For classification, use majority voting. For regression, take the average.
 The forest predicts *Spam* for the email, and *52* for the regression problem.
 
 </ExamplePart>
+
+</Solution>

@@ -24,6 +24,7 @@ npm install
 npm run dev        # start the dev server at http://localhost:5173
 npm run build      # build the static site into build/
 npm run preview    # serve the built site at http://localhost:4173
+npm run pdfs       # make the PDF of each revision sheet in build/pdf, after a build
 ```
 
 ## Checks
@@ -42,7 +43,7 @@ Pull requests run all of these in the **Checks** workflow.
 
 ## Deploying
 
-Every push to `main` runs the **Deploy to GitHub Pages** workflow. One-time setup: in the repository go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+Every push to `main` runs the **Deploy to GitHub Pages** workflow. It builds the site and then makes the revision sheet PDFs with Chromium. The PDFs are not in the repository, so the download links work on the published site only. One-time setup: in the repository go to **Settings > Pages** and set **Source** to **GitHub Actions**.
 
 ## Project layout
 
@@ -50,13 +51,15 @@ Every push to `main` runs the **Deploy to GitHub Pages** workflow. One-time setu
 src/
   lib/
     components/   layout, content (callouts, terms, key points), quiz, ui, unit pages
-    data/         nav.ts (units, topics, order), syllabus.ts, glossary.ts
+    data/         nav.ts (units, topics, order), glossary.ts, labs.ts, videos.ts
     design/       tokens.css (every colour, size and time), base.css, code.css, motion.css
+    examples/     one worked example per file, shown on its topic page and in Worked problems
+    revision/     the key points of each topic, shown on its topic page and on the revision sheet
     templates/    Topic.svelte, the layout every topic page uses
     viz/          core (stepper, figure, sliders) and charts
   routes/         one folder per page; topic pages are .svx files
 static/           favicon, theme-init.js (applies the saved theme before first paint)
-scripts/          check-content.mjs, check-style.mjs, screenshots.mjs
+scripts/          check-content.mjs, check-style.mjs, make-pdfs.mjs, screenshots.mjs
 e2e/              Playwright tests
 ```
 

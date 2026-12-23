@@ -6,6 +6,7 @@ section: 'worked-example-one-pass-at-a-time'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import RuleChainFigure from '#lib/engines/logic/RuleChainFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-one-pass-at-a-time'
 The knowledge base has the fact A. The rules are "if A then B" and "if B then C". What does one pass of the inference engine find? How can we get C?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +43,5 @@ After each pass, add the new fact to the stored facts.
 One pass finds only *B*. We must *add B to the facts* and run a second pass to get *C*.
 
 </ExamplePart>
+
+</Solution>

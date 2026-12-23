@@ -6,6 +6,7 @@ section: 'worked-example-a-linear-discriminant'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-a-linear-discriminant'
 Let g(x) = x₁ + 2x₂ − 6. Classify the points (4, 2) and (1, 1).
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -35,3 +38,5 @@ Put each point into g(x). A positive value means class +1, and a negative value 
 (4, 2) is in class *+1*, and (1, 1) is in class *−1*.
 
 </ExamplePart>
+
+</Solution>

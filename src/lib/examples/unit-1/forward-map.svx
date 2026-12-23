@@ -6,6 +6,9 @@ section: 'forward-checking-example-1-map-colouring'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Australia from '#lib/examples/given/Australia.svelte';
 	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
 	import { forwardSteps } from './maps';
 </script>
@@ -14,7 +17,15 @@ section: 'forward-checking-example-1-map-colouring'
 
 Set WA = red, then Q = green, then V = blue. Use forward checking after each step. What happens?
 
+<Given>
+
+<Australia />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -46,3 +57,5 @@ R is red, G is green and B is blue.
 After V = blue, *SA has no legal colour*. This is a domain wipe-out. The search backtracks immediately, without trying the other regions.
 
 </ExamplePart>
+
+</Solution>

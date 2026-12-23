@@ -6,6 +6,7 @@ section: 'worked-example-finding-a-timetable'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
 </script>
 
@@ -18,6 +19,8 @@ Put AI, ML, DB, OS and CN into the time slots 9, 10 and 11. The constraints are:
 - *Teacher not free*: ML ≠ 9
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -43,3 +46,5 @@ First use the *unary* and *order* constraints to delete values. Then use the ≠
 One solution is *AI = 9, ML = 10, DB = 11, OS = 11 and CN = 9*.
 
 </ExamplePart>
+
+</Solution>

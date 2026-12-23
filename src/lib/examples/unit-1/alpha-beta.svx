@@ -6,6 +6,7 @@ section: 'alpha-beta-example-2-a-three-level-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import GameTreeFigure from '#lib/engines/games/GameTreeFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'alpha-beta-example-2-a-three-level-tree'
 A is a MAX node. B and C are MIN nodes. D, E, F and G are MAX nodes. The leaves are D: 2, 3, E: 5, 9, F: 0, 1 and G: 7, 5. Find the value of A with alpha-beta pruning.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -44,3 +47,5 @@ Pass α and β *down* the tree. Pass node values *up* the tree. MAX nodes change
 The value of A is *3*, and the best move for MAX is to go to *B*. Three leaves (9, 7 and 5) were never checked.
 
 </ExamplePart>
+
+</Solution>

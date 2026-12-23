@@ -6,6 +6,7 @@ section: 'worked-example-six-numbers'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-six-numbers'
 Divide the numbers 2, 3, 4, 10, 11 and 12 into two clusters with K-means. The starting centroids are 2 and 3. Find the final error.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +43,5 @@ In each round, give each number to its nearest centroid. Then move each centroid
 The clusters are *2, 3, 4* and *10, 11, 12*. The centroids are *3 and 11*, and the final error is *4*.
 
 </ExamplePart>
+
+</Solution>

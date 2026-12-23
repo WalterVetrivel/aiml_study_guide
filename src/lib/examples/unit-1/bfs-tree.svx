@@ -6,6 +6,9 @@ section: 'bfs-example-1-a-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { exampleTree } from './uninformed';
 </script>
@@ -14,7 +17,15 @@ section: 'bfs-example-1-a-tree'
 
 Use BFS to search the tree below from the root S to the goal K. Write the order in which the nodes are visited.
 
+<Given>
+
+<GraphDrawing map={exampleTree} start="S" goal="K" />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +60,5 @@ The figure checks for the goal a little earlier, when a node is added to the que
 The order is *S → A → B → C → D → G → H → E → F → I → K*. The path to the goal is *S → B → H → K*.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-five-marks'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 </script>
 
 <ExamplePart kind="question">
@@ -13,6 +14,8 @@ section: 'worked-example-five-marks'
 Find the mean, variance and standard deviation of the marks 4, 6, 8, 10 and 12.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -48,3 +51,5 @@ Here N = 5 is the number of marks.
 The mean is *8*, the variance is *8* and the standard deviation is *2.83*. A typical mark is about 2.83 away from the mean.
 
 </ExamplePart>
+
+</Solution>

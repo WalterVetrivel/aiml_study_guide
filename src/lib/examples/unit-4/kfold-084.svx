@@ -6,6 +6,7 @@ section: 'worked-example-average-of-five-folds'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-average-of-five-folds'
 The accuracies in five rounds of 5-fold cross-validation are 0.82, 0.85, 0.80, 0.88 and 0.85. Find the final accuracy and the standard deviation.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -38,3 +41,5 @@ The final score is the *average* of the rounds. The *standard deviation* shows h
 The final accuracy is *0.84*, with a standard deviation of about *0.03*. The score is similar in every round.
 
 </ExamplePart>
+
+</Solution>

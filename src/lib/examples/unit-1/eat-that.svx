@@ -6,6 +6,7 @@ section: 'more-letter-puzzles'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'more-letter-puzzles'
 EAT + THAT = APPLE. Find the digit for each letter.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -34,3 +37,5 @@ Solve *one column at a time*. Column 1 is the units column. c₁ is the carry fr
 *E = 8, A = 1, T = 9, H = 2, P = 0 and L = 3*. This is the only solution.
 
 </ExamplePart>
+
+</Solution>

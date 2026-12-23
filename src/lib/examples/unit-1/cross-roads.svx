@@ -6,6 +6,7 @@ section: 'more-letter-puzzles'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'more-letter-puzzles'
 CROSS + ROADS = DANGER. Find the digit for each letter.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -46,3 +49,5 @@ Solve *one column at a time*. Column 1 is the units column. c₁ is the carry fr
 *C = 9, R = 6, O = 2, S = 3, A = 5, D = 1, N = 8, G = 7 and E = 4*. This is the only solution.
 
 </ExamplePart>
+
+</Solution>

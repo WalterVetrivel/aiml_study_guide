@@ -11,16 +11,16 @@
 	/** Site-wide pages. Units and topics are in the sidebar and the search. */
 	const links = [
 		{ path: '/', label: 'Home' },
-		{ path: '/syllabus', label: 'Syllabus' },
+		{ path: '/revision', label: 'Revision sheets' },
+		{ path: '/problems', label: 'Worked problems' },
 		{ path: '/glossary', label: 'Glossary' },
 		{ path: '/questions', label: 'Question bank' },
-		{ path: '/labs', label: 'Labs' },
-		{ path: '/about', label: 'About' }
+		{ path: '/labs', label: 'Labs' }
 	];
 
 	// The route id has no base path, so this works the same before and after hydration
 	const isCurrent = (path: string) =>
-		page.route.id === path || (path === '/labs' && !!page.route.id?.startsWith('/labs/'));
+		page.route.id === path || (path !== '/' && !!page.route.id?.startsWith(`${path}/`));
 </script>
 
 <header class="topbar">

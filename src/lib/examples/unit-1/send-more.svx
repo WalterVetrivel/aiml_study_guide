@@ -6,6 +6,7 @@ section: 'worked-example-send--more--money'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import LetterPuzzleFigure from '#lib/engines/csp/LetterPuzzleFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-send--more--money'
 SEND + MORE = MONEY. Find the digit for each letter.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -34,3 +37,5 @@ Solve *one column at a time*. Column 1 is the units column. c₁ is the carry fr
 *S = 9, E = 5, N = 6, D = 7, M = 1, O = 0, R = 8 and Y = 2*. This is the only solution.
 
 </ExamplePart>
+
+</Solution>

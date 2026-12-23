@@ -6,6 +6,7 @@ section: 'worked-example-marks-in-a-class'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 	import { sample } from '#lib/engines/ml/descent';
 	
@@ -17,6 +18,8 @@ section: 'worked-example-marks-in-a-class'
 The marks of a class follow a normal distribution with mean μ = 60 and standard deviation σ = 10. Between which marks are about 95% of the students?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -38,3 +41,5 @@ In a normal distribution, about 95% of the values are within *two standard devia
 About 95% of the students score *between 40 and 80*.
 
 </ExamplePart>
+
+</Solution>

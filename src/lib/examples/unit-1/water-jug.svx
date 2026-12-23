@@ -6,6 +6,7 @@ section: 'worked-example-measuring-4-litres'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import WaterJugFigure from '#lib/engines/search/WaterJugFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-measuring-4-litres'
 You have a 3-litre jug and a 5-litre jug with no marks. Both are empty. How can you get *exactly 4 litres*?
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -64,3 +67,5 @@ The shortest solution has *6 steps*: (0, 0) → (0, 5) → (3, 2) → (0, 2) →
 In words: fill the 5-litre jug, pour into the 3-litre jug, empty the 3-litre jug, pour the 2 litres into it, fill the 5-litre jug, and pour into the 3-litre jug until it is full.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-four-house-prices'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import PlotFigure from '#lib/viz/figures/PlotFigure.svelte';
 </script>
 
@@ -21,6 +22,8 @@ A model predicts the prices of four houses, in lakhs of rupees. Find the MAE, MS
 | 4 | 80 | 78 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -61,3 +64,5 @@ Find the error y − ŷ for each house. Then use the formulas. Here n = 4 is the
 MAE = *2*, MSE = *4.5*, RMSE = *2.12* and R² = *0.964*. The predictions are wrong by about 2 lakhs, and the model explains about 96% of the variation in price.
 
 </ExamplePart>
+
+</Solution>

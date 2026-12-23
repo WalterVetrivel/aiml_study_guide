@@ -6,6 +6,9 @@ section: 'dfs-example-3-the-bfs-tree'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { exampleTree } from './uninformed';
 </script>
@@ -14,7 +17,15 @@ section: 'dfs-example-3-the-bfs-tree'
 
 Use DFS on the tree from BFS example 1. Search from S to K, and compare the order with BFS.
 
+<Given>
+
+<GraphDrawing map={exampleTree} start="S" goal="K" />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -47,3 +58,5 @@ Use a *stack*. Remove the top node, and add its children so that the left child 
 The order is *S → A → C → E → F → D → B → G → I → H → K*. The path is S → B → H → K, the same as BFS. The stack never holds more than 4 nodes. The BFS queue held 5.
 
 </ExamplePart>
+
+</Solution>

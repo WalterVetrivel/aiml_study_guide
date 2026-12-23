@@ -6,6 +6,9 @@ section: 'worked-example-prain--sprinkler--true-wetgrass--true'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Sprinkler from '#lib/examples/given/Sprinkler.svx';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -13,7 +16,15 @@ section: 'worked-example-prain--sprinkler--true-wetgrass--true'
 
 Estimate P(Rain = true | Sprinkler = true, WetGrass = true) by Gibbs sampling. Start with Cloudy = true and Rain = false.
 
+<Given>
+
+<Sprinkler />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -49,3 +60,5 @@ The order in each state is [Cloudy, Sprinkler, Rain, WetGrass]. The start is [tr
 The estimate is *0.25*. The exact value is 0.32. With more samples, the estimate comes closer to it.
 
 </ExamplePart>
+
+</Solution>

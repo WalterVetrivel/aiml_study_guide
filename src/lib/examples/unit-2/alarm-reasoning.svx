@@ -6,6 +6,9 @@ section: 'worked-example-reasoning-with-the-network'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Burglary from '#lib/examples/given/Burglary.svx';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -18,7 +21,15 @@ Use the burglary network to answer these questions:
 3. We then hear that there was an earthquake. How likely is a burglary now?
 4. John and Mary both call. How likely is a burglary?
 
+<Given>
+
+<Burglary />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -71,3 +82,5 @@ Add the cases for the variables that we do not know. When we go from an effect t
 The earthquake *explains away* the alarm. So the probability of a burglary falls from 0.374 to 0.003.
 
 </ExamplePart>
+
+</Solution>

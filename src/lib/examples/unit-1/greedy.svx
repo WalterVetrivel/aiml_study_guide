@@ -6,15 +6,26 @@ section: 'greedy-example-1-from-p-to-s'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { greedyGraph } from './informed';
 </script>
 
 <ExamplePart kind="question">
 
-Find a path from P to S with greedy best-first search. The numbers on the edges are costs. The value h is written under each node.
+Find a path from P to S with greedy best-first search. The numbers on the edges are costs. The value h is written next to each node.
+
+<Given>
+
+<GraphDrawing map={greedyGraph} start="P" goal="S" showCosts showH />
+
+</Given>
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -42,3 +53,5 @@ The path is *P → C → U → S*. Its cost is 4 + 3 + 4 = *11*.
 The path P → R → E → S costs only 4 + 5 + 1 = *10*. Greedy search missed it, because it does not look at edge costs.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-1-weather-and-fever'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 </script>
 
@@ -14,6 +15,8 @@ section: 'worked-example-1-weather-and-fever'
 In the network W → S → F, find P(F = 1 | W = 0). The CPT values are P(S = 1 | W = 0) = 0.1, P(F = 1 | S = 1) = 0.8 and P(F = 1 | S = 0) = 0.05.
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +43,5 @@ P(F = 1 \mid W = 0) = \sum_{s} P(s \mid W = 0) \, P(F = 1 \mid s)
 P(F = 1 | W = 0) = *0.125*. The answer no longer contains S, because we eliminated it.
 
 </ExamplePart>
+
+</Solution>

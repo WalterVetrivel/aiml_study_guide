@@ -6,6 +6,9 @@ section: 'worked-example-colouring-all-seven-regions'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import Australia from '#lib/examples/given/Australia.svelte';
 	import MapStepsFigure from '#lib/engines/csp/MapStepsFigure.svelte';
 	import { mrvSteps } from './maps';
 </script>
@@ -14,7 +17,15 @@ section: 'worked-example-colouring-all-seven-regions'
 
 Colour the map of Australia with red, green and blue. Use *MRV* to choose the next region, and the *degree heuristic* to break ties. If there is still a tie, use alphabetical order. Try the colours in the order red, green, blue.
 
+<Given>
+
+<Australia />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -44,3 +55,5 @@ Colour the map of Australia with red, green and blue. Use *MRV* to choose the ne
 *SA = red, NSW = green, Q = blue, NT = green, V = blue, WA = blue and T = red*. There was *no backtracking*, because the regions were chosen in a good order.
 
 </ExamplePart>
+
+</Solution>

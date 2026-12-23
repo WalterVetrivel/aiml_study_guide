@@ -6,6 +6,9 @@ section: 'ids-example-1-raising-the-limit'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Given from '#lib/components/content/Given.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
+	import GraphDrawing from '#lib/engines/search/GraphDrawing.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import { depthTree } from './uninformed';
 </script>
@@ -14,7 +17,15 @@ section: 'ids-example-1-raising-the-limit'
 
 Use iterative deepening search on the tree from DFS example 1. Search from S to G. Which nodes are visited for each limit?
 
+<Given>
+
+<GraphDrawing map={depthTree} start="S" goal="G" />
+
+</Given>
+
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -40,3 +51,5 @@ Run depth-limited search with l = 0. If the result is cutoff, add 1 to the limit
 The goal G is found with *l = 3*, by the path *S → A → C → G*. The limit 3 is also the depth of G, so this is the shallowest goal.
 
 </ExamplePart>
+
+</Solution>

@@ -6,6 +6,7 @@ section: 'worked-example-spam-filter'
 
 <script>
 	import ExamplePart from '#lib/components/content/ExamplePart.svelte';
+	import Solution from '#lib/components/content/Solution.svelte';
 	import BarsFigure from '#lib/viz/figures/BarsFigure.svelte';
 </script>
 
@@ -19,6 +20,8 @@ We test a spam filter on 200 emails. 60 are spam and 140 are normal. Find the ac
 | *Actual normal* | FP = 10 | TN = 130 | 140 |
 
 </ExamplePart>
+
+<Solution>
 
 <ExamplePart kind="method">
 
@@ -47,3 +50,5 @@ We test a spam filter on 200 emails. 60 are spam and 140 are normal. Find the ac
 Accuracy = *0.85*, precision = *0.80*, recall = *0.67*, specificity = *0.93* and F1-score = *0.73*. When the filter says "spam", it is right 80% of the time. But it finds only 67% of the spam.
 
 </ExamplePart>
+
+</Solution>

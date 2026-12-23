@@ -30,6 +30,11 @@ jobs:
         env:
           # The site lives at https://<user>.github.io/aiml_study_guide
           BASE_PATH: /${{ github.event.repository.name }}
+      - run: npx playwright install --with-deps chromium
+      - name: Make the revision sheet PDFs
+        run: npm run pdfs
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
