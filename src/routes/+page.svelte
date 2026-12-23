@@ -141,11 +141,11 @@
 	}
 
 	.hl {
-		color: var(--green-ink);
+		color: var(--first-ink);
 	}
 
 	.hl.alt {
-		color: var(--blue-ink);
+		color: var(--second-ink);
 	}
 
 	section {
@@ -175,12 +175,12 @@
 		width: 44px;
 		height: 44px;
 		border-radius: var(--radius);
-		background: var(--green-tint);
+		background: var(--first-tint);
 	}
 
 	.steps li:nth-child(even) .icon,
 	.more .icon {
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 
 	.tools {
@@ -210,7 +210,7 @@
 	}
 
 	.title {
-		color: var(--blue-ink);
+		color: var(--second-ink);
 		font-size: var(--text-sub);
 		font-weight: 600;
 	}

@@ -84,15 +84,15 @@
 	}
 
 	.ai {
-		fill: var(--green-tint);
+		fill: var(--first-tint);
 	}
 
 	.ml {
-		fill: var(--blue-tint);
+		fill: var(--second-tint);
 	}
 
 	.dl {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 	}
 
 	rect.on {

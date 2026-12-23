@@ -121,7 +121,7 @@
 		color: inherit;
 		font: inherit;
 		text-align: start;
-		text-decoration: underline dotted var(--blue-ink);
+		text-decoration: underline dotted var(--second-ink);
 		text-decoration-thickness: 2px;
 		text-underline-offset: 4px;
 		cursor: help;
@@ -129,7 +129,7 @@
 
 	.trigger:hover,
 	.trigger[aria-expanded='true'] {
-		background: var(--blue-tint);
+		background: var(--second-tint);
 		color: var(--ink);
 	}
 

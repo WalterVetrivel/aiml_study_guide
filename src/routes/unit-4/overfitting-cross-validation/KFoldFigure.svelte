@@ -84,11 +84,11 @@
 	}
 
 	.folds tbody td.train {
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 
 	.folds tbody td.test {
-		background: var(--blue-strong);
+		background: var(--second-strong);
 		color: var(--on-strong);
 		font-weight: 600;
 	}

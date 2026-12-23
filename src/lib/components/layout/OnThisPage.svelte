@@ -94,14 +94,14 @@
 		gap: 6px;
 		padding: 1px var(--space-2);
 		margin-bottom: var(--space-1);
-		color: var(--green-ink);
+		color: var(--first-ink);
 		font-weight: 700;
 	}
 
 	.revise .group-label,
 	.practise .group-label,
 	.explore .group-label {
-		color: var(--blue-ink);
+		color: var(--second-ink);
 	}
 
 	ul {

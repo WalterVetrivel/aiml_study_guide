@@ -136,8 +136,8 @@
 	}
 
 	.env {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 	}
 
@@ -154,8 +154,8 @@
 	}
 
 	.box.io {
-		fill: var(--blue-strong);
-		stroke: var(--blue-strong);
+		fill: var(--second-strong);
+		stroke: var(--second-strong);
 	}
 
 	.lbl {

@@ -71,10 +71,18 @@ const pages = [
 	'/unit-5/gaussian-mixture-models'
 ];
 
-for (const theme of ['light', 'dark'] as const) {
+const looks = [
+	{ palette: 'sunset', theme: 'light' },
+	{ palette: 'sunset', theme: 'dark' },
+	{ palette: 'meadow', theme: 'light' },
+	{ palette: 'meadow', theme: 'dark' }
+] as const;
+
+for (const { palette, theme } of looks) {
 	for (const path of pages) {
-		test(`${path} has no WCAG A/AA issues (${theme})`, async ({ page }) => {
+		test(`${path} has no WCAG A/AA issues (${palette}, ${theme})`, async ({ page }) => {
 			await page.emulateMedia({ colorScheme: theme });
+			await page.addInitScript((p) => localStorage.setItem('palette', p), palette);
 			const errors: string[] = [];
 			page.on('pageerror', (e) => errors.push(e.message));
 			page.on('console', (m) => {

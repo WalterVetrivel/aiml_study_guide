@@ -259,7 +259,7 @@
 	}
 
 	h2 :global(svg) {
-		color: var(--blue-ink);
+		color: var(--second-ink);
 	}
 
 	.window {
@@ -291,7 +291,7 @@
 
 	.steps .done,
 	.steps .now {
-		background: var(--blue-ink);
+		background: var(--second-ink);
 	}
 
 	.body {
@@ -365,7 +365,7 @@
 		width: 36px;
 		height: 36px;
 		border-radius: var(--radius);
-		background: var(--blue-tint);
+		background: var(--second-tint);
 		color: var(--ink);
 		font-weight: 600;
 	}
@@ -434,18 +434,18 @@
 	}
 
 	.option:has(input:checked) {
-		border-color: var(--blue-ink);
-		background: var(--blue-tint);
-		box-shadow: inset 0 0 0 1px var(--blue-ink);
+		border-color: var(--second-ink);
+		background: var(--second-tint);
+		box-shadow: inset 0 0 0 1px var(--second-ink);
 	}
 
 	.option:has(input:checked) .badge {
-		background: var(--blue-strong);
+		background: var(--second-strong);
 		color: var(--on-strong);
 	}
 
 	.option:has(input:focus-visible) {
-		outline: 3px solid var(--blue-ink);
+		outline: 3px solid var(--second-ink);
 		outline-offset: 2px;
 	}
 
@@ -458,12 +458,12 @@
 
 	fieldset:disabled .right {
 		border-color: var(--correct);
-		background: var(--green-tint);
+		background: var(--correct-tint);
 		box-shadow: inset 0 0 0 1px var(--correct);
 	}
 
 	fieldset:disabled .right .badge {
-		background: var(--green-strong);
+		background: var(--correct-strong);
 		color: var(--on-strong);
 	}
 
@@ -538,7 +538,7 @@
 		padding: var(--space-3) var(--space-4);
 		border: 1px solid var(--correct);
 		border-radius: var(--radius);
-		background: var(--green-tint);
+		background: var(--correct-tint);
 		display: grid;
 		gap: var(--space-2);
 	}

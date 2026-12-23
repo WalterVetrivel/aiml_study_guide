@@ -73,7 +73,7 @@
 
 	[aria-checked='true'] .track {
 		border-color: var(--button-on-edge);
-		background: var(--blue-strong);
+		background: var(--second-strong);
 	}
 
 	[aria-checked='true'] .thumb {

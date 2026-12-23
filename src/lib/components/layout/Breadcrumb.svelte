@@ -85,7 +85,7 @@
 
 	li:last-child > * {
 		border-radius: 0 var(--radius) var(--radius) 0;
-		background: var(--blue-tint);
+		background: var(--second-tint);
 	}
 
 	.short {

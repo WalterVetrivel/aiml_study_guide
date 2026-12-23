@@ -135,11 +135,11 @@
 
 <style>
 	.plus {
-		fill: var(--green-tint);
+		fill: var(--first-tint);
 	}
 
 	.bar {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 	}
 
 	.bar.wrong {

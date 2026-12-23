@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Menu, Moon, Footprints, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
+	import { Menu, Moon, Footprints, Palette, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
 	import Switch from '#lib/components/ui/Switch.svelte';
 	import { settings } from '#lib/stores/settings.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
@@ -67,6 +67,15 @@
 	<SiteSearch />
 
 	<div class="settings">
+		<div class="wide">
+			<Switch
+				label="Green and blue colours"
+				icon={Palette}
+				compact
+				checked={settings.palette === 'meadow'}
+				onchange={() => settings.togglePalette()}
+			/>
+		</div>
 		<Switch
 			label="Dark"
 			icon={Moon}
@@ -74,13 +83,15 @@
 			checked={settings.theme === 'dark'}
 			onchange={() => settings.toggleTheme()}
 		/>
-		<Switch
-			label="Reduce motion"
-			icon={Footprints}
-			compact
-			checked={settings.motion === 'reduce'}
-			onchange={() => settings.toggleMotion()}
-		/>
+		<div class="wide">
+			<Switch
+				label="Reduce motion"
+				icon={Footprints}
+				compact
+				checked={settings.motion === 'reduce'}
+				onchange={() => settings.toggleMotion()}
+			/>
+		</div>
 	</div>
 </header>
 
@@ -188,7 +199,7 @@
 		display: none;
 	}
 
-	@media (max-width: 1319px) {
+	@media (max-width: 1339px) {
 		.pages {
 			display: none;
 		}
@@ -207,6 +218,13 @@
 		.topbar {
 			padding: 0 var(--space-2);
 			gap: var(--space-2);
+		}
+	}
+
+	/* On phones these two switches are in the menu */
+	@media (max-width: 639px) {
+		.wide {
+			display: none;
 		}
 	}
 

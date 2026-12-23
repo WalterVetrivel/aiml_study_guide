@@ -31,7 +31,7 @@
 
 	h2 :global(svg),
 	.body :global(li::marker) {
-		color: var(--green-ink);
+		color: var(--first-ink);
 	}
 
 	.body :global(ul) {

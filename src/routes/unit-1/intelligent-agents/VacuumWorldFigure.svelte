@@ -219,7 +219,7 @@
 	}
 
 	.robot circle:not(.eye) {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 2;
 	}

@@ -101,12 +101,12 @@
 	}
 
 	rect {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 	}
 
 	.down {
-		fill: var(--green-tint);
-		stroke: var(--green-ink);
+		fill: var(--first-tint);
+		stroke: var(--first-ink);
 		stroke-width: 2;
 		stroke-dasharray: 5 3;
 	}

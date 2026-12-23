@@ -174,7 +174,7 @@
 	}
 
 	.clique.root {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--ink);
 		stroke-width: 4;
 	}
@@ -200,17 +200,17 @@
 	}
 
 	.edge.added {
-		stroke: var(--blue-ink);
+		stroke: var(--second-ink);
 		stroke-width: 4;
 		stroke-dasharray: 9 6;
 	}
 
 	.message {
-		stroke: var(--blue-ink);
+		stroke: var(--second-ink);
 		stroke-width: 4;
 	}
 
 	.head {
-		fill: var(--blue-ink);
+		fill: var(--second-ink);
 	}
 </style>

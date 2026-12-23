@@ -179,8 +179,8 @@
 	}
 
 	.era.rise {
-		border-color: var(--green-ink);
-		background: var(--green-tint);
+		border-color: var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.era.fall {
@@ -257,8 +257,8 @@
 	}
 
 	.key.rise {
-		border-color: var(--green-ink);
-		background: var(--green-tint);
+		border-color: var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.key.fall {

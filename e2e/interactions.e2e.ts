@@ -163,3 +163,43 @@ test('the home page shows the units before how to use the guide', async ({ page 
 	await open(page, '/');
 	await expect(page.locator('main h2')).toHaveText(['Units', 'Using this guide', 'Disclaimer']);
 });
+
+test.describe('colour themes', () => {
+	const root = (page: Page) => page.locator('html');
+	const paper = (page: Page) =>
+		page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper'));
+
+	test('Sunset is the default, and the choice of Meadow is remembered', async ({ page }) => {
+		await open(page, '/');
+		const sunset = await paper(page);
+		const choice = page.getByRole('switch', { name: 'Green and blue colours' });
+		await expect(choice).not.toBeChecked();
+		await choice.click();
+		await expect(choice).toBeChecked();
+		expect(await paper(page)).not.toBe(sunset);
+
+		await open(page, '/unit-1');
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expect(choice).toBeChecked();
+		await choice.click();
+		expect(await paper(page)).toBe(sunset);
+	});
+
+	test('dark mode is a separate choice', async ({ page }) => {
+		await open(page, '/');
+		await page.getByRole('switch', { name: 'Green and blue colours' }).click();
+		await page.getByRole('switch', { name: 'Dark' }).click();
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
+	});
+
+	test('on a phone the switch is in the menu', async ({ page }) => {
+		await page.setViewportSize({ width: 360, height: 740 });
+		await open(page, '/');
+		const choice = page.getByRole('switch', { name: 'Green and blue colours' });
+		await expect(choice).toHaveCount(0);
+		await page.getByRole('button', { name: 'Open navigation' }).click();
+		await choice.click();
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+	});
+});

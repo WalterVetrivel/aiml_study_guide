@@ -88,13 +88,13 @@
 	}
 
 	.clauses li.parent {
-		border: 2px solid var(--blue-ink);
-		background: var(--blue-tint);
+		border: 2px solid var(--second-ink);
+		background: var(--second-tint);
 	}
 
 	.clauses li.added {
-		border: 2px solid var(--green-ink);
-		background: var(--green-tint);
+		border: 2px solid var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.clauses li.empty {

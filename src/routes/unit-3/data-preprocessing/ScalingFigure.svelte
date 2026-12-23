@@ -93,13 +93,13 @@
 	}
 
 	circle {
-		fill: var(--blue-strong);
+		fill: var(--second-strong);
 		stroke: var(--surface);
 		stroke-width: 1.5;
 	}
 
 	circle.last {
-		fill: var(--green-strong);
+		fill: var(--first-strong);
 		stroke: var(--ink);
 	}
 

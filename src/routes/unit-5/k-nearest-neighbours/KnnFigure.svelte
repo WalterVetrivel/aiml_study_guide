@@ -95,7 +95,7 @@
 	}
 
 	.star {
-		fill: var(--green-strong);
+		fill: var(--first-strong);
 		stroke: var(--surface);
 		stroke-width: 1.5;
 	}

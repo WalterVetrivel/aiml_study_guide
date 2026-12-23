@@ -1,7 +1,8 @@
-// Applies the saved theme and motion choices before the first paint, so the page never flashes.
+// Applies the saved colours, light or dark mode, and motion choices before the first paint, so the page never flashes.
 (function () {
 	var root = document.documentElement;
 	try {
+		if (localStorage.getItem('palette') === 'meadow') root.dataset.palette = 'meadow';
 		var theme = localStorage.getItem('theme');
 		var motion = localStorage.getItem('motion');
 		var dark =

@@ -28,7 +28,7 @@
 	.code {
 		font-size: 6rem;
 		font-weight: 700;
-		color: var(--green-ink);
+		color: var(--first-ink);
 		line-height: 1;
 	}
 </style>

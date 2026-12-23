@@ -185,24 +185,24 @@
 	}
 
 	.cell.frontier {
-		border: 2px dashed var(--blue-ink);
-		background: var(--blue-tint);
+		border: 2px dashed var(--second-ink);
+		background: var(--second-tint);
 	}
 
 	.cell.current {
 		border: 2px solid var(--ink);
-		background: var(--blue-strong);
+		background: var(--second-strong);
 		color: var(--on-strong);
 	}
 
 	.cell.explored {
-		border-color: var(--green-ink);
-		background: var(--green-tint);
+		border-color: var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.cell.path {
 		border: 2px solid var(--ink);
-		background: var(--green-strong);
+		background: var(--first-strong);
 		color: var(--on-strong);
 	}
 
@@ -236,21 +236,21 @@
 
 	.key.current {
 		border: 2px solid var(--ink);
-		background: var(--blue-strong);
+		background: var(--second-strong);
 	}
 
 	.key.frontier {
-		border: 2px dashed var(--blue-ink);
-		background: var(--blue-tint);
+		border: 2px dashed var(--second-ink);
+		background: var(--second-tint);
 	}
 
 	.key.explored {
-		border-color: var(--green-ink);
-		background: var(--green-tint);
+		border-color: var(--first-ink);
+		background: var(--first-tint);
 	}
 
 	.key.path {
 		border: 2px solid var(--ink);
-		background: var(--green-strong);
+		background: var(--first-strong);
 	}
 </style>

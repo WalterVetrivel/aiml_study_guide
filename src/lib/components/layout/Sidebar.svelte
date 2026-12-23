@@ -1,6 +1,8 @@
 <script lang="ts">
-	import { X } from '@lucide/svelte';
+	import { Footprints, Palette, X } from '@lucide/svelte';
 	import NavTree from './NavTree.svelte';
+	import Switch from '#lib/components/ui/Switch.svelte';
+	import { settings } from '#lib/stores/settings.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
 	let dialog: HTMLDialogElement | undefined = $state();
@@ -33,6 +35,20 @@
 	<nav aria-label="Pages">
 		<NavTree onnavigate={close} />
 	</nav>
+	<div class="switches">
+		<Switch
+			label="Green and blue colours"
+			icon={Palette}
+			checked={settings.palette === 'meadow'}
+			onchange={() => settings.togglePalette()}
+		/>
+		<Switch
+			label="Reduce motion"
+			icon={Footprints}
+			checked={settings.motion === 'reduce'}
+			onchange={() => settings.toggleMotion()}
+		/>
+	</div>
 </dialog>
 
 <style>
@@ -87,6 +103,21 @@
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: var(--space-4);
+	}
+
+	/* Wider screens have these switches in the top bar */
+	.switches {
+		display: none;
+	}
+
+	@media (max-width: 639px) {
+		.switches {
+			display: grid;
+			gap: var(--space-2);
+			margin-top: var(--space-4);
+			padding-top: var(--space-4);
+			border-top: var(--border);
+		}
 	}
 
 	@media (max-width: 899px) {

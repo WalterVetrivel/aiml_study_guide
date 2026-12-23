@@ -1,99 +1,121 @@
 /*
  * Design tokens. Every colour, size, border, shadow and duration on the site
  * comes from here. Components must not hard-code these values.
+ *
+ * There are two themes, each in light and dark: Sunset (orange and aubergine),
+ * the default, and Meadow (green and blue). The four blocks of colours are:
+ *   :root                                          Sunset, light
+ *   :root[data-theme='dark']                       Sunset, dark
+ *   :root[data-palette='meadow']                   Meadow, light
+ *   :root[data-palette='meadow'][data-theme='dark'] Meadow, dark
  */
 
 :root {
 	/* Surfaces, text and lines (light theme) */
-	--paper: #f1f4ec;
-	--surface: #fdfefb;
-	--surface-muted: #f4f7f0;
-	--ink: #1d2822;
-	--ink-muted: #4c5951;
+	--paper: #f7f4f1;
+	--surface: #fffefd;
+	--surface-muted: #f9f6f3;
+	--ink: #2a1a26;
+	--ink-muted: #5f5058;
 	/* Card borders and dividers */
-	--line: #d5dccf;
+	--line: #e2dad4;
 	/* Borders of buttons and inputs: 3:1 on the paper and on cards */
-	--edge: #858f80;
+	--edge: #918680;
 
 	/*
-	 * Green and blue. Each has three strengths:
+	 * The two main colours: first for Units 1 and 2 and main buttons, second for
+	 * Units 3 to 5, links and selected items. Each has three strengths:
 	 * ink for text and lines, tint for pale blocks with --ink text,
 	 * strong for solid blocks with --on-strong text.
 	 */
-	--green-ink: #3b7522;
-	--green-tint: #e2f0d6;
-	--green-strong: #3f7a24;
-	--blue-ink: #1b5e9b;
-	--blue-tint: #dcebf8;
-	--blue-strong: #1f5f99;
+	--first-ink: #b0390f;
+	--first-tint: #fde4da;
+	--first-strong: #bf4013;
+	--second-ink: #77216f;
+	--second-tint: #f3e2f0;
+	--second-strong: #77216f;
 	--on-strong: #ffffff;
-	--note: #e9f3c4;
+	--note: #fdeed3;
 
 	/* Feedback */
-	--correct: #3b7522;
-	--incorrect: #a5291f;
-	--incorrect-tint: #fbe6e2;
+	--correct: #376e20;
+	--correct-tint: #e2f0d6;
+	--correct-strong: #3f7a24;
+	--incorrect: #a01035;
+	--incorrect-tint: #fbe3e9;
 
-	/* The colour of the current section: green for Units 1 and 2 (AI), blue for Units 3 to 5 (ML) */
-	--accent: var(--green-tint);
-	--accent-ink: var(--green-ink);
-	--accent-strong: var(--green-strong);
+	/* The colour of the current section: first for Units 1 and 2 (AI), second for Units 3 to 5 (ML) */
+	--accent: var(--first-tint);
+	--accent-ink: var(--first-ink);
+	--accent-strong: var(--first-strong);
 
 	/* Buttons: a slight gradient with a light top edge */
-	--button: linear-gradient(#ffffff, #edf1e7);
-	--button-hover: linear-gradient(#ffffff, #e2f0d6);
-	--button-active: #edf1e7;
-	--button-main: linear-gradient(#48802b, #3a6f20);
-	--button-main-hover: linear-gradient(#427827, #33641b);
-	--button-main-active: #335f1c;
-	--button-main-edge: #305c1a;
-	--button-on: linear-gradient(#1b568d, #22659f);
-	--button-on-edge: #174a79;
+	--button: linear-gradient(#ffffff, #f4efeb);
+	--button-hover: linear-gradient(#ffffff, #fde4da);
+	--button-active: #f4efeb;
+	--button-main: linear-gradient(#c94615, #b83b10);
+	--button-main-hover: linear-gradient(#b83b10, #a5340d);
+	--button-main-active: #98300c;
+	--button-main-edge: #98300c;
+	--button-on: linear-gradient(#6a1c63, #7f2877);
+	--button-on-edge: #5e2750;
 	--top-edge: #ffffff;
 
-	/* Terminal windows for code and algorithms, dark in both themes */
-	--terminal: #10201b;
-	--terminal-ink: #dff0df;
-	--terminal-muted: #a9b8ab;
-	--terminal-line: #2b3d36;
+	/* Terminal windows for code and algorithms, dark in every theme */
+	--terminal: #300a24;
+	--terminal-ink: #f6ecf2;
+	--terminal-muted: #cdb6c5;
+	--terminal-line: #54304a;
 	--code-keyword: #ff9bcf;
 	--code-function: #9accf5;
 	--code-string: #a8dc84;
 	--code-number: #ffb98a;
 
+	/* Map colouring needs a real red, green and blue in every theme */
+	--map-red-ink: #a5291f;
+	--map-red-tint: #fbe6e2;
+	--map-green-ink: #3b7522;
+	--map-green-tint: #e2f0d6;
+	--map-blue-ink: #1b5e9b;
+	--map-blue-tint: #dcebf8;
+
 	/* Tooltips are the reverse of the page */
-	--tip: #1d2822;
-	--tip-ink: #f4f8f0;
-	--tip-link: #a9d2f5;
+	--tip: #2c001e;
+	--tip-ink: #fbf3f8;
+	--tip-link: #ffb59a;
 
 	/* Folder icons; the back and front follow the section colour */
-	--folder-back: #3a6d20;
-	--folder-front: #6fa844;
+	--folder-first-back: #b83b10;
+	--folder-first-front: #ee7a4f;
+	--folder-second-back: #5e2750;
+	--folder-second-front: #a3569b;
+	--folder-back: var(--folder-first-back);
+	--folder-front: var(--folder-first-front);
 	--folder-sheet: #fffefa;
-	--folder-ink: #10201b;
+	--folder-ink: #2c001e;
 
 	/* The paper landscape on the home page, from back to front */
-	--sky: #d3e7f3;
-	--sun: #fdfefb;
-	--hill-1: #b0d0e0;
-	--hill-2: #88b8a9;
-	--hill-3: #86b65c;
-	--hill-4: #4f8a30;
-	--bark: #5b4632;
+	--sky: #fbe3d3;
+	--sun: #fffaf5;
+	--hill-1: #f3bfa5;
+	--hill-2: #e98d68;
+	--hill-3: #a3467a;
+	--hill-4: #5e2750;
+	--bark: #2c001e;
 
 	/* Borders, corners and shadows */
 	--border: 1px solid var(--line);
 	--border-small: 1px solid var(--line);
 	--border-control: 1px solid var(--edge);
 	--radius: 4px;
-	--shadow-card: 0 2px 6px #1d382808, 0 12px 32px #1d382812;
-	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #1d382817;
-	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #1d38281f;
-	--shadow-button-main: inset 0 1px 0 #ffffff33, 0 1px 2px #1d382817;
-	--shadow-paper: #0a2a3a24;
+	--shadow-card: 0 2px 6px #2c001e08, 0 12px 32px #2c001e12;
+	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #2c001e17;
+	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #2c001e1f;
+	--shadow-button-main: inset 0 1px 0 #ffffff33, 0 1px 2px #2c001e17;
+	--shadow-paper: #2c001e24;
 	--shadow-pressed: inset 0 1px 3px #00000033;
-	--shadow-bar: 0 1px 2px #1d382808, 0 2px 6px #1d38280d;
-	--shadow-overlay: 0 4px 12px #1d382814, 0 20px 48px #1d382824;
+	--shadow-bar: 0 1px 2px #2c001e08, 0 2px 6px #2c001e0d;
+	--shadow-overlay: 0 4px 12px #2c001e14, 0 20px 48px #2c001e24;
 	--backdrop: #00000080;
 
 	/* Spacing (4 px base) */
@@ -141,17 +163,132 @@
 
 	/* Charts: next-door colours in this order pass a colour-blindness check */
 	--chart-grid: var(--line);
-	--series-1: #2170b8;
+	--series-1: #8a4fa3;
 	--series-2: #c2600c;
-	--series-3: #8a4fa3;
+	--series-3: #2170b8;
 	--series-4: #3f7a24;
 	--series-5: #c93f6b;
-	--seq-high: #5e9bd1;
+	--seq-high: #c586bf;
 
 	color-scheme: light;
 }
 
 :root[data-theme='dark'] {
+	--paper: #170f15;
+	--surface: #231820;
+	--surface-muted: #2a1e27;
+	--ink: #f6eef3;
+	--ink-muted: #cbbac5;
+	--line: #46353f;
+	--edge: #92808b;
+
+	--first-ink: #ff9e78;
+	--first-tint: #4d2414;
+	--second-ink: #e3a4dc;
+	--second-tint: #47203f;
+	--note: #46331a;
+
+	--correct: #a0d47d;
+	--correct-tint: #293d1f;
+	--incorrect: #ffabbb;
+	--incorrect-tint: #4d1a28;
+
+	--button: linear-gradient(#3b2b36, #2d2029);
+	--button-hover: linear-gradient(#3b2b36, #4d2414);
+	--button-active: #2d2029;
+	--top-edge: #ffffff17;
+
+	--sky: #2c001e;
+	--sun: #f3d9cc;
+	--hill-1: #4d1738;
+	--hill-2: #7a2f3f;
+	--hill-3: #8a3a22;
+	--hill-4: #3d1230;
+	--bark: #c49a86;
+
+	--tip: #f8eef4;
+	--tip-ink: #2a1a26;
+	--tip-link: #77216f;
+
+	--map-red-ink: #ffb0a6;
+	--map-red-tint: #47211d;
+	--map-green-ink: #a0d47d;
+	--map-green-tint: #293d1f;
+	--map-blue-ink: #93c6f0;
+	--map-blue-tint: #1c374d;
+
+	--shadow-card: 0 12px 32px #00000044;
+	--shadow-overlay: 0 20px 48px #00000088;
+
+	--series-1: #a873c9;
+	--series-2: #d9812e;
+	--series-3: #4a92cf;
+	--series-4: #6fa844;
+	--series-5: #d6608a;
+	--seq-high: #8a4a85;
+
+	color-scheme: dark;
+}
+
+:root[data-palette='meadow'] {
+	--paper: #f1f4ec;
+	--surface: #fdfefb;
+	--surface-muted: #f4f7f0;
+	--ink: #1d2822;
+	--ink-muted: #4c5951;
+	--line: #d5dccf;
+	--edge: #858f80;
+	--first-ink: #3b7522;
+	--first-tint: #e2f0d6;
+	--first-strong: #3f7a24;
+	--second-ink: #1b5e9b;
+	--second-tint: #dcebf8;
+	--second-strong: #1f5f99;
+	--note: #e9f3c4;
+	--correct: #3b7522;
+	--incorrect: #a5291f;
+	--incorrect-tint: #fbe6e2;
+	--button: linear-gradient(#ffffff, #edf1e7);
+	--button-hover: linear-gradient(#ffffff, #e2f0d6);
+	--button-active: #edf1e7;
+	--button-main: linear-gradient(#48802b, #3a6f20);
+	--button-main-hover: linear-gradient(#427827, #33641b);
+	--button-main-active: #335f1c;
+	--button-main-edge: #305c1a;
+	--button-on: linear-gradient(#1b568d, #22659f);
+	--button-on-edge: #174a79;
+	--terminal: #10201b;
+	--terminal-ink: #dff0df;
+	--terminal-muted: #a9b8ab;
+	--terminal-line: #2b3d36;
+	--tip: #1d2822;
+	--tip-ink: #f4f8f0;
+	--tip-link: #a9d2f5;
+	--folder-ink: #10201b;
+	--sky: #d3e7f3;
+	--sun: #fdfefb;
+	--hill-1: #b0d0e0;
+	--hill-2: #88b8a9;
+	--hill-3: #86b65c;
+	--hill-4: #4f8a30;
+	--bark: #5b4632;
+	--shadow-card: 0 2px 6px #1d382808, 0 12px 32px #1d382812;
+	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #1d382817;
+	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #1d38281f;
+	--shadow-button-main: inset 0 1px 0 #ffffff33, 0 1px 2px #1d382817;
+	--shadow-paper: #0a2a3a24;
+	--shadow-bar: 0 1px 2px #1d382808, 0 2px 6px #1d38280d;
+	--shadow-overlay: 0 4px 12px #1d382814, 0 20px 48px #1d382824;
+	--series-1: #2170b8;
+	--series-3: #8a4fa3;
+	--seq-high: #5e9bd1;
+	--folder-first-back: #3a6d20;
+	--folder-first-front: #6fa844;
+	--folder-second-back: #1c578c;
+	--folder-second-front: #4a92cf;
+}
+
+:root[data-palette='meadow'][data-theme='dark'] {
 	--paper: #111412;
 	--surface: #1b1f1c;
 	--surface-muted: #222723;
@@ -159,22 +296,17 @@
 	--ink-muted: #b6c0b7;
 	--line: #39423b;
 	--edge: #7b897f;
-
-	--green-ink: #a0d47d;
-	--green-tint: #293d1f;
-	--blue-ink: #93c6f0;
-	--blue-tint: #1c374d;
+	--first-ink: #a0d47d;
+	--first-tint: #293d1f;
+	--second-ink: #93c6f0;
+	--second-tint: #1c374d;
 	--note: #333f1f;
-
 	--correct: #a0d47d;
 	--incorrect: #ffb0a6;
 	--incorrect-tint: #47211d;
-
 	--button: linear-gradient(#2f3731, #232a25);
 	--button-hover: linear-gradient(#2f3731, #293d1f);
 	--button-active: #232a25;
-	--top-edge: #ffffff17;
-
 	--sky: #15242e;
 	--sun: #cdd6d3;
 	--hill-1: #1c3a4b;
@@ -182,22 +314,14 @@
 	--hill-3: #2c5226;
 	--hill-4: #1c3a14;
 	--bark: #8a6f55;
-
 	--tip: #eef3ea;
 	--tip-ink: #1d2822;
 	--tip-link: #1b5e9b;
-
+	--series-1: #4a92cf;
+	--series-3: #a873c9;
+	--seq-high: #2f6ea5;
 	--shadow-card: 0 12px 32px #00000044;
 	--shadow-overlay: 0 20px 48px #00000088;
-
-	--series-1: #4a92cf;
-	--series-2: #d9812e;
-	--series-3: #a873c9;
-	--series-4: #6fa844;
-	--series-5: #d6608a;
-	--seq-high: #2f6ea5;
-
-	color-scheme: dark;
 }
 
 :root[data-motion='reduce'] {
@@ -219,19 +343,19 @@
 /* Section colour helpers: set on any wrapper to recolour accents inside it */
 .accent-unit-1,
 .accent-unit-2 {
-	--accent: var(--green-tint);
-	--accent-ink: var(--green-ink);
-	--accent-strong: var(--green-strong);
-	--folder-back: #3a6d20;
-	--folder-front: #6fa844;
+	--accent: var(--first-tint);
+	--accent-ink: var(--first-ink);
+	--accent-strong: var(--first-strong);
+	--folder-back: var(--folder-first-back);
+	--folder-front: var(--folder-first-front);
 }
 .accent-unit-3,
 .accent-unit-4,
 .accent-unit-5,
 .accent-highlight {
-	--accent: var(--blue-tint);
-	--accent-ink: var(--blue-ink);
-	--accent-strong: var(--blue-strong);
-	--folder-back: #1c578c;
-	--folder-front: #4a92cf;
+	--accent: var(--second-tint);
+	--accent-ink: var(--second-ink);
+	--accent-strong: var(--second-strong);
+	--folder-back: var(--folder-second-back);
+	--folder-front: var(--folder-second-front);
 }

@@ -88,8 +88,8 @@
 
 <style>
 	.band {
-		fill: var(--blue-tint);
-		stroke: var(--blue-ink);
+		fill: var(--second-tint);
+		stroke: var(--second-ink);
 		stroke-width: 1;
 		stroke-dasharray: 4 3;
 	}

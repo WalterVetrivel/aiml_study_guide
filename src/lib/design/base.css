@@ -70,17 +70,17 @@ b {
 }
 
 a {
-	color: var(--blue-ink);
+	color: var(--second-ink);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 3px;
 }
 
 a:hover {
-	color: var(--green-ink);
+	color: var(--first-ink);
 }
 
 :focus-visible {
-	outline: 3px solid var(--blue-ink);
+	outline: 3px solid var(--second-ink);
 	outline-offset: 2px;
 	border-radius: var(--radius);
 }
@@ -129,7 +129,7 @@ hr {
 }
 
 ::selection {
-	background: var(--blue-strong);
+	background: var(--second-strong);
 	color: var(--on-strong);
 }
 
@@ -227,7 +227,7 @@ svg text {
 }
 
 .prose tbody tr:nth-child(even) {
-	background: color-mix(in srgb, var(--green-tint) 45%, transparent);
+	background: color-mix(in srgb, var(--first-tint) 45%, transparent);
 }
 
 /* Shared control styles, used by Button and button-like links */
@@ -333,7 +333,7 @@ svg text {
 	padding: 1px var(--space-2);
 	font-size: var(--text-small);
 	font-weight: 500;
-	background: var(--blue-tint);
+	background: var(--second-tint);
 	color: var(--ink);
 	white-space: nowrap;
 }
