@@ -33,7 +33,7 @@
 <style>
 	.window {
 		overflow: hidden;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 	}

@@ -27,7 +27,6 @@
 
 <style>
 	.footer {
-		border-top: var(--border);
 		background: var(--surface-muted);
 		padding: var(--space-6) var(--space-4);
 	}
@@ -44,7 +43,7 @@
 	.disclaimer {
 		max-width: var(--measure);
 		padding: var(--space-3) var(--space-4);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 	}

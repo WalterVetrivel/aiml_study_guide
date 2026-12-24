@@ -381,7 +381,7 @@
 	.evidence {
 		display: grid;
 		gap: var(--space-2);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		padding: var(--space-2) var(--space-3) var(--space-3);
 		margin: 0;

@@ -161,10 +161,13 @@
 		gap: var(--space-3) var(--space-4);
 		margin-bottom: var(--space-5);
 		padding: var(--space-3) var(--space-4);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
+		/* Page colour above and below it, so it does not run into the terms that scroll past */
+		box-shadow:
+			0 var(--space-2) var(--paper),
+			0 calc(-1 * var(--space-2)) var(--paper);
 	}
 
 	.search {

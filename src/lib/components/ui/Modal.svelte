@@ -44,7 +44,7 @@
 		width: min(640px, calc(100vw - 32px));
 		max-height: calc(100dvh - 64px);
 		padding: 0;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
@@ -73,7 +73,7 @@
 	.illustration {
 		margin: var(--space-4);
 		padding: var(--space-4);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface-muted);
 		display: grid;

@@ -59,7 +59,7 @@
 
 	.caption {
 		padding: var(--space-2) var(--space-3);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 		min-height: 3.5em;

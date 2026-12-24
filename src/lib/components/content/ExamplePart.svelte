@@ -60,7 +60,7 @@
 	.question,
 	.answer {
 		padding: var(--space-3) var(--space-4) var(--space-4);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 	}
 

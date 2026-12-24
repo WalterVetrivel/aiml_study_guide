@@ -171,7 +171,7 @@
 				<legend>Choose a theme</legend>
 				<div class="themes">
 					{#each themes as { value, label } (value)}
-						<label class="theme {value}">
+						<label class="theme clickable {value}">
 							<input
 								type="radio"
 								name="splash-theme"
@@ -391,21 +391,13 @@
 	.theme {
 		display: grid;
 		overflow: hidden;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 		font-size: 0.9375rem;
 		font-weight: 500;
 		line-height: 1.25;
-		transition:
-			transform var(--dur-hover) var(--ease),
-			box-shadow var(--dur-hover) var(--ease),
-			background-color var(--dur-step) ease;
-	}
-
-	.theme:hover {
-		box-shadow: var(--shadow-lift);
-		transform: translateY(calc(-3px * var(--move)));
+		cursor: pointer;
 	}
 
 	.name {
@@ -427,7 +419,6 @@
 	:global(:root:not([data-palette='meadow'], [data-palette='sky'])) .sunset,
 	:global(:root[data-palette='meadow']) .meadow,
 	:global(:root[data-palette='sky']) .sky {
-		border-color: var(--second-strong);
 		background: var(--second-strong);
 		color: var(--on-strong);
 

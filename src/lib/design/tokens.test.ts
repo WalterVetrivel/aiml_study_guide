@@ -75,6 +75,10 @@ describe.each(Object.entries(looks))('%s', (_, t) => {
 		expect(ratio('--tip-link', '--tip')).toBeGreaterThanOrEqual(4.5);
 	});
 
+	it('cards stand out from the page, because they have no border', () => {
+		expect(ratio('--surface', '--paper')).toBeGreaterThanOrEqual(1.14);
+	});
+
 	it('text is readable on code windows', () => {
 		for (const ink of [
 			'--terminal-ink',
@@ -90,11 +94,12 @@ describe.each(Object.entries(looks))('%s', (_, t) => {
 	it('text is readable on the background hills', () => {
 		const paper = channels(t['--paper']);
 		// The shares in Landscape.svelte
+		const most = parseFloat(t['--hill-share']) / 100;
 		for (const [hill, share] of [
-			['--hill-1', 0.1],
-			['--hill-2', 0.1],
-			['--hill-3', 0.1],
-			['--hill-4', 0.08]
+			['--hill-1', most],
+			['--hill-2', most],
+			['--hill-3', most],
+			['--hill-4', most * 0.8]
 		] as const) {
 			const mixed = channels(t[hill]).map((c, i) => c * share + paper[i] * (1 - share));
 			for (const ink of ['--ink', '--ink-muted', '--first-ink', '--second-ink'])

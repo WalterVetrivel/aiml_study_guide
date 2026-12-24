@@ -66,7 +66,7 @@
 		<h2 id="units">Units</h2>
 		<UnitFolders />
 		<div class="tools">
-			<a class="card lift more" href={href('/revision')}>
+			<a class="card clickable more" href={href('/revision')}>
 				<span class="icon" aria-hidden="true"><ScrollText size={22} /></span>
 				<span class="title">Revision sheets</span>
 				<span class="tag">{units.length} sheets</span>
@@ -74,19 +74,19 @@
 					The key points and formulas of each unit, to read, print or download.
 				</span>
 			</a>
-			<a class="card lift more" href={href('/problems')}>
+			<a class="card clickable more" href={href('/problems')}>
 				<span class="icon" aria-hidden="true"><NotebookPen size={22} /></span>
 				<span class="title">Worked problems</span>
 				<span class="tag">{data.problems} problems</span>
 				<span class="desc">Try a problem, then show the solution step by step.</span>
 			</a>
-			<a class="card lift more" href={href('/quiz')}>
+			<a class="card clickable more" href={href('/quiz')}>
 				<span class="icon" aria-hidden="true"><ListChecks size={22} /></span>
 				<span class="title">Quizzes</span>
 				<span class="tag">{data.questions} questions</span>
 				<span class="desc">A quiz for each unit, or a custom quiz from the units you choose.</span>
 			</a>
-			<a class="card lift more" href={href('/questions')}>
+			<a class="card clickable more" href={href('/questions')}>
 				<span class="icon" aria-hidden="true"><FileQuestionMark size={22} /></span>
 				<span class="title">Question bank</span>
 				<span class="tag">{partA.length + partB.length} questions</span>
@@ -94,7 +94,7 @@
 					Part A questions with sample answers, and Part B questions with sample outlines.
 				</span>
 			</a>
-			<a class="card lift more" href={href('/labs')}>
+			<a class="card clickable more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
 				<span class="title">Labs</span>
 				<span class="tag">{labs.length} exercises</span>
@@ -159,10 +159,9 @@
 		min-height: 232px;
 		padding: var(--space-4) var(--space-6);
 		overflow: hidden;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--sky);
-		box-shadow: var(--shadow-card);
 	}
 
 	.hero-art {
@@ -177,10 +176,9 @@
 		gap: var(--space-3);
 		justify-items: start;
 		padding: var(--space-4) var(--space-5);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: color-mix(in srgb, var(--surface) 78%, transparent);
-		box-shadow: var(--shadow-overlay);
 		backdrop-filter: blur(6px);
 	}
 
@@ -303,7 +301,7 @@
 
 	.disclaimer {
 		padding: var(--space-5);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface-muted);
 		justify-items: start;

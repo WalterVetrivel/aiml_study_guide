@@ -201,7 +201,7 @@
 
 		.line {
 			flex: 0 1 auto;
-			border: var(--border);
+			border: var(--border-card);
 			border-radius: var(--radius);
 			background: var(--surface);
 			touch-action: none;

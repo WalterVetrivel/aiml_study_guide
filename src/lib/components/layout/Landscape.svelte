@@ -25,19 +25,19 @@
 
 	/* The mix is as strong as it can be with text on the hills still at 4.5:1 */
 	.hill-1 {
-		fill: color-mix(in srgb, var(--hill-1) 10%, var(--paper));
+		fill: color-mix(in srgb, var(--hill-1) var(--hill-share), var(--paper));
 	}
 
 	.hill-2 {
-		fill: color-mix(in srgb, var(--hill-2) 10%, var(--paper));
+		fill: color-mix(in srgb, var(--hill-2) var(--hill-share), var(--paper));
 	}
 
 	.hill-3 {
-		fill: color-mix(in srgb, var(--hill-3) 10%, var(--paper));
+		fill: color-mix(in srgb, var(--hill-3) var(--hill-share), var(--paper));
 	}
 
 	.hill-4 {
-		fill: color-mix(in srgb, var(--hill-4) 8%, var(--paper));
+		fill: color-mix(in srgb, var(--hill-4) calc(var(--hill-share) * 0.8), var(--paper));
 	}
 
 	@media print, (forced-colors: active) {

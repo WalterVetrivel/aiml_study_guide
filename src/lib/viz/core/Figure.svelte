@@ -72,10 +72,9 @@
 	.figure {
 		margin: var(--space-5) 0;
 		overflow: hidden;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 		container-type: inline-size;
 		max-width: none;
 	}
@@ -148,7 +147,7 @@
 	}
 
 	.table-alt :global(table) {
-		border: var(--border);
+		border: var(--border-card);
 		font-size: var(--text-small);
 	}
 

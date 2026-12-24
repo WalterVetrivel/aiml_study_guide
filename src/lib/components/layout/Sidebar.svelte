@@ -48,7 +48,6 @@
 		height: calc(100dvh - var(--topbar-height));
 		overflow: hidden auto;
 		padding: var(--space-4) var(--space-3);
-		border-right: var(--border);
 		background: color-mix(in srgb, var(--surface) 70%, transparent);
 		scrollbar-width: thin;
 		overscroll-behavior: contain;
@@ -109,7 +108,6 @@
 		max-height: none;
 		padding: var(--space-4);
 		border: 0;
-		border-right: var(--border);
 		background: var(--surface);
 		color: var(--ink);
 		box-shadow: var(--shadow-overlay);

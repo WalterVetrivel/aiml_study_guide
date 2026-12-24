@@ -57,7 +57,6 @@
 
 	.points {
 		padding: 10px 22px;
-		border-color: transparent;
 		background: var(--note);
 	}
 

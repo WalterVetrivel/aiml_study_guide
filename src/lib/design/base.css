@@ -200,7 +200,7 @@ svg text {
 
 .prose .table-scroll {
 	overflow-x: auto;
-	border: var(--border);
+	border: var(--border-card);
 	border-radius: var(--radius);
 	background: var(--surface);
 }
@@ -325,10 +325,10 @@ svg text {
 }
 
 .card {
+	--inner-surface: var(--surface-muted);
 	background: var(--surface);
-	border: var(--border);
+	border: var(--border-card);
 	border-radius: var(--radius);
-	box-shadow: var(--shadow-card);
 }
 
 .tag {

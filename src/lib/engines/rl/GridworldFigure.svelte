@@ -142,7 +142,7 @@
 		display: grid;
 		place-items: center;
 		aspect-ratio: 1.2;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 		padding: var(--space-1);

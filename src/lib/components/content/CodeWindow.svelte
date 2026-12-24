@@ -47,7 +47,6 @@
 		border-radius: var(--radius);
 		background: var(--terminal);
 		color: var(--terminal-ink);
-		box-shadow: var(--shadow-card);
 	}
 
 	.bar {

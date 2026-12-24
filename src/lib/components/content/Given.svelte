@@ -21,7 +21,7 @@
 
 	.given :global(svg) {
 		max-height: 24rem;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 	}
