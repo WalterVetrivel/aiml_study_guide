@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-
-const open = (page: Page, path: string) => page.goto(path, { waitUntil: 'networkidle' });
+import { open } from './open';
 
 test.describe('keyword tooltip', () => {
 	const parts = (page: Page) => {

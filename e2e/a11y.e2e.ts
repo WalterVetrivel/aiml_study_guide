@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { open } from './open';
 
 // These tests look at finished pages. The other files test the pages in motion.
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -130,7 +131,7 @@ for (const path of pages) {
 	test(`${path} has no sideways scroll on a phone`, async ({ page }) => {
 		await page.setViewportSize({ width: 320, height: 700 });
 		// Floating tooltips are kept on screen by script, so wait for the page to hydrate
-		await page.goto(path, { waitUntil: 'networkidle' });
+		await open(page, path);
 		await openAll(page);
 		await page.evaluate(() => document.fonts.ready);
 		const overflow = await page.evaluate(
@@ -142,7 +143,7 @@ for (const path of pages) {
 
 test('search finds a topic section and opens it', async ({ page }) => {
 	// The shortcut is added when the page hydrates
-	await page.goto('/', { waitUntil: 'networkidle' });
+	await open(page, '/');
 	await page.keyboard.press('Control+k');
 	const box = page.getByRole('combobox', { name: 'Search' });
 	await expect(box).toBeFocused();
@@ -185,7 +186,7 @@ test('a revision sheet prints without the menus, in dark text on white', async (
 });
 
 test('the custom quiz asks from the chosen units and gives a score for each', async ({ page }) => {
-	await page.goto('/quiz/custom', { waitUntil: 'networkidle' });
+	await open(page, '/quiz/custom');
 	await page.getByRole('button', { name: 'Clear all units' }).click();
 	await expect(page.getByRole('button', { name: 'Start the quiz' })).toBeDisabled();
 	await page.getByRole('checkbox', { name: 'Unit 2' }).check();
@@ -218,7 +219,7 @@ test('the custom quiz asks from the chosen units and gives a score for each', as
 });
 
 test('the longest custom quiz can be finished', async ({ page }) => {
-	await page.goto('/quiz/custom', { waitUntil: 'networkidle' });
+	await open(page, '/quiz/custom');
 	await page.getByRole('radio', { name: '100', exact: true }).check({ force: true });
 	await page.getByRole('button', { name: 'Start the quiz' }).click();
 	for (let n = 1; n <= 100; n++) {
@@ -235,7 +236,7 @@ test('the longest custom quiz can be finished', async ({ page }) => {
 });
 
 test('one unit without enough questions does not offer the longest quiz', async ({ page }) => {
-	await page.goto('/quiz/custom', { waitUntil: 'networkidle' });
+	await open(page, '/quiz/custom');
 	await page.getByRole('radio', { name: '100' }).check({ force: true });
 	await page.getByRole('button', { name: 'Clear all units' }).click();
 	await page.getByRole('checkbox', { name: 'Unit 5' }).check();
@@ -244,7 +245,7 @@ test('one unit without enough questions does not offer the longest quiz', async 
 });
 
 test('a unit page opens the unit quiz, and the score is remembered', async ({ page }) => {
-	await page.goto('/unit-3', { waitUntil: 'networkidle' });
+	await open(page, '/unit-3');
 	await page.locator('main').getByRole('link', { name: 'Unit quiz' }).click();
 	await expect(page).toHaveURL(/\/quiz\/unit-3$/);
 	await page.getByRole('radio', { name: '10', exact: true }).check({ force: true });
@@ -258,7 +259,7 @@ test('a unit page opens the unit quiz, and the score is remembered', async ({ pa
 		await page.getByRole('button', { name: 'Check answer' }).click();
 		await page.getByRole('button', { name: /Next question|See my score/ }).click();
 	}
-	await page.goto('/quiz', { waitUntil: 'networkidle' });
+	await open(page, '/quiz');
 	await expect(page.getByRole('listitem').filter({ hasText: 'Unit 3 quiz' })).toContainText(
 		/\d+ out of 10/
 	);
@@ -270,10 +271,10 @@ test('a unit page opens the unit quiz, and the score is remembered', async ({ pa
 });
 
 test('the home page continues the last topic at its section', async ({ page }) => {
-	await page.goto('/unit-1/informed-search#a-search', { waitUntil: 'networkidle' });
+	await open(page, '/unit-1/informed-search#a-search');
 	const bar = page.locator('.reading-bar');
 	await expect(bar).not.toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
-	await page.goto('/', { waitUntil: 'networkidle' });
+	await open(page, '/');
 	await expect(bar).toHaveCount(0);
 	await page.getByRole('link', { name: 'Continue reading Informed search' }).click();
 	await expect(page).toHaveURL(/informed-search#a-search$/);
@@ -281,7 +282,7 @@ test('the home page continues the last topic at its section', async ({ page }) =
 });
 
 test('the glossary filters by unit and groups by unit', async ({ page }) => {
-	await page.goto('/glossary', { waitUntil: 'networkidle' });
+	await open(page, '/glossary');
 	await page.getByRole('navigation', { name: 'Letters' }).getByRole('link', { name: /^M/ }).click();
 	await expect(page.getByRole('heading', { name: 'M', exact: true })).toBeInViewport();
 	await page.getByRole('radio', { name: 'Unit', exact: true }).check({ force: true });

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { topicPath, topics } from '../src/lib/data/nav';
+import { open } from './open';
 
-const open = (page: Page, path: string) => page.goto(path, { waitUntil: 'networkidle' });
 const scrolled = (page: Page) => page.evaluate(() => Math.round(scrollY));
 const scrollTo = (page: Page, top: number) =>
 	page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), top);
