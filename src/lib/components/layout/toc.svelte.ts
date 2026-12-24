@@ -1,6 +1,7 @@
 /** Collects the main headings of the current article for the "On this page" navs. */
 
-export type TocGroup = 'learn' | 'revise' | 'practise';
+/** The headings of a page that is not for study have the group "page", which has no label */
+export type TocGroup = 'page' | 'learn' | 'revise' | 'practise';
 
 export interface TocItem {
 	id: string;

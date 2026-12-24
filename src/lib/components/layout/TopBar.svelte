@@ -21,6 +21,11 @@
 		{ path: '/glossary', label: 'Glossary' }
 	];
 
+	/** On long pages: those with an "On this page" list, and the revision sheets */
+	const hasReadingBar = $derived(
+		toc.items.length > 0 || !!page.route.id?.startsWith('/revision/unit-')
+	);
+
 	// The route id has no base path, so this works the same before and after hydration
 	const isCurrent = (path: string) =>
 		page.route.id === path || (path !== '/' && !!page.route.id?.startsWith(`${path}/`));
@@ -41,7 +46,7 @@
 			class="btn quiet icon-only collapse"
 			aria-label={ui.sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
 			aria-pressed={ui.sidebarCollapsed}
-			onclick={() => (ui.sidebarCollapsed = !ui.sidebarCollapsed)}
+			onclick={() => ui.toggleSidebar()}
 		>
 			{#if ui.sidebarCollapsed}
 				<PanelLeftOpen size={20} aria-hidden="true" />
@@ -71,7 +76,7 @@
 
 	<div class="settings"><DisplaySettings /></div>
 
-	{#if toc.items.length}<ReadingBar />{/if}
+	{#if hasReadingBar}<ReadingBar />{/if}
 </header>
 
 <style>

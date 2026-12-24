@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** One labelled part of the sample outline of a 16-mark question */
+	/** One labelled part of the sample outline of a Part B question */
 	import type { Snippet } from 'svelte';
 	import { BookOpen, Lightbulb, ListOrdered, Pencil, Sigma } from '@lucide/svelte';
 

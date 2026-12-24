@@ -14,7 +14,12 @@
 	const close = () => (ui.drawerOpen = false);
 </script>
 
-<aside class="sidebar" class:collapsed={ui.sidebarCollapsed} aria-label="Site">
+<aside
+	class="sidebar"
+	class:collapsed={ui.sidebarCollapsed}
+	class:moved={ui.sidebarMoved}
+	aria-label="Site"
+>
 	<nav aria-label="Pages">
 		<NavTree rail={ui.sidebarCollapsed} />
 	</nav>
@@ -41,7 +46,7 @@
 		top: var(--topbar-height);
 		align-self: start;
 		height: calc(100dvh - var(--topbar-height));
-		overflow-y: auto;
+		overflow: hidden auto;
 		padding: var(--space-4) var(--space-3);
 		border-right: var(--border);
 		background: color-mix(in srgb, var(--surface) 70%, transparent);
@@ -54,6 +59,38 @@
 
 	.sidebar.collapsed {
 		padding: var(--space-4) var(--space-2);
+	}
+
+	/* The new menu fades in while the sidebar changes its width. The words keep the
+	   full width from the start, so that they do not wrap on the way. */
+	.moved > nav > :global(.tree),
+	.moved > .credits {
+		animation: unfold var(--dur-step) var(--ease);
+	}
+
+	.moved > nav > :global(.rail) {
+		animation: settle var(--dur-step) var(--ease);
+	}
+
+	@keyframes unfold {
+		from {
+			opacity: 0;
+		}
+		from,
+		to {
+			width: calc(var(--sidebar-width) - 2 * var(--space-3) - 1px);
+		}
+	}
+
+	/* The icons start on the left, where they end */
+	@keyframes settle {
+		from {
+			opacity: 0;
+		}
+		from,
+		to {
+			width: calc(var(--sidebar-rail) - 2 * var(--space-2) - 1px);
+		}
 	}
 
 	.credits {
@@ -95,6 +132,21 @@
 
 	.drawer::backdrop {
 		background: var(--backdrop);
+		opacity: 0;
+		transition:
+			opacity var(--dur-step) var(--ease),
+			overlay var(--dur-step) allow-discrete,
+			display var(--dur-step) allow-discrete;
+	}
+
+	.drawer[open]::backdrop {
+		opacity: 1;
+	}
+
+	@starting-style {
+		.drawer[open]::backdrop {
+			opacity: 0;
+		}
 	}
 
 	.drawer-head {

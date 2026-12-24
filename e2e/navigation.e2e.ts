@@ -140,3 +140,15 @@ test('questions of a quiz slide, and only one stays', async ({ page }) => {
 	await expect(quiz.getByRole('group')).toHaveCount(1);
 	await expect(quiz.getByRole('group').locator('legend')).toBeFocused();
 });
+
+test('a revision sheet has the reading bar, and the About page has its own contents', async ({
+	page
+}) => {
+	await page.goto('/revision/unit-3');
+	await expect(page.locator('.reading-bar')).toHaveCount(1);
+	await page.goto('/about');
+	const contents = page.getByRole('navigation', { name: 'On this page' });
+	await contents.getByRole('link', { name: 'Sources' }).click();
+	await expect(page).toHaveURL(/\/about#sources$/);
+	await expect(contents.locator('[aria-current]')).toHaveText('Sources');
+});

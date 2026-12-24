@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { glossary } from '../src/lib/data/glossary';
 import { open } from './open';
 
 // These tests look at finished pages. The other files test the pages in motion.
@@ -281,6 +282,7 @@ test('the home page continues the last topic at its section', async ({ page }) =
 	await expect(bar).not.toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
 	await open(page, '/');
 	await expect(bar).toHaveCount(0);
+	await expect(page.getByRole('link', { name: 'Start with Unit 1' })).toHaveCount(0);
 	await page.getByRole('link', { name: 'Continue reading Informed search' }).click();
 	await expect(page).toHaveURL(/informed-search#a-search$/);
 	await expect(page.locator('#a-search')).toBeInViewport();
@@ -297,7 +299,7 @@ test('the glossary filters by unit and groups by unit', async ({ page }) => {
 	await expect(five.getByRole('term').filter({ hasText: /^Clustering$/ })).toHaveCount(1);
 	await page.getByRole('radio', { name: '5', exact: true }).check({ force: true });
 	await expect(three).toHaveCount(0);
-	await expect(page.getByText(/of 213 terms/)).toHaveText('40 of 213 terms');
+	await expect(page.getByText(/^\d+ of \d+ terms$/)).toHaveText(`40 of ${glossary.length} terms`);
 	const results = await new AxeBuilder({ page }).analyze();
 	expect(results.violations.map((v) => v.id)).toEqual([]);
 });

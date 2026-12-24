@@ -7,9 +7,18 @@
 	import { TriangleAlert } from '@lucide/svelte';
 
 	let { sticky = false }: { sticky?: boolean } = $props();
+
+	/** The line can wrap on a phone. What stays on screen below it needs its height. */
+	let height = $state(0);
+	$effect(() => {
+		if (!sticky || !height) return;
+		const root = document.documentElement;
+		root.style.setProperty('--warning-height', `${height}px`);
+		return () => root.style.removeProperty('--warning-height');
+	});
 </script>
 
-<p class="strip" class:sticky>
+<p class="strip" class:sticky bind:offsetHeight={height}>
 	<TriangleAlert size={18} aria-hidden="true" />
 	<span>
 		<strong>Warning:</strong> samples only. Cross-check them with your notes and textbooks.
@@ -18,12 +27,11 @@
 <div class="more">
 	<ul>
 		<li>
-			A two-mark question has a <strong>sample answer</strong>. It is one possible way to answer,
-			not an official answer.
+			A Part A question has a <strong>sample answer</strong>. It is one possible way to answer, not
+			an official answer.
 		</li>
 		<li>
-			A 16-mark question has only a <strong>sample outline</strong>. It is a plan, not a full
-			answer.
+			A Part B question has only a <strong>sample outline</strong>. It is a plan, not a full answer.
 		</li>
 		<li>
 			<strong>Read the actual question carefully, and answer what it asks.</strong> The question in your
@@ -40,18 +48,16 @@
 	.strip,
 	.more {
 		border: var(--border);
-		border-color: var(--incorrect);
+		border-color: color-mix(in srgb, var(--incorrect) 22%, var(--line));
+		border-radius: var(--radius);
 		background: var(--incorrect-tint);
 	}
 
 	.strip {
-		position: relative;
-		z-index: 1;
 		display: flex;
 		gap: var(--space-2);
 		align-items: center;
 		padding: var(--space-2) var(--space-4);
-		border-radius: var(--radius);
 	}
 
 	.strip :global(svg) {
@@ -81,16 +87,13 @@
 
 	/* Links and the keyboard must not leave their target behind the strip */
 	:global(html:has(.strip.sticky)) {
-		scroll-padding-top: calc(var(--topbar-height) + 88px);
+		scroll-padding-top: calc(
+			var(--topbar-height) + var(--warning-height, 44px) + var(--bar-height, 0px) + var(--space-5)
+		);
 	}
 
-	/* One box with the strip, whatever gap the page puts between its parts. Its top is
-	   behind the strip, which has round corners because it can float by itself. */
 	.more {
-		margin-top: calc(-1 * var(--warning-gap, var(--space-4)) - var(--radius));
-		padding: calc(var(--space-3) + var(--radius)) var(--space-4) var(--space-3);
-		border-top: 0;
-		border-radius: 0 0 var(--radius) var(--radius);
+		padding: var(--space-3) var(--space-4);
 	}
 
 	ul {

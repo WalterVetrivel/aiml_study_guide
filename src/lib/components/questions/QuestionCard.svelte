@@ -1,9 +1,9 @@
 <script lang="ts">
-	/** One question. The sample answer or outline stays closed until the reader asks for it. */
+	/** One question, in the colour of its part. The sample answer or outline stays closed until the reader asks for it. */
 	import { page } from '$app/state';
 	import { BookOpen, ChevronRight } from '@lucide/svelte';
 	import { topicById, topicPath } from '#lib/data/nav';
-	import { isLong, questionNumber, type AnsweredQuestion } from '#lib/questions/bank';
+	import { isLong, partOf, questionNumber, type AnsweredQuestion } from '#lib/questions/bank';
 	import { href } from '#lib/paths';
 
 	interface Props {
@@ -11,9 +11,11 @@
 		open?: boolean;
 		/** The topic of the page, when the question is on a topic page */
 		topicId?: string;
+		/** The level of the question under the headings of the page */
+		heading?: 'h3' | 'h4';
 	}
 
-	let { item, open = $bindable(false), topicId }: Props = $props();
+	let { item, open = $bindable(false), topicId, heading = 'h3' }: Props = $props();
 
 	const long = $derived(isLong(item.id));
 	const numerals = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
@@ -33,11 +35,11 @@
 	});
 </script>
 
-<details id={item.id} class="card" class:long bind:open>
+<details id={item.id} class="card part-{partOf(item.id)}" class:long bind:open>
 	<summary>
 		<ChevronRight size={20} aria-hidden="true" />
 		<span class="number">{questionNumber(item.id)}</span>
-		<h3>{item.question}</h3>
+		<svelte:element this={heading} class="question">{item.question}</svelte:element>
 		{#if item.parts}
 			<span class="parts">
 				{#each item.parts as part, i (part)}
@@ -45,15 +47,9 @@
 				{/each}
 			</span>
 		{/if}
-		{#if long || item.asked}
-			<span class="tags">
-				{#if long}<span class="tag">16 marks</span>{/if}
-				{#if item.asked}<span class="tag">Asked in {item.asked}</span>{/if}
-			</span>
-		{/if}
 	</summary>
 	<div class="panel">
-		<p class="tag filled">{long ? 'Sample outline for about 5 pages' : 'Sample answer'}</p>
+		<p class="tag filled">{long ? 'Sample outline for up to about 5 pages' : 'Sample answer'}</p>
 		{#if long}
 			<p>
 				This is a plan, not a full answer. <strong>
@@ -82,7 +78,7 @@
 
 	summary {
 		display: grid;
-		grid-template-columns: 20px auto minmax(0, 1fr) auto;
+		grid-template-columns: 20px auto minmax(0, 1fr);
 		gap: var(--space-1) var(--space-3);
 		align-items: center;
 		min-height: 52px;
@@ -113,36 +109,19 @@
 		transform: rotate(90deg);
 	}
 
-	summary:hover .tag,
-	details[open] > summary .tag {
-		background: var(--surface);
-	}
-
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-2);
-	}
-
-	/* A long question gets the full width, with its tags below it */
 	.long > summary {
-		grid-template-columns: 20px auto minmax(0, 1fr);
 		align-items: start;
 	}
 
-	.long .tags,
 	.parts {
 		grid-column: 3;
-	}
-
-	.parts {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: var(--space-1) var(--space-2);
 	}
 
 	.number {
-		min-width: 40px;
+		min-width: 48px;
 		padding: 2px var(--space-2);
 		border-radius: var(--radius-small);
 		background: var(--accent-strong);
@@ -151,7 +130,7 @@
 		text-align: center;
 	}
 
-	h3 {
+	.question {
 		margin: 0;
 		font-family: var(--font-sans);
 		font-size: var(--text-body);
@@ -202,13 +181,8 @@
 
 	@media (max-width: 639px) {
 		summary {
-			grid-template-columns: 20px auto minmax(0, 1fr);
 			align-items: start;
 			padding: var(--space-3);
-		}
-
-		.tags {
-			grid-column: 3;
 		}
 
 		.panel {

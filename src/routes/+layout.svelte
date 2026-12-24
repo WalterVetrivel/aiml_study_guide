@@ -128,6 +128,7 @@
 		flex: 1;
 		display: grid;
 		grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+		transition: grid-template-columns var(--dur-step) var(--ease);
 	}
 
 	.shell.collapsed {
