@@ -3,7 +3,9 @@
 	import { posterior } from '../sketches';
 </script>
 
-*Posterior probability* P(A | B) is the degree of belief in A *after the evidence B is known*. It is also called *conditional probability*. We find it with *Bayes' theorem*.
+*Posterior probability* P(A | B) is the degree of belief in A *after the evidence B is known*. It is also called *conditional probability*.
+
+*Bayes' theorem:* P(A | B) = P(B | A) P(A) ÷ P(B)
 
 *Example:* P(spam) = 0.2, P("free" | spam) = 0.6 and P("free") = 0.16. An email has the word "free".
 
