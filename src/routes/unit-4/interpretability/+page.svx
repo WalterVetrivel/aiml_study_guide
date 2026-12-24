@@ -6,6 +6,7 @@ id: t35
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import OnePatientExample from '#lib/examples/unit-4/one-patient.svx';
 	import Revision from '#lib/revision/unit-4/interpretability.svx';
@@ -144,5 +145,7 @@ LIME means *Local Interpretable Model-agnostic Explanations*. "Model-agnostic" m
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

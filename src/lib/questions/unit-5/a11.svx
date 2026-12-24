@@ -1,0 +1,6 @@
+| K-means | Gaussian mixture model (GMM) |
+| --- | --- |
+| Each point is in one cluster (hard clustering). | Each point has a probability for each cluster (soft clustering). |
+| It works best with round clusters. | Clusters can be long and overlap. |
+| It learns only the centroids. | It learns means, covariances and mixing coefficients. |
+| *Example:* "cluster 1" | *Example:* "70% cluster 1, 30% cluster 2" |

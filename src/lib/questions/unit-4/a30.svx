@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { overfit } from '../sketches';
+</script>
+
+*Overfitting* occurs when a model learns the training data *too closely, including the noise*. So it performs poorly on *unseen data*. The training error is low, but the test error is high.
+
+*Causes:* the model is too complex, there is too little data, or the data has noise.
+
+*Example:* a student memorises last year's answers. The student does well on that paper but fails when the questions are new.
+
+<Sketch {...overfit} />

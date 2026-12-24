@@ -1,0 +1,8 @@
+A *high-dimensional space* has many features. An SVM works well here:
+
+- With many features, the classes are more likely to be *linearly separable*.
+- The boundary depends only on the *support vectors*.
+- The *wide margin* limits how complex the model can be, so it overfits less.
+- The *kernel trick* uses only the similarity of pairs of points. It never computes the new features.
+
+*Example:* text classification, where each word is a feature.

@@ -6,6 +6,7 @@ id: t40
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import EmFigure from './EmFigure.svelte';
 	import { href } from '#lib/paths';
@@ -176,5 +177,7 @@ K-means is similar to a GMM where all the components have the *same small, round
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

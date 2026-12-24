@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { kMeans } from '../sketches';
+</script>
+
+*K-means clustering* is an unsupervised method that divides data into *K clusters*. Each point belongs to the cluster with the *nearest centroid* (the mean of the cluster).
+
+1. Choose K, and choose K starting centroids.
+2. *Assign* each point to its nearest centroid.
+3. *Move* each centroid to the mean of its points.
+4. Repeat steps 2 and 3 until the clusters do not change.
+
+*Example:* for 1, 2, 9, 10 and K = 2, the clusters are &#123;1, 2&#125; and &#123;9, 10&#125;. The centroids are 1.5 and 9.5.
+
+<Sketch {...kMeans} />

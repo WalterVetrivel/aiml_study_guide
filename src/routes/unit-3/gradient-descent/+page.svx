@@ -8,6 +8,7 @@ id: t23
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import LearningRateFigure from '#lib/engines/ml/LearningRateFigure.svelte';
 	import DescentPathsFigure from './DescentPathsFigure.svelte';
@@ -211,5 +212,7 @@ These problems occur in *deep neural networks*. *Backpropagation* finds the grad
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

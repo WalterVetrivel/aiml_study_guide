@@ -7,6 +7,7 @@ id: t26
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import UncertaintyFigure from './UncertaintyFigure.svelte';
 	import { href } from '#lib/paths';
@@ -136,5 +137,7 @@ In the example, λ = 1 ÷ 1 = 1, and the ridge formula gives 8 ÷ (5 + 1) = 1.33
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { neighbours } from '../sketches';
+</script>
+
+*Instance-based learning* *stores the training examples in memory* and compares a new example with them. It does not build a model first.
+
+*K-nearest neighbours (KNN)* is an instance-based algorithm. It finds the *K closest training examples* to a new point and gives it their *most common class*. The distance is usually *Euclidean*.
+
+*Example:* K = 3, and the three nearest points are circle, circle and square. So the new point is a *circle*.
+
+<Sketch {...neighbours} />

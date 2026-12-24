@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { boosting } from '../sketches';
+</script>
+
+*Boosting* trains base learners *one after another*. Each new learner concentrates on the *mistakes of the previous learners*. In this way, many *weak learners* make one *strong learner*.
+
+1. Train a weak learner on the data.
+2. Give *more weight* to the examples that it got wrong.
+3. Train the next learner, and repeat.
+4. Combine all the learners by a *weighted vote*.
+
+*Example:* AdaBoost, which often uses decision stumps.
+
+<Sketch {...boosting} />

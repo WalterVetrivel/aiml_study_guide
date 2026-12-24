@@ -1,0 +1,8 @@
+- A *tautology* is a statement that is *always true*, such as P ∨ ¬P.
+- A *contradiction* is a statement that is *always false*, such as P ∧ ¬P.
+- A *contingency* is *sometimes true and sometimes false*. *Example:* P ∧ Q is true only when both P and Q are true.
+
+| P | ¬P | P ∨ ¬P | P ∧ ¬P |
+| --- | --- | --- | --- |
+| T | F | T | F |
+| F | T | T | F |

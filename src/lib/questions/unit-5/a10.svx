@@ -1,0 +1,16 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { mixture } from '../sketches';
+</script>
+
+A *Gaussian mixture model (GMM)* represents data as a *weighted sum of K Gaussian distributions*. Each Gaussian is one *component* (cluster).
+
+```math
+p(x) = \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x \mid \mu_k, \Sigma_k)
+```
+
+Here πₖ is the *mixing coefficient*, μₖ is the *mean* and Σₖ is the *covariance*. The mixing coefficients add up to 1.
+
+*Example:* the weights of lemons and apples in one box make two hills. Each hill is one Gaussian.
+
+<Sketch {...mixture} />

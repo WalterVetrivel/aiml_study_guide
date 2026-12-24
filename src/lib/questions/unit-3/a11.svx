@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { twoTasks } from '../sketches';
+</script>
+
+| Classification | Regression |
+| --- | --- |
+| It predicts a category (discrete label). | It predicts a number (continuous value). |
+| It finds a decision boundary. | It finds the best-fit line or curve. |
+| It is measured by accuracy, precision and recall. | It is measured by MAE, MSE and R². |
+| *Example:* spam or not spam | *Example:* the price of a house |
+
+<Sketch {...twoTasks} />

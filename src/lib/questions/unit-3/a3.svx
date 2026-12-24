@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { neuralNetwork } from '../sketches';
+</script>
+
+*Deep learning* is a part of machine learning that uses *neural networks with many layers*. It learns the features *automatically* from large amounts of raw data, such as images, audio and text.
+
+*Examples:*
+
+1. *Image recognition:* a phone finds the faces in a photo. It uses a convolutional neural network (CNN).
+2. *Speech to text:* a voice assistant changes spoken words into text.
+
+<Sketch {...neuralNetwork} />

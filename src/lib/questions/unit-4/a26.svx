@@ -1,0 +1,18 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { tennis } from '../sketches';
+</script>
+
+A *decision tree* is a *tree-based model* that splits the data by asking *questions about the features*. Each leaf gives the final class. *Example:* deciding if we play tennis from the weather.
+
+*Merits:*
+
+- It is easy to understand and draw.
+- It does not need feature scaling.
+
+*Demerits:*
+
+- It overfits easily when it is very deep.
+- A small change in the data can give a very different tree.
+
+<Sketch {...tennis} />

@@ -1,0 +1,8 @@
+A *proposition* is a declarative statement that is *either true or false, but not both*.
+
+*Examples:*
+
+1. "The sky is blue" is a proposition, and it is true.
+2. "Cats are aquatic animals" is a proposition, and it is false.
+
+"Close the door" is *not* a proposition. It is a command, so it cannot be true or false.

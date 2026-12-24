@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { nested } from '../sketches';
+</script>
+
+| Artificial intelligence (AI) | Machine learning (ML) |
+| --- | --- |
+| It makes machines that mimic human intelligence. | It is a part of AI that learns from data. |
+| It can use rules written by people. | It finds the rules from examples. |
+| It may or may not need data. | It always needs data. |
+| *Example:* an expert system | *Example:* a spam filter |
+
+<Sketch {...nested} />

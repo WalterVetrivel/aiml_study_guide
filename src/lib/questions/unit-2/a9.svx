@@ -1,0 +1,16 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { posterior } from '../sketches';
+</script>
+
+*Posterior probability* P(A | B) is the degree of belief in A *after the evidence B is known*. It is also called *conditional probability*.
+
+*Bayes' theorem:* P(A | B) = P(B | A) P(A) ÷ P(B)
+
+*Example:* P(spam) = 0.2, P("free" | spam) = 0.6 and P("free") = 0.16. An email has the word "free".
+
+P(spam | "free") = (0.6 × 0.2) ÷ 0.16 = 0.12 ÷ 0.16 = *0.75*
+
+The evidence has raised our belief from 0.2 to 0.75.
+
+<Sketch {...posterior} />

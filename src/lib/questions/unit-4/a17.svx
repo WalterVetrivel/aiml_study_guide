@@ -1,0 +1,7 @@
+*High-dimensional data* has many features, such as the words in a document. A naive Bayes classifier works well with it for these reasons:
+
+- It handles *each feature separately*, because it assumes that the features are independent given the class.
+- The number of probabilities grows only *linearly* with the features.
+- It needs only a *small amount of data* for each probability.
+
+*Example:* a spam filter can use 10,000 words as features. It only needs the probability of each word in each class.

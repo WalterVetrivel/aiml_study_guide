@@ -1,0 +1,11 @@
+*Bayes' theorem* finds the probability of A after we see the evidence B:
+
+```math
+P(A \mid B) = \frac{P(B \mid A) \, P(A)}{P(B)}
+```
+
+P(A | B) is the *posterior*, P(B | A) is the *likelihood*, P(A) is the *prior* and P(B) is the *evidence*.
+
+*Example:* P(flu) = 0.1, P(fever | flu) = 0.9 and P(fever) = 0.2.
+
+P(flu | fever) = (0.9 × 0.1) ÷ 0.2 = 0.09 ÷ 0.2 = *0.45*

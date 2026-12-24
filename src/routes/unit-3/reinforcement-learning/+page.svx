@@ -8,6 +8,7 @@ id: t20
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GridworldFigure from '#lib/engines/rl/GridworldFigure.svelte';
 	import UpdateReward10Example from '#lib/examples/unit-3/update-reward-10.svx';
@@ -188,5 +189,7 @@ If an action gave a high reward, its probability goes up. If it gave a low or ne
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

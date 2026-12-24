@@ -1,0 +1,12 @@
+*Bayes' theorem* finds the probability of a class y for the features x:
+
+P(y | x) = P(x | y) P(y) ÷ P(x)
+
+*Significance:* it helps us to choose the most probable class.
+
+*Example:* P(spam) = 0.4 and P(normal) = 0.6. The word "prize" has P(prize | spam) = 0.5 and P(prize | normal) = 0.1.
+
+- Spam: 0.5 × 0.4 = 0.20
+- Normal: 0.1 × 0.6 = 0.06
+
+0.20 is larger, so the email is *spam*.

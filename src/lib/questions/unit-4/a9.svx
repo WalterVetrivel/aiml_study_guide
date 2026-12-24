@@ -1,0 +1,18 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { sigmoid } from '../sketches';
+</script>
+
+*Logistic regression* is a *classification* model that gives the *probability of a class*, from 0 to 1. It uses the *sigmoid function*: σ(z) = 1 ÷ (1 + e⁻ᶻ), where z = wᵀx + b. *Example:* predicting if a student will pass or fail.
+
+*Merits:*
+
+- It gives a probability, not only a class.
+- It is fast and easy to interpret.
+
+*Demerits:*
+
+- It cannot learn a non-linear boundary by itself.
+- It is sensitive to outliers.
+
+<Sketch {...sigmoid} />

@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { minimax } from '../sketches';
+</script>
+
+The *minimax algorithm* finds the *best move for MAX*, assuming that MIN also plays in the best way.
+
+1. Build the game tree down to the *terminal states*.
+2. Give each terminal state its *utility* value.
+3. At a MIN node, take the *minimum* value of the children.
+4. At a MAX node, take the *maximum* value of the children.
+
+*Example:* B = min(3, 5) = 3 and C = min(2, 9) = 2. So A = max(3, 2) = 3, and MAX chooses the move to B.
+
+<Sketch {...minimax} />

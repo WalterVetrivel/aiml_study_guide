@@ -89,8 +89,9 @@ Svelte blocks such as `{#snippet}` do not work inside Markdown. Put that markup 
 1. Sections with `##` headings, in teaching order. Each idea gets a definition, an everyday example and a topic example.
 2. An **In short** callout at the end of long sections.
 3. `<KeyPoints>` near the end.
-4. `<Quiz>` last in the Markdown.
-5. Further reading appears after the quiz by itself.
+4. `<TwoMarkQuestions />` after the key points, if `src/lib/questions/bank.ts` has a question for the topic.
+5. `<Quiz>` last in the Markdown.
+6. Further reading appears after the quiz by itself.
 
 The page starts with its introduction, so do not repeat it at the top of the Markdown.
 
@@ -123,6 +124,18 @@ Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The top
 - Draw a figure from the numbers of the example, and give the same information as text or a table.
 - Show the example from the notes first. Keep other correct examples after it.
 - Add a test for every numeric answer in `src/lib/examples/unit-N/examples.test.ts`.
+
+## Two-mark questions
+
+`src/lib/questions/bank.ts` lists the Part A questions of every unit, with the topic section that teaches each one. The sample answer to question 3 of Unit 1 is `src/lib/questions/unit-1/a3.svx`. The unit page of the question bank and the topic page both use these files, so an answer is written only once.
+
+- Write an answer that fits in 10 handwritten lines on an A4 page. A diagram is extra. `bank.test.ts` counts the lines.
+- Start with the definition. Then give an example, and a diagram if it helps.
+- When the question asks for a list, advantages or disadvantages, write a short sentence for each item, not only a keyword.
+- For a problem, name the concept, write the formula, put in the numbers, show the steps and give the final answer.
+- Use the wording of the unit notes and the textbooks for definitions and keywords.
+- The answers are samples only. `<SampleNote />` says so on every page that shows them. Never say how the marks are divided.
+- Diagrams are data in `sketches.ts`, drawn by `<Sketch>`. Keep them at most 340 wide, and simple enough to copy by hand.
 
 ## Quiz questions
 

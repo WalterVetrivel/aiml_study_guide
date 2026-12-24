@@ -1,0 +1,8 @@
+A *Bayes classifier* chooses the class with the *highest posterior probability*.
+
+1. Find the *prior* P(y) of each class.
+2. Find the *likelihood* P(x | y) of the features in each class.
+3. Multiply them for each class: P(x | y) × P(y).
+4. Choose the class with the *largest* result.
+
+*Example:* for a new email, spam gives 0.5 × 0.4 = 0.20 and normal gives 0.1 × 0.6 = 0.06. So the classifier chooses *spam*.

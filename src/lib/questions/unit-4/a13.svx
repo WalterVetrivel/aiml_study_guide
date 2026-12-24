@@ -1,0 +1,9 @@
+- *Prior probability* P(y) shows *how common a class is* before we see the features of the example.
+- *Likelihood* P(x | y) shows *how probable the features are* if the example is in that class.
+
+*Example:* there are 100 emails, and 40 are spam. The word "prize" is in 20 of the spam emails.
+
+- Prior: P(spam) = 40 ÷ 100 = *0.4*
+- Likelihood: P(prize | spam) = 20 ÷ 40 = *0.5*
+
+Bayes' theorem multiplies them to compare the classes: 0.5 × 0.4 = 0.2.

@@ -1,0 +1,6 @@
+*Cross-validation* has these limitations:
+
+1. It needs *more computation*, because the model is trained K times.
+2. Ordinary K-fold is not suitable for *time-ordered data*, because the model would train on the future.
+3. *Information can leak* from the test fold if we scale the data before we split it.
+4. The folds used for *tuning* cannot give the final score. We need a separate test set.

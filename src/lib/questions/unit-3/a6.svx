@@ -1,0 +1,7 @@
+*Machine learning* is important for these reasons:
+
+1. It *automates repeated work*, such as filtering spam emails.
+2. It finds patterns in large data *quickly and accurately*, such as signs of a disease in X-rays.
+3. It *adapts* when it is trained again on new data.
+4. It helps businesses to *make decisions from data*, such as forecasting demand.
+5. It gives each user *personal recommendations*, as Netflix and YouTube do.

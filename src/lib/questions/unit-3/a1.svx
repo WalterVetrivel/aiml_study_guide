@@ -1,0 +1,9 @@
+*Learning* is the process of *improving performance with experience*.
+
+*Mitchell's definition:* a computer program learns from *experience E*, for some *tasks T* and *performance measure P*, if its performance at T, measured by P, improves with E.
+
+*Example:* a spam filter
+
+- *Task (T):* it labels each email as spam or not spam.
+- *Experience (E):* it studies emails that already have labels.
+- *Performance (P):* it is the percentage of emails labelled correctly.

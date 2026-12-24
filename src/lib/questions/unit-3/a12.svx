@@ -1,0 +1,8 @@
+*Data preprocessing* is the process of *cleaning, transforming and organising raw data* into a format that is suitable for a model.
+
+1. *Data collection* gathers raw data from files or sensors.
+2. *Data cleaning* corrects wrong, missing and repeated values.
+3. *Data integration* joins data from different sources.
+4. *Data transformation* scales the data and encodes categories.
+5. *Data reduction* makes the data smaller.
+6. *Data splitting* makes training, validation and test sets.

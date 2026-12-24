@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { searchOrder } from '../sketches';
+</script>
+
+*Uninformed (blind) search* knows only the problem definition. Its strategies are:
+
+1. *Breadth-first search* expands the shallowest node first.
+2. *Depth-first search* expands the deepest node first.
+3. *Uniform-cost search* expands the node with the lowest path cost.
+4. *Depth-limited search* is a DFS that stops at a fixed depth.
+5. *Iterative deepening search* repeats it with larger limits.
+6. *Bidirectional search* starts from both the start and the goal.
+
+<Sketch {...searchOrder} />

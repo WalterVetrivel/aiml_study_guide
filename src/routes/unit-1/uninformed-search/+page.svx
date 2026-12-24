@@ -8,6 +8,7 @@ id: t04
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GridSearchFigure from '#lib/engines/search/GridSearchFigure.svelte';
 	import { bfs, dfs, dls, ids, ucs } from './pseudocode';
@@ -321,5 +322,7 @@ Click cells in the grid to add walls. Then compare the algorithms.
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

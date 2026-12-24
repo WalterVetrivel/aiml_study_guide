@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { stacking } from '../sketches';
+</script>
+
+*Stacking (stacked generalisation)* combines *different types of base models* by training another model, called a *meta-model*, on their predictions.
+
+1. Train the base models on the training data.
+2. Use their predictions on unseen folds as *new features*.
+3. Train the meta-model on these features. It gives the final answer.
+
+*Example:* the base models are a decision tree, an SVM and KNN. The meta-model is logistic regression.
+
+<Sketch {...stacking} />

@@ -28,7 +28,8 @@ export const studyTools: ExtraLink[] = [
 /** What each unit has besides its topics, in the sidebar and on the home page */
 export const unitLinks = (slug: string): ExtraLink[] => [
 	{ path: `/quiz/${slug}`, label: 'Unit quiz', icon: ListChecks },
-	{ path: `/revision/${slug}`, label: 'Revision sheet', icon: ScrollText }
+	{ path: `/revision/${slug}`, label: 'Revision sheet', icon: ScrollText },
+	{ path: `/questions/${slug}`, label: 'Question bank', icon: FileQuestionMark }
 ];
 
 export const labsLink: ExtraLink = { path: '/labs', label: 'Lab exercises', icon: FlaskConical };

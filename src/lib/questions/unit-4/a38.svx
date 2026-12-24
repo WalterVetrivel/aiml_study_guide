@@ -1,0 +1,8 @@
+*Cross-validation* tests the model on *several parts of the data that it did not train on*. It helps in these ways:
+
+- It *shows overfitting*. The training score is high, but the average validation score is low.
+- It helps us to *choose a simpler model* or a better value of λ.
+
+*Example:* a tree of depth 10 has 99% training accuracy but 75% validation accuracy. A tree of depth 4 has 85% validation accuracy, so we choose depth 4.
+
+Cross-validation *does not remove overfitting by itself*.

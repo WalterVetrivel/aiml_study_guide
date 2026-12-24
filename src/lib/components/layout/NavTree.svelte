@@ -23,7 +23,7 @@
 	const path = $derived(page.url.pathname);
 	/** True on a page and on the pages in its folder */
 	const inside = (folder: string) => `${path}/`.startsWith(`${href(folder)}/`);
-	/** The quiz or revision sheet of a unit is shown under the unit, not under Study tools */
+	/** The quiz, revision sheet or question bank of a unit is shown under the unit, not under Study tools */
 	const onUnitLink = (slug: string) => unitLinks(slug).some((link) => path === href(link.path));
 	const currentUnit = $derived(
 		units.find((u) => inside(`/${u.slug}`) || onUnitLink(u.slug))?.number

@@ -1,0 +1,11 @@
+A *missing value* is a gap in the data. We can handle it in these ways:
+
+- We *delete the row* if only a few rows have missing values.
+- We fill in the *mean*, or the *median* if there are outliers.
+- We fill in the *mode* (most common value) for categories.
+
+*Example:* the ages are 20, ?, 30, 40 and 50. We use *mean imputation*.
+
+Mean = (20 + 30 + 40 + 50) ÷ 4 = 140 ÷ 4 = 35
+
+So the missing age is filled with *35*.

@@ -1,0 +1,6 @@
+The types differ in the *data or feedback* that they learn from.
+
+1. *Supervised learning* uses *labelled data* to predict an output. *Example:* predicting house prices.
+2. *Unsupervised learning* finds hidden patterns in *unlabelled data*. *Example:* grouping customers.
+3. *Semi-supervised learning* uses *a few labelled* and *many unlabelled* examples. *Example:* X-rays with few labels.
+4. *Reinforcement learning* uses *rewards and penalties* to learn the best actions. *Example:* playing chess.

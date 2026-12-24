@@ -1,0 +1,8 @@
+*Model selection* means choosing the best model for a problem. Cross-validation compares the models *fairly on the same folds*.
+
+1. Keep a *test set* aside.
+2. Run K-fold cross-validation for each model on the other data.
+3. Choose the model with the *best average score*.
+4. Train it again on all of that data, and test it once.
+
+*Example:* the average accuracy is 82% for a decision tree and 88% for an SVM. So we choose the SVM.

@@ -1,0 +1,16 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { descent } from '../sketches';
+</script>
+
+*Gradient descent* is an *iterative optimisation algorithm* that finds the *minimum of a cost function*. In each step, it moves the weights in the direction *opposite to the gradient* (slope).
+
+```math
+w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
+```
+
+Here w is the weight, *α* is the *learning rate* (step size) and J(w) is the cost.
+
+*Example:* a person in fog walks down a hill. They feel the slope and take small steps downhill until the ground is flat.
+
+<Sketch {...descent} />

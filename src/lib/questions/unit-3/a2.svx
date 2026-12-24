@@ -1,0 +1,8 @@
+*Machine learning (ML)* is a branch of AI that enables systems to *learn and improve from experience* without being explicitly programmed.
+
+1. *Supervised learning* learns from labelled data.
+2. *Unsupervised learning* finds patterns in unlabelled data.
+3. *Semi-supervised learning* uses a few labels and much unlabelled data.
+4. *Reinforcement learning* learns from rewards and penalties.
+
+*Applications:* email services filter spam. Banks detect fraud. Online shops recommend products.

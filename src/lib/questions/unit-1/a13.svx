@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { backtracking } from '../sketches';
+</script>
+
+*Backtracking search* is a *depth-first search* that gives a value to *one variable at a time*. It *goes back (backtracks)* when a variable has no legal value left.
+
+1. Select a variable that has no value.
+2. Try a value that satisfies all the constraints.
+3. If no value is left, go back and change the last variable.
+4. Stop when every variable has a value.
+
+*Example:* in map colouring, WA is red. NT = red breaks the constraint WA ≠ NT, so we try NT = green.
+
+<Sketch {...backtracking} />

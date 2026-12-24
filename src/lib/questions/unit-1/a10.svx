@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { alphaBeta } from '../sketches';
+</script>
+
+*Alpha-beta pruning* makes minimax faster. Its purpose is to *prune (cut off) branches that cannot change the final decision*. It gives the *same answer* as minimax but checks fewer nodes.
+
+*α* is the best value so far for MAX, and *β* is the best value so far for MIN. We prune when *α ≥ β*.
+
+*Example:* B = 3, so α = 3. The first child of C is 2, so C is 2 or less. MAX will not choose C. So we do not check its next child.
+
+<Sketch {...alphaBeta} />

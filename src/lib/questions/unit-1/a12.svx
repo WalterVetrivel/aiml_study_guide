@@ -1,0 +1,11 @@
+*Properties:*
+
+- The *order* of giving values to variables does not change the solution.
+- If a partial assignment breaks a constraint, adding more values cannot repair it.
+
+*Types of constraints:*
+
+1. A *unary* constraint has one variable, such as SA ≠ green.
+2. A *binary* constraint has two variables, such as SA ≠ WA.
+3. A *higher-order* constraint has three or more variables.
+4. A *global* constraint has any number, such as All-diff.

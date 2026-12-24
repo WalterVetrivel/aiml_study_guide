@@ -1,0 +1,12 @@
+*Naive Bayes* is a *probabilistic generative* classifier based on *Bayes' theorem*. *Example:* it uses the words of an email to find spam.
+
+*Assumption:* the features are *independent of each other, given the class*.
+
+*Merits:*
+
+- It is fast and works well with text.
+
+*Demerits:*
+
+- Its assumption is rarely true in real data.
+- A word that is new to a class makes the product 0.

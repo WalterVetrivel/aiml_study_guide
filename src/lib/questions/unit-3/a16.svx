@@ -1,0 +1,9 @@
+*Feature engineering* is the process of *selecting, transforming and creating relevant features* from raw data to improve a model.
+
+*Example:* from weight and height, we create a new feature, BMI = weight ÷ height². It helps to predict diabetes.
+
+*Importance:*
+
+- It improves the accuracy of the model.
+- It removes features that are not useful, so training is faster.
+- It reduces overfitting, because the model learns less noise.

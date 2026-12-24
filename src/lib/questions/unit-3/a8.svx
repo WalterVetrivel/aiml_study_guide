@@ -1,0 +1,17 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { lifeCycle } from '../sketches';
+</script>
+
+The *machine learning life cycle* is the series of stages in a project:
+
+1. *Define the problem* and decide what to predict.
+2. *Collect the data* that represents the real situation.
+3. *Prepare the data* by cleaning it and creating features.
+4. *Choose and train* a model on the training set.
+5. *Evaluate and tune* the model on data that it has not seen.
+6. *Deploy and monitor* the model in the real world.
+
+If the data changes, we train the model again.
+
+<Sketch {...lifeCycle} />

@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { bagging } from '../sketches';
+</script>
+
+*Bagging (bootstrap aggregating)* trains the same type of learner on *slightly different training sets* and combines the learners by *voting*.
+
+1. Make many *bootstrap samples* by drawing examples at random *with replacement*.
+2. Train one learner on each sample, *in parallel*.
+3. Combine them by vote (classification) or average (regression).
+
+It *reduces the variance* and overfitting. *Example:* random forest.
+
+<Sketch {...bagging} />

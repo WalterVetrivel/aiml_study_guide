@@ -1,0 +1,7 @@
+*Gradient descent* finds the best weights in many small steps. It is preferred for large datasets for these reasons:
+
+- It does not solve a *large matrix equation*. The normal equation needs a matrix inverse, which is slow with many features.
+- *Stochastic* and *mini-batch* gradient descent use only one or a few examples for each update, so each update is fast.
+- The whole dataset does *not have to fit in memory*.
+
+*Example:* with one million rows, mini-batch gradient descent can update the weights after every 32 rows.

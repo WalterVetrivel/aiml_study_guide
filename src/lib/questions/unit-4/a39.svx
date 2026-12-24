@@ -1,0 +1,8 @@
+A *hyperparameter* is a setting that we choose *before training*, such as K in KNN. Cross-validation finds its best value:
+
+1. Choose the values to try, for example with *grid search*.
+2. Run K-fold cross-validation for *each value*.
+3. Choose the value with the *best average score*.
+4. Train the final model with it, and test it once on the test set.
+
+*Example:* the average accuracies are 80% for K = 1, 87% for K = 5 and 84% for K = 9. So we choose K = 5.

@@ -1,0 +1,7 @@
+The main issues in *machine learning* are:
+
+1. *Not enough data:* complex models need many examples to work well on new data.
+2. *Poor-quality data:* errors and missing values lead to wrong patterns.
+3. *Overfitting:* the model learns the noise in the training data and fails on new data.
+4. *Underfitting:* the model is too simple to learn the pattern.
+5. *Interpretability:* it is hard to explain the decisions of a complex model.

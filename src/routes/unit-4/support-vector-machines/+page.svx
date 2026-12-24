@@ -7,6 +7,7 @@ id: t29
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SvmFigure from './SvmFigure.svelte';
 	import SvmTwoPointsExample from '#lib/examples/unit-4/svm-two-points.svx';
@@ -170,5 +171,7 @@ An SVM works well in a *high-dimensional space* (many features), for these reaso
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

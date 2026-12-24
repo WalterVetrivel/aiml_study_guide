@@ -1,0 +1,7 @@
+A *Bayes classifier* handles uncertainty by using *probabilities*.
+
+- It gives a *probability for each class*, so we know how sure the prediction is.
+- It combines what is known before (the *prior*) with the evidence from the features (the *likelihood*).
+- If a feature is *missing*, it can be left out of the product.
+
+*Example:* the result "80% flu and 20% cold" tells the doctor that a cold is still possible. The doctor can then do another test.

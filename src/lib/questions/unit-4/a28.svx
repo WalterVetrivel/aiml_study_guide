@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { pruning } from '../sketches';
+</script>
+
+*Post-pruning* first *grows the full decision tree* and then *replaces branches with leaves*.
+
+1. Grow the tree until the leaves are pure.
+2. Replace a branch with a leaf of its majority class.
+3. Test the new tree on a separate *pruning set*.
+4. Keep the leaf if the accuracy is not reduced.
+
+It is slower than pre-pruning, but it usually gives a *more accurate* tree. In the figure, the branch "Wind?" becomes a leaf.
+
+<Sketch {...pruning} />

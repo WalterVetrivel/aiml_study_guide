@@ -1,0 +1,5 @@
+*Approximate inference* estimates a probability instead of computing it exactly. This needs much less computation. Its types are:
+
+1. *Sampling methods* generate random samples and use them to estimate the probability. Examples are Monte Carlo methods, MCMC and Gibbs sampling.
+2. *Variational inference* finds a simpler distribution that is close to the true one. An example is the mean-field method.
+3. *Loopy belief propagation* applies belief propagation to networks with loops.

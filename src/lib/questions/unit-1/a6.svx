@@ -1,0 +1,7 @@
+A *heuristic search strategy* uses a *heuristic function h(n)*, an estimate of the cost from node n to the goal, to find solutions more efficiently. It is also called *informed search*. *Examples:* greedy best-first search and A\* search.
+
+*Advantages:*
+
+- It guides the search towards the goal, so it expands fewer nodes.
+- It can solve large problems that blind search cannot solve in a reasonable time.
+- It uses what we already know about the problem.

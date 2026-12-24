@@ -1,0 +1,9 @@
+*Cross-validation* tests a model by dividing the dataset into *several different training and test splits*. The final score is the average of all the tests.
+
+*Need:*
+
+- One split can be easy or hard by chance. An average is *more reliable*.
+- All the data is used for both training and testing. This helps when the dataset is *small*.
+- It helps to *detect overfitting* and to choose a better model.
+
+*Example:* 5-fold cross-validation tests the model five times.

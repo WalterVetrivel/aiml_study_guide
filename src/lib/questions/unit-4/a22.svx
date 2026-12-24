@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { softMargin } from '../sketches';
+</script>
+
+A *soft margin SVM* allows *some points to be inside the margin or on the wrong side* of the hyperplane. It is used when the data has noise or the classes overlap.
+
+- The *slack variable ξ* shows how far a point is past its margin line.
+- The parameter *C* is the penalty for these errors. A *small C* gives a wide margin with more errors. A *large C* gives a narrow margin with fewer errors.
+
+It minimises ½‖w‖² + C Σξ.
+
+<Sketch {...softMargin} />

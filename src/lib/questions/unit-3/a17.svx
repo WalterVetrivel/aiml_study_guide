@@ -1,0 +1,7 @@
+Real data is only a *sample*. It has noise and missing information. *Probability and statistics* help us to work with this *uncertainty*.
+
+- *Statistics* describes the data with the mean and variance.
+- *Probability* shows how sure a prediction is. *Example:* "This email is spam with probability 0.93".
+- *Bayes' rule* is used to classify data, as in naive Bayes.
+- *Maximum likelihood* finds the best parameters of a model.
+- *Bias and variance* explain why a model makes errors.

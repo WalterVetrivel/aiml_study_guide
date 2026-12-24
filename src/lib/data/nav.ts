@@ -695,6 +695,11 @@ export const pages: Record<string, string> = {
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',
+	'/questions/unit-1': 'Unit 1 question bank',
+	'/questions/unit-2': 'Unit 2 question bank',
+	'/questions/unit-3': 'Unit 3 question bank',
+	'/questions/unit-4': 'Unit 4 question bank',
+	'/questions/unit-5': 'Unit 5 question bank',
 	'/styleguide': 'Style guide'
 };
 

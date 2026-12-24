@@ -1,0 +1,7 @@
+Ordinary regression gives *one value* for each weight. *Bayesian linear regression* gives a *probability distribution*, for these reasons:
+
+- Data is limited and noisy, so several lines can fit it well.
+- It shows the *uncertainty* of each weight and prediction.
+- It lets us use *prior knowledge*: posterior ∝ likelihood × prior.
+
+*Example:* a doctor says "The dose is 50 mg, and I am 95% sure that it is between 45 and 55 mg". This is more useful than "50 mg".
