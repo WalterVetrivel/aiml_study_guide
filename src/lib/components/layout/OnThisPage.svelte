@@ -64,6 +64,7 @@
 <style>
 	.title {
 		margin-bottom: 14px;
+		font-family: var(--font-head);
 		font-size: 1.0625rem;
 		font-weight: 700;
 	}

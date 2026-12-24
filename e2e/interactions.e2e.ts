@@ -182,7 +182,8 @@ test.describe('colour themes', () => {
 		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
 		await choose(page, 'Meadow');
 		await expect(meadow).toBeChecked();
-		expect(await paper(page)).not.toBe(sunset);
+		// The colours change a moment after the choice, in a view transition
+		await expect.poll(() => paper(page)).not.toBe(sunset);
 
 		await open(page, '/unit-1');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
@@ -248,4 +249,46 @@ test.describe('topics on a unit page', () => {
 			}
 		});
 	}
+});
+
+test('the fonts come from Fontshare, and the site allows them', async ({ page }) => {
+	// Stands in for Fontshare, so the test needs no network. The security policy still applies.
+	const file =
+		'node_modules/@fontsource-variable/google-sans/files/google-sans-latin-wght-normal.woff2';
+	await page.route('https://api.fontshare.com/**', (route) =>
+		route.fulfill({
+			contentType: 'text/css',
+			body: ['Plein', 'Satoshi']
+				.map(
+					(f) => `@font-face { font-family: '${f}'; src: url('//cdn.fontshare.com/${f}.woff2'); }`
+				)
+				.join('\n')
+		})
+	);
+	await page.route(/cdn\.fontshare\.com/, (route) =>
+		route.fulfill({
+			path: file,
+			contentType: 'font/woff2',
+			headers: { 'access-control-allow-origin': '*' }
+		})
+	);
+	await page.goto('/');
+	const loaded = () =>
+		page.evaluate(() =>
+			[...document.fonts]
+				.filter((f) => f.status === 'loaded')
+				.map((f) => f.family.replaceAll(/['"]/g, ''))
+		);
+	await expect.poll(loaded).toEqual(expect.arrayContaining(['Plein', 'Satoshi']));
+});
+
+test('a page shows at once when Fontshare does not answer', async ({ page }) => {
+	await page.route(/fontshare\.com/, () => {}); // never answers
+	await page.goto('/unit-1/informed-search', { waitUntil: 'commit' });
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 4000 });
+	const loaded = () =>
+		page.evaluate(() =>
+			[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
+		);
+	await expect.poll(async () => (await loaded()).join()).toContain('Google Sans');
 });

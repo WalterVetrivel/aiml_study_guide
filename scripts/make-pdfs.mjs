@@ -21,6 +21,14 @@ const browser = await chromium.launch(
 
 try {
 	const page = await browser.newPage();
+	// The sheets use Fontshare's fonts. If it is down, make them in the stored fonts instead of failing.
+	await page.route(/fontshare\.com/, async (route) => {
+		try {
+			await route.fulfill({ response: await route.fetch({ timeout: 10_000 }) });
+		} catch {
+			await route.abort();
+		}
+	});
 	for (const unit of UNITS) {
 		const response = await page.goto(`${site}/revision/unit-${unit}`, { waitUntil: 'networkidle' });
 		if (!response?.ok()) throw new Error(`Unit ${unit}: the page answered ${response?.status()}`);

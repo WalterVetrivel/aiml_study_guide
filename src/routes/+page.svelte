@@ -238,8 +238,9 @@
 
 	.title {
 		color: var(--second-ink);
+		font-family: var(--font-head);
 		font-size: var(--text-sub);
-		font-weight: 600;
+		font-weight: 700;
 	}
 
 	.more .tag {

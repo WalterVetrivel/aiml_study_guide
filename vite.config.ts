@@ -49,7 +49,8 @@ export default defineConfig({
 				directives: {
 					'default-src': ['self'],
 					'script-src': ['self'],
-					'style-src': ['self'],
+					// Plein and Satoshi: Fontshare's list of font files, then the files
+					'style-src': ['self', 'https://api.fontshare.com'],
 					// Only SvelteKit's screen-reader route announcer, by exact hash.
 					// base.css hides it too, in case a future version changes the string.
 					'style-src-attr': [
@@ -57,7 +58,7 @@ export default defineConfig({
 						'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='
 					],
 					'img-src': ['self', 'data:'],
-					'font-src': ['self'],
+					'font-src': ['self', 'https://cdn.fontshare.com'],
 					'connect-src': ['self'],
 					'object-src': ['none'],
 					'base-uri': ['self'],
