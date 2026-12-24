@@ -14,17 +14,25 @@
 	import { labs } from '#lib/data/labs';
 	import { partB, partA } from '#lib/questions/bank';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
-	import HeroArt from '#lib/components/pages/HeroArt.svelte';
+	import Scenery from '#lib/components/pages/Scenery.svelte';
+	import Splash from '#lib/components/pages/Splash.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
+	import { splash } from '#lib/stores/splash';
 	import { href } from '#lib/paths';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	/** The splash is for entering the guide here, not for coming back from another page */
+	const returning = splash.entered;
+	let welcome = $state(!returning);
 </script>
 
 <svelte:head>
 	<title>{SITE_NAME}</title>
 </svelte:head>
+
+{#if welcome}<Splash ondone={() => (welcome = false)} />{/if}
 
 <div class="home">
 	<header class="hero">
@@ -50,7 +58,7 @@
 			{/if}
 		</div>
 		<div class="hero-art">
-			<HeroArt />
+			<Scenery landed play={returning} />
 		</div>
 	</header>
 
@@ -334,11 +342,6 @@
 			display: block;
 			min-height: 0;
 			padding: var(--space-4) var(--space-4) 130px;
-		}
-
-		.hero-art {
-			top: auto;
-			height: 150px;
 		}
 	}
 </style>

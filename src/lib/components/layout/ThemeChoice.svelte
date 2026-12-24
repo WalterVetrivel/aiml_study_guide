@@ -7,11 +7,11 @@
 
 	let { rail = false }: { rail?: boolean } = $props();
 
-	const themes: { value: Palette; label: string; swatch: Palette }[] = $derived([
-		{ value: 'sunset', label: 'Sunset', swatch: 'sunset' },
-		{ value: 'meadow', label: 'Meadow', swatch: 'meadow' },
-		{ value: 'sky', label: settings.theme === 'dark' ? 'Night' : 'Day', swatch: 'sky' }
-	]);
+	const themes: { value: Palette; label: string; swatch: Palette }[] = [
+		{ value: 'sunset', label: 'Autumn', swatch: 'sunset' },
+		{ value: 'meadow', label: 'Summer', swatch: 'meadow' },
+		{ value: 'sky', label: 'Winter', swatch: 'sky' }
+	];
 	const next = $derived(
 		themes[(themes.findIndex((theme) => theme.value === settings.palette) + 1) % themes.length]
 	);

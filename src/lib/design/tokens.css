@@ -2,15 +2,15 @@
  * Design tokens. Every colour, size, border, shadow and duration on the site
  * comes from here. Components must not hard-code these values.
  *
- * There are three themes, each in light and dark: Sunset (orange and aubergine),
- * the default, Meadow (green and blue), and Day and Night (red, blue and
- * near-black). The six blocks of colours are:
- *   :root                                          Sunset, light
- *   :root[data-theme='dark']                       Sunset, dark
- *   :root[data-palette='meadow']                   Meadow, light
- *   :root[data-palette='meadow'][data-theme='dark'] Meadow, dark
- *   :root[data-palette='sky']                      Day
- *   :root[data-palette='sky'][data-theme='dark']   Night
+ * There are three themes, each in light and dark: Autumn (orange and aubergine),
+ * the default, Summer (green and blue), and Winter (red, blue and near-black).
+ * Their values in data-palette are older names. The six blocks of colours are:
+ *   :root                                          Autumn, light
+ *   :root[data-theme='dark']                       Autumn, dark
+ *   :root[data-palette='meadow']                   Summer, light
+ *   :root[data-palette='meadow'][data-theme='dark'] Summer, dark
+ *   :root[data-palette='sky']                      Winter, light
+ *   :root[data-palette='sky'][data-theme='dark']   Winter, dark
  */
 
 :root {
@@ -107,6 +107,10 @@
 	--hill-3: #a3467a;
 	--hill-4: #5e2750;
 	--bark: #2c001e;
+	/* The sun and moon of the scenery, the same in light and dark because they trade places */
+	--day-star: #f7a765;
+	--night-star: #f3d9cc;
+	--night-mark: color-mix(in srgb, var(--night-star) 82%, #000000);
 
 	/* The two halves of the dot beside each theme's name, the same in every look */
 	--swatch-sunset-1: #e95420;
@@ -175,6 +179,9 @@
 	--dur-step: 280ms;
 	--dur-play: 400ms;
 	--ease: cubic-bezier(0.2, 0, 0, 1);
+	/* The scenery on its way from the splash screen to the hero */
+	--dur-flight: 1150ms;
+	--ease-flight: cubic-bezier(0.65, 0, 0.15, 1);
 	/* Goes a little too far and settles, for icons and badges */
 	--spring: linear(0, 0.36 12%, 0.86 26%, 1.08 38%, 1.11 45%, 1.03 60%, 0.99 74%, 1);
 	/* Multiplies every playful movement; Reduce motion sets it to 0 */
@@ -280,6 +287,8 @@
 	--hill-3: #86b65c;
 	--hill-4: #4f8a30;
 	--bark: #5b4632;
+	--day-star: #ffe08a;
+	--night-star: #dfe8e4;
 	--shadow-soft: 0 1px 2px #1d382814;
 	--shadow-lift: 0 2px 4px #1d38280f, 0 6px 16px #1d382817;
 	--shadow-paper: #0a2a3a24;
@@ -363,6 +372,8 @@
 	--hill-3: #b3124f;
 	--hill-4: #001a4a;
 	--bark: #02040a;
+	--day-star: #f5085c;
+	--night-star: #f4f7ff;
 	--shadow-soft: 0 1px 2px #00154014;
 	--shadow-lift: 0 2px 4px #0015400f, 0 6px 16px #00154017;
 	--shadow-paper: #00154024;
@@ -410,6 +421,56 @@
 	--seq-high: #1f4f9c;
 }
 
+/* Small pictures of every theme on the splash screen, whichever theme is on. tokens.test.ts keeps them the same as the themes. */
+.mini-sunset {
+	--mini-sky: #fbe3d3;
+	--mini-star: #f7a765;
+	--mini-hill-1: #f3bfa5;
+	--mini-hill-2: #e98d68;
+	--mini-hill-3: #a3467a;
+	--mini-hill-4: #5e2750;
+}
+.mini-meadow {
+	--mini-sky: #d3e7f3;
+	--mini-star: #ffe08a;
+	--mini-hill-1: #b0d0e0;
+	--mini-hill-2: #88b8a9;
+	--mini-hill-3: #86b65c;
+	--mini-hill-4: #4f8a30;
+}
+.mini-sky {
+	--mini-sky: #d6e4f7;
+	--mini-star: #f5085c;
+	--mini-hill-1: #a9c4e8;
+	--mini-hill-2: #5f8fcf;
+	--mini-hill-3: #b3124f;
+	--mini-hill-4: #001a4a;
+}
+:root[data-theme='dark'] .mini-sunset {
+	--mini-sky: #2c001e;
+	--mini-star: #f3d9cc;
+	--mini-hill-1: #4d1738;
+	--mini-hill-2: #7a2f3f;
+	--mini-hill-3: #8a3a22;
+	--mini-hill-4: #3d1230;
+}
+:root[data-theme='dark'] .mini-meadow {
+	--mini-sky: #15242e;
+	--mini-star: #dfe8e4;
+	--mini-hill-1: #1c3a4b;
+	--mini-hill-2: #214a45;
+	--mini-hill-3: #2c5226;
+	--mini-hill-4: #1c3a14;
+}
+:root[data-theme='dark'] .mini-sky {
+	--mini-sky: #020818;
+	--mini-star: #f4f7ff;
+	--mini-hill-1: #0a1f4d;
+	--mini-hill-2: #0b3580;
+	--mini-hill-3: #8f0a3c;
+	--mini-hill-4: #050b1c;
+}
+
 :root[data-motion='reduce'] {
 	--dur-press: 0ms;
 	--dur-hover: 0ms;
@@ -417,6 +478,7 @@
 	--dur-step: 0ms;
 	--dur-play: 0ms;
 	--dur-skeleton: 0ms;
+	--dur-flight: 0ms;
 	--move: 0;
 }
 

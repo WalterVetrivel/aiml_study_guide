@@ -222,6 +222,63 @@ details:not([open])::details-content {
 	transition: none !important;
 }
 
+/*
+ * The home page comes in around the scenery, which flies from the splash screen
+ * to the hero (pages/Splash.svelte).
+ */
+:root[data-splash] .hero-art,
+:root[data-arriving='flying'] .hero-art {
+	visibility: hidden;
+}
+
+:root[data-arriving='flying'] .hero {
+	border-color: transparent;
+	background: none;
+	box-shadow: none;
+}
+
+:root[data-arriving][data-motion='full'] {
+	.topbar {
+		animation: from-top 620ms var(--ease-flight) 380ms backwards;
+	}
+
+	.sidebar {
+		animation: from-left 700ms var(--ease-flight) 440ms backwards;
+	}
+
+	.hero-text {
+		animation: from-left 520ms var(--ease-flight) 860ms backwards;
+	}
+
+	.home > section {
+		animation: from-below 760ms var(--ease-flight) 620ms backwards;
+	}
+
+	.home > section ~ section {
+		animation-delay: 720ms;
+	}
+}
+
+@keyframes from-top {
+	from {
+		transform: translateY(-100%);
+	}
+}
+
+@keyframes from-left {
+	from {
+		opacity: 0;
+		transform: translateX(-40px);
+	}
+}
+
+@keyframes from-below {
+	from {
+		opacity: 0;
+		transform: translateY(46px);
+	}
+}
+
 /* A heading that a link on the page jumped to is marked for a moment */
 main :is(h2, h3):target {
 	border-radius: var(--radius);

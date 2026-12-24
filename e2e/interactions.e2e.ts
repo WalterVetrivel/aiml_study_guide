@@ -174,12 +174,12 @@ test.describe('colour themes', () => {
 	const choose = (page: Page, name: string) =>
 		page.locator('label:visible').filter({ hasText: name }).click();
 
-	test('Sunset is the default, and the choice of Meadow is remembered', async ({ page }) => {
+	test('Autumn is the default, and the choice of Summer is remembered', async ({ page }) => {
 		await open(page, '/');
 		const sunset = await paper(page);
-		const meadow = page.getByRole('radio', { name: 'Meadow' });
-		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
-		await choose(page, 'Meadow');
+		const meadow = page.getByRole('radio', { name: 'Summer' });
+		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
+		await choose(page, 'Summer');
 		await expect(meadow).toBeChecked();
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		// The colours change a moment after the choice, in a view transition
@@ -190,7 +190,7 @@ test.describe('colour themes', () => {
 		await expect(meadow).toBeChecked();
 		await meadow.focus();
 		await page.keyboard.press('ArrowLeft');
-		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
+		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
 		await expect.poll(() => paper(page)).toBe(sunset);
 	});
 
@@ -201,28 +201,17 @@ test.describe('colour themes', () => {
 				({ ready: never, finished: never, skipTransition() {} }) as unknown as ViewTransition;
 		});
 		await open(page, '/');
-		await choose(page, 'Meadow');
+		await choose(page, 'Summer');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 	});
 
 	test('dark mode is a separate choice', async ({ page }) => {
 		await open(page, '/');
-		await choose(page, 'Meadow');
+		await choose(page, 'Summer');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		await choose(page, 'Dark');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
-	});
-
-	test('the third theme is Day in light mode and Night in dark mode', async ({ page }) => {
-		await open(page, '/');
-		await choose(page, 'Day');
-		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
-		await choose(page, 'Dark');
-		await expect(page.getByRole('radio', { name: 'Night' })).toBeChecked();
-		await open(page, '/unit-1');
-		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
-		await expect(page.getByRole('radio', { name: 'Night' })).toBeChecked();
 	});
 
 	test('on a computer the theme is in the sidebar and the rest is in the top bar', async ({
@@ -233,22 +222,22 @@ test.describe('colour themes', () => {
 		const sidebar = page.locator('.sidebar');
 		const topbar = page.locator('.topbar');
 		await expect(sidebar.getByRole('radio')).toHaveCount(3);
-		await expect(sidebar.getByRole('radio', { name: 'Meadow' })).toHaveCount(1);
-		await expect(topbar.getByRole('radio', { name: 'Meadow' })).toHaveCount(0);
+		await expect(sidebar.getByRole('radio', { name: 'Summer' })).toHaveCount(1);
+		await expect(topbar.getByRole('radio', { name: 'Summer' })).toHaveCount(0);
 		await expect(topbar.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
 		await expect(topbar.getByRole('button', { name: 'Reduce motion' })).toBeVisible();
 		await page.getByRole('button', { name: 'Collapse sidebar' }).click();
-		await sidebar.getByRole('button', { name: 'Use the Meadow theme' }).click();
+		await sidebar.getByRole('button', { name: 'Use the Summer theme' }).click();
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
-		await sidebar.getByRole('button', { name: 'Use the Day theme' }).click();
+		await sidebar.getByRole('button', { name: 'Use the Winter theme' }).click();
 		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
-		await expect(sidebar.getByRole('button', { name: 'Use the Sunset theme' })).toBeVisible();
+		await expect(sidebar.getByRole('button', { name: 'Use the Autumn theme' })).toBeVisible();
 	});
 
 	test('on a phone the options are in the menu', async ({ page }) => {
 		await page.setViewportSize({ width: 360, height: 740 });
 		await open(page, '/');
-		const meadow = page.getByRole('radio', { name: 'Meadow' });
+		const meadow = page.getByRole('radio', { name: 'Summer' });
 		await expect(meadow).toHaveCount(0);
 		await page.getByRole('button', { name: 'Open navigation' }).click();
 		await expect(meadow).toHaveCount(1);
@@ -260,7 +249,7 @@ test.describe('colour themes', () => {
 		const box = (await page.locator('.drawer .display').boundingBox())!;
 		expect(box.y).toBeGreaterThan(await top('Lab'));
 		expect(box.y + box.height).toBeLessThan(await top('About'));
-		await choose(page, 'Meadow');
+		await choose(page, 'Summer');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 	});
 });

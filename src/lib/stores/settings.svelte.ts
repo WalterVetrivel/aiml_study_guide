@@ -6,8 +6,9 @@ import { browser } from '$app/env';
 
 export type Theme = 'light' | 'dark';
 /**
- * Sunset (orange and aubergine) is the default. Meadow is green and blue. Sky is red,
- * blue and near-black, and readers see it as Day in light mode and Night in dark mode.
+ * The colour themes. Readers see them as Autumn (sunset: orange and aubergine, the default),
+ * Summer (meadow: green and blue) and Winter (sky: red, blue and near-black). The values here
+ * are the older names, because they are saved in the browsers of readers.
  */
 export type Palette = 'sunset' | 'meadow' | 'sky';
 type Motion = 'full' | 'reduce';
