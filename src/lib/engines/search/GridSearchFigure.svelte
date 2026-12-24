@@ -171,7 +171,7 @@
 		height: 36px;
 		flex: 0 0 auto;
 		border: var(--border);
-		border-radius: 2px;
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		font-weight: 600;
@@ -226,7 +226,7 @@
 		width: 16px;
 		height: 16px;
 		border: 1px solid var(--ink-muted);
-		border-radius: 2px;
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 

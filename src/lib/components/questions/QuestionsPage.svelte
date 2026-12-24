@@ -174,7 +174,7 @@
 	header {
 		padding: var(--space-5);
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}

@@ -264,7 +264,7 @@ svg text {
 }
 
 .btn:hover:not([disabled]) {
-	border-color: var(--first-ink);
+	border-color: var(--line-first);
 	background: var(--button-hover);
 	color: var(--ink);
 	box-shadow: var(--shadow-lift);
@@ -327,7 +327,7 @@ svg text {
 .card {
 	background: var(--surface);
 	border: var(--border);
-	border-radius: var(--radius-card);
+	border-radius: var(--radius);
 	box-shadow: var(--shadow-card);
 }
 
@@ -335,7 +335,7 @@ svg text {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--space-1);
-	border-radius: var(--radius-small);
+	border-radius: var(--radius);
 	padding: 1px var(--space-2);
 	font-size: var(--text-small);
 	font-weight: 500;

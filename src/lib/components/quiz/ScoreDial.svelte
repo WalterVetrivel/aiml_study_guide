@@ -98,7 +98,7 @@
 		position: absolute;
 		width: 8px;
 		height: 12px;
-		border-radius: 2px;
+		border-radius: var(--radius);
 	}
 
 	.confetti > :global(.c1) {

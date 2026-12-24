@@ -214,6 +214,17 @@ test.describe('colour themes', () => {
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 	});
 
+	test('the third theme is Day in light mode and Night in dark mode', async ({ page }) => {
+		await open(page, '/');
+		await choose(page, 'Day');
+		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
+		await choose(page, 'Dark');
+		await expect(page.getByRole('radio', { name: 'Night' })).toBeChecked();
+		await open(page, '/unit-1');
+		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
+		await expect(page.getByRole('radio', { name: 'Night' })).toBeChecked();
+	});
+
 	test('on a computer the theme is in the sidebar and the rest is in the top bar', async ({
 		page
 	}) => {
@@ -221,7 +232,7 @@ test.describe('colour themes', () => {
 		await open(page, '/');
 		const sidebar = page.locator('.sidebar');
 		const topbar = page.locator('.topbar');
-		await expect(sidebar.getByRole('radio')).toHaveCount(2);
+		await expect(sidebar.getByRole('radio')).toHaveCount(3);
 		await expect(sidebar.getByRole('radio', { name: 'Meadow' })).toHaveCount(1);
 		await expect(topbar.getByRole('radio', { name: 'Meadow' })).toHaveCount(0);
 		await expect(topbar.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
@@ -229,6 +240,8 @@ test.describe('colour themes', () => {
 		await page.getByRole('button', { name: 'Collapse sidebar' }).click();
 		await sidebar.getByRole('button', { name: 'Use the Meadow theme' }).click();
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await sidebar.getByRole('button', { name: 'Use the Day theme' }).click();
+		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
 		await expect(sidebar.getByRole('button', { name: 'Use the Sunset theme' })).toBeVisible();
 	});
 

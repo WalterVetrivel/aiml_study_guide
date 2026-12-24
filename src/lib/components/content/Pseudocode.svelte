@@ -119,7 +119,7 @@
 
 	li {
 		padding-right: var(--space-2);
-		border-radius: 3px;
+		border-radius: var(--radius);
 		transition: background-color var(--dur-hover) var(--ease);
 	}
 

@@ -137,7 +137,7 @@
 						y={c.y - 24}
 						width="116"
 						height="48"
-						rx="24"
+						rx="4"
 					/>
 					<text class:on={i === 0} x={c.x} y={c.y} dy="0.35em" text-anchor="middle">{c.id}</text>
 				{/each}

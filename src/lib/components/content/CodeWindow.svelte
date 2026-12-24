@@ -44,7 +44,7 @@
 <style>
 	.window {
 		overflow: hidden;
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--terminal);
 		color: var(--terminal-ink);
 		box-shadow: var(--shadow-card);

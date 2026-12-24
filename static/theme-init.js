@@ -2,7 +2,8 @@
 (function () {
 	var root = document.documentElement;
 	try {
-		if (localStorage.getItem('palette') === 'meadow') root.dataset.palette = 'meadow';
+		var palette = localStorage.getItem('palette');
+		if (palette === 'meadow' || palette === 'sky') root.dataset.palette = palette;
 		var theme = localStorage.getItem('theme');
 		var motion = localStorage.getItem('motion');
 		var dark =

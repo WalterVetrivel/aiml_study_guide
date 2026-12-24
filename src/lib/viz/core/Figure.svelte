@@ -73,7 +73,7 @@
 		margin: var(--space-5) 0;
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 		container-type: inline-size;

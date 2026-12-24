@@ -80,7 +80,7 @@
 		gap: var(--space-4) var(--space-6);
 		padding: var(--space-5);
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -106,7 +106,7 @@
 		margin-bottom: var(--space-5);
 		padding: var(--space-4) var(--space-5) var(--space-5);
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}

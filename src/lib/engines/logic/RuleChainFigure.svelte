@@ -106,12 +106,12 @@
 	}
 
 	.fact.known {
-		border: 1px solid var(--first-ink);
+		border: 1px solid var(--line-first);
 		background: var(--first-tint);
 	}
 
 	.rule.fires {
-		border-color: var(--second-strong);
+		border-color: var(--line-second);
 		background: var(--button-on);
 		color: var(--on-strong);
 	}

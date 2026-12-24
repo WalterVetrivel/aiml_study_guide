@@ -70,7 +70,7 @@ e2e/              Playwright tests
 
 ## Style
 
-The look is a paper background with flat buttons, thin lines and very soft shadows. Corners are 4, 6 or 8 px (`--radius-small`, `--radius`, `--radius-card`). There are two colour themes, each with a light and a dark mode: _Sunset_ (orange and aubergine), the default, and _Meadow_ (green and blue). Change them in `tokens.css`; components never type in a colour, and `npm run check:style` checks this. It also finds gradients, which buttons and cards do not have. Unit tests check the contrast of all four sets of colours.
+The look is a paper background with flat buttons, thin lines and very soft shadows. Every corner is 4 px (`--radius`). There are three colour themes, each with a light and a dark mode: _Sunset_ (orange and aubergine), the default, _Meadow_ (green and blue), and _Day_ and _Night_ (red, blue and near-black). Change them in `tokens.css`; components never type in a colour, and `npm run check:style` checks this. It also finds gradients, which buttons and cards do not have. Unit tests check the contrast of all six sets of colours.
 
 - Pale colours (`--first-tint`, `--second-tint`, `--note`) go behind `--ink` text. Strong colours (`--first-strong`, `--second-strong`) go behind `--on-strong` text. `--accent` follows the section: the first colour for Units 1 and 2, the second for Units 3 to 5.
 - Right and wrong answers use `--correct` and `--incorrect`, and map colouring uses the `--map-` colours. These mean the same in every theme, so never use the first or second colour for them.

@@ -4,6 +4,7 @@
 	 * so the arrow keys move between them.
 	 */
 	import type { Component } from 'svelte';
+	import type { Palette } from '#lib/stores/settings.svelte';
 	import { marker } from './marker.svelte';
 	import Swatch from './Swatch.svelte';
 
@@ -12,7 +13,7 @@
 		label: string;
 		icon?: Component<{ size?: number; 'aria-hidden'?: 'true' }>;
 		/** The class of a two-colour dot, instead of an icon */
-		swatch?: 'sunset' | 'meadow';
+		swatch?: Palette;
 		disabled?: boolean;
 	}
 
@@ -25,13 +26,28 @@
 		/** Show only the icons. The labels stay for screen readers and as tooltips. */
 		compact?: boolean;
 		large?: boolean;
+		/** The dot or icon above the label, and all options of the same width */
+		stacked?: boolean;
 	}
 
-	let { legend, options, value, onchange, compact = false, large = false }: Props = $props();
+	let {
+		legend,
+		options,
+		value,
+		onchange,
+		compact = false,
+		large = false,
+		stacked = false
+	}: Props = $props();
 	const uid = $props.id();
 </script>
 
-<fieldset class:compact class:large {@attach marker('label:has(input:checked)', () => value)}>
+<fieldset
+	class:compact
+	class:large
+	class:stacked
+	{@attach marker('label:has(input:checked)', () => value)}
+>
 	<legend>{legend}</legend>
 	{#each options as option (option.value)}
 		<label title={compact ? option.label : undefined}>
@@ -60,7 +76,7 @@
 		margin: 0;
 		padding: 3px;
 		border: var(--border-control);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 
@@ -83,7 +99,7 @@
 		min-width: 38px;
 		min-height: 34px;
 		padding: 0 11px;
-		border-radius: var(--radius-small);
+		border-radius: var(--radius);
 		font-size: var(--text-small);
 		font-weight: 500;
 		cursor: pointer;
@@ -96,6 +112,19 @@
 		min-width: 58px;
 		min-height: 44px;
 		font-size: var(--text-body);
+	}
+
+	.stacked {
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		width: 100%;
+	}
+
+	.stacked label {
+		flex-direction: column;
+		gap: var(--space-1);
+		padding: var(--space-2) 2px 6px;
 	}
 
 	/* The real input covers the option, so it takes clicks, taps and keys */
@@ -133,7 +162,7 @@
 	}
 
 	fieldset > :global(.marker) {
-		border-radius: var(--radius-small);
+		border-radius: var(--radius);
 		background: var(--button-on);
 	}
 

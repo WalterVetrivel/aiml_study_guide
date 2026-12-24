@@ -95,7 +95,7 @@
 		align-items: center;
 		min-height: 32px;
 		padding: 0 var(--space-2);
-		border-radius: var(--radius-small);
+		border-radius: var(--radius);
 		color: var(--ink-muted);
 		line-height: 1.3;
 		text-decoration: none;

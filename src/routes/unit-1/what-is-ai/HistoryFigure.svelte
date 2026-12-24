@@ -160,7 +160,7 @@
 		left: var(--space-4);
 		bottom: calc(-1 * var(--space-2));
 		height: var(--space-2);
-		border-left: 2px solid var(--edge);
+		border-left: 2px solid var(--line-control);
 	}
 
 	.era {
@@ -179,12 +179,12 @@
 	}
 
 	.era.rise {
-		border-color: var(--first-ink);
+		border-color: var(--line-first);
 		background: var(--first-tint);
 	}
 
 	.era.fall {
-		border: 1px dashed var(--incorrect);
+		border: 1px dashed var(--line-incorrect);
 		background: var(--incorrect-tint);
 	}
 
@@ -193,7 +193,7 @@
 	}
 
 	.era[aria-pressed='true'] {
-		border: 1px solid var(--second-strong);
+		border: 1px solid var(--line-second);
 		background: var(--button-on);
 		color: var(--on-strong);
 	}
@@ -252,17 +252,17 @@
 		width: 1.5rem;
 		height: 1rem;
 		border: var(--border-control);
-		border-radius: 2px;
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 
 	.key.rise {
-		border-color: var(--first-ink);
+		border-color: var(--line-first);
 		background: var(--first-tint);
 	}
 
 	.key.fall {
-		border: 1px dashed var(--incorrect);
+		border: 1px dashed var(--line-incorrect);
 		background: var(--incorrect-tint);
 	}
 

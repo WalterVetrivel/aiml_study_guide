@@ -262,7 +262,7 @@
 		width: 16px;
 		height: 16px;
 		border: 1px solid var(--ink-muted);
-		border-radius: 2px;
+		border-radius: var(--radius);
 		background: var(--surface);
 	}
 

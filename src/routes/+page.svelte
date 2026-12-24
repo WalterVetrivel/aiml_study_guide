@@ -152,7 +152,7 @@
 		padding: var(--space-4) var(--space-6);
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--sky);
 		box-shadow: var(--shadow-card);
 	}
@@ -246,17 +246,14 @@
 	.tools {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+		grid-auto-rows: 1fr;
 		gap: var(--space-4);
-	}
-
-	/* An odd card at the end fills its row */
-	.more:last-child:nth-child(odd) {
-		grid-column: 1 / -1;
 	}
 
 	.more {
 		display: grid;
 		grid-template-columns: auto auto minmax(0, 1fr);
+		align-content: center;
 		align-items: center;
 		gap: 0 var(--space-3);
 		padding: var(--space-3) var(--space-4);

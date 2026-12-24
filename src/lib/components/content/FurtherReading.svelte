@@ -168,7 +168,7 @@
 
 	.sections {
 		padding: 1px var(--space-2);
-		border-radius: var(--radius-small);
+		border-radius: var(--radius);
 		background: var(--second-tint);
 		font-size: var(--text-small);
 		font-weight: 600;

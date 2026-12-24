@@ -106,7 +106,7 @@
 	.line > :global(.marker) {
 		margin-left: -1px;
 		border-left: 3px solid var(--second-ink);
-		border-radius: 2px;
+		border-radius: var(--radius);
 	}
 
 	/* The letters share the height of the window, so all of them stay in view */
@@ -202,7 +202,7 @@
 		.line {
 			flex: 0 1 auto;
 			border: var(--border);
-			border-radius: var(--radius-card);
+			border-radius: var(--radius);
 			background: var(--surface);
 			touch-action: none;
 			user-select: none;
@@ -222,7 +222,7 @@
 			justify-content: center;
 			width: 26px;
 			padding: 0;
-			border-radius: var(--radius-small);
+			border-radius: var(--radius);
 			color: var(--ink);
 			font-size: 0.8125rem;
 			font-weight: 600;
@@ -242,7 +242,7 @@
 			place-items: center;
 			width: 72px;
 			height: 72px;
-			border-radius: var(--radius-card);
+			border-radius: var(--radius);
 			background: var(--second-strong);
 			color: var(--on-strong);
 			font-family: var(--font-head);

@@ -178,7 +178,7 @@
 	}
 
 	.cell.digit {
-		border-color: var(--first-ink);
+		border-color: var(--line-first);
 		background: var(--first-tint);
 	}
 

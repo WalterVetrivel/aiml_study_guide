@@ -249,7 +249,7 @@
 		white-space: nowrap;
 		padding: 0 var(--space-1);
 		border: var(--border-small);
-		border-radius: 3px;
+		border-radius: var(--radius);
 		background: var(--surface-muted);
 		color: var(--ink-muted);
 		font-family: var(--font-mono);

@@ -142,7 +142,7 @@
 		padding: var(--space-4);
 		border: 0;
 		border-top: var(--border);
-		border-radius: 12px 12px 0 0;
+		border-radius: var(--radius) var(--radius) 0 0;
 		background: var(--surface);
 		color: var(--ink);
 		box-shadow: var(--shadow-overlay);

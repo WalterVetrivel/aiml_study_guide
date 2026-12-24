@@ -175,7 +175,7 @@
 		position: absolute;
 		inset: auto var(--space-3) 5px;
 		height: 2px;
-		border-radius: 1px;
+		border-radius: var(--radius);
 		background: var(--second-ink);
 		transform: scaleX(0);
 		transform-origin: left;
