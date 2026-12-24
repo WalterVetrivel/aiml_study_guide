@@ -54,22 +54,18 @@ test.describe('moving between pages', () => {
 	test('Back returns to the same place on the page before', async ({ page }) => {
 		await open(page, '/unit-1/informed-search');
 		await page.locator('.rightnav').getByRole('link', { name: 'Heuristic functions' }).click();
-		// The page glides to the section. Wait until it is there and has stopped.
-		await expect(page.locator('#heuristic-functions')).toBeInViewport();
-		let last = -1;
+		// The page glides to the section. It has arrived when the heading is just under the top bar.
+		const heading = page.locator('#heuristic-functions');
 		await expect
-			.poll(async () => {
-				const before = last;
-				last = await scrolled(page);
-				return last > 0 && last === before;
-			})
-			.toBe(true);
+			.poll(() => heading.evaluate((h) => h.getBoundingClientRect().top), { timeout: 15_000 })
+			.toBeLessThan(100);
+		await expect(heading).toBeInViewport();
+		const last = await scrolled(page);
 		await page.locator('.sidebar').getByRole('link', { name: 'Adversarial search' }).click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Adversarial search');
 		await page.getByRole('link', { name: 'Back to Informed search' }).click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Informed search');
-		await expect.poll(() => scrolled(page)).toBeGreaterThan(last - 50);
-		expect(await scrolled(page)).toBeLessThan(last + 50);
+		await expect.poll(async () => Math.abs((await scrolled(page)) - last)).toBeLessThan(50);
 	});
 
 	test('Back opens the unit when the guide was opened at a topic', async ({ page }) => {
