@@ -20,7 +20,7 @@
 <ul class="card">
 	{#each units as unit (unit.id)}
 		<li class={unit.accent}>
-			<a class="row" href={href(`${base}/${unit.slug}`)}>
+			<a class="row nudge" href={href(`${base}/${unit.slug}`)}>
 				<span class="index" aria-hidden="true">{unit.number}</span>
 				<span class="text">
 					<span class="title">Unit {unit.number}: {unit.title}</span>
@@ -58,12 +58,6 @@
 		align-items: center;
 		padding: var(--space-3) var(--space-4);
 		text-decoration: none;
-		transition: background-color var(--dur-hover) var(--ease);
-	}
-
-	.row:hover {
-		background: var(--accent);
-		color: var(--ink);
 	}
 
 	.row:focus-visible {
@@ -79,7 +73,6 @@
 		background: var(--accent-strong);
 		color: var(--on-strong);
 		font-weight: 600;
-		transition: transform var(--dur-play) var(--spring);
 	}
 
 	.row:hover .index {

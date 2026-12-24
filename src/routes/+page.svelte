@@ -31,7 +31,8 @@
 		<div class="hero-text">
 			<h1>
 				<span class="line">Foundations of</span>
-				<span class="line"><span class="hl">AI</span> and <span class="hl alt">ML</span></span>
+				<span class="line hl">Artificial Intelligence</span>
+				<span class="line">and <span class="hl alt">Machine Learning</span></span>
 			</h1>
 			{#if reading.last}
 				{@const { topic, section, path } = reading.last}
@@ -170,8 +171,9 @@
 		padding: var(--space-4) var(--space-5);
 		border: var(--border);
 		border-radius: var(--radius);
-		background: var(--surface);
+		background: color-mix(in srgb, var(--surface) 78%, transparent);
 		box-shadow: var(--shadow-overlay);
+		backdrop-filter: blur(6px);
 	}
 
 	.continue {

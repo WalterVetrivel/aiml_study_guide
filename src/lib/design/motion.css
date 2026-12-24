@@ -99,6 +99,37 @@ label:hover .lucide-moon {
 		height var(--dur-step) var(--ease);
 }
 
+/*
+ * A row of a list under the pointer: its content moves to the right, and a thick
+ * line in the section colour comes in on the left. The search marks its row with
+ * .active, also from the keyboard.
+ */
+.nudge {
+	box-shadow: inset 0 0 0 var(--accent-ink);
+	transition:
+		background-color var(--dur-step) ease,
+		box-shadow var(--dur-step) var(--ease),
+		color var(--dur-hover) ease;
+}
+
+:is(a, summary).nudge > * {
+	transition:
+		translate var(--dur-step) var(--ease),
+		transform var(--dur-play) var(--spring);
+}
+
+.nudge:hover,
+.active > .nudge {
+	background-color: var(--accent);
+	box-shadow: inset 5px 0 0 var(--accent-ink);
+	color: var(--ink);
+}
+
+.nudge:hover > *,
+.active > .nudge > * {
+	translate: calc(8px * var(--move)) 0;
+}
+
 /* Cards that are links rise under the pointer */
 .lift {
 	transition:

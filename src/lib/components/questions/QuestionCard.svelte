@@ -36,7 +36,7 @@
 </script>
 
 <details id={item.id} class="card part-{partOf(item.id)}" class:long bind:open>
-	<summary>
+	<summary class="nudge">
 		<ChevronRight size={20} aria-hidden="true" />
 		<span class="number">{questionNumber(item.id)}</span>
 		<svelte:element this={heading} class="question">{item.question}</svelte:element>
@@ -85,24 +85,18 @@
 		padding: var(--space-3) var(--space-4);
 		list-style: none;
 		cursor: pointer;
-		transition: background-color var(--dur-hover) var(--ease);
 	}
 
 	summary::-webkit-details-marker {
 		display: none;
 	}
 
-	summary:hover,
 	details[open] > summary {
 		background: var(--accent);
 	}
 
 	summary:focus-visible {
 		outline-offset: -3px;
-	}
-
-	summary > :global(svg) {
-		transition: transform var(--dur-step) var(--ease);
 	}
 
 	details[open] > summary > :global(svg) {

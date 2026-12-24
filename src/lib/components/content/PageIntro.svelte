@@ -75,7 +75,7 @@
 				<p class="label">On this page</p>
 				<ol>
 					{#each outline.sections as section (section.id)}
-						<li><a href={`#${section.id}`}>{section.text}</a></li>
+						<li><a href={`#${section.id}`}><span>{section.text}</span></a></li>
 					{/each}
 				</ol>
 			{/if}
@@ -190,31 +190,28 @@
 		color: var(--ink-muted);
 	}
 
-	/* The underline is drawn from left to right under the pointer */
 	ol a {
-		position: relative;
 		padding: 5px 0;
-		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-decoration: none;
 	}
 
-	ol a:hover {
-		text-decoration-color: transparent;
+	/*
+	 * Both lines are backgrounds of the text, at the same height: a thin one, and a
+	 * thick one that is drawn over it from left to right under the pointer.
+	 */
+	ol a span {
+		padding-bottom: 3px;
+		background:
+			linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat,
+			linear-gradient(var(--underline), var(--underline)) 0 100% / 100% 1px no-repeat;
+		transition: background-size var(--dur-play) var(--ease);
+		--underline: color-mix(in srgb, currentColor 45%, transparent);
 	}
 
-	ol a::after {
-		content: '';
-		position: absolute;
-		inset: auto 0 3px;
-		height: 2px;
-		background: currentColor;
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform var(--dur-step) var(--ease);
-	}
-
-	ol a:hover::after {
-		transform: scaleX(1);
+	ol a:hover span {
+		background-size:
+			100% 2px,
+			100% 1px;
 	}
 
 	.tools {

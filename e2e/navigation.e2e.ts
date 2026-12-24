@@ -152,3 +152,35 @@ test('a revision sheet has the reading bar, and the About page has its own conte
 	await expect(page).toHaveURL(/\/about#sources$/);
 	await expect(contents.locator('[aria-current]')).toHaveText('Sources');
 });
+
+test('the sidebar opens the unit of a new page, and a closed unit has no highlight', async ({
+	page
+}) => {
+	await open(page, '/unit-2');
+	const sidebar = page.locator('.sidebar');
+	const block = sidebar.locator('.tree > .marker');
+	const unit = (n: number) => sidebar.getByRole('button', { name: `Unit ${n} topics` });
+	const onItem = async () => {
+		const item = await sidebar.locator('a[aria-current="page"]').boundingBox();
+		const at = await block.boundingBox();
+		return Math.abs(item!.y - at!.y) < 2 && Math.abs(item!.height - at!.height) < 2;
+	};
+
+	// The reader closes Unit 2, and then opens a topic of it from the page
+	await unit(2).click();
+	await expect(unit(2)).toHaveAttribute('aria-expanded', 'false');
+	await page.locator('main summary').first().click();
+	await page
+		.getByRole('link', { name: /^Read the whole topic/ })
+		.first()
+		.click();
+	await expect(unit(2)).toHaveAttribute('aria-expanded', 'true');
+	await expect(block).toHaveCSS('opacity', '1');
+	await expect.poll(onItem).toBe(true);
+
+	await unit(2).click();
+	await expect(block).toHaveCSS('opacity', '0');
+	await unit(2).click();
+	await expect(block).toHaveCSS('opacity', '1');
+	await expect.poll(onItem).toBe(true);
+});

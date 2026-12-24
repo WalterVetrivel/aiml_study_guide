@@ -47,7 +47,7 @@
 	);
 </script>
 
-<section class="further" aria-labelledby="further-reading">
+<section class="further accent-highlight" aria-labelledby="further-reading">
 	<h2 id="further-reading" data-toc-group="revise">
 		<BookMarked size={24} aria-hidden="true" /> Further reading
 	</h2>
@@ -74,7 +74,7 @@
 				<ul>
 					{#each labs as lab (lab.slug)}
 						<li>
-							<a class="row" href={href(labPath(lab))}>
+							<a class="row nudge" href={href(labPath(lab))}>
 								<span class="name">Exercise {lab.no}: {lab.title}</span>
 								<ArrowRight size={18} aria-hidden="true" />
 							</a>
@@ -89,7 +89,7 @@
 				<ul>
 					{#each group.links as link (link.url)}
 						<li>
-							<a class="row" href={link.url} target="_blank" rel="noopener noreferrer">
+							<a class="row nudge" href={link.url} target="_blank" rel="noopener noreferrer">
 								<span class="text">
 									<span class="name">{link.title}</span>
 									{#if link.source}<span class="source">{link.source}</span>{/if}
@@ -184,12 +184,6 @@
 		padding: 6px 10px;
 		border-radius: var(--radius);
 		text-decoration: none;
-		transition: background-color var(--dur-hover) var(--ease);
-	}
-
-	.row:hover {
-		background: var(--second-tint);
-		color: var(--ink);
 	}
 
 	.row :global(svg) {

@@ -86,7 +86,7 @@
 				<li>
 					{#if topic.status === 'ready'}
 						<details>
-							<summary class="row">
+							<summary class="row nudge">
 								<ChevronRight size={20} aria-hidden="true" />
 								<span class="index">{i + 1}</span>
 								<span class="text">
@@ -207,27 +207,14 @@
 	summary {
 		list-style: none;
 		cursor: pointer;
-		transition: background-color var(--dur-hover) var(--ease);
 	}
 
 	summary::-webkit-details-marker {
 		display: none;
 	}
 
-	summary:hover {
-		background: var(--accent);
-	}
-
 	summary:focus-visible {
 		outline-offset: -3px;
-	}
-
-	summary > :global(svg) {
-		transition: transform var(--dur-step) var(--ease);
-	}
-
-	summary .index {
-		transition: transform var(--dur-play) var(--spring);
 	}
 
 	summary:hover .index {

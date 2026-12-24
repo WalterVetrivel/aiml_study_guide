@@ -176,7 +176,7 @@
 		inset: auto var(--space-3) 5px;
 		height: 2px;
 		border-radius: 1px;
-		background: var(--first-ink);
+		background: var(--second-ink);
 		transform: scaleX(0);
 		transform-origin: left;
 		transition: transform var(--dur-step) var(--ease);

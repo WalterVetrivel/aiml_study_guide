@@ -92,7 +92,7 @@
 				{#each topics as topic (topic.id)}
 					<li>
 						{#if topic.status === 'ready'}
-							<a class="topic" href={href(topicPath(topic))}>
+							<a class="topic nudge" href={href(topicPath(topic))}>
 								<FileText size={18} aria-hidden="true" />
 								<span>{topic.title}</span>
 							</a>
@@ -220,10 +220,6 @@
 		padding: 0;
 	}
 
-	li {
-		border-top: var(--border);
-	}
-
 	.topic {
 		display: flex;
 		align-items: center;
@@ -234,18 +230,10 @@
 		font-weight: 500;
 		line-height: 1.3;
 		text-decoration: none;
-		transition:
-			background-color var(--dur-hover) var(--ease),
-			transform var(--dur-hover) var(--ease);
 	}
 
 	.topic :global(svg) {
 		flex: none;
-	}
-
-	a.topic:hover {
-		transform: translateX(calc(4px * var(--move)));
-		background: var(--accent);
 	}
 
 	.soon {
