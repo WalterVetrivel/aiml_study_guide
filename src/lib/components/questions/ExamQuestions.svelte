@@ -27,7 +27,7 @@
 				id: 'sixteen-mark-questions',
 				title: '16-mark questions',
 				icon: FilePenLine,
-				text: 'Plan your own answer first. Then open the sample outline and compare. A full answer is about 5 pages.',
+				text: 'Plan your own answer first. Then open the sample outline and compare. It is a sample only. A full answer is about 5 pages, and it must answer the actual question.',
 				items: questions.filter((q) => isLong(q.id))
 			}
 		].filter((group) => group.items.length)
