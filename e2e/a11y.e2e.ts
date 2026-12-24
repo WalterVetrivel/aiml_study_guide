@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { glossary } from '../src/lib/data/glossary';
 import { open } from './open';
 
 // These tests look at finished pages. The other files test the pages in motion.
@@ -297,7 +298,7 @@ test('the glossary filters by unit and groups by unit', async ({ page }) => {
 	await expect(five.getByRole('term').filter({ hasText: /^Clustering$/ })).toHaveCount(1);
 	await page.getByRole('radio', { name: '5', exact: true }).check({ force: true });
 	await expect(three).toHaveCount(0);
-	await expect(page.getByText(/of 213 terms/)).toHaveText('40 of 213 terms');
+	await expect(page.getByText(/^\d+ of \d+ terms$/)).toHaveText(`40 of ${glossary.length} terms`);
 	const results = await new AxeBuilder({ page }).analyze();
 	expect(results.violations.map((v) => v.id)).toEqual([]);
 });
