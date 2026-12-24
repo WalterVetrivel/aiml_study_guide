@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, find the derivative, and then show each iteration with the substitution. Use the function and the values given in your question.
+
+<OutlinePart kind="definitions">
+
+- *Cost function J(w):* a function that measures the error of the model for the weight w.
+- *Gradient descent:* an iterative optimisation algorithm that finds a minimum of a function. In each step, it moves the parameters in the direction of the negative gradient.
+- *Learning rate α:* the size of each step.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1½ pages): explain the cost function, the gradient, the learning rate and the steps of the algorithm. See <See at="t23#cost-function">Cost function</See> and <See at="t23#gradient-descent">Gradient descent</See>.
+2. *Given data and formula* (½ page): write J(w), the first w and α. Find the derivative and write the update rule.
+3. *Three iterations* (1½ pages): for each one, find the gradient, the new w and the new cost.
+4. *Table and graph* (1 page): put the values in a table, and mark the points on the cost curve.
+5. *Conclusion* (½ page): state the final w and cost, and say which value w moves towards.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Derivative: $`J(w) = (w - 4)^2`$, so $`\dfrac{dJ}{dw} = 2(w - 4)`$
+- Update rule: $`w \leftarrow w - \alpha \times 2(w - 4)`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The curve of J(w), with the point of each iteration
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- This is the same problem: <See at="t23#worked-example-three-steps-towards-4">Three steps towards 4</See>
+- For practice: <See at="t23#worked-example-three-steps-towards-3">Three steps towards 3</See> and <See at="t23#worked-example-a-minimum-cost-of-1">A minimum cost of 1</See>
+
+</OutlinePart>

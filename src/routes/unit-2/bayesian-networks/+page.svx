@@ -7,7 +7,7 @@ id: t13
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
 	import FeverNetworkExample from '#lib/examples/unit-2/fever-network.svx';
@@ -137,6 +137,6 @@ The <Term id="markov-blanket">Markov blanket</Term> of a node is its *parents*, 
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

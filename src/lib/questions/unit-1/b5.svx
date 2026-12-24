@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define adversarial search first. Then answer the two parts separately. Use the same game tree in both parts, to show that they give the same answer.
+
+<OutlinePart kind="definitions">
+
+- *Adversarial search:* search in a competitive environment, where the goals of the agents are in conflict.
+- *Zero-sum game:* a game in which the gain of one player is the loss of the other.
+- *Minimax algorithm:* finds the best move for MAX, assuming that MIN also plays in the best way.
+- *Alpha-beta pruning:* removes branches that cannot change the final decision of minimax.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Adversarial search* (1 page): define it and explain MAX, MIN, the game tree, terminal states and utility. See <See at="t06#games-and-adversarial-search">Games</See> and <See at="t06#formal-definition-of-a-game">Formal definition of a game</See>.
+2. *(i) Minimax: algorithm* (½ page): write the steps. See <See at="t06#optimal-decisions-the-minimax-algorithm">Minimax algorithm</See>.
+3. *(i) Minimax: example and properties* (1½ pages): solve a tree from the leaves to the root. See <See at="t06#properties-of-minimax">Properties of minimax</See>.
+4. *(ii) Alpha-beta: idea and algorithm* (½ page): explain α, β and the rule for pruning. See <See at="t06#alpha-beta-pruning">Alpha-beta pruning</See>.
+5. *(ii) Alpha-beta: example* (1 page): show the values of α and β, and cross out each pruned branch.
+6. *Advantages and limitations* (½ page): include the effect of move ordering. See <See at="t06#advantages-and-limitations-of-alpha-beta-pruning">Advantages and limitations</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- MAX node: the maximum of its children. MIN node: the minimum of its children.
+- Prune when $`\alpha \ge \beta`$.
+- Minimax takes $`O(b^m)`$ time. Alpha-beta takes $`O(b^{m/2})`$ time with the best move order.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A game tree with MAX and MIN levels and the minimax values
+- The same tree with α, β and the pruned branches crossed out
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t06#minimax-example-1-a-two-level-tree">Minimax on a two-level tree</See> and <See at="t06#alpha-beta-example-1-a-two-level-tree">Alpha-beta on the same tree</See>
+- <See at="t06#minimax-example-2-tic-tac-toe">Tic-tac-toe</See>
+
+</OutlinePart>

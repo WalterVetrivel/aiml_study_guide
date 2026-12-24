@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the rules of inference first. Then write the premises with numbers, and show the rule used for every new line.
+
+<OutlinePart kind="definitions">
+
+- *Inference:* finding new statements from statements that are known to be true.
+- *Premise:* a statement that is given as true.
+- *Modus ponens:* from P → Q and P, conclude Q.
+- *Modus tollens:* from P → Q and ¬Q, conclude ¬P.
+- *Hypothetical syllogism:* from P → Q and Q → R, conclude P → R.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1 page): define a proposition, implication, a premise, a conclusion and inference. See <See at="t10#propositions">Propositions</See> and <See at="t10#logical-connectives">Logical connectives</See>.
+2. *Rules of inference* (1½ pages): write four or five rules with their forms and one English example each. See <See at="t10#inference-rules">Inference rules</See>.
+3. *Proof* (1 page): write the three premises, and then the new lines.
+   - Q, from P → Q and P, by modus ponens
+   - R, from Q → R and Q, by modus ponens
+4. *Second method* (1 page): prove it again by hypothetical syllogism and modus ponens, or check it with a truth table of 8 rows. See <See at="t10#checking-an-inference-with-a-truth-table">Checking with a truth table</See>.
+5. *Conclusion* (½ page): state that R can be concluded, and explain it in one or two sentences.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Modus ponens: from P → Q and P, conclude Q
+- Hypothetical syllogism: from P → Q and Q → R, conclude P → R
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A proof table with three columns: the step, the statement and the rule used
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- P: "It rains". Q: "The road is wet". R: "Driving is slow".
+- <See at="t10#worked-example-checking-modus-ponens">Checking modus ponens</See>
+
+</OutlinePart>

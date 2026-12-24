@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain why the model is probabilistic and why it is discriminative. Then give the sigmoid function, the decision rule, the training and an example.
+
+<OutlinePart kind="definitions">
+
+- *Logistic regression:* a classification model that gives the probability of a class, from 0 to 1, by using the sigmoid function.
+- *Discriminative model:* a model that learns P(y | x), the boundary between the classes, directly.
+- *Sigmoid function:* an S-shaped function that changes any number into a value between 0 and 1.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define logistic regression. Say that it is for classification, not regression. See <See at="t27#logistic-regression">Logistic regression</See>.
+2. *Probabilistic and discriminative* (½ page): compare it with a generative model, such as naive Bayes. See <See at="t28#generative-and-discriminative-models">Generative and discriminative models</See>.
+3. *Sigmoid function and decision rule* (1½ pages): draw the curve, and explain the limit of 0.5 and the linear boundary. See <See at="t27#sigmoid-function">Sigmoid function</See> and <See at="t27#decision-rule">Decision rule</See>.
+4. *Training* (1 page): explain binary cross-entropy and gradient descent. See <See at="t27#loss-function">Loss function</See>.
+5. *Example* (1 page): find z, the probability and the class.
+6. *Merits, demerits and applications* (½ page): write two or three of each. See <See at="t27#strengths-weaknesses-and-comparison">Strengths and weaknesses</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Linear part: $`z = w^T x + b`$
+- Sigmoid function: $`P(y = 1 \mid x) = \sigma(z) = \dfrac{1}{1 + e^{-z}}`$
+- Loss of one example: $`-\left[ y \ln P + (1 - y) \ln (1 - P) \right]`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The S-shaped sigmoid curve, with the limit at 0.5
+- Two classes with the linear decision boundary
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t27#worked-example-glucose-level">Glucose level</See> and <See at="t27#worked-example-hours-of-study">Hours of study</See>
+
+</OutlinePart>

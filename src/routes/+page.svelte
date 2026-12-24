@@ -12,7 +12,7 @@
 	} from '@lucide/svelte';
 	import { SITE_NAME, units } from '#lib/data/nav';
 	import { labs } from '#lib/data/labs';
-	import { twoMarks } from '#lib/questions/bank';
+	import { longQuestions, twoMarks } from '#lib/questions/bank';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
 	import HeroArt from '#lib/components/pages/HeroArt.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
@@ -79,8 +79,10 @@
 			<a class="card lift more" href={href('/questions')}>
 				<span class="icon" aria-hidden="true"><FileQuestionMark size={22} /></span>
 				<span class="title">Question bank</span>
-				<span class="tag">{twoMarks.length} questions</span>
-				<span class="desc">Two-mark questions for each unit, with sample answers to compare.</span>
+				<span class="tag">{twoMarks.length + longQuestions.length} questions</span>
+				<span class="desc">
+					Two-mark questions with sample answers, and 16-mark questions with sample outlines.
+				</span>
 			</a>
 			<a class="card lift more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>

@@ -1,0 +1,43 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, define the problem by its five components, and then show every crossing. Check the safety rule on both banks after each crossing.
+
+<OutlinePart kind="definitions">
+
+- *Missionaries and cannibals problem:* three missionaries and three cannibals must cross a river in a boat for one or two people. The cannibals must never be more than the missionaries on a bank that has missionaries.
+- *State space:* all the states that can be reached from the initial state.
+- *Solution:* a sequence of actions from the initial state to a goal state.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *State-space search* (1 page): define a state, the state space, a solution and the five components. See <See at="t03#well-defined-problems-and-solutions">Well-defined problems</See>.
+2. *Problem formulation* (1 page): define a state as (M, C, B), and write the five components and the five possible boat loads. See <See at="t03#toy-problem-missionaries-and-cannibals">Missionaries and cannibals</See>.
+3. *Safety rule* (½ page): explain it, and give one state that is allowed and one that is not.
+4. *Solution* (1½ pages): make a table with the step, the people in the boat, the direction and the state of both banks.
+5. *State-space diagram and answer* (1 page): draw the path and state the number of crossings.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- A bank is safe if M ≥ C or M = 0.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The two banks and the boat at the start
+- The state-space path from (3, 3, 1) to (0, 0, 0)
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t03#worked-example-crossing-the-river">Crossing the river</See>, which takes 11 crossings
+
+</OutlinePart>

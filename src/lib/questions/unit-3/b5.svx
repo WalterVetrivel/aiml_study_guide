@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions first. Then solve the three parts in order, because parts (ii) and (iii) use the value found in part (i).
+
+<OutlinePart kind="definitions">
+
+- *Data preprocessing:* the process of cleaning, transforming and organising raw data into a format that is suitable for modelling.
+- *Mean imputation:* filling a missing value with the mean of the known values.
+- *Normalisation (min-max scaling):* changing the values to a range from 0 to 1.
+- *Standardisation (Z-score):* changing the values so that the mean is 0 and the standard deviation is 1.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1½ pages): explain data preprocessing, missing values and feature scaling, and why they are needed. See <See at="t21#methods-for-missing-values">Missing values</See> and <See at="t21#normalisation-and-standardisation">Normalisation and standardisation</See>.
+2. *Part (i)* (½ page): find the mean of the four known ages, and write the complete list.
+3. *Part (ii)* (1 page): write the formula, find the minimum and maximum, and calculate all five values.
+4. *Part (iii)* (1½ pages): find the mean, the variance and the standard deviation of the five ages. Then calculate all five values.
+5. *Result* (½ page): show the original, normalised and standardised ages in one table. Say what the values show.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Mean: $`\mu = \dfrac{\sum x}{N}`$
+- Normalisation: $`x' = \dfrac{x - \text{min}}{\text{max} - \text{min}}`$
+- Population variance: $`\sigma^2 = \dfrac{\sum (x - \mu)^2}{N}`$
+- Standard deviation: $`\sigma = \sqrt{\sigma^2}`$
+- Standardisation: $`z = \dfrac{x - \mu}{\sigma}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- No diagram is needed. Use a neat table for the results.
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- This is the same problem: <See at="t21#worked-example-filling-and-scaling">Filling and scaling</See>
+- For practice: <See at="t21#worked-example-scaling-five-ages">Scaling five ages</See>
+
+</OutlinePart>

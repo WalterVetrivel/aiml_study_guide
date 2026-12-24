@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Take the three terms one by one. For each one, say what it means, what form it has and how it changes the result.
+
+<OutlinePart kind="definitions">
+
+- *Prior P(w):* our belief about the weights before we see the data.
+- *Likelihood P(y | X, w):* the probability of the observed data for given weights.
+- *Posterior P(w | X, y):* our belief about the weights after we see the data.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define Bayesian linear regression and write Bayes' theorem for the weights. See <See at="t26#bayesian-linear-regression">Bayesian linear regression</See> and <See at="t12#bayes-rule">Bayes' rule</See>.
+2. *Prior* (1 page): explain a Gaussian prior around 0, and strong and weak priors. See <See at="t26#prior-likelihood-and-posterior">Prior, likelihood and posterior</See>.
+3. *Likelihood* (1 page): explain Gaussian noise, and why more data makes the likelihood stronger.
+4. *Posterior* (1 page): explain how it joins the other two, and how it is used for predictions. See <See at="t26#predictive-distribution">Predictive distribution</See>.
+5. *Example* (1 page): calculate the posterior for one weight.
+6. *Conclusion* (½ page): put the three terms in a table with their meaning and effect.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Bayes' theorem: $`P(w \mid X, y) = \dfrac{P(y \mid X, w) \, P(w)}{P(y \mid X)}`$
+- In short: $`\text{posterior} \propto \text{likelihood} \times \text{prior}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Three curves on one axis: the prior, the likelihood, and the posterior between them
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t26#worked-example-one-weight">One weight</See>
+- A doctor's belief about a dose, before and after the test results
+
+</OutlinePart>

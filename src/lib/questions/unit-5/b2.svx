@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the concept first. Then give each technique its own heading, a neat diagram, steps, merits and demerits.
+
+<OutlinePart kind="definitions">
+
+- *Ensemble learning:* combining several models to get a better prediction than one model alone.
+- *Bagging (bootstrap aggregating):* trains the same type of learner on slightly different training sets, and combines them by voting.
+- *Boosting:* trains base learners in sequence. Each new learner concentrates on the mistakes of the previous learners.
+- *Stacking:* another model, the meta-model, learns how to combine the base learners.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Concept of ensemble learning* (½ page): explain base learners and why a group is better. See <See at="t36#ensemble-learning">Ensemble learning</See> and <See at="t36#why-voting-works">Why voting works</See>.
+2. *Bagging* (1½ pages): give the steps, an example, merits and demerits. Name random forest. See <See at="t36#bagging">Bagging</See> and <See at="t31#random-forest">Random forest</See>.
+3. *Boosting* (1½ pages): give the steps of AdaBoost, an example, merits and demerits. See <See at="t37#boosting">Boosting</See> and <See at="t37#algorithm-steps">AdaBoost steps</See>.
+4. *Stacking* (1 page): explain the base models and the meta-model. See <See at="t36#how-stacking-works">How stacking works</See>.
+5. *Comparison and conclusion* (½ page): compare the training, data, combination, goal and examples in a table. See <See at="t36#differences-between-bagging-boosting-and-stacking">Differences</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- First weights in AdaBoost: $`\dfrac{1}{N}`$ for each example
+- AdaBoost factor: $`\beta = \dfrac{\varepsilon}{1 - \varepsilon}`$, where ε is the error of the learner
+- Vote of a learner: $`\ln \dfrac{1}{\beta}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Bagging: bootstrap samples, learners in parallel, and a vote
+- Boosting: learners in sequence, with new weights after each one
+- Stacking: base models, their predictions, and the meta-model
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t36#worked-example-bootstrap-samples">Bootstrap samples</See>, <See at="t37#worked-example-one-update">One update of AdaBoost</See> and <See at="t36#worked-example-one-row-for-the-meta-model">One row for the meta-model</See>
+
+</OutlinePart>

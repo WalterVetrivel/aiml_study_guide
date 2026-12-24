@@ -6,7 +6,7 @@ id: t16
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import NestedFieldsFigure from './NestedFieldsFigure.svelte';
 	import SpamTpeExample from '#lib/examples/unit-3/spam-tpe.svx';
@@ -179,6 +179,6 @@ For a long answer, choose four or five areas. For each one, write the *input dat
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

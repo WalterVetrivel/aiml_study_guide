@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Say why approximate inference is needed. Then explain the sampling methods, variational inference and loopy belief propagation.
+
+<OutlinePart kind="definitions">
+
+- *Approximate inference:* finding an estimate of a probability, not the exact value. It needs much less computation.
+- *Monte Carlo methods:* methods that use random samples to estimate a value.
+- *Markov chain Monte Carlo (MCMC):* a method that makes each new sample by a small random change to the last sample.
+- *Variational inference:* a method that finds a simple distribution as close as possible to the true posterior.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define approximate inference and its need. See <See at="t15#need-for-approximate-inference">Need for approximate inference</See>.
+2. *Direct sampling, rejection sampling and likelihood weighting* (1½ pages): give the steps of each and one small calculation. See <See at="t15#direct-sampling">Direct sampling</See>, <See at="t15#rejection-sampling">Rejection sampling</See> and <See at="t15#likelihood-weighting">Likelihood weighting</See>.
+3. *MCMC and Gibbs sampling* (1 page): explain how a sample changes in each step. See <See at="t15#markov-chain-monte-carlo-mcmc">MCMC</See>.
+4. *Variational inference* (½ page): explain the simple distribution, the ELBO and the mean-field approximation. See <See at="t15#variational-inference">Variational inference</See>.
+5. *Loopy belief propagation* (½ page): explain message passing in a network with loops. See <See at="t15#loopy-belief-propagation">Loopy belief propagation</See>.
+6. *Comparison, challenges and applications* (1 page): use a table for the sampling methods. See <See at="t15#comparing-the-sampling-methods">Comparing the methods</See> and <See at="t15#challenges-in-approximate-inference">Challenges</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Direct sampling: samples that match ÷ all samples
+- Rejection sampling: samples that match ÷ samples kept
+- Weight in likelihood weighting: the product of P(evidence value | its parents)
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The sprinkler network, with its CPTs
+- A tree of the types of approximate inference
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t15#the-sprinkler-network">Sprinkler network</See>, <See at="t15#worked-example-rejection-sampling">Rejection sampling</See> and <See at="t15#worked-example-likelihood-weighting">Likelihood weighting</See>
+
+</OutlinePart>

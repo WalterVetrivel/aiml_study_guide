@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Cover the three methods: variable elimination, the junction tree algorithm and belief propagation. Give the steps of each, and calculate with at least one.
+
+<OutlinePart kind="definitions">
+
+- *Exact inference:* computing the exact probability distribution of some variables, given the observed evidence on other variables.
+- *Query, evidence and hidden variables:* the variables that we want to find, that we have observed, and all the others.
+- *Variable elimination:* a method that sums out the hidden variables one by one.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define exact inference and the three kinds of variables. See <See at="t14#exact-inference">Exact inference</See>.
+2. *Variable elimination* (1½ pages): explain factorisation, elimination and normalisation, with a small example. See <See at="t14#variable-elimination">Variable elimination</See>.
+3. *Junction tree algorithm* (1 page): explain triangulation, building the tree of cliques and message passing. See <See at="t14#junction-tree-algorithm">Junction tree algorithm</See>.
+4. *Belief propagation* (1 page): explain initialisation, message passing and belief update. See <See at="t14#belief-propagation">Belief propagation</See>.
+5. *Comparison* (½ page): compare the three methods in a table. See <See at="t14#comparison-of-the-methods">Comparison of the methods</See>.
+6. *Challenges* (½ page): explain time, memory and loops, and why approximate inference is used. See <See at="t14#challenges-of-exact-inference">Challenges</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Exact inference: $`P(X \mid e) =`$ $`\alpha \sum_{\text{hidden}}`$ (product of the CPT values)
+- α is the number that makes the probabilities add up to 1.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A small Bayesian network
+- Its junction tree, and the messages between the nodes
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t14#worked-example-1-weather-and-fever">Weather and fever by elimination</See> and <See at="t14#worked-example-w--s--f">Belief propagation on W → S → F</See>
+
+</OutlinePart>

@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define the discriminant function and explain its geometry. Then classify a few points with numbers.
+
+<OutlinePart kind="definitions">
+
+- *Linear classifier:* a classifier that separates the classes with a line, a plane or a hyperplane.
+- *Discriminant function:* a function that gives a score to each class. The class with the highest score is chosen.
+- *Decision boundary:* the line or hyperplane where g(x) = 0.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define classification and a linear classifier. See <See at="t27#linear-classification-models">Linear classification models</See>.
+2. *Discriminant function* (1 page): write gᵢ(x) for many classes and the decision rule. See <See at="t27#discriminant-function">Discriminant function</See>.
+3. *Two classes and geometry* (1½ pages): explain g(x), the weight vector w, the bias b and the distance from the boundary. See <See at="t27#two-classes">Two classes</See>.
+4. *Example* (1 page): find g(x) for each point and give its class.
+5. *More than two classes* (½ page): explain One-vs-Rest in short. See <See at="t27#more-than-two-classes">More than two classes</See>.
+6. *Advantages, limitations and use* (½ page): name models that use it, such as logistic regression and SVM. See <See at="t27#advantages-of-a-linear-discriminant">Advantages</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Two classes: $`g(x) = w^T x + b`$. Choose class +1 if $`g(x) > 0`$, and class −1 if $`g(x) < 0`$.
+- Many classes: $`g_i(x) = w_i^T x + b_i`$
+- Distance from the boundary: $`\dfrac{\lvert g(x) \rvert}{\lVert w \rVert}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Two classes of points, the line g(x) = 0, the vector w at a right angle to it, and the two sides
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t27#worked-example-three-points">Three points</See> and <See at="t27#worked-example-a-linear-discriminant">A linear discriminant</See>
+
+</OutlinePart>

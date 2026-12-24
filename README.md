@@ -2,7 +2,7 @@
 
 **Read it online: [waltervetrivel.github.io/aiml_study_guide](https://waltervetrivel.github.io/aiml_study_guide/)**
 
-A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic. It also has a printable revision sheet and worked problems for each unit, a bank of two-mark exam questions with sample answers, a quiz for each unit, and a custom quiz on the units a student chooses. The browser remembers the last topic and the quiz scores, and sends them nowhere.
+A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic. It also has a printable revision sheet and worked problems for each unit, a bank of exam questions with sample answers for two marks and sample outlines for 16 marks, a quiz for each unit, and a custom quiz on the units a student chooses. The browser remembers the last topic and the quiz scores, and sends them nowhere.
 
 This guide helps students study. It does not replace the prescribed textbooks and class notes, which are the final word for exams.
 

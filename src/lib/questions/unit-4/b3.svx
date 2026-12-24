@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Join the two topics. Start with the cost function of linear regression, find its gradients, and show how the weights change in each step.
+
+<OutlinePart kind="definitions">
+
+- *Linear regression:* a model of the relationship between the input variables x and the output y, made by fitting a linear function to the data.
+- *Cost function:* a function that measures the difference between the actual values and the predicted values, as a single number.
+- *Gradient descent:* an iterative optimisation algorithm that finds a minimum of a function by moving in the direction of the negative gradient.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Linear regression and its cost function* (1 page): write the model and the mean squared error. See <See at="t24#linear-regression">Linear regression</See> and <See at="t23#cost-function">Cost function</See>.
+2. *Gradients and update rules* (1 page): write them for w₀ and w₁. See <See at="t24#gradient-descent-for-linear-regression">Gradient descent for linear regression</See>.
+3. *Algorithm* (½ page): list the steps from the first weights to the stopping criterion. See <See at="t23#steps-of-gradient-descent">Steps</See> and <See at="t23#stopping-criteria">Stopping criteria</See>.
+4. *Example* (1½ pages): show one or two iterations with a small dataset.
+5. *Learning rate and feature scaling* (½ page): explain how they affect the convergence. See <See at="t23#learning-rate">Learning rate</See>.
+6. *Comparison with the normal equation* (½ page): use a short table. See <See at="t24#normal-equation-or-gradient-descent">Normal equation or gradient descent</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Model: $`\hat{y} = w_0 + w_1 x`$
+- Cost: $`J = \dfrac{1}{2n} \sum (\hat{y} - y)^2`$
+- Gradient for $`w_0`$: $`\dfrac{1}{n} \sum (\hat{y} - y)`$
+- Gradient for $`w_1`$: $`\dfrac{1}{n} \sum (\hat{y} - y) \, x`$
+- Update rule: $`w \leftarrow w - \alpha \, \dfrac{\partial J}{\partial w}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The bowl-shaped cost curve, with the steps to the minimum
+- The data with the line before and after the training
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t24#worked-example-gradient-descent">Gradient descent on hours and marks</See>
+
+</OutlinePart>

@@ -16,7 +16,7 @@ reading:
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import FourApproachesFigure from './FourApproachesFigure.svelte';
 	import HistoryFigure from './HistoryFigure.svelte';
@@ -241,6 +241,6 @@ An <Term id="expert-system">expert system</Term> is an AI program that solves pr
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

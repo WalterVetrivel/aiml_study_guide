@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Cover both groups of search strategies. For each main algorithm, give the idea, a small example, merits, demerits and applications.
+
+<OutlinePart kind="definitions">
+
+- *Search strategy:* the rule that decides which node of the search tree to expand next.
+- *Uninformed (blind) search:* search that uses only the problem definition.
+- *Informed (heuristic) search:* search that uses problem-specific knowledge to find solutions more efficiently.
+- *Heuristic function h(n):* the estimated cost of the cheapest path from node n to the goal.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define a search strategy and its two types. Name the four measures: completeness, optimality, time and space. See <See at="t03#measuring-problem-solving-performance">Measuring performance</See>.
+2. *Breadth-first and depth-first search* (1½ pages): explain the queue and the stack, and show the order of the nodes on one tree. See <See at="t04#breadth-first-search">Breadth-first search</See> and <See at="t04#depth-first-search">Depth-first search</See>.
+3. *Other uninformed strategies* (½ page): give one or two lines each on uniform-cost, depth-limited, iterative deepening and bidirectional search. See <See at="t04#comparing-uninformed-search-strategies">Comparing the strategies</See>.
+4. *Greedy best-first search* (½ page): explain how it uses only h(n). See <See at="t05#greedy-best-first-search">Greedy best-first search</See>.
+5. *A\* search* (1 page): explain g(n), h(n) and f(n), with a small example. See <See at="t05#a-search">A* search</See>.
+6. *Merits, demerits and applications* (1 page): write them for both groups. See <See at="t04#applications-of-uninformed-search">Applications of uninformed search</See> and <See at="t05#informed-versus-uninformed-search">Informed versus uninformed</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Greedy best-first search: $`f(n) = h(n)`$
+- A\* search: $`f(n) = g(n) + h(n)`$
+- BFS takes $`O(b^d)`$ time and space. DFS takes $`O(b^m)`$ time and $`O(bm)`$ space.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- One search tree with the BFS order and the DFS order of the nodes
+- A small graph with edge costs and h values for greedy search and A\*
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t04#bfs-example-1-a-tree">BFS on a tree</See> and <See at="t04#dfs-example-1-a-tree">DFS on a tree</See>
+- <See at="t05#greedy-example-1-from-p-to-s">Greedy search from P to S</See> and <See at="t05#a-example-1-from-s-to-g">A* from S to G</See>
+
+</OutlinePart>

@@ -1,0 +1,50 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain least squares first. Then show it for one variable and for more than one variable. If your question gives data, use that data.
+
+<OutlinePart kind="definitions">
+
+- *Linear regression:* a model of the relationship between the input variables x and the output y, made by fitting a linear function to the data.
+- *Least squares method:* a method that chooses the weights that make the sum of squared errors (SSE) as small as possible.
+- *Residual (error):* the actual value minus the predicted value, y − ŷ.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define linear regression and its assumptions. See <See at="t24#linear-regression">Linear regression</See> and <See at="t24#assumptions-of-linear-regression">Assumptions</See>.
+2. *Least squares method* (½ page): explain the residuals and the sum of squared errors. See <See at="t24#least-squares">Least squares</See>.
+3. *Single variable* (1½ pages): write the formulas for the slope and the intercept, and solve one example in a table.
+4. *Multiple variables* (1½ pages): write the matrix form and the normal equation, and solve or set up one example. See <See at="t24#normal-equation">Normal equation</See>.
+5. *Evaluation* (½ page): find R² or the SSE, and make one prediction.
+6. *Merits, demerits and applications* (½ page): write two or three of each. See <See at="t24#limitations-of-least-squares">Limitations of least squares</See> and <See at="t24#strengths-and-limitations-of-linear-regression">Strengths and limitations</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Line: $`\hat{y} = w_0 + w_1 x`$
+- Slope: $`w_1 = \dfrac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2}`$
+- Intercept: $`w_0 = \bar{y} - w_1 \bar{x}`$
+- Normal equation: $`w = (X^T X)^{-1} X^T y`$
+- Sum of squared errors: $`SSE = \sum (y - \hat{y})^2`$
+- Fit: $`R^2 = 1 - \dfrac{SSE}{\sum (y - \bar{y})^2}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A scatter plot with the best-fit line and the residuals
+- A plane for two inputs
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Single variable: <See at="t24#worked-example-hours-of-study-and-marks">Hours of study and marks</See> and <See at="t24#worked-example-experience-and-salary">Experience and salary</See>
+- Normal equation: <See at="t24#worked-example-house-prices">House prices</See> and <See at="t24#worked-example-salaries-with-the-normal-equation">Salaries</See>
+
+</OutlinePart>

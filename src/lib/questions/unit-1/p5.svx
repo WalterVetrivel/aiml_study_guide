@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Your question may give one or more of these puzzles. For each one, write the CSP first, solve it column by column, and check the sum at the end.
+
+<OutlinePart kind="definitions">
+
+- *CSP:* a problem defined by variables, domains and constraints.
+- *Cryptarithmetic puzzle:* a sum in which each letter stands for a different digit.
+- *All-diff constraint:* a global constraint. All its variables must have different values.
+- *Carry:* the digit that passes from one column to the next. For two numbers, it is 0 or 1.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1 page): define a CSP, its three parts and the types of constraints. See <See at="t07#constraint-satisfaction-problems">Constraint satisfaction problems</See> and <See at="t07#types-of-constraints">Types of constraints</See>.
+2. *The puzzle as a CSP* (1 page): list the variables, with the carries. Write the domains, and one equation for each column. See <See at="t07#example-cryptarithmetic-puzzles">Cryptarithmetic puzzles</See>.
+3. *Solution* (2 pages): start with the first letter of the answer, which is often a carry. Then find one letter at a time and give the reason for each step.
+4. *Answer and check* (1 page): write the digit of each letter in a table, and add the numbers to check.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Each column: digit 1 + digit 2 + carry in = digit of the answer + 10 × carry out
+- First letters cannot be 0, and all the letters are different.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The sum written in columns, with the carries above it
+- The constraint graph, if there is space
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t07#worked-example-send--more--money">SEND + MORE = MONEY</See> and <See at="t07#worked-example-to--go--out">TO + GO = OUT</See>
+- CROSS + ROADS, EAT + THAT, SOME + TIME and BASE + BALL. See <See at="t07#more-letter-puzzles">More letter puzzles</See>.
+
+</OutlinePart>

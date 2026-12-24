@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the parts of a CSP, the types of constraints, and how a CSP is solved. Give at least two examples.
+
+<OutlinePart kind="definitions">
+
+- *Constraint satisfaction problem (CSP):* a problem defined by variables and constraints. The goal is to give each variable a value so that all constraints are satisfied.
+- *Domain:* the set of possible values of a variable.
+- *Consistent assignment:* an assignment that does not break any constraint.
+- *Solution:* an assignment that is complete and consistent.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define a CSP and its three parts. See <See at="t07#constraint-satisfaction-problems">Constraint satisfaction problems</See>.
+2. *Properties and types of constraints* (1 page): explain unary, binary, higher-order, global and preference constraints. See <See at="t07#types-of-constraints">Types of constraints</See>.
+3. *Example 1: map colouring* (1½ pages): give the variables, domains, constraints, constraint graph and solution. See <See at="t07#example-map-colouring">Map colouring</See>.
+4. *Example 2* (1 page): choose timetable scheduling, a letter puzzle or Sudoku. See <See at="t07#example-timetable-scheduling">Timetable scheduling</See> and <See at="t07#example-cryptarithmetic-puzzles">Cryptarithmetic puzzles</See>.
+5. *Solving a CSP* (½ page): describe backtracking search and inference in short. See <See at="t08#searching-for-a-csp-solution">Searching for a solution</See> and <See at="t07#inference-in-csps-constraint-propagation">Inference in CSPs</See>.
+6. *Applications* (½ page): give three or four, such as scheduling and planning. See <See at="t07#applications-of-csps">Applications of CSPs</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- A CSP is (X, D, C): variables, domains and constraints.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The map of Australia and its constraint graph
+- The coloured map or the final timetable
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t07#worked-example-colouring-australia">Colouring Australia</See> and <See at="t07#worked-example-finding-a-timetable">Finding a timetable</See>
+
+</OutlinePart>

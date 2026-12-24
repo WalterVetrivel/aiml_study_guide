@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Choose a small network with two or three nodes, so that you can show every calculation. Give its CPTs before you start.
+
+<OutlinePart kind="definitions">
+
+- *Bayesian network:* a directed acyclic graph that represents random variables and their conditional dependencies.
+- *Exact inference:* computing the exact probability distribution of some variables, given the observed evidence.
+- *Variable elimination:* a method that sums out the hidden variables one by one.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1 page): define a Bayesian network, a CPT, and query, evidence and hidden variables. See <See at="t13#bayesian-networks">Bayesian networks</See> and <See at="t14#exact-inference">Exact inference</See>.
+2. *Steps of variable elimination* (½ page): factorisation, elimination and normalisation. See <See at="t14#variable-elimination">Variable elimination</See>.
+3. *The example network* (1 page): draw it, write its CPTs, and state the query and the evidence.
+4. *Calculations* (2 pages): write the product of the CPTs, sum out each hidden variable, and show each new factor in a table.
+5. *Answer* (½ page): normalise, state the probability and explain its meaning in one sentence.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Exact inference: $`P(X \mid e) =`$ $`\alpha \sum_{\text{hidden}}`$ (product of the CPT values)
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The network, with its CPTs
+- A table for each factor
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- The simplest choice: <See at="t14#worked-example-1-weather-and-fever">Weather and fever</See>
+- A larger one: <See at="t14#worked-example-2-john-calls">John calls</See>
+
+</OutlinePart>

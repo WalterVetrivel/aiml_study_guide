@@ -5,6 +5,8 @@ class Ui {
 	tocOpen = $state(false);
 	/** Set by topic pages that have an "On this page" nav */
 	hasToc = $state(false);
+	/** Set by a page with questions that can all be opened or closed at once */
+	showAll = $state.raw<{ open: boolean; toggle: () => void }>();
 }
 
 export const ui = new Ui();

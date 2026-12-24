@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, find the prior and the likelihood from the counts, and compare the posterior of the two classes.
+
+<OutlinePart kind="definitions">
+
+- *Bayes' theorem:* a rule that finds the probability of a class after we see the evidence.
+- *Prior probability:* the probability of a class before we see the evidence.
+- *Likelihood:* the probability of the evidence if the example is in that class.
+- *Posterior probability:* the probability of a class after we see the evidence.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1½ pages): define conditional probability, prior, likelihood, evidence and posterior. State Bayes' theorem. See <See at="t12#prior-and-conditional-probability">Prior and conditional probability</See> and <See at="t12#bayes-rule">Bayes' rule</See>.
+2. *Given data* (½ page): write the counts in a table.
+3. *Prior and likelihood* (1 page): show each division.
+4. *Posterior* (1½ pages): put the values into the formula, find the evidence and calculate both posteriors.
+5. *Decision and check* (½ page): choose the class with the larger posterior, and check the answer with the counts.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- $`P(\text{spam} \mid \text{word}) =`$ $`\dfrac{P(\text{word} \mid \text{spam}) \, P(\text{spam})}{P(\text{word})}`$
+- $`P(\text{word}) =`$ $`P(\text{word} \mid \text{spam}) \, P(\text{spam}) +`$ $`P(\text{word} \mid \text{not spam})`$ $`P(\text{not spam})`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A table with the prior, likelihood, product and posterior of each class
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- This is the same problem, and its answer is 0.75, so the email is spam. See <See at="t12#worked-example-an-email-with-discount">An email with "discount"</See>.
+- For practice: <See at="t12#worked-example-an-email-with-offer">An email with "offer"</See>
+
+</OutlinePart>

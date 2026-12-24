@@ -1,0 +1,43 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, define the problem by its five components, and then show each state until the goal. Use the jug sizes given in your question.
+
+<OutlinePart kind="definitions">
+
+- *Problem-solving agent:* a goal-based agent that finds a sequence of actions that leads to a goal state.
+- *State space:* all the states that can be reached from the initial state.
+- *Solution:* a sequence of actions from the initial state to a goal state.
+- *Five components of a problem:* initial state, actions, transition model, goal test and path cost.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *State-space search* (1 page): give the definitions above and one line on each component. See <See at="t03#well-defined-problems-and-solutions">Well-defined problems</See>.
+2. *Problem statement* (½ page): write the sizes of the jugs and the goal, and define a state as (x, y). See <See at="t03#toy-problem-the-water-jug-problem">Water jug problem</See>.
+3. *Problem formulation* (1 page): write the five components, and all the rules for filling, emptying and pouring.
+4. *Solution* (1½ pages): show the rule used and the new state in each step.
+5. *State-space diagram and answer* (1 page): draw the path and state the number of steps.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Pouring from the first jug into the second moves the smaller of two amounts: the water in the first jug, and the empty space in the second jug.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The state-space tree or graph, with the solution path marked
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Jugs of 3 and 5 litres, with a goal of 4 litres. See <See at="t03#worked-example-measuring-4-litres">Measuring 4 litres</See>.
+
+</OutlinePart>

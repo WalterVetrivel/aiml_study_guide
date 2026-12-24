@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, define the 8-puzzle by its five components, and then solve the start state given in your question.
+
+<OutlinePart kind="definitions">
+
+- *8-puzzle:* a 3 × 3 board with eight numbered tiles and one blank space. A tile next to the blank can slide into it.
+- *State space:* all the states that can be reached from the initial state.
+- *Heuristic function h(n):* the estimated cost of the cheapest path from node n to the goal.
+- *Manhattan distance:* the number of rows plus the number of columns between a tile and its goal position.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *State-space search* (1 page): define a state, the state space, a solution and the five components. See <See at="t03#well-defined-problems-and-solutions">Well-defined problems</See>.
+2. *Problem formulation* (1 page): write the five components. The actions move the blank left, right, up or down. See <See at="t03#toy-problem-the-8-puzzle">8-puzzle</See>.
+3. *Method* (½ page): define A\* and choose a heuristic, h₁ or h₂. See <See at="t05#a-search">A* search</See> and <See at="t05#heuristic-functions">Heuristic functions</See>.
+4. *Solution* (2 pages): draw the board at each step, with g, h and f for each choice.
+5. *Answer* (½ page): list the moves and the total path cost.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Evaluation function: $`f(n) = g(n) + h(n)`$
+- $`h_1`$ is the number of misplaced tiles. The blank is not counted.
+- $`h_2`$ is the total Manhattan distance of the tiles.
+- Reachable states: $`\dfrac{9!}{2} = 181{,}440`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The start board and the goal board
+- The state-space tree, with the values of g, h and f
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t05#a-example-3-the-8-puzzle">The 8-puzzle with A*</See> and <See at="t05#worked-example-computing-h1-and-h2">Computing h1 and h2</See>
+
+</OutlinePart>

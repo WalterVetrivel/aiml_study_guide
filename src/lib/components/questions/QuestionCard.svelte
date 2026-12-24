@@ -1,9 +1,9 @@
 <script lang="ts">
-	/** One question. The sample answer stays closed until the reader asks for it. */
+	/** One question. The sample answer or outline stays closed until the reader asks for it. */
 	import { page } from '$app/state';
 	import { BookOpen, ChevronRight } from '@lucide/svelte';
 	import { topicById, topicPath } from '#lib/data/nav';
-	import { questionNumber, type AnsweredQuestion } from '#lib/questions/bank';
+	import { isLong, questionNumber, type AnsweredQuestion } from '#lib/questions/bank';
 	import { href } from '#lib/paths';
 
 	interface Props {
@@ -15,6 +15,9 @@
 
 	let { item, open = $bindable(false), topicId }: Props = $props();
 
+	const long = $derived(isLong(item.id));
+	const numerals = ['i', 'ii', 'iii', 'iv', 'v', 'vi'];
+
 	const links = $derived(
 		item.topics
 			.filter(({ id }) => !topicId || id === topicId)
@@ -24,22 +27,41 @@
 			})
 	);
 
-	// A link to a question opens its answer
+	// A link to a question opens it
 	$effect(() => {
 		if (page.url.hash === `#${item.id}`) open = true;
 	});
 </script>
 
-<details id={item.id} class="card" bind:open>
+<details id={item.id} class="card" class:long bind:open>
 	<summary>
 		<ChevronRight size={20} aria-hidden="true" />
 		<span class="number">{questionNumber(item.id)}</span>
 		<h3>{item.question}</h3>
-		{#if item.asked}<span class="tag">Asked in {item.asked}</span>{/if}
+		{#if item.parts}
+			<span class="parts">
+				{#each item.parts as part, i (part)}
+					<span>({numerals[i]})</span> <span>{part}</span>
+				{/each}
+			</span>
+		{/if}
+		{#if long || item.asked}
+			<span class="tags">
+				{#if long}<span class="tag">16 marks</span>{/if}
+				{#if item.asked}<span class="tag">Asked in {item.asked}</span>{/if}
+			</span>
+		{/if}
 	</summary>
 	<div class="panel">
-		<p class="tag filled">Sample answer</p>
-		<div class="prose answer"><item.Body /></div>
+		<p class="tag filled">{long ? 'Sample outline for about 5 pages' : 'Sample answer'}</p>
+		{#if long}
+			<p>
+				This is a plan, not a full answer. <strong>
+					Read the question in your exam carefully, and answer what it asks.
+				</strong>
+			</p>
+		{/if}
+		<div class="prose answer" class:outline={long}><item.Body /></div>
 		<p class="learn">
 			<BookOpen size={16} aria-hidden="true" />
 			<span>
@@ -56,7 +78,6 @@
 <style>
 	details {
 		overflow: hidden;
-		scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
 	}
 
 	summary {
@@ -92,8 +113,32 @@
 		transform: rotate(90deg);
 	}
 
-	summary .tag {
+	summary:hover .tag,
+	details[open] > summary .tag {
 		background: var(--surface);
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-1) var(--space-2);
+	}
+
+	/* A long question gets the full width, with its tags below it */
+	.long > summary {
+		grid-template-columns: 20px auto minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.long .tags,
+	.parts {
+		grid-column: 3;
+	}
+
+	.parts {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-1) var(--space-2);
 	}
 
 	.number {
@@ -135,6 +180,10 @@
 		margin-top: 0;
 	}
 
+	.outline > :global(* + *) {
+		margin-top: var(--space-4);
+	}
+
 	.learn {
 		display: flex;
 		align-items: baseline;
@@ -158,9 +207,8 @@
 			padding: var(--space-3);
 		}
 
-		summary .tag {
+		.tags {
 			grid-column: 3;
-			justify-self: start;
 		}
 
 		.panel {

@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+This is a comparison. Explain each one with its equation and an example. Then write a table of differences.
+
+<OutlinePart kind="definitions">
+
+- *Linear regression:* a model of the relationship between the input variables x and the output y, made by fitting a linear function to the data.
+- *Simple linear regression:* linear regression with one input variable.
+- *Multiple linear regression:* linear regression with two or more input variables.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define regression and linear regression. See <See at="t18#regression">Regression</See> and <See at="t24#linear-regression">Linear regression</See>.
+2. *Simple linear regression* (1 page): give the equation, the meaning of w₀ and w₁, and a diagram. See <See at="t24#single-and-multiple-variables">Single and multiple variables</See>.
+3. *Multiple linear regression* (1 page): give the equation, the meaning of each weight, and the matrix form. See <See at="t24#normal-equation">Normal equation</See>.
+4. *Example* (1½ pages): use the same subject in both. Predict the price from the size, and then from the size and the age of the house.
+5. *Table of differences* (½ page): compare the inputs, equation, shape, method, complexity, multicollinearity and use.
+6. *Conclusion* (½ page): say when to use each one.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Simple: $`\hat{y} = w_0 + w_1 x`$
+- Multiple: $`\hat{y} = w_0 + w_1 x_1 + w_2 x_2 + \dots + w_n x_n`$
+- Both make the sum of squared errors $`\sum (y - \hat{y})^2`$ as small as possible.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A line through points for one input
+- A plane through points for two inputs
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Simple: <See at="t24#worked-example-experience-and-salary">Experience and salary</See>
+- The normal equation, which also works for many inputs: <See at="t24#worked-example-house-prices">House prices</See>
+
+</OutlinePart>

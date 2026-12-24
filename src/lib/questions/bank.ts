@@ -1,12 +1,17 @@
 import type { Component } from 'svelte';
 
-/** The number of a question: its unit, its part (a is two marks) and its place in the part */
-export type QuestionId = `u${number}-a${number}`;
+/** a: two marks. b: 16 marks. p: the important problems of the unit, also 16 marks. */
+export type QuestionPart = 'a' | 'b' | 'p';
+
+/** The number of a question: its unit, its part and its place in the part */
+export type QuestionId = `u${number}-${QuestionPart}${number}`;
 
 export interface ExamQuestion {
 	id: QuestionId;
 	/** The wording of the course question bank */
 	question: string;
+	/** The numbered parts (i), (ii) and so on, printed under the question */
+	parts?: string[];
 	/**
 	 * The topics that show the question, and the section of each that teaches it.
 	 * The unit's question bank shows it under the first one.
@@ -17,12 +22,20 @@ export interface ExamQuestion {
 }
 
 export interface AnsweredQuestion extends ExamQuestion {
+	/** The sample answer, or the sample outline of a 16-mark question */
 	Body: Component;
 }
 
-const q = (id: QuestionId, question: string, links: string, asked?: string): ExamQuestion => ({
+const q = (
+	id: QuestionId,
+	question: string,
+	links: string,
+	asked?: string,
+	parts?: string[]
+): ExamQuestion => ({
 	id,
 	question,
+	parts,
 	topics: links.split(' ').map((link) => {
 		const [topic, section] = link.split('#');
 		return { id: topic, section };
@@ -352,14 +365,364 @@ export const twoMarks: ExamQuestion[] = [
 	q('u5-a12', 'Define Expectation Maximisation (EM).', 't40#expectation-maximisation')
 ];
 
-/** A3 for u1-a3 */
+/**
+ * Every 16-mark question, with the important problems of each unit after its
+ * Part B. The sample outline of u1-b3 is in unit-1/b3.svx.
+ */
+export const longQuestions: ExamQuestion[] = [
+	// Unit 1
+	q(
+		'u1-b1',
+		'Define agent environment. Explain the types and properties of environments.',
+		't02#properties-of-task-environments'
+	),
+	q(
+		'u1-b2',
+		'Discuss uninformed and informed search strategies with examples, merits, demerits and applications.',
+		't05#informed-versus-uninformed-search t04#comparing-uninformed-search-strategies'
+	),
+	q(
+		'u1-b3',
+		'Compare and contrast uninformed and informed search strategies in terms of their components, advantages and limitations.',
+		't05#informed-versus-uninformed-search t04#uninformed-search-strategies',
+		MAY_2025
+	),
+	q(
+		'u1-b4',
+		'Define heuristic search strategy. Explain A* search with a suitable example.',
+		't05#a-search'
+	),
+	q(
+		'u1-b5',
+		'Define adversarial search. Explain the following with suitable examples:',
+		't06#optimal-decisions-the-minimax-algorithm',
+		undefined,
+		['Minimax algorithm', 'Alpha-beta pruning']
+	),
+	q(
+		'u1-b6',
+		'Define CSP. Explain in detail with suitable examples.',
+		't07#constraint-satisfaction-problems t08#searching-for-a-csp-solution'
+	),
+	q(
+		'u1-b7',
+		'Explain the structure of a CSP and differentiate it from other problem types. Explain how local search methods are applied in solving CSPs, and illustrate the process with an example.',
+		't07#properties-of-a-csp t08#worked-example-4-queens',
+		MAY_2025
+	),
+	q(
+		'u1-b8',
+		'Explain the backtracking search algorithm for CSPs. Apply it to solve a map colouring problem.',
+		't08#the-backtracking-algorithm t07#example-map-colouring'
+	),
+	q(
+		'u1-b9',
+		'Explain the inference techniques used in CSPs (forward checking, arc consistency and constraint propagation) with suitable examples.',
+		't07#inference-in-csps-constraint-propagation t08#forward-checking'
+	),
+	q(
+		'u1-p1',
+		'Solve the water jug problem using state-space representation.',
+		't03#toy-problem-the-water-jug-problem'
+	),
+	q(
+		'u1-p2',
+		'Solve the N-Queens problem using state-space representation.',
+		't03#toy-problem-the-8-queens-problem t08#worked-example-4-queens'
+	),
+	q(
+		'u1-p3',
+		'Solve the 8-puzzle problem using state-space representation.',
+		't03#toy-problem-the-8-puzzle t05#a-example-3-the-8-puzzle'
+	),
+	q(
+		'u1-p4',
+		'Solve the missionaries and cannibals problem using state-space representation.',
+		't03#toy-problem-missionaries-and-cannibals'
+	),
+	q(
+		'u1-p5',
+		'Solve the following cryptarithmetic problems using constraint satisfaction:',
+		't07#example-cryptarithmetic-puzzles',
+		undefined,
+		[
+			'SEND + MORE = MONEY',
+			'CROSS + ROADS = DANGER',
+			'TO + GO = OUT',
+			'EAT + THAT = APPLE',
+			'SOME + TIME = SPENT',
+			'BASE + BALL = GAMES'
+		]
+	),
+	q(
+		'u1-p6',
+		'Solve the tic-tac-toe problem using the minimax algorithm.',
+		't06#minimax-example-2-tic-tac-toe'
+	),
+	// Unit 2
+	q(
+		'u2-b1',
+		'Explain propositional logic with its syntax, logical connectives and truth tables.',
+		't10#logical-connectives'
+	),
+	q(
+		'u2-b2',
+		'Differentiate between propositional logic and first-order logic with suitable examples.',
+		't11#propositional-logic-versus-first-order-logic t10#limitations-of-propositional-logic'
+	),
+	q(
+		'u2-b3',
+		'Construct truth tables for the following and identify each as a tautology, a contradiction or a contingency:',
+		't10#tautology-contradiction-and-contingency',
+		undefined,
+		['(P → Q) ↔ (¬P ∨ Q)', '(P ∧ Q) ∧ ¬P', 'P → (P ∧ Q)']
+	),
+	q(
+		'u2-b4',
+		'Apply the rules of inference to determine whether R can be concluded from the following premises. Show the rule used at each step.',
+		't10#inference-rules',
+		MAY_2025,
+		['P → Q', 'Q → R', 'P']
+	),
+	q(
+		'u2-b5',
+		'Discuss the need for and the structure of Bayesian networks.',
+		't13#components-of-a-bayesian-network'
+	),
+	q(
+		'u2-b6',
+		'Explain the methods of performing exact inference in Bayesian networks.',
+		't14#exact-inference'
+	),
+	q(
+		'u2-b7',
+		'Explain the variable elimination algorithm for answering queries on Bayesian networks.',
+		't14#variable-elimination'
+	),
+	q(
+		'u2-b8',
+		"Define uncertain knowledge, prior probability and conditional probability. State Bayes' theorem and explain how it is useful for decision-making under uncertainty. Explain belief networks briefly.",
+		't12#using-bayes-rule-to-make-decisions t13#components-of-a-bayesian-network'
+	),
+	q(
+		'u2-b9',
+		'Use first-order logic to represent the following statements, and explain each predicate used:',
+		't11#translating-english-into-fol',
+		undefined,
+		[
+			'Every teacher who teaches AI is an expert in Machine Learning.',
+			'Some students in the class have taken both AI and Data Science courses.',
+			'Every student must take at least one course.',
+			'If a professor teaches a course, then the professor is an expert in that subject.'
+		]
+	),
+	q(
+		'u2-b10',
+		'Use variable elimination to perform exact inference in a small example Bayesian network. Show the calculations step by step.',
+		't14#variable-elimination'
+	),
+	q(
+		'u2-b11',
+		'Apply exact inference to the burglar alarm Bayesian network to compute P(Burglary | JohnCalls = true, MaryCalls = true). Use the structure of the network to factor the joint probability, and identify the conditional probabilities needed for the calculation.',
+		't14#exact-inference t13#example-the-burglar-alarm',
+		MAY_2025
+	),
+	q(
+		'u2-b12',
+		"Explain the derivation of Bayes' rule and how it is used for probabilistic reasoning in AI. Illustrate with an example where Bayes' theorem is applied.",
+		't12#derivation'
+	),
+	q(
+		'u2-b13',
+		'A dataset contains 500 spam emails and 1,000 non-spam emails. A new email contains the word "discount", which appears in 300 of the spam emails and 100 of the non-spam emails. Apply Bayes\' theorem to classify the new email.',
+		't12#worked-example-an-email-with-discount'
+	),
+	q(
+		'u2-b14',
+		'Explain how Bayesian networks are used for reasoning under uncertainty. Illustrate with a real-world application.',
+		't13#applications-of-bayesian-networks'
+	),
+	q(
+		'u2-b15',
+		'Discuss the different methods used for approximate inference in Bayesian networks.',
+		't15#need-for-approximate-inference'
+	),
+	q(
+		'u2-p1',
+		'Solve the burglar alarm problem using a Bayesian network.',
+		't13#example-the-burglar-alarm t14#exact-inference'
+	),
+	// Unit 3
+	q(
+		'u3-b1',
+		'Differentiate between Artificial Intelligence, Machine Learning and Deep Learning with suitable examples.',
+		't16#differences-between-ai-ml-and-dl'
+	),
+	q(
+		'u3-b2',
+		'Discuss the various applications of machine learning.',
+		't16#applications-of-machine-learning'
+	),
+	q(
+		'u3-b3',
+		'Explain supervised learning, unsupervised learning and reinforcement learning with suitable algorithms and real-time examples.',
+		't17#types-of-machine-learning t18#two-supervised-tasks t19#unsupervised-learning t20#reinforcement-learning',
+		MAY_2025
+	),
+	q(
+		'u3-b4',
+		'Explain the steps in data preprocessing with suitable examples.',
+		't21#data-preprocessing'
+	),
+	q(
+		'u3-b5',
+		'The ages of five customers are recorded as 20, ?, 30, 40 and 50, where "?" is a missing value. Solve the following:',
+		't21#normalisation-and-standardisation',
+		undefined,
+		[
+			'Calculate the mean and use it to fill in the missing value.',
+			'Compute the normalised ages in the range [0, 1].',
+			'Compute the standardised ages using the mean and the population standard deviation.'
+		]
+	),
+	q(
+		'u3-b6',
+		'Explain feature engineering and its steps with suitable examples.',
+		't21#feature-engineering'
+	),
+	q(
+		'u3-b7',
+		'Explain the following concepts and their use in machine learning: random variables, mean and variance, Gaussian distribution, and covariance and correlation.',
+		't22#role-of-probability-and-statistics-in-ml'
+	),
+	q(
+		'u3-b8',
+		'Explain the working principle of gradient descent with a suitable diagram.',
+		't23#gradient-descent',
+		MAY_2025
+	),
+	q(
+		'u3-b9',
+		'Discuss how the learning rate affects the convergence of gradient descent. Explain what happens if the learning rate is too high or too low.',
+		't23#learning-rate'
+	),
+	q(
+		'u3-b10',
+		'Differentiate between batch gradient descent and stochastic gradient descent.',
+		't23#stochastic-gradient-descent'
+	),
+	q(
+		'u3-b11',
+		'Use gradient descent to minimise J(w) = (w − 4)², starting at w = 0 with a learning rate of 0.1. Show the first three iterations.',
+		't23#steps-of-gradient-descent'
+	),
+	// Unit 4
+	q(
+		'u4-b1',
+		'Demonstrate linear regression using the least squares method for single and multiple variables. Problems may also be asked.',
+		't24#least-squares',
+		MAY_2025
+	),
+	q(
+		'u4-b2',
+		'Differentiate between simple linear regression and multiple linear regression with an example.',
+		't24#single-and-multiple-variables'
+	),
+	q(
+		'u4-b3',
+		'Explain how gradient descent is applied to linear regression.',
+		't24#gradient-descent-for-linear-regression t23#gradient-descent'
+	),
+	q(
+		'u4-b4',
+		'Explain Bayesian linear regression. Differentiate it from ordinary least squares (frequentist) regression.',
+		't26#bayesian-linear-regression'
+	),
+	q(
+		'u4-b5',
+		'Explain the role of the prior, likelihood and posterior in Bayesian linear regression.',
+		't26#prior-likelihood-and-posterior'
+	),
+	q(
+		'u4-b6',
+		'Explain how uncertainty is modelled in Bayesian linear regression.',
+		't26#predictive-distribution'
+	),
+	q(
+		'u4-b7',
+		'Explain the discriminant function for linear classification with a suitable example.',
+		't27#discriminant-function'
+	),
+	q(
+		'u4-b8',
+		'Explain logistic regression as a probabilistic discriminative model.',
+		't27#logistic-regression t28#generative-and-discriminative-models'
+	),
+	q(
+		'u4-b9',
+		'Demonstrate the working of the following with the algorithm, a diagram, merits and demerits (problems may also be asked):',
+		't28#naive-bayes-classifier t30#building-a-tree',
+		MAY_2025,
+		['Naive Bayes classifier (probabilistic generative model)', 'Decision tree']
+	),
+	q(
+		'u4-b10',
+		'Explain the following with the algorithm, a diagram, merits and demerits:',
+		't29#support-vector-machine t31#random-forest',
+		undefined,
+		['Support vector machine (maximum margin classifier)', 'Random forest']
+	),
+	q(
+		'u4-b11',
+		'Explain interpretability in supervised learning and the techniques used to achieve it.',
+		't35#importance-of-interpretability'
+	),
+	// Unit 5
+	q(
+		'u5-b1',
+		'Explain in detail the methods of combining learners.',
+		't36#types-of-voting t37#boosting'
+	),
+	q(
+		'u5-b2',
+		'Explain the concept of ensemble learning. Illustrate its techniques with neat diagrams.',
+		't36#ensemble-learning t37#boosting',
+		MAY_2025
+	),
+	q(
+		'u5-b3',
+		'Define clustering. Demonstrate the working of K-means clustering with a suitable example. Problems may also be asked.',
+		't38#k-means-clustering t19#clustering',
+		MAY_2025
+	),
+	q(
+		'u5-b4',
+		'Define instance-based learning. Demonstrate the working of KNN with a suitable example. Problems may also be asked.',
+		't39#instance-based-learning'
+	),
+	q(
+		'u5-b5',
+		'Define Gaussian Mixture Model (GMM). Explain in detail how its parameters are estimated, with suitable examples.',
+		't40#learning-the-parameters'
+	),
+	q('u5-b6', 'Explain the Expectation Maximisation (EM) algorithm.', 't40#expectation-maximisation')
+];
+
+const questions = [...twoMarks, ...longQuestions];
+
+export const partOf = (id: QuestionId) => id.split('-')[1][0] as QuestionPart;
+
+/** 16-mark questions have a sample outline, not a sample answer */
+export const isLong = (id: QuestionId) => partOf(id) !== 'a';
+
+/** A3 for u1-a3, and P1 for the first important problem */
 export const questionNumber = (id: QuestionId) => id.split('-')[1].toUpperCase();
 
-/** The file of a sample answer, in this folder */
+/** The file of a sample answer or outline, in this folder */
 export const answerFile = (id: QuestionId) => `unit-${id.slice(1).replace('-', '/')}.svx`;
 
 export const questionsForUnit = (unit: number) =>
-	twoMarks.filter((question) => question.id.startsWith(`u${unit}-`));
+	questions.filter((question) => question.id.startsWith(`u${unit}-`));
 
 export const questionsForTopic = (topicId: string) =>
-	twoMarks.filter((question) => question.topics.some((topic) => topic.id === topicId));
+	questions.filter((question) => question.topics.some((topic) => topic.id === topicId));

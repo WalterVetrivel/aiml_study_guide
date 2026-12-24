@@ -6,7 +6,7 @@ id: t36
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import { href } from '#lib/paths';
 	import CombiningRulesExample from '#lib/examples/unit-5/combining-rules.svx';
@@ -238,6 +238,6 @@ Draw the training data at the top, with arrows to three boxes: Tree, SVM and KNN
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define the environment of an agent. Then explain each property with an example of both sides, such as fully observable and partially observable.
+
+<OutlinePart kind="definitions">
+
+- *Agent:* anything that perceives its environment through sensors and acts on it through actuators.
+- *Environment (task environment):* the surroundings in which the agent works. It is the problem that the agent must solve.
+- *PEAS:* the four parts that describe a task environment: Performance measure, Environment, Actuators and Sensors.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define an agent and its environment. See <See at="t02#agents-and-environments">Agents and environments</See>.
+2. *Describing the environment* (1 page): explain PEAS with one example, such as an automated taxi. See <See at="t02#specifying-the-task-environment-peas">PEAS</See>.
+3. *Properties of environments* (2½ pages): give the meaning and an example for each pair. See <See at="t02#properties-of-task-environments">Properties of task environments</See>.
+   - Fully observable and partially observable
+   - Single agent and multi-agent
+   - Deterministic and stochastic
+   - Episodic and sequential
+   - Static and dynamic, with semi-dynamic
+   - Discrete and continuous
+   - Known and unknown
+4. *Comparison* (½ page): classify three or four environments in one table. See <See at="t02#examples-of-task-environments">Examples of task environments</See>.
+5. *Conclusion* (½ page): name the easiest and the hardest kind of environment, and say how this affects the design of the agent.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The agent and its environment, with sensors, actuators, percepts and actions
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- A PEAS table for the taxi. See <See at="t02#worked-example-an-automated-taxi">Automated taxi</See>.
+- Chess, taxi driving, a crossword puzzle and medical diagnosis for the properties
+
+</OutlinePart>

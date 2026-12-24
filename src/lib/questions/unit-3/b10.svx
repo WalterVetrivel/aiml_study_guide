@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+This is a comparison. Explain both types with their steps, and then write a table with at least six differences.
+
+<OutlinePart kind="definitions">
+
+- *Gradient descent:* an iterative optimisation algorithm that finds a minimum of a function by moving in the direction of the negative gradient.
+- *Batch gradient descent:* uses all the training examples for each update.
+- *Stochastic gradient descent (SGD):* uses a single random training example for each update.
+- *Epoch:* one full pass through the training data.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define gradient descent and write its update rule. See <See at="t23#gradient-descent">Gradient descent</See>.
+2. *Batch gradient descent* (1 page): give its steps, advantages and disadvantages. See <See at="t23#types-of-gradient-descent">Types of gradient descent</See>.
+3. *Stochastic gradient descent* (1 page): give its steps, advantages and disadvantages. See <See at="t23#stochastic-gradient-descent">Stochastic gradient descent</See>.
+4. *Table of differences* (1 page): compare the data for each update, speed, memory, path, convergence, local minima and use.
+5. *Example* (1 page): count the updates in one epoch, and show one epoch of SGD.
+6. *Mini-batch and conclusion* (½ page): explain how mini-batch joins the good points of both.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Update rule: $`w \leftarrow w - \alpha \, \dfrac{\partial J}{\partial w}`$
+- Updates in one epoch = number of examples ÷ batch size
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The smooth path of batch and the zigzag path of SGD towards the minimum. See <See at="t23#paths-to-the-minimum">Paths to the minimum</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t23#worked-example-updates-in-one-epoch">Updates in one epoch</See> and <See at="t23#worked-example-one-epoch-of-sgd">One epoch of SGD</See>
+
+</OutlinePart>

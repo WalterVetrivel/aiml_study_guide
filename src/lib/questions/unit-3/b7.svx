@@ -1,0 +1,50 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+There are four concepts. For each one, give the definition, the formula, a small calculation and its use in machine learning.
+
+<OutlinePart kind="definitions">
+
+- *Random variable:* a variable whose value depends on the result of a random event.
+- *Mean and variance:* the mean is the average. The variance is the average squared distance from the mean.
+- *Gaussian (normal) distribution:* a bell-shaped distribution of continuous values around a mean.
+- *Covariance and correlation:* covariance shows how two variables change together. Correlation is covariance on a scale from −1 to +1.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): say why ML needs probability and statistics. See <See at="t22#role-of-probability-and-statistics-in-ml">Role in ML</See>.
+2. *Random variables* (1 page): define them, and explain discrete and continuous types with examples. See <See at="t22#probability-distributions">Probability distributions</See>.
+3. *Mean and variance* (1 page): give the formulas, one calculation and their use in scaling. See <See at="t22#basic-statistics">Basic statistics</See>.
+4. *Gaussian distribution* (1 page): draw the curve, explain μ and σ, and give the 68%, 95% and 99.7% rule. See <See at="t22#gaussian-distribution">Gaussian distribution</See>.
+5. *Covariance and correlation* (1 page): give the formulas, one calculation and their use in feature selection. See <See at="t22#covariance-and-correlation">Covariance and correlation</See>.
+6. *Conclusion* (½ page): put the four concepts and their uses in a table.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Mean: $`\mu = \dfrac{\sum x}{N}`$
+- Variance: $`\sigma^2 = \dfrac{\sum (x - \mu)^2}{N}`$
+- Gaussian distribution: $`f(x) = \dfrac{1}{\sigma \sqrt{2\pi}} \, e^{-\frac{(x - \mu)^2}{2\sigma^2}}`$
+- Covariance: $`\text{Cov}(X, Y) = \dfrac{\sum (x - \bar{x})(y - \bar{y})}{N}`$
+- Correlation: $`r = \dfrac{\text{Cov}(X, Y)}{\sigma_X \, \sigma_Y}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The bell curve, with μ and the distances σ, 2σ and 3σ
+- Three scatter plots: positive, negative and no correlation
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t22#worked-example-five-marks">Mean and variance of five marks</See> and <See at="t22#worked-example-marks-in-a-class">Marks in a class</See>
+- <See at="t22#worked-example-hours-and-marks">Hours and marks</See>
+
+</OutlinePart>

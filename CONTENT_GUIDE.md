@@ -89,7 +89,7 @@ Svelte blocks such as `{#snippet}` do not work inside Markdown. Put that markup 
 1. Sections with `##` headings, in teaching order. Each idea gets a definition, an everyday example and a topic example.
 2. An **In short** callout at the end of long sections.
 3. `<KeyPoints>` near the end.
-4. `<TwoMarkQuestions />` after the key points, if `src/lib/questions/bank.ts` has a question for the topic.
+4. `<ExamQuestions />` after the key points, if `src/lib/questions/bank.ts` has a question for the topic.
 5. `<Quiz>` last in the Markdown.
 6. Further reading appears after the quiz by itself.
 
@@ -134,8 +134,18 @@ Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The top
 - When the question asks for a list, advantages or disadvantages, write a short sentence for each item, not only a keyword.
 - For a problem, name the concept, write the formula, put in the numbers, show the steps and give the final answer.
 - Use the wording of the unit notes and the textbooks for definitions and keywords.
-- The answers are samples only. `<SampleNote />` says so on every page that shows them. Never say how the marks are divided.
+- The answers are samples only. `<SampleWarning />` says so on every page that shows them. Never say how the marks are divided.
 - Diagrams are data in `sketches.ts`, drawn by `<Sketch>`. Keep them at most 340 wide, and simple enough to copy by hand.
+
+## 16-mark questions
+
+`longQuestions` in `src/lib/questions/bank.ts` lists the Part B questions (`u1-b3`) and the important problems (`u1-p1`) of every unit. Each one has a sample outline, such as `src/lib/questions/unit-1/b3.svx`. An outline is a plan, never a full answer.
+
+- Start with one or two sentences that say what the question asks for.
+- Then put each part in `<OutlinePart kind="...">`, in this order: `definitions`, `cover`, `formulas` (if there are any), `diagrams` and `examples`.
+- Number the sub-topics in `cover` in the order to write them, with the length of each, such as "(1½ pages)". The lengths add up to 5 pages.
+- For a problem, the first sub-topics are the general definitions of the topic. Then plan the solution, and link to the worked example.
+- Link to the section that teaches each sub-topic with `<See at="t02#properties-of-task-environments">`. `bank.test.ts` checks that the section exists.
 
 ## Quiz questions
 

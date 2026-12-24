@@ -5,8 +5,8 @@ declare global {
 		// interface Error {}
 		// interface Locals {}
 		interface PageData {
-			/** The two-mark questions of a topic page */
-			twoMarks?: import('#lib/questions/bank').AnsweredQuestion[];
+			/** The exam questions of a topic page */
+			examQuestions?: import('#lib/questions/bank').AnsweredQuestion[];
 		}
 		// interface PageState {}
 		// interface Platform {}
@@ -17,7 +17,6 @@ declare global {
 		/** The ## headings of the page */
 		sections: { id: string; text: string }[];
 		keyPoints: boolean;
-		twoMarks: boolean;
 		quiz: boolean;
 	}
 }

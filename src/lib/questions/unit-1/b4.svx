@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain what a heuristic is. Then explain A\* fully, with its algorithm, a solved example and its properties.
+
+<OutlinePart kind="definitions">
+
+- *Heuristic search strategy:* a strategy that uses problem-specific knowledge to find solutions more efficiently.
+- *Heuristic function h(n):* the estimated cost of the cheapest path from node n to the goal. At the goal, h(n) = 0.
+- *A\* search:* a search that expands the node with the lowest f(n), the cost so far plus the estimated cost to the goal.
+- *Admissible heuristic:* a heuristic that never overestimates the real cost.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Heuristic search* (1 page): define it, give two heuristics and state its advantages. See <See at="t05#informed-heuristic-search-strategies">Heuristic search</See> and <See at="t05#heuristic-functions">Heuristic functions</See>.
+2. *Idea of A\** (½ page): explain g(n), h(n) and f(n). See <See at="t05#a-search">A* search</See>.
+3. *Algorithm* (1 page): write the steps with the open list and the closed list. A\* stops when the goal is removed from the open list.
+4. *Solved example* (1½ pages): draw the graph and show f = g + h for every node, step by step.
+5. *Properties* (½ page): explain when A\* is complete and optimal. See <See at="t05#when-is-a-optimal">When A* is optimal</See> and <See at="t05#properties-of-a">Properties of A*</See>.
+6. *Advantages, disadvantages and applications* (½ page): include its large need for memory. See <See at="t05#advantages-disadvantages-and-applications">Advantages and applications</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Evaluation function: $`f(n) = g(n) + h(n)`$
+- Admissible: $`h(n) \le \text{the real cost from } n \text{ to the goal}`$
+- Consistent: $`h(n) \le c(n, a, n') + h(n')`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The graph of the example, with edge costs and h values
+- The search tree, with f = g + h at each node
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Choose one. See <See at="t05#a-example-1-from-s-to-g">A* from S to G</See>, <See at="t05#a-example-2-arad-to-bucharest">Arad to Bucharest</See> and <See at="t05#a-example-3-the-8-puzzle">The 8-puzzle</See>.
+
+</OutlinePart>

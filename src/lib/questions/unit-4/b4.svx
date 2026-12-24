@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain Bayesian linear regression first, with the prior, likelihood and posterior. Then compare it with ordinary least squares in a table.
+
+<OutlinePart kind="definitions">
+
+- *Bayesian linear regression:* linear regression that gives a probability distribution for the weights, not a single value. So each prediction also has an uncertainty.
+- *Ordinary least squares (OLS):* linear regression that gives one value for each weight, by making the sum of squared errors as small as possible.
+- *Prior and posterior:* our belief about the weights before we see the data, and after we see the data.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define linear regression and explain why one value for each weight may not be enough. See <See at="t26#reasons-to-use-a-distribution">Reasons to use a distribution</See>.
+2. *Bayesian linear regression* (1½ pages): explain the prior, likelihood, posterior and the steps. See <See at="t26#prior-likelihood-and-posterior">Prior, likelihood and posterior</See> and <See at="t26#steps-of-bayesian-linear-regression">Steps</See>.
+3. *Prediction* (½ page): explain the mean and the variance of a prediction. See <See at="t26#predictive-distribution">Predictive distribution</See>.
+4. *Example* (1 page): solve the case of one weight.
+5. *Table of differences* (1 page): compare the weights, prior knowledge, uncertainty, small data, overfitting and computation. See <See at="t24#least-squares">Least squares</See>.
+6. *Conclusion* (½ page): give its advantages, disadvantages and link to ridge regression. See <See at="t26#advantages-disadvantages-and-applications">Advantages and disadvantages</See> and <See at="t26#relation-to-ridge-regression">Relation to ridge</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Bayes' theorem: $`\text{posterior} \propto \text{likelihood} \times \text{prior}`$
+- Posterior covariance: $`\Sigma = \left( \dfrac{X^T X}{\sigma^2} + \dfrac{I}{\sigma_w^2} \right)^{-1}`$
+- Posterior mean: $`\mu = \dfrac{\Sigma X^T y}{\sigma^2}`$
+- Least squares: $`w = (X^T X)^{-1} X^T y`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- OLS: one line. Bayesian: many possible lines, or one line with a band around it.
+- The curves of the prior, likelihood and posterior
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t26#worked-example-one-weight">One weight: OLS gives 1.6 and the Bayesian mean is 1.33</See>
+
+</OutlinePart>
