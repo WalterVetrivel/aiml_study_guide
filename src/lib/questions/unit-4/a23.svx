@@ -1,0 +1,8 @@
+The *margin* is the space between the hyperplane and the closest points.
+
+| Hard margin | Soft margin |
+| --- | --- |
+| It allows no errors. | It allows some errors. |
+| The data must be linearly separable. | The classes can overlap. |
+| It has no slack variables. | It uses slack variables ξ and C. |
+| One outlier can change the boundary. | It is less sensitive to outliers. |

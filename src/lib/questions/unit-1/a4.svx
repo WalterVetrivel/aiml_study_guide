@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { strategies } from '../sketches';
+</script>
+
+A *search strategy* is the rule that decides *which node of the search tree to expand next*.
+
+*Types:*
+
+1. *Uninformed (blind) search* uses only the problem definition. Examples are BFS, DFS and uniform-cost search.
+2. *Informed (heuristic) search* also uses problem-specific knowledge, given by a heuristic function. Examples are greedy best-first search and A\* search.
+
+<Sketch {...strategies} />

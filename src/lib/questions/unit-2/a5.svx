@@ -1,0 +1,6 @@
+*Propositional logic* works with whole statements that are true or false. Its limitations are:
+
+1. It *cannot describe objects* and the relations between them.
+2. It has *no quantifiers*, so it cannot say "for all" or "there exists". *Example:* it cannot express "All humans are mortal" in one general statement.
+3. It *does not scale* well. With n propositions, the truth table has 2ⁿ rows.
+4. It *cannot handle uncertainty*. It cannot say how likely a statement is.

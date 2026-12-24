@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { knowledge } from '../sketches';
+</script>
+
+*Knowledge representation* stores information about the real world in a form that a computer can understand and use. It is important for these reasons:
+
+- It lets the system *reason* from known facts to new facts.
+- It helps the system to *make decisions* and solve complex tasks.
+- It gives *meaning* to data, as in language understanding.
+
+*Example:* a medical expert system stores the rule "If a patient has a fever and a cough, test for flu".
+
+<Sketch {...knowledge} />

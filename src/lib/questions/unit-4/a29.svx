@@ -1,0 +1,18 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { forest } from '../sketches';
+</script>
+
+A *random forest* is an *ensemble of decision trees*. Each tree uses a random *bootstrap sample* and random features. The final answer is the *majority vote* or the *average*. *Example:* finding fraud.
+
+*Merits:*
+
+- It overfits less than one tree.
+- It shows which features are important.
+
+*Demerits:*
+
+- It needs more time and memory.
+- It is harder to interpret than one tree.
+
+<Sketch {...forest} />

@@ -119,14 +119,13 @@ test('every topic shows its outcomes and all its textbook sections', async ({ pa
 	test.setTimeout(90_000);
 	for (const topic of topics.filter((t) => t.status === 'ready')) {
 		await page.goto(topicPath(topic), { waitUntil: 'commit' });
-		const count = await page.locator('.outcomes li').count();
 		await expect(page.locator('.further .ref')).toHaveCount(topic.refs.length);
 		const text = (await page.locator('.further').textContent()) ?? '';
 		for (const ref of topic.refs) {
 			expect(text).toContain(ref.sections);
 			expect(text).toContain(ref.title);
 		}
-		expect(count || (await page.locator('.outcomes li').count())).toBeGreaterThanOrEqual(3);
+		await expect.poll(() => page.locator('.outcomes li').count()).toBeGreaterThanOrEqual(3);
 	}
 });
 

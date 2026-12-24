@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { ensemble } from '../sketches';
+</script>
+
+*Ensemble learning* *combines several models* to get a better result than a single model. Each model in the group is called a *base learner*. The base learners must be *different* from each other, so that they do not make the same mistakes.
+
+*Example:* a decision tree, an SVM and KNN predict if a loan is safe. The class with the most votes is the final answer.
+
+*Techniques:* voting, bagging, boosting and stacking.
+
+<Sketch {...ensemble} />

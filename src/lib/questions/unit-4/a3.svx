@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { scaling } from '../sketches';
+</script>
+
+*Feature scaling* brings all the features to a *similar range*, for example 0 to 1.
+
+- *Without scaling*, a feature with large values, such as income, has a much larger gradient than a feature such as age. The steps move from side to side, and a small learning rate is needed.
+- *With scaling*, the cost function has a rounder shape. The steps go more directly to the minimum.
+
+So gradient descent *converges faster*, in fewer steps.
+
+<Sketch {...scaling} />

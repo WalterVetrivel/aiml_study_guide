@@ -1,0 +1,7 @@
+*Prior probability* P(A) is the degree of belief in A *when there is no other information*. It is also called *unconditional probability*.
+
+*Example:* a mailbox has 1,000 emails, and 200 of them are spam. Before we read a new email:
+
+P(spam) = 200 ÷ 1,000 = *0.2*
+
+In Bayes' theorem, the prior is our belief *before* we see the evidence. New evidence changes it into the *posterior probability*.

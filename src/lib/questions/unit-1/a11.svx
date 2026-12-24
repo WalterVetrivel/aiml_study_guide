@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { australia } from '../sketches';
+</script>
+
+A *constraint satisfaction problem (CSP)* is defined by *variables*, their *domains* (possible values) and *constraints*. A solution gives a value to every variable and satisfies *all the constraints*.
+
+*Examples:*
+
+- *Map colouring:* neighbouring regions must have different colours.
+- *Timetabling:* a teacher cannot take two classes at one time.
+- *Cryptarithmetic:* each letter stands for a different digit.
+- *Sudoku:* no number repeats in a row, a column or a square.
+
+<Sketch {...australia} />

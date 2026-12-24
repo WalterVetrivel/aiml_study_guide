@@ -7,6 +7,7 @@ id: t11
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import EnglishToFolExample from '#lib/examples/unit-2/english-to-fol.svx';
 	import TomAnimalExample from '#lib/examples/unit-2/tom-animal.svx';
@@ -178,5 +179,7 @@ Both logics say that a statement is true or false. Neither can say *how likely* 
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

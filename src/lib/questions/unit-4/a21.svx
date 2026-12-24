@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { ring } from '../sketches';
+</script>
+
+Data is *not linearly separable* when *no straight line or hyperplane* can separate the classes. Then a *hard margin SVM has no solution*. There are two ways to solve this:
+
+1. A *soft margin* allows a few points to be inside the margin or on the wrong side. It is used when the classes overlap a little.
+2. The *kernel trick* works as if the data is in a *higher dimension*, where a hyperplane can separate it.
+
+*Example:* one class is in the centre and the other is a ring around it. The RBF kernel can separate them.
+
+<Sketch {...ring} />

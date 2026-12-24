@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { alarm } from '../sketches';
+</script>
+
+A *Bayesian network* is a *directed acyclic graph (DAG)* that shows a set of *random variables* and their *conditional dependencies*.
+
+- Each *node* is a random variable.
+- Each *arrow* goes from a parent to a child that it directly influences.
+- Each node has a *conditional probability table (CPT)*. It gives the probability of the node for its parents' values.
+
+*Example:* a burglary or an earthquake can start an alarm. John and Mary call when they hear the alarm.
+
+<Sketch {...alarm} />

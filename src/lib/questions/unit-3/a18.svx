@@ -1,0 +1,9 @@
+- *Mean* is the average of the values: μ = Σx ÷ n
+- *Variance* is the average squared distance from the mean: σ² = Σ(x − μ)² ÷ n
+- *Standard deviation* is the square root of the variance: σ = √σ²
+
+*Example:* the data is 2, 4, 4, 6, so n = 4.
+
+1. μ = (2 + 4 + 4 + 6) ÷ 4 = 16 ÷ 4 = *4*
+2. σ² = [(−2)² + 0² + 0² + 2²] ÷ 4 = 8 ÷ 4 = *2*
+3. σ = √2 = *1.41*

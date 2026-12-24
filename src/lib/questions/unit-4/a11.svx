@@ -1,0 +1,9 @@
+A *probabilistic generative model* learns *how the data of each class is produced*. It learns the *likelihood* P(x | y) and the *prior* P(y). Then it uses *Bayes' theorem* to find the class:
+
+```math
+P(y \mid x) = \frac{P(x \mid y) \, P(y)}{P(x)}
+```
+
+*Examples:* naive Bayes and Gaussian mixture models.
+
+In a spam filter, the model learns which words are common in spam and in normal emails. Then it checks which class fits a new email better.

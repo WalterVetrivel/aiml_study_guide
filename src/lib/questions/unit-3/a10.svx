@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { reinforcement } from '../sketches';
+</script>
+
+*Reinforcement learning (RL)* is a type of machine learning in which an *agent* learns to make decisions by *interacting with an environment*. Its goal is the *maximum total reward* over time.
+
+The agent observes the *state* and takes an *action*. The environment returns a *new state* and a *reward* or a penalty. The agent uses the reward to improve its *policy*, which is its strategy.
+
+*Example:* a robot learns to walk. It gets a reward for each step and a penalty when it falls.
+
+<Sketch {...reinforcement} />

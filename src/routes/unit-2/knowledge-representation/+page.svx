@@ -7,6 +7,7 @@ id: t09
 	import CodeBlock from '#lib/components/content/CodeBlock.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import { classCode, rulesCode, useCode } from './code';
 	import SemanticNetworkExample from '#lib/examples/unit-2/semantic-network.svx';
@@ -143,5 +144,7 @@ To get C, add B to the facts and run `infer` again. Repeating this until there a
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

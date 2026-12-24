@@ -4,7 +4,14 @@
 	 * it, and links to its sections and study tools.
 	 */
 	import type { Snippet } from 'svelte';
-	import { BookMarked, GraduationCap, KeyRound, ListChecks, Target } from '@lucide/svelte';
+	import {
+		BookMarked,
+		FileQuestionMark,
+		GraduationCap,
+		KeyRound,
+		ListChecks,
+		Target
+	} from '@lucide/svelte';
 
 	interface Props {
 		title: string;
@@ -23,6 +30,12 @@
 	const tools = $derived(
 		[
 			{ id: 'key-points', label: 'Key points', icon: KeyRound, on: outline?.keyPoints },
+			{
+				id: 'two-mark-questions',
+				label: 'Two-mark questions',
+				icon: FileQuestionMark,
+				on: outline?.twoMarks
+			},
 			{ id: 'quiz', label: 'Quick quiz', icon: ListChecks, on: outline?.quiz },
 			{ id: 'further-reading', label: 'Further reading', icon: BookMarked, on: reading }
 		].filter((tool) => tool.on)

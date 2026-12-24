@@ -8,6 +8,7 @@ id: t07
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import { ac3 } from './pseudocode';
 	import MapColouring from '#lib/examples/unit-1/map-colouring.svx';
@@ -237,5 +238,7 @@ AC-3 does not always solve the problem. Often we must also use [backtracking sea
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

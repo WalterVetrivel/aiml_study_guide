@@ -8,6 +8,7 @@ id: t06
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import TicTacToeFigure from './TicTacToeFigure.svelte';
 	import { minimax, alphaBeta } from './pseudocode';
@@ -191,5 +192,7 @@ Each empty square shows its minimax value.
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

@@ -1,0 +1,8 @@
+*Interpretability* is how well a *human can understand, explain and trust* the predictions of a model. *Example:* a decision tree is easy to interpret, because we can read its rules.
+
+*Importance:*
+
+- It builds *trust*. A doctor wants to know why a model suggests a disease.
+- It helps in *debugging*. We can find a wrong feature that the model uses.
+- It helps to *detect bias* against a group of people.
+- It helps to *follow laws* that ask for reasons for a decision.

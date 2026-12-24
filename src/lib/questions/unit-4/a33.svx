@@ -1,0 +1,9 @@
+*Regularisation* adds a *penalty for large weights* to the cost function:
+
+*Cost = error on the data + λ × size of the weights*
+
+- The penalty keeps the weights *small*, so the model overfits less.
+- *Ridge (L2)* makes all the weights smaller. *Lasso (L1)* can make some weights exactly 0.
+- *λ* sets the strength. If λ is too large, the model underfits.
+
+*Example:* to predict house prices, lasso removes a useless feature.

@@ -1,0 +1,10 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { agent } from '../sketches';
+</script>
+
+An *agent* is anything that *perceives* its environment through *sensors* and *acts* on that environment through *actuators*.
+
+*Example:* a robot vacuum cleaner is an agent. Its environment is the room. Its dirt sensor and camera are its sensors. Its wheels and brush are its actuators. It senses dirt and then cleans it.
+
+<Sketch {...agent} />

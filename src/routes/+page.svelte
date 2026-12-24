@@ -2,6 +2,7 @@
 	import {
 		ArrowRight,
 		BookOpen,
+		FileQuestionMark,
 		FlaskConical,
 		Lightbulb,
 		ListChecks,
@@ -11,6 +12,7 @@
 	} from '@lucide/svelte';
 	import { SITE_NAME, units } from '#lib/data/nav';
 	import { labs } from '#lib/data/labs';
+	import { twoMarks } from '#lib/questions/bank';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
 	import HeroArt from '#lib/components/pages/HeroArt.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
@@ -73,6 +75,12 @@
 				<span class="title">Quizzes</span>
 				<span class="tag">{data.questions} questions</span>
 				<span class="desc">A quiz for each unit, or a custom quiz from the units you choose.</span>
+			</a>
+			<a class="card lift more" href={href('/questions')}>
+				<span class="icon" aria-hidden="true"><FileQuestionMark size={22} /></span>
+				<span class="title">Question bank</span>
+				<span class="tag">{twoMarks.length} questions</span>
+				<span class="desc">Two-mark questions for each unit, with sample answers to compare.</span>
 			</a>
 			<a class="card lift more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
@@ -234,6 +242,11 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
 		gap: var(--space-4);
+	}
+
+	/* An odd card at the end fills its row */
+	.more:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 
 	.more {

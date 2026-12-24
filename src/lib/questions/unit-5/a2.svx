@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { voting } from '../sketches';
+</script>
+
+*Voting* is the *simplest way to combine classifiers*. Each learner gives a vote, and the votes are added.
+
+1. In *simple voting*, all the learners have the same weight.
+2. In *weighted voting*, better learners have a larger weight.
+3. In *plurality voting*, the class with the most votes wins.
+4. In *majority voting*, the winner has more than half of the votes.
+
+*Example:* three learners predict spam, spam and normal. Spam has two of the three votes, so the answer is *spam*.
+
+<Sketch {...voting} />

@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { svm } from '../sketches';
+</script>
+
+A *hyperplane* is the *decision boundary* that separates the two classes in an SVM: wᵀx + b = 0. It is a line for two features and a plane for three features.
+
+- A point with wᵀx + b > 0 is in class +1. A point with wᵀx + b < 0 is in class −1.
+- Many hyperplanes can separate the classes. The SVM chooses the one with the *maximum margin*, where margin = 2 ÷ ‖w‖.
+- A wide margin helps the model to work well on *new data*.
+
+<Sketch {...svm} />

@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { fits } from '../sketches';
+</script>
+
+| Overfitting | Underfitting |
+| --- | --- |
+| The model is too complex. | The model is too simple. |
+| It learns the noise too. | It cannot learn the pattern. |
+| Training error is low, but test error is high. | Training and test errors are both high. |
+| It has high variance. | It has high bias. |
+| *Example:* a curve that passes through every point | *Example:* a straight line for curved data |
+
+<Sketch {...fits} />

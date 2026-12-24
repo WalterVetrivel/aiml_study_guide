@@ -4,7 +4,10 @@ declare global {
 	namespace App {
 		// interface Error {}
 		// interface Locals {}
-		// interface PageData {}
+		interface PageData {
+			/** The two-mark questions of a topic page */
+			twoMarks?: import('#lib/questions/bank').AnsweredQuestion[];
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}
@@ -14,6 +17,7 @@ declare global {
 		/** The ## headings of the page */
 		sections: { id: string; text: string }[];
 		keyPoints: boolean;
+		twoMarks: boolean;
 		quiz: boolean;
 	}
 }

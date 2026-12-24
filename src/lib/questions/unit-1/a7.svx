@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { heuristic } from '../sketches';
+</script>
+
+A *heuristic function h(n)* gives the *estimated cost of the cheapest path from node n to a goal*. If n is the goal, h(n) = 0.
+
+*Examples:*
+
+1. In route finding, h(n) is the *straight-line distance* to the goal city.
+2. In the 8-puzzle, h(n) is the *number of misplaced tiles*.
+
+A heuristic is *admissible* if it never overestimates the real cost. A\* search uses it in f(n) = g(n) + h(n).
+
+<Sketch {...heuristic} />

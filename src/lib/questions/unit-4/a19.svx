@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { svm } from '../sketches';
+</script>
+
+*Support vectors* are the training points that are *closest to the hyperplane*. They lie on the edge of the margin.
+
+- They *decide the position* of the hyperplane and the width of the margin.
+- If we remove any other point, the hyperplane does not change.
+
+*Example:* a road goes between two rows of houses. The houses that are closest to the road decide how wide it can be. These houses are like the support vectors.
+
+<Sketch {...svm} />

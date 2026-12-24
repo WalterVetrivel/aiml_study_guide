@@ -1,0 +1,9 @@
+| Hold-out validation | K-fold cross-validation |
+| --- | --- |
+| The data is split once. | The data is split into K folds. |
+| One model is trained. | K models are trained. |
+| Only the test part is tested. | Every example is tested once. |
+| The result depends on one split. | The average is more reliable. |
+| It is fast and suits large datasets. | It is slower and suits small datasets. |
+
+*Example:* an 80% and 20% split is hold-out. K = 5 gives five rounds.

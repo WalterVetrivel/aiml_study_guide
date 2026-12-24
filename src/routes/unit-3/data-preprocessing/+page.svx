@@ -6,6 +6,7 @@ id: t21
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GlucoseMedianExample from '#lib/examples/unit-3/glucose-median.svx';
 	import IqrOutlierExample from '#lib/examples/unit-3/iqr-outlier.svx';
@@ -186,5 +187,7 @@ Filter methods are the fastest. Wrapper methods are slow, because they train man
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

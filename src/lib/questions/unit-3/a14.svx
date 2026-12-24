@@ -1,0 +1,11 @@
+| Normalisation (min-max) | Standardisation (Z-score) |
+| --- | --- |
+| $`x' = \frac{x - x_{min}}{x_{max} - x_{min}}`$ | $`z = \frac{x - \mu}{\sigma}`$ |
+| The values are from 0 to 1. | The mean is 0 and the SD is 1. |
+| Outliers affect it strongly. | Outliers affect it less. |
+
+*Example:* a person's age is 30. In the data, the minimum is 20, the maximum is 60, the mean is 40 and the SD is 10.
+
+Normalised age = (30 − 20) ÷ (60 − 20) = 10 ÷ 40 = *0.25*
+
+Standardised age = (30 − 40) ÷ 10 = *−1*

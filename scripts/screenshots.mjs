@@ -21,6 +21,7 @@ const PAGES = [
 	'/glossary',
 	'/labs',
 	'/questions',
+	'/questions/unit-1',
 	'/about',
 	'/styleguide',
 	'/styleguide/engines',

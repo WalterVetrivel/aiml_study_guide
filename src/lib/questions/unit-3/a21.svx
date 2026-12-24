@@ -1,0 +1,8 @@
+A *stopping criterion* is the condition that ends the repeated steps of gradient descent. We stop when:
+
+1. The *gradient is close to zero*.
+2. The *cost* changes by less than a small fixed value, such as 0.001.
+3. The *maximum number of iterations* (epochs) is reached.
+4. The *validation error* stops decreasing. This is called *early stopping*.
+
+The point where the cost stops decreasing is the *point of convergence*.

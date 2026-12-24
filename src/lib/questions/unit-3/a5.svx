@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { nested } from '../sketches';
+</script>
+
+| Machine learning (ML) | Deep learning (DL) |
+| --- | --- |
+| It is a part of AI that learns from data. | It is a part of ML that uses many-layer neural networks. |
+| People usually choose the features. | It learns the features automatically. |
+| It can work with less data. | It needs a large amount of data. |
+| *Example:* a decision tree for loans | *Example:* a CNN for images |
+
+<Sketch {...nested} />

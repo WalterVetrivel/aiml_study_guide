@@ -9,6 +9,7 @@ id: t05
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GridSearchFigure from '#lib/engines/search/GridSearchFigure.svelte';
 	import { astar } from './pseudocode';
@@ -246,5 +247,7 @@ The 8-puzzle has two well-known heuristics. Both are admissible.
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

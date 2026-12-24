@@ -1,0 +1,7 @@
+*Overfitting* often gives very large weights that fit the noise. *Bayesian linear regression* reduces it in these ways:
+
+- Its *prior* says that the weights are probably near 0.
+- The *posterior* balances the prior and the data. With a Gaussian prior, its mean is the same as the *ridge regression* solution.
+- It uses many likely lines, not one line that fits the noise.
+
+*Example:* least squares gives w = 1.6, but the prior pulls it to 1.33.

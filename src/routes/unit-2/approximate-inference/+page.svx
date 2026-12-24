@@ -7,6 +7,7 @@ id: t15
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import EstimatePiExample from '#lib/examples/unit-2/estimate-pi.svx';
 	import OneSampleExample from '#lib/examples/unit-2/one-sample.svx';
@@ -219,5 +220,7 @@ LBP *does not always converge*. This means that the messages may never settle to
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

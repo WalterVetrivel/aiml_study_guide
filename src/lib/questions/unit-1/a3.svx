@@ -1,0 +1,7 @@
+A problem is defined by five components. The example is a trip from Arad to Bucharest.
+
+1. *Initial state:* the state where the agent starts, In(Arad).
+2. *Actions:* what the agent can do in a state, such as Go(Sibiu).
+3. *Transition model:* the new state that each action gives. Go(Sibiu) gives In(Sibiu).
+4. *Goal test:* a check for the goal state, In(Bucharest).
+5. *Path cost:* the total cost of a path, such as its distance.

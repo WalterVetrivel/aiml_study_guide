@@ -1,0 +1,8 @@
+| Generative model | Discriminative model |
+| --- | --- |
+| It learns how the data of each class is produced. | It learns the boundary between the classes. |
+| It learns P(x &#124; y) and P(y). | It learns P(y &#124; x) directly. |
+| It can generate new data. | It cannot generate new data. |
+| *Example:* naive Bayes | *Example:* logistic regression |
+
+To tell cats from dogs, a generative model learns what each animal looks like. A discriminative model learns only their differences.

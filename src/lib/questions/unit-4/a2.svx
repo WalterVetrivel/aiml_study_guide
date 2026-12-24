@@ -1,0 +1,8 @@
+| Least squares regression | Multiple regression |
+| --- | --- |
+| It has one input feature. | It has two or more input features. |
+| ŷ = w₀ + w₁x | ŷ = w₀ + w₁x₁ + w₂x₂ + ... |
+| It fits a line. | It fits a plane or a hyperplane. |
+| *Example:* marks from study hours | *Example:* price from size and age |
+
+Both choose the weights with the smallest *sum of squared errors*.

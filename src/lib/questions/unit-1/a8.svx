@@ -1,0 +1,5 @@
+*Adversarial search* is search in a *competitive environment*, such as a game, where the goals of the agents are *in conflict*. Each agent must think about the moves of its opponent.
+
+*Example:* in chess, the two players are called *MAX* and *MIN*. MAX wants the highest final value and MIN wants the lowest. If one player wins, the other loses. This is a *zero-sum game*.
+
+*Methods:* the minimax algorithm and alpha-beta pruning.

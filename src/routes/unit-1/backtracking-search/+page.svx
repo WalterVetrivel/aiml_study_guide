@@ -7,6 +7,7 @@ id: t08
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
 	import { backtracking, forwardChecking } from './pseudocode';
@@ -168,5 +169,7 @@ The *conflict set* of a variable is the set of earlier variables that caused its
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

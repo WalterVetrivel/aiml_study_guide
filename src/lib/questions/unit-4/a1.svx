@@ -1,0 +1,18 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { lineFit } from '../sketches';
+</script>
+
+*Linear regression* models the relationship between the inputs x and the output y by *fitting a linear function* to the data: ŷ = w₀ + w₁x. *Example:* predicting salary from years of experience.
+
+*Merits:*
+
+- It is simple to understand and quick to train.
+- Each weight shows how a feature affects the output.
+
+*Demerits:*
+
+- It cannot capture curved (non-linear) patterns.
+- A few outliers can pull the line away from the other points.
+
+<Sketch {...lineFit} />

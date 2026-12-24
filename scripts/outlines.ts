@@ -28,6 +28,7 @@ export function outlines(): Plugin {
 						.filter((s) => s.level === 2)
 						.map(({ id, text }) => ({ id, text })),
 					keyPoints: source.includes('<KeyPoints'),
+					twoMarks: source.includes('<TwoMarkQuestions'),
 					quiz: source.includes('<Quiz')
 				};
 			}

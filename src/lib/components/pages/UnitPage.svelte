@@ -1,5 +1,12 @@
 <script lang="ts">
-	import { ArrowRight, ChevronRight, ListChecks, NotebookPen, ScrollText } from '@lucide/svelte';
+	import {
+		ArrowRight,
+		ChevronRight,
+		FileQuestionMark,
+		ListChecks,
+		NotebookPen,
+		ScrollText
+	} from '@lucide/svelte';
 	import { unitByNumber, topicsForUnit, topicPath, SITE_NAME } from '#lib/data/nav';
 	import type { Section } from '#lib/search/sections';
 	import { href } from '#lib/paths';
@@ -60,6 +67,9 @@
 			</a>
 			<a class="btn" href={href(`/problems/${unit.slug}`)}>
 				<NotebookPen size={18} aria-hidden="true" /> Worked problems
+			</a>
+			<a class="btn" href={href(`/questions/${unit.slug}`)}>
+				<FileQuestionMark size={18} aria-hidden="true" /> Question bank
 			</a>
 			<a class="btn" href={href(`/quiz/${unit.slug}`)}>
 				<ListChecks size={18} aria-hidden="true" /> Unit quiz

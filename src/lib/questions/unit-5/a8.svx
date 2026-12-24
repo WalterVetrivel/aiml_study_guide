@@ -1,0 +1,7 @@
+1. Each cluster has a *centroid*, which is the mean of its points.
+2. Each point belongs to *exactly one* cluster (*hard clustering*).
+3. It makes the *sum of squared distances* to the centroids small.
+4. It can stop at a *local minimum*, so the starting centroids matter.
+5. It works best with *round clusters of similar size*.
+
+*Example:* it can group customers by age and spending.

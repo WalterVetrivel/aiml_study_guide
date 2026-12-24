@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { classifier } from '../sketches';
+</script>
+
+A *linear classifier* separates two classes with a *straight line*, a plane or a hyperplane. This is the *decision boundary*: wᵀx + b = 0.
+
+- If wᵀx + b > 0, the point is in class +1.
+- If wᵀx + b < 0, the point is in class −1.
+
+Here w is the *weight vector*, which gives the direction of the boundary. The *bias* b moves the boundary.
+
+*Example:* for x₁ + x₂ − 5 = 0, the point (4, 3) gives 4 + 3 − 5 = 2. This is more than 0, so the class is +1.
+
+<Sketch {...classifier} />

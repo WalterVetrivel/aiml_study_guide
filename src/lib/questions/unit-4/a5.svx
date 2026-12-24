@@ -1,0 +1,7 @@
+*Bayesian linear regression* works well on small datasets because it uses a *prior*, which is our belief about the weights before we see the data.
+
+- The prior *adds useful information* when there is little data.
+- It keeps the weights from becoming too large, so the model *overfits less*.
+- It shows the *uncertainty* of each prediction.
+
+*Example:* a hospital has data from only 10 patients. The model predicts the dose with a range, so the doctor knows how sure it is.

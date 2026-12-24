@@ -1,0 +1,13 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { pruning } from '../sketches';
+</script>
+
+*Tree pruning* makes a decision tree *smaller by removing branches that are not useful*. A full tree often learns the noise in the training data. Pruning reduces this *overfitting*, so the tree works better on new data.
+
+1. *Pre-pruning* stops the tree while it grows, for example at a maximum depth.
+2. *Post-pruning* grows the full tree first, and then replaces weak branches with leaves.
+
+*Example:* in the figure, the branch "Wind?" does not improve the accuracy. So it becomes a leaf.
+
+<Sketch {...pruning} />

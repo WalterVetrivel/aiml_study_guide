@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { errors } from '../sketches';
+</script>
+
+We compare the *training error* with the *testing error*.
+
+- If the training error is *low* and the testing error is *high*, the model is *overfitting*. The large gap is the sign.
+- If both errors are high, the model is *underfitting*.
+- If both errors are low and close, the model is a *good fit*.
+
+*Example:* a decision tree has 1% error on the training data and 30% error on the test data. The gap is 29%, so it is overfitting.
+
+<Sketch {...errors} />

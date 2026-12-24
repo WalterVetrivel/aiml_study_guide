@@ -1,0 +1,9 @@
+A *discriminant function* gives a *score to each class*. The class with the *highest score* is chosen.
+
+```math
+g_i(x) = w_i^T x + b_i
+```
+
+For two classes, one function is enough: g(x) = wᵀx + b. We choose class +1 if g(x) > 0 and class −1 if g(x) < 0.
+
+*Example:* let g(x) = 2x₁ + x₂ − 4. For the point (3, 1), g = 6 + 1 − 4 = 3. This is more than 0, so the class is +1.

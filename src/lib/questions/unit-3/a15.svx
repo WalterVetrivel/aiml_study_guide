@@ -1,0 +1,11 @@
+*One-hot encoding* changes a categorical feature into numbers. It makes *one column for each category*. The column of the correct category is *1*, and the others are *0*.
+
+*Example:* the feature Colour has the values Red, Green and Blue.
+
+| Colour | Red | Green | Blue |
+| --- | --- | --- | --- |
+| Red | 1 | 0 | 0 |
+| Green | 0 | 1 | 0 |
+| Blue | 0 | 0 | 1 |
+
+We use it when the categories have *no order*.

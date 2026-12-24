@@ -1,0 +1,15 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { em } from '../sketches';
+</script>
+
+*Expectation maximisation (EM)* is an *iterative algorithm* that finds the *maximum likelihood parameters* of a model with *hidden variables*, such as a GMM.
+
+1. *Start* with a guess of the parameters.
+2. *E-step:* find the probability that each component made each point.
+3. *M-step:* use these probabilities to update the parameters.
+4. Repeat until the log likelihood stops changing.
+
+*Example:* we know the weights of the fruits but not their types. EM finds the mean weight of each type.
+
+<Sketch {...em} />

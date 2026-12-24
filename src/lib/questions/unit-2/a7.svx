@@ -1,0 +1,5 @@
+*Uncertainty* is the state in which an agent *does not have enough information* to know if a statement is true, or what the result of an action will be.
+
+*Example:* a patient has a toothache. The cause can be a cavity, but it can also be gum disease. The doctor can only say how *likely* a cavity is.
+
+*Causes:* there are too many rules to list, the theory of the subject is not complete, or some facts are missing. AI uses *probability* to handle uncertainty.

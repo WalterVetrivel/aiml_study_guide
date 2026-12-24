@@ -1,0 +1,18 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { svm } from '../sketches';
+</script>
+
+A *support vector machine (SVM)* is a *maximum margin classifier*. It finds the *hyperplane* that separates two classes with the *widest margin*.
+
+*Merits:*
+
+- It works well with many features.
+- The wide margin helps to reduce overfitting.
+
+*Demerits:*
+
+- It is slow to train on large datasets.
+- It is hard to choose the kernel and the value of C.
+
+<Sketch {...svm} />

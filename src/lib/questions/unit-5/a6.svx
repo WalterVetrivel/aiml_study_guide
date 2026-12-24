@@ -1,0 +1,12 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { clusters } from '../sketches';
+</script>
+
+*Clustering* divides *unlabelled data* into groups, called *clusters*. The points in one cluster are *similar to each other* and different from the points in other clusters. It is a type of *unsupervised learning*.
+
+*Example:* a shop groups its customers by how much they spend and how often they visit. Nobody tells the algorithm the groups.
+
+*Algorithms:* K-means and hierarchical clustering.
+
+<Sketch {...clusters} />

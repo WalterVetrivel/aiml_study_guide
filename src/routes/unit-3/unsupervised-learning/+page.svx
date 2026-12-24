@@ -6,6 +6,7 @@ id: t19
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PcaFigure from './PcaFigure.svelte';
 	import { href } from '#lib/paths';
@@ -184,5 +185,7 @@ The *Eclat algorithm* finds the same frequent itemsets. For each item, it stores
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />

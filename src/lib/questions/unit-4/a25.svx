@@ -1,0 +1,8 @@
+Both are *classifiers* that find a boundary between classes.
+
+| SVM | Logistic regression |
+| --- | --- |
+| It finds the widest margin. | It finds the most probable weights. |
+| It gives a class. | It gives a probability from 0 to 1. |
+| Only the support vectors matter. | All the training points matter. |
+| Kernels give a curved boundary. | It needs new features for a curve. |

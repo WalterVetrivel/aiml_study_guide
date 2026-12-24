@@ -1,0 +1,14 @@
+<script>
+	import Sketch from '#lib/components/questions/Sketch.svelte';
+	import { kFold } from '../sketches';
+</script>
+
+*K-fold cross-validation* divides the data into *K equal parts (folds)*. The model trains on K − 1 folds and tests on the fold that is left. This is repeated K times, so each fold is the test fold once.
+
+*Formula:* final score = sum of the K scores ÷ K
+
+*Example:* K = 5 and the accuracies are 80%, 85%, 82%, 88% and 85%.
+
+Final score = (80 + 85 + 82 + 88 + 85) ÷ 5 = 420 ÷ 5 = *84%*
+
+<Sketch {...kFold} />

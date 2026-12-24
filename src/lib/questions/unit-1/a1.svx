@@ -1,0 +1,10 @@
+*Artificial intelligence (AI)* is the simulation of human intelligence processes by machines, especially computer systems.
+
+*Characteristics:* An AI system *learns* from data. It *reasons* with facts and rules. It *perceives* the world through sensors.
+
+*Applications:*
+
+- *Healthcare:* AI helps doctors to find diseases early.
+- *Transport:* self-driving cars use cameras to drive safely.
+- *Language:* chatbots answer questions in human language.
+- *Cybersecurity:* spam filters block unwanted emails.

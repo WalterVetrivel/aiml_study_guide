@@ -1,0 +1,9 @@
+*Logical connectives* are symbols that join or change propositions.
+
+Let P be "It is sunny" and Q be "It is warm".
+
+1. *Negation (¬P)* means "It is not sunny".
+2. *Conjunction (P ∧ Q)* means "It is sunny *and* it is warm".
+3. *Disjunction (P ∨ Q)* means "It is sunny *or* it is warm".
+4. *Implication (P → Q)* means "*If* it is sunny, *then* it is warm".
+5. *Biconditional (P ↔ Q)* means "It is sunny *if and only if* it is warm".

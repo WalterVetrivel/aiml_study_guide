@@ -1,0 +1,5 @@
+*Inference* in a CSP uses the constraints to *remove values that cannot be in a solution*. This reduces the search space.
+
+1. *Forward checking:* when a variable gets a value, it removes the conflicting values from the connected variables. If WA = red, it removes red from NT and SA.
+2. *Arc consistency:* it makes sure that every value of a variable has a matching value in each connected variable.
+3. *Constraint propagation:* it passes the effects of the constraints through the whole network.

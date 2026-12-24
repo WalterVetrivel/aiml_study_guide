@@ -7,6 +7,7 @@ id: t28
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PlayTennisBayesExample from '#lib/examples/unit-4/play-tennis-bayes.svx';
 	import LaplaceExample from '#lib/examples/unit-4/laplace.svx';
@@ -131,5 +132,7 @@ It also handles uncertainty well. It gives a probability for each class. If a fe
 <Revision />
 
 </KeyPoints>
+
+<TwoMarkQuestions />
 
 <Quiz questions={quiz} />
