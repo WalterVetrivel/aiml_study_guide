@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mulberry32 } from '#lib/viz/core/random';
 import { grade } from './grade';
-import { pickQuestions, QUIZ_LENGTHS, share, shuffleOptions } from './pick';
+import { pickQuestions, CUSTOM_LENGTHS, share, shuffleOptions } from './pick';
 import type { QuizQuestion } from './types';
 
 const files = import.meta.glob<QuizQuestion[]>('/src/routes/unit-*/*/quiz.ts', {
@@ -42,8 +42,9 @@ describe('share', () => {
 describe('pickQuestions', () => {
 	const choices = [[1], [2], [3], [4], [5], [1, 2, 3], [2, 4], [1, 2, 3, 4, 5]];
 
-	it.each(QUIZ_LENGTHS)('makes a quiz of %i questions without repeats', (total) => {
-		for (const units of choices) {
+	it.each(CUSTOM_LENGTHS)('makes a quiz of %i questions without repeats', (total) => {
+		// A quiz of 100 needs two units, and the page does not offer it for one
+		for (const units of choices.filter((c) => total < 100 || c.length > 1)) {
 			const quiz = pickQuestions(bankFor(units), total, mulberry32(total));
 			expect(quiz).toHaveLength(total);
 			expect(new Set(quiz.map((q) => q.id)).size).toBe(total);

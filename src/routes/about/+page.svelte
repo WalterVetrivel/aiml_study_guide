@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { ExternalLink } from '@lucide/svelte';
+	import { href } from '#lib/paths';
+	import photo from './walter-vetrivel.webp';
 	import { BOOKS, SITE_NAME } from '#lib/data/nav';
 </script>
 
@@ -35,6 +38,64 @@
 		editions of the textbooks.
 	</p>
 
+	<h2 id="author">Site author</h2>
+	<div class="card author">
+		<img src={photo} alt="Walter Vetrivel S" width="440" height="440" />
+		<div>
+			<h3>Walter Vetrivel S</h3>
+			<p>
+				Assistant Professor,
+				{@render external(
+					'https://www.linkedin.com/showcase/cse-kiot/posts/',
+					'Department of Computer Science and Engineering'
+				)},
+				{@render external('https://kiot.ac.in', 'Knowledge Institute of Technology, Salem')}
+			</p>
+			<div class="profiles">
+				<a
+					class="btn"
+					href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					LinkedIn <ExternalLink size={18} aria-hidden="true" />
+				</a>
+				<a
+					class="btn"
+					href="https://github.com/WalterVetrivel/"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					GitHub <ExternalLink size={18} aria-hidden="true" />
+				</a>
+			</div>
+		</div>
+	</div>
+	<p>
+		Walter teaches Computer Science and Engineering at Knowledge Institute of Technology, Salem. His
+		subjects include Foundations of AI and ML, Database Management System, and Object-oriented
+		Programming using C++.
+	</p>
+	<p>
+		He has completed NPTEL's Cybersecurity and Privacy and Introduction to Machine Learning courses
+		from IIT Madras, in the top 1% of candidates.
+	</p>
+	<p>
+		Before joining KIOT, he taught IT and management subjects at the University of Canberra,
+		Australia. There he earned a Master of IT and Systems and the WIPRO Outstanding Graduate award.
+	</p>
+	<p>
+		He is interested in AI and cybersecurity, and he enjoys UI design and building web applications.
+		His main passions are theology, technology and teaching.
+	</p>
+
+	<h2 id="saved">What this site remembers</h2>
+	<p>
+		Your browser saves the last topic you read, your quiz scores and your display settings. They
+		stay in this browser and are not sent anywhere. You can delete your scores on the
+		<a href={href('/quiz')}>Quizzes</a> page.
+	</p>
+
 	<h2 id="errors">Reporting mistakes</h2>
 	<p>
 		Please tell your teacher, or open an issue on the
@@ -44,8 +105,54 @@
 	</p>
 </article>
 
+{#snippet external(to: string, label: string)}
+	<a href={to} target="_blank" rel="noopener noreferrer">
+		{label}<ExternalLink class="out" size={16} aria-hidden="true" />
+	</a>{/snippet}
+
 <style>
 	.about {
 		padding: var(--space-4) 0 var(--space-6);
+	}
+
+	.author {
+		display: grid;
+		grid-template-columns: 176px minmax(0, 1fr);
+		gap: var(--space-5);
+		align-items: center;
+		padding: var(--space-4);
+	}
+
+	.author img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius);
+	}
+
+	.author h3 {
+		margin: 0 0 var(--space-2);
+	}
+
+	.author :global(.out) {
+		margin-left: var(--space-1);
+		vertical-align: -2px;
+	}
+
+	.profiles {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+	}
+
+	@media (max-width: 559px) {
+		.author {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.author img {
+			width: 144px;
+		}
 	}
 </style>

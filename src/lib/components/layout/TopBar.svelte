@@ -6,14 +6,16 @@
 	import { SITE_NAME } from '#lib/data/nav';
 	import { href } from '#lib/paths';
 	import DisplaySettings from './DisplaySettings.svelte';
+	import ReadingBar from './ReadingBar.svelte';
 	import SiteSearch from './SiteSearch.svelte';
+	import { toc } from './toc.svelte';
 
 	/** Site-wide pages. Units and topics are in the sidebar and the search. */
 	const links = [
 		{ path: '/', label: 'Home' },
 		{ path: '/revision', label: 'Revision' },
 		{ path: '/problems', label: 'Problems' },
-		{ path: '/quiz', label: 'Quiz' },
+		{ path: '/quiz', label: 'Quizzes' },
 		{ path: '/labs', label: 'Labs' },
 		{ path: '/questions', label: 'Question bank' },
 		{ path: '/glossary', label: 'Glossary' }
@@ -68,6 +70,8 @@
 	<SiteSearch />
 
 	<div class="settings"><DisplaySettings /></div>
+
+	{#if toc.items.length}<ReadingBar />{/if}
 </header>
 
 <style>
@@ -199,17 +203,6 @@
 
 	.menu {
 		display: none;
-	}
-
-	/* Only the dots of the two themes fit here */
-	@media (max-width: 1099px) {
-		.settings :global(.swatch + .text) {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-		}
 	}
 
 	@media (max-width: 1479px) {

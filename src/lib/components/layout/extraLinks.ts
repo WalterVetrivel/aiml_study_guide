@@ -20,9 +20,15 @@ export interface ExtraLink {
 export const studyTools: ExtraLink[] = [
 	{ path: '/revision', label: 'Revision sheets', icon: ScrollText },
 	{ path: '/problems', label: 'Worked problems', icon: NotebookPen },
-	{ path: '/quiz', label: 'Master quiz', icon: ListChecks },
+	{ path: '/quiz', label: 'Quizzes', icon: ListChecks },
 	{ path: '/questions', label: 'Question bank', icon: FileQuestionMark },
 	{ path: '/glossary', label: 'Glossary', icon: BookA }
+];
+
+/** What each unit has besides its topics, in the sidebar and on the home page */
+export const unitLinks = (slug: string): ExtraLink[] => [
+	{ path: `/quiz/${slug}`, label: 'Unit quiz', icon: ListChecks },
+	{ path: `/revision/${slug}`, label: 'Revision sheet', icon: ScrollText }
 ];
 
 export const labsLink: ExtraLink = { path: '/labs', label: 'Lab exercises', icon: FlaskConical };

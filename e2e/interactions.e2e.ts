@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-
-const open = (page: Page, path: string) => page.goto(path, { waitUntil: 'networkidle' });
+import { open } from './open';
 
 test.describe('keyword tooltip', () => {
 	const parts = (page: Page) => {
@@ -182,6 +181,7 @@ test.describe('colour themes', () => {
 		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
 		await choose(page, 'Meadow');
 		await expect(meadow).toBeChecked();
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		// The colours change a moment after the choice, in a view transition
 		await expect.poll(() => paper(page)).not.toBe(sunset);
 
@@ -194,6 +194,17 @@ test.describe('colour themes', () => {
 		await expect.poll(() => paper(page)).toBe(sunset);
 	});
 
+	test('a choice counts even when the browser never starts the movement', async ({ page }) => {
+		await page.addInitScript(() => {
+			const never = new Promise<never>(() => {});
+			document.startViewTransition = () =>
+				({ ready: never, finished: never, skipTransition() {} }) as unknown as ViewTransition;
+		});
+		await open(page, '/');
+		await choose(page, 'Meadow');
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+	});
+
 	test('dark mode is a separate choice', async ({ page }) => {
 		await open(page, '/');
 		await choose(page, 'Meadow');
@@ -203,6 +214,24 @@ test.describe('colour themes', () => {
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 	});
 
+	test('on a computer the theme is in the sidebar and the rest is in the top bar', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await open(page, '/');
+		const sidebar = page.locator('.sidebar');
+		const topbar = page.locator('.topbar');
+		await expect(sidebar.getByRole('radio')).toHaveCount(2);
+		await expect(sidebar.getByRole('radio', { name: 'Meadow' })).toHaveCount(1);
+		await expect(topbar.getByRole('radio', { name: 'Meadow' })).toHaveCount(0);
+		await expect(topbar.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
+		await expect(topbar.getByRole('button', { name: 'Reduce motion' })).toBeVisible();
+		await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+		await sidebar.getByRole('button', { name: 'Use the Meadow theme' }).click();
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expect(sidebar.getByRole('button', { name: 'Use the Sunset theme' })).toBeVisible();
+	});
+
 	test('on a phone the options are in the menu', async ({ page }) => {
 		await page.setViewportSize({ width: 360, height: 740 });
 		await open(page, '/');
@@ -210,6 +239,14 @@ test.describe('colour themes', () => {
 		await expect(meadow).toHaveCount(0);
 		await page.getByRole('button', { name: 'Open navigation' }).click();
 		await expect(meadow).toHaveCount(1);
+		await expect(page.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
+		await expect(page.getByRole('button', { name: 'Reduce motion' })).toHaveCount(1);
+		// Under the labs, and above the link to the About page
+		const top = async (name: string) =>
+			(await page.locator('.drawer .item').filter({ hasText: name }).last().boundingBox())!.y;
+		const box = (await page.locator('.drawer .display').boundingBox())!;
+		expect(box.y).toBeGreaterThan(await top('Lab'));
+		expect(box.y + box.height).toBeLessThan(await top('About'));
 		await choose(page, 'Meadow');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 	});

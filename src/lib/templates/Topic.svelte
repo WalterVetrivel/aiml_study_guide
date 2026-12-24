@@ -24,6 +24,7 @@
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import PrevNext from '#lib/components/layout/PrevNext.svelte';
 	import { toc } from '#lib/components/layout/toc.svelte';
+	import { reading as lastRead } from '#lib/stores/reading.svelte';
 	import { videosFor } from '#lib/data/videos';
 	import { introductions } from '#lib/data/introductions';
 	import PageIntro from '#lib/components/content/PageIntro.svelte';
@@ -64,6 +65,13 @@
 
 	$effect(() => {
 		if (article) toc.scan(article);
+	});
+
+	// Remembers where the reader is, for the Continue button on the home page
+	$effect(() => {
+		if (!topic || !toc.active) return;
+		const at = toc.items.findIndex((item) => item.id === toc.active);
+		lastRead.save(topic.id, at > 0 ? toc.items[at] : undefined);
 	});
 
 	onDestroy(() => toc.clear());

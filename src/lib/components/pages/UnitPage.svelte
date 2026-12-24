@@ -61,8 +61,8 @@
 			<a class="btn" href={href(`/problems/${unit.slug}`)}>
 				<NotebookPen size={18} aria-hidden="true" /> Worked problems
 			</a>
-			<a class="btn" href={`${href('/quiz')}?unit=${unit.number}`}>
-				<ListChecks size={18} aria-hidden="true" /> Quiz
+			<a class="btn" href={href(`/quiz/${unit.slug}`)}>
+				<ListChecks size={18} aria-hidden="true" /> Unit quiz
 			</a>
 		</div>
 	</section>

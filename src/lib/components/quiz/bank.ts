@@ -1,4 +1,4 @@
-/** The questions of the topic quizzes, for the master quiz. A unit is loaded when it is chosen. */
+/** The questions of the topic quizzes, for the unit quizzes and the custom quiz. A unit is loaded when it is chosen. */
 import { topicPath, topicsForUnit } from '#lib/data/nav';
 import { href } from '#lib/paths';
 import type { QuizQuestion } from './types';

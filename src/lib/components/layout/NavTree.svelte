@@ -3,7 +3,9 @@
 	import { ChevronRight, House } from '@lucide/svelte';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
-	import { aboutLink, labsLink, studyTools, type ExtraLink } from './extraLinks';
+	import DisplaySettings from './DisplaySettings.svelte';
+	import ThemeChoice from './ThemeChoice.svelte';
+	import { aboutLink, labsLink, studyTools, unitLinks, type ExtraLink } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { labPath, labs } from '#lib/data/labs';
 	import { href } from '#lib/paths';
@@ -19,8 +21,12 @@
 	const uid = $props.id();
 
 	const path = $derived(page.url.pathname);
+	/** True on a page and on the pages in its folder */
+	const inside = (folder: string) => `${path}/`.startsWith(`${href(folder)}/`);
+	/** The quiz or revision sheet of a unit is shown under the unit, not under Study tools */
+	const onUnitLink = (slug: string) => unitLinks(slug).some((link) => path === href(link.path));
 	const currentUnit = $derived(
-		units.find((u) => `${path}/`.startsWith(`${href(`/${u.slug}`)}/`))?.number
+		units.find((u) => inside(`/${u.slug}`) || onUnitLink(u.slug))?.number
 	);
 
 	// Units start open when they hold the current page
@@ -28,14 +34,16 @@
 	const isOpen = (n: number) => open[n] ?? n === currentUnit;
 	const toggle = (n: number) => (open = { ...open, [n]: !isOpen(n) });
 
-	/** True on a page and on the pages in its folder */
-	const inside = (folder: string) => `${path}/`.startsWith(`${href(folder)}/`);
 	const inLabs = $derived(inside('/labs'));
 	let labsChoice = $state<boolean>();
 	const labsOpen = $derived(labsChoice ?? inLabs);
 
 	const current = (to: string) =>
-		path === href(to) ? 'page' : inside(to) ? ('true' as const) : undefined;
+		path === href(to)
+			? 'page'
+			: inside(to) && !units.some((u) => onUnitLink(u.slug))
+				? ('true' as const)
+				: undefined;
 </script>
 
 {#if rail}
@@ -72,6 +80,9 @@
 			{/each}
 		</ul>
 		<ul>{@render icon(labsLink)}</ul>
+		<ul>
+			<li><ThemeChoice rail /></li>
+		</ul>
 		<ul>{@render icon(aboutLink)}</ul>
 	</div>
 {:else}
@@ -147,6 +158,19 @@
 										{/if}
 									</li>
 								{/each}
+								{#each unitLinks(unit.slug) as link, i (link.path)}
+									<li class:apart={!i}>
+										<a
+											class="item sub"
+											href={href(link.path)}
+											aria-current={path === href(link.path) ? 'page' : undefined}
+											onclick={onnavigate}
+										>
+											<link.icon size={16} aria-hidden="true" />
+											<span>{link.label}</span>
+										</a>
+									</li>
+								{/each}
 							</ul>
 						</div>
 					</li>
@@ -191,6 +215,14 @@
 					</div>
 				</li>
 			</ul>
+		</div>
+
+		<div class="section">
+			<p>Display</p>
+			<div class="display">
+				<ThemeChoice />
+				<div class="phone"><DisplaySettings inMenu /></div>
+			</div>
 		</div>
 
 		<div class="section">
@@ -331,6 +363,17 @@
 		font-weight: 400;
 	}
 
+	.sub > :global(.lucide-icon) {
+		width: 18px;
+	}
+
+	/* A line between the topics and what else the unit has */
+	.apart {
+		margin-top: 6px;
+		padding-top: 6px;
+		border-top: var(--border);
+	}
+
 	.sub[aria-current] {
 		font-weight: 500;
 	}
@@ -402,6 +445,20 @@
 	/* The last item of a section has no extra space under it, so both sides of the line match */
 	.section > ul > li:last-child > .fold.open {
 		margin-bottom: 0;
+	}
+
+	.display {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: 0 10px;
+	}
+
+	/* Wider screens have these in the top bar */
+	@media (min-width: 700px) {
+		.phone {
+			display: none;
+		}
 	}
 
 	@media (forced-colors: active) {

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { X } from '@lucide/svelte';
-	import DisplaySettings from './DisplaySettings.svelte';
 	import NavTree from './NavTree.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
@@ -31,7 +30,6 @@
 			<X size={20} aria-hidden="true" />
 		</button>
 	</div>
-	<div class="display"><DisplaySettings inMenu /></div>
 	<nav aria-label="Pages">
 		<NavTree onnavigate={close} />
 	</nav>
@@ -104,20 +102,6 @@
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: var(--space-4);
-	}
-
-	/* Wider screens have these in the top bar */
-	.display {
-		display: none;
-	}
-
-	@media (max-width: 699px) {
-		.display {
-			display: block;
-			margin-bottom: var(--space-4);
-			padding-bottom: var(--space-4);
-			border-bottom: var(--border);
-		}
 	}
 
 	@media (max-width: 899px) {

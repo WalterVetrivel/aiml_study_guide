@@ -1,7 +1,8 @@
 /** Makes a quiz from the questions of several units. Pure, so it is unit tested. */
 import type { QuizQuestion } from './types';
 
-export const QUIZ_LENGTHS = [10, 20, 25, 30, 50] as const;
+export const UNIT_LENGTHS = [10, 20, 50] as const;
+export const CUSTOM_LENGTHS = [10, 20, 50, 100] as const;
 
 type Random = () => number;
 

@@ -1,10 +1,14 @@
 import { tick } from 'svelte';
 import { settings } from './settings.svelte';
 
+/** The longest wait for the browser to start the movement, in milliseconds */
+const LATEST = 1000;
+
 /**
  * Changes the colours of the page. The new ones open out in a circle from the
  * control that was used. Without motion, or in a browser without view
- * transitions, they change at once.
+ * transitions, they change at once. If the browser is slow to start the movement,
+ * they change without it.
  */
 export function recolour(change: () => void, from: Element) {
 	if (settings.reduceMotion || !document.startViewTransition) return change();
@@ -15,11 +19,22 @@ export function recolour(change: () => void, from: Element) {
 	const y = box.top + box.height / 2;
 	const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
+	let changed = false;
+	const changeOnce = () => {
+		clearTimeout(late);
+		if (!changed) change();
+		changed = true;
+	};
+
 	root.dataset.recolour = '';
 	const transition = document.startViewTransition(async () => {
-		change();
+		changeOnce();
 		await tick();
 	});
+	const late = setTimeout(() => {
+		changeOnce();
+		transition.skipTransition();
+	}, LATEST);
 	transition.ready
 		.then(() =>
 			root.animate(
