@@ -18,13 +18,13 @@ This question has three parts: the structure of a CSP, how a CSP differs from ot
 
 1. *Structure of a CSP* (1½ pages): explain variables, domains, constraints and the constraint graph, with map colouring as the example. See <See at="t07#constraint-satisfaction-problems">Structure of a CSP</See> and <See at="t07#types-of-constraints">Types of constraints</See>.
 2. *CSP and other problem types* (1 page): compare it with a standard search problem in a table. Include the form of a state, the goal test, the importance of the path, and the use of constraints to reduce the search. See <See at="t03#well-defined-problems-and-solutions">Standard search problems</See> and <See at="t07#properties-of-a-csp">Properties of a CSP</See>.
-3. *Local search for CSPs* (1 page): write the min-conflicts steps. Read this in the textbook (Russell and Norvig, Section 6.4), because this site does not explain it.
+3. *Local search for CSPs* (1 page): define it and write the min-conflicts steps. See <See at="t08#local-search-for-csps">Local search for CSPs</See> and <See at="t08#min-conflicts-heuristic">Min-conflicts heuristic</See>.
    - Start with a complete assignment, which may break some constraints.
    - Choose a variable that is in conflict.
    - Give it the value with the fewest conflicts.
    - Repeat until no constraint is broken, or the maximum number of steps is reached.
-4. *Example* (1 page): solve 4-queens or 8-queens by min-conflicts.
-5. *Merits and limitations* (½ page): it is fast on large problems, but it can stop at a local minimum.
+4. *Example* (1 page): solve 4-queens by min-conflicts, with a table of the conflicts for each move.
+5. *Merits and limitations* (½ page): it is fast on large problems, but it can get stuck, and it cannot show that there is no solution. See <See at="t08#advantages-and-limitations-of-local-search">Advantages and limitations</See>.
 
 </OutlinePart>
 
@@ -37,7 +37,7 @@ This question has three parts: the structure of a CSP, how a CSP differs from ot
 
 <OutlinePart kind="examples">
 
-- 4-queens, with one queen in each column. Start with rows [2, 4, 1, 1]. The queens in columns 3 and 4 are in conflict. In column 4, row 3 has 0 conflicts. Move the queen there to get the solution [2, 4, 1, 3].
-- Compare it with backtracking on the same board. See <See at="t08#worked-example-4-queens">4-queens with backtracking</See>.
+- <See at="t08#worked-example-4-queens-with-min-conflicts">4-queens with min-conflicts</See>
+- Compare it with backtracking on the same board: <See at="t08#worked-example-4-queens">4-queens with backtracking</See>
 
 </OutlinePart>

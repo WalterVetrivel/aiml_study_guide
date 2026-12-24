@@ -45,11 +45,13 @@
 	}
 
 	.strip {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		gap: var(--space-2);
 		align-items: center;
 		padding: var(--space-2) var(--space-4);
-		border-radius: var(--radius) var(--radius) 0 0;
+		border-radius: var(--radius);
 	}
 
 	.strip :global(svg) {
@@ -63,19 +65,30 @@
 
 	.sticky {
 		position: sticky;
-		top: var(--topbar-height);
+		top: calc(var(--topbar-height) + var(--space-2));
 		z-index: 5;
+		box-shadow: var(--shadow-card);
+	}
+
+	/* Hides the questions that scroll past in the gap below the top bar */
+	.sticky::before {
+		content: '';
+		position: absolute;
+		inset: calc(-1 * var(--space-2) - 1px) -4px auto;
+		height: var(--space-2);
+		background: var(--paper);
 	}
 
 	/* Links and the keyboard must not leave their target behind the strip */
 	:global(html:has(.strip.sticky)) {
-		scroll-padding-top: calc(var(--topbar-height) + 80px);
+		scroll-padding-top: calc(var(--topbar-height) + 88px);
 	}
 
-	/* One box with the strip, whatever gap the page puts between its parts */
+	/* One box with the strip, whatever gap the page puts between its parts. Its top is
+	   behind the strip, which has round corners because it can float by itself. */
 	.more {
-		margin-top: calc(-1 * var(--warning-gap, var(--space-4)));
-		padding: var(--space-3) var(--space-4);
+		margin-top: calc(-1 * var(--warning-gap, var(--space-4)) - var(--radius));
+		padding: calc(var(--space-3) + var(--radius)) var(--space-4) var(--space-3);
 		border-top: 0;
 		border-radius: 0 0 var(--radius) var(--radius);
 	}

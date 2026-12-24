@@ -154,5 +154,30 @@ export const quiz: QuizQuestion[] = [
 		explanation:
 			'NT and SA both have only blue left. They touch each other, so they cannot both be blue.',
 		section: '#worked-example-constraint-propagation'
+	},
+	{
+		id: 't08-q14',
+		type: 'single',
+		prompt: 'How does local search for a CSP start?',
+		options: [
+			'With an empty assignment',
+			'With a value for every variable, which may break some constraints',
+			'With the variable that has the fewest values left',
+			'With the conflict set of the first variable'
+		],
+		answer: 1,
+		explanation:
+			'Local search starts with a complete assignment. Then it changes one variable at a time until no constraint is broken.',
+		section: '#local-search-for-csps'
+	},
+	{
+		id: 't08-q15',
+		type: 'numeric',
+		prompt:
+			'In 4-queens, the queens are in rows [2, 4, 1, 1], one in each column. Min-conflicts chooses the queen in column 4. To which row does it move the queen?',
+		answer: 3,
+		explanation:
+			'Rows 1, 2, 3 and 4 have 1, 3, 0 and 1 conflicts. Row 3 has the fewest, and the board is solved.',
+		section: '#worked-example-4-queens-with-min-conflicts'
 	}
 ];

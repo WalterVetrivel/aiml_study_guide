@@ -10,13 +10,14 @@ id: t08
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import CspFigure from '#lib/engines/csp/CspFigure.svelte';
-	import { backtracking, forwardChecking } from './pseudocode';
+	import { backtracking, forwardChecking, minConflicts } from './pseudocode';
 	import FourQueens from '#lib/examples/unit-1/four-queens.svx';
 	import MapMrv from '#lib/examples/unit-1/map-mrv.svx';
 	import ForwardMap from '#lib/examples/unit-1/forward-map.svx';
 	import ForwardQueens from '#lib/examples/unit-1/forward-queens.svx';
 	import PropagationMap from '#lib/examples/unit-1/propagation-map.svx';
 	import BackJumping from '#lib/examples/unit-1/back-jumping.svx';
+	import MinConflicts from '#lib/examples/unit-1/min-conflicts.svx';
 	import Revision from '#lib/revision/unit-1/backtracking-search.svx';
 	import { quiz } from './quiz';
 </script>
@@ -163,6 +164,66 @@ The *conflict set* of a variable is the set of earlier variables that caused its
 ### Conflict-directed back-jumping
 
 *Conflict-directed back-jumping* is an improved version. When it jumps back, it also passes the conflict set to the earlier variable. So it can jump back again to the real cause.
+
+## Local search for CSPs
+
+Backtracking search starts with an empty assignment and adds one value at a time. Local search works in a different way. It starts with a *complete assignment* and repairs it.
+
+<Callout type="definition" title="Local search for CSPs">
+
+<Term id="local-search">Local search</Term> starts with a value for *every variable*. This assignment usually breaks some constraints. In each step, the search *changes the value of one variable*, until no constraint is broken.
+
+</Callout>
+
+<Callout type="example">
+
+A college has a full timetable, but two classes are in the same room at the same time. You do not make a new timetable. You move one class to a time with no clash.
+
+</Callout>
+
+### Min-conflicts heuristic
+
+<Callout type="definition" title="Min-conflicts">
+
+The <Term id="min-conflicts">min-conflicts</Term> heuristic gives a variable the value that has the *fewest conflicts* with the other variables.
+
+</Callout>
+
+A variable is *in conflict* if its value breaks a constraint with another variable.
+
+1. Give a value to every variable. The values can be random.
+2. If no constraint is broken, return the solution.
+3. Choose any variable that is in conflict.
+4. Give it the value with the fewest conflicts. If two values are equal, choose one of them at random.
+5. Repeat from step 2. Stop if the maximum number of steps is reached.
+
+<Pseudocode title="Min-conflicts" code={minConflicts} />
+
+### Worked example: 4-queens with min-conflicts
+
+<MinConflicts />
+
+### Advantages and limitations of local search
+
+*Advantages*
+
+- It is very fast on many large problems. It solves n-queens with a million queens in about 50 steps on average, after the first assignment.
+- It can repair a solution when the problem changes. *Example:* bad weather closes an airport, and the airline changes only a few flights.
+
+*Limitations*
+
+- It can get stuck. On a *plateau*, no single change reduces the number of conflicts. A move to a state with the same number of conflicts, called a *sideways move*, can help it to leave.
+- It cannot show that a problem has no solution. It only stops at the maximum number of steps.
+
+### Differences between backtracking and local search
+
+| Feature | Backtracking search | Local search |
+| --- | --- | --- |
+| *Start* | Empty assignment | Complete assignment |
+| *Each step* | Gives a value to one more variable | Changes the value of one variable |
+| *Constraints* | Never broken by the partial assignment | Some are broken until the end |
+| *When it fails* | Goes back to an earlier variable | Changes another variable that is in conflict |
+| *Finds a solution if there is one* | Yes | Not always |
 
 <KeyPoints>
 

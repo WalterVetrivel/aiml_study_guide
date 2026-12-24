@@ -287,8 +287,11 @@ export const topics: Topic[] = [
 		1,
 		'backtracking-search',
 		'Backtracking search for CSPs',
-		'Backtracking with heuristics, forward checking and back-jumping.',
-		[{ book: 'aima', sections: '6.3', title: 'Backtracking Search for CSPs' }]
+		'Backtracking with heuristics, forward checking and back-jumping, and local search.',
+		[
+			{ book: 'aima', sections: '6.3', title: 'Backtracking Search for CSPs' },
+			{ book: 'aima', sections: '6.4', title: 'Local Search for CSPs' }
+		]
 	),
 	// Unit 2
 	t(

@@ -407,7 +407,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u1-b7',
 		'Explain the structure of a CSP and differentiate it from other problem types. Explain how local search methods are applied in solving CSPs, and illustrate the process with an example.',
-		't07#properties-of-a-csp t08#worked-example-4-queens',
+		't07#properties-of-a-csp t08#local-search-for-csps',
 		MAY_2025
 	),
 	q(

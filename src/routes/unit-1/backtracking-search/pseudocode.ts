@@ -1,4 +1,4 @@
-/** Backtracking search for CSPs, simplified from the lecture notes and Russell and Norvig, section 6.3 */
+/** Backtracking search for CSPs, simplified from the lecture notes and Russell and Norvig, sections 6.3 and 6.4 */
 
 export const backtracking = `
 function BACKTRACK(assignment)
@@ -10,6 +10,17 @@ function BACKTRACK(assignment)
       result ← BACKTRACK(assignment)
       if result is not failure then return result
       remove V = d from assignment
+  return failure
+`;
+
+export const minConflicts = `
+function MIN-CONFLICTS(csp, max_steps)
+  current ← a complete assignment                // random, or a quick first guess
+  for i = 1 to max_steps do
+    if current breaks no constraint then return current
+    V ← a random variable that is in conflict
+    d ← the value of V with the fewest conflicts
+    set V = d in current
   return failure
 `;
 

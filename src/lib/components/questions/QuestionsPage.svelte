@@ -138,7 +138,7 @@
 
 <style>
 	.questions-page {
-		--sticky-height: 60px;
+		--sticky-height: 68px;
 		--warning-gap: var(--space-5);
 		/* Not a grid, because the warning could not stay on screen in its own row */
 		display: flex;
