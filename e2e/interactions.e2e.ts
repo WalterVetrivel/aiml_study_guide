@@ -182,7 +182,8 @@ test.describe('colour themes', () => {
 		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
 		await choose(page, 'Meadow');
 		await expect(meadow).toBeChecked();
-		expect(await paper(page)).not.toBe(sunset);
+		// The colours change a moment after the choice, in a view transition
+		await expect.poll(() => paper(page)).not.toBe(sunset);
 
 		await open(page, '/unit-1');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');

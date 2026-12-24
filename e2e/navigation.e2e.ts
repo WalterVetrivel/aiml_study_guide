@@ -54,7 +54,8 @@ test.describe('moving between pages', () => {
 	test('Back returns to the same place on the page before', async ({ page }) => {
 		await open(page, '/unit-1/informed-search');
 		await page.locator('.rightnav').getByRole('link', { name: 'Heuristic functions' }).click();
-		// The page glides to the section. Wait until it stops.
+		// The page glides to the section. Wait until it is there and has stopped.
+		await expect(page.locator('#heuristic-functions')).toBeInViewport();
 		let last = -1;
 		await expect
 			.poll(async () => {
