@@ -107,9 +107,15 @@ for (const { palette, theme } of looks) {
 			page.on('console', (m) => {
 				if (m.type() === 'error') errors.push(m.text());
 			});
+			// These checks do not depend on the fonts, so they do not wait for Fontshare
+			await page.route('https://api.fontshare.com/**', (route) =>
+				route.fulfill({ contentType: 'text/css', body: '' })
+			);
 			await page.goto(path);
 			await openAll(page);
 			const results = await new AxeBuilder({ page })
+				// Without this, axe fetches Fontshare's stylesheet itself, which the site rightly blocks
+				.options({ preload: false })
 				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
 				.analyze();
 			expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);

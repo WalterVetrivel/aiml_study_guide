@@ -143,10 +143,11 @@
 	--topbar-height: 60px;
 
 	/* Type */
-	--font-sans: 'Google Sans', system-ui, sans-serif;
+	--font-head: 'Plein', 'Google Sans Headings', 'Google Sans', system-ui, sans-serif;
+	--font-sans: 'Satoshi', 'Google Sans', system-ui, sans-serif;
 	--font-mono:
-		'Google Sans Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono',
-		monospace;
+		'JetBrains Mono', 'Google Sans Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+		'Liberation Mono', monospace;
 	--text-small: 0.875rem;
 	--text-body: 1rem;
 	--text-sub: 1.125rem;

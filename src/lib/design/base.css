@@ -41,6 +41,8 @@ h1,
 h2,
 h3,
 h4 {
+	font-family: var(--font-head);
+	font-weight: 700;
 	line-height: var(--leading-tight);
 	margin: 0;
 	text-wrap: balance;
@@ -48,19 +50,16 @@ h4 {
 
 h1 {
 	font-size: var(--text-page);
-	font-weight: 700;
 	letter-spacing: -0.02em;
 }
 
 h2 {
 	font-size: var(--text-section);
-	font-weight: 600;
 	letter-spacing: -0.01em;
 }
 
 h3 {
 	font-size: var(--text-sub);
-	font-weight: 600;
 }
 
 p {
@@ -97,6 +96,8 @@ code,
 kbd,
 pre {
 	font-family: var(--font-mono);
+	/* Show <= and != as they are typed, not joined into one sign */
+	font-variant-ligatures: none;
 	font-size: 0.9em;
 }
 

@@ -1,5 +1,7 @@
 # Foundations of AI and ML: study guide
 
+**Read it online: [waltervetrivel.github.io/aiml_study_guide](https://waltervetrivel.github.io/aiml_study_guide/)**
+
 A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic. It also has a printable revision sheet and worked problems for each unit, and a master quiz on the units a student chooses.
 
 This guide helps students study. It does not replace the prescribed textbooks and class notes, which are the final word for exams.
@@ -10,10 +12,12 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - [mdsvex](https://github.com/pngwn/MDsveX) for topic pages written in Markdown (`.svx`)
 - [temml](https://temml.org) to turn maths into MathML at build time
 - d3-scale, d3-shape and d3-contour for chart maths; the charts themselves are plain SVG components
-- Lucide icons and the Google Sans and Google Sans Code fonts, all self-hosted
+- Lucide icons, stored with the site
+- Plein for headings and Satoshi for text, loaded from [Fontshare](https://www.fontshare.com); JetBrains Mono for code, stored with the site
+- Google Sans and Google Sans Code, stored with the site, for symbols the other fonts lack and for when Fontshare cannot be reached
 - Hosted on GitHub Pages, deployed by GitHub Actions
 
-There are no third-party scripts, fonts or analytics. The site ships a strict Content Security Policy with Trusted Types.
+There are no third-party scripts or analytics. Fontshare is the only outside service: a visitor's browser asks it for the two fonts, so it sees their IP address. Do not add the Plein or Satoshi files to this repository, because their licence does not allow sharing them. The site ships a strict Content Security Policy with Trusted Types, which allows Fontshare for fonts only.
 
 ## Run it locally
 
@@ -58,7 +62,7 @@ src/
     templates/    Topic.svelte, the layout every topic page uses
     viz/          core (stepper, figure, sliders) and charts
   routes/         one folder per page; topic pages are .svx files
-static/           favicon, theme-init.js (applies the saved theme before first paint)
+static/           favicon, theme-init.js (applies the saved theme before first paint), fonts.js (asks Fontshare for the fonts)
 scripts/          check-content.mjs, check-style.mjs, make-pdfs.mjs, outlines.ts, screenshots.mjs
 e2e/              Playwright tests
 ```

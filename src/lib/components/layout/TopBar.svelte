@@ -97,6 +97,7 @@
 		gap: var(--space-2);
 		text-decoration: none;
 		color: var(--ink);
+		font-family: var(--font-head);
 		font-weight: 700;
 		font-size: 1.0625rem;
 		line-height: 1.1;

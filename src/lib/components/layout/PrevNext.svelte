@@ -70,7 +70,8 @@
 	}
 
 	.title {
-		font-weight: 600;
+		font-family: var(--font-head);
+		font-weight: 700;
 	}
 
 	@media (max-width: 639px) {

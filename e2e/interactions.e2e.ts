@@ -250,3 +250,45 @@ test.describe('topics on a unit page', () => {
 		});
 	}
 });
+
+test('the fonts come from Fontshare, and the site allows them', async ({ page }) => {
+	// Stands in for Fontshare, so the test needs no network. The security policy still applies.
+	const file =
+		'node_modules/@fontsource-variable/google-sans/files/google-sans-latin-wght-normal.woff2';
+	await page.route('https://api.fontshare.com/**', (route) =>
+		route.fulfill({
+			contentType: 'text/css',
+			body: ['Plein', 'Satoshi']
+				.map(
+					(f) => `@font-face { font-family: '${f}'; src: url('//cdn.fontshare.com/${f}.woff2'); }`
+				)
+				.join('\n')
+		})
+	);
+	await page.route(/cdn\.fontshare\.com/, (route) =>
+		route.fulfill({
+			path: file,
+			contentType: 'font/woff2',
+			headers: { 'access-control-allow-origin': '*' }
+		})
+	);
+	await page.goto('/');
+	const loaded = () =>
+		page.evaluate(() =>
+			[...document.fonts]
+				.filter((f) => f.status === 'loaded')
+				.map((f) => f.family.replaceAll(/['"]/g, ''))
+		);
+	await expect.poll(loaded).toEqual(expect.arrayContaining(['Plein', 'Satoshi']));
+});
+
+test('a page shows at once when Fontshare does not answer', async ({ page }) => {
+	await page.route(/fontshare\.com/, () => {}); // never answers
+	await page.goto('/unit-1/informed-search', { waitUntil: 'commit' });
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 4000 });
+	const loaded = () =>
+		page.evaluate(() =>
+			[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
+		);
+	await expect.poll(async () => (await loaded()).join()).toContain('Google Sans');
+});

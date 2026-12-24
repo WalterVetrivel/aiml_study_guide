@@ -24,3 +24,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 # Playwright
 test-results
+
+# Fontshare downloads: their licence does not allow sharing them in a repository
+/fonts/
+/website/fonts/

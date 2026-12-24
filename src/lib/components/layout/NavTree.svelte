@@ -266,6 +266,7 @@
 	.section > p {
 		padding: 0 10px var(--space-2);
 		color: var(--ink-muted);
+		font-family: var(--font-head);
 		font-size: var(--text-small);
 		font-weight: 700;
 	}
