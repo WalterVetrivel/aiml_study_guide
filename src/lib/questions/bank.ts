@@ -1,7 +1,7 @@
 import type { Component } from 'svelte';
 
-/** a: two marks. b: 16 marks. p: the important problems of the unit, also 16 marks. */
-export type QuestionPart = 'a' | 'b' | 'p';
+/** Part A questions are short, and Part B questions are long. The site does not say their marks. */
+export type QuestionPart = 'a' | 'b';
 
 /** The number of a question: its unit, its part and its place in the part */
 export type QuestionId = `u${number}-${QuestionPart}${number}`;
@@ -17,45 +17,33 @@ export interface ExamQuestion {
 	 * The unit's question bank shows it under the first one.
 	 */
 	topics: { id: string; section: string }[];
-	/** The exam that asked it */
-	asked?: string;
 }
 
 export interface AnsweredQuestion extends ExamQuestion {
-	/** The sample answer, or the sample outline of a 16-mark question */
+	/** The sample answer, or the sample outline of a Part B question */
 	Body: Component;
 }
 
-const q = (
-	id: QuestionId,
-	question: string,
-	links: string,
-	asked?: string,
-	parts?: string[]
-): ExamQuestion => ({
+const q = (id: QuestionId, question: string, links: string, parts?: string[]): ExamQuestion => ({
 	id,
 	question,
 	parts,
 	topics: links.split(' ').map((link) => {
 		const [topic, section] = link.split('#');
 		return { id: topic, section };
-	}),
-	asked
+	})
 });
 
-const MAY_2025 = 'April/May 2025';
-
 /**
- * Every two-mark question. The sample answer of u1-a3 is in unit-1/a3.svx.
+ * Every Part A question. The sample answer of u1-a3 is in unit-1/a3.svx.
  * Links are topic ids with the section that teaches the answer.
  */
-export const twoMarks: ExamQuestion[] = [
+export const partA: ExamQuestion[] = [
 	// Unit 1
 	q(
 		'u1-a1',
 		'Define Artificial Intelligence (AI). List its characteristics and applications.',
-		't01#characteristics-of-ai',
-		MAY_2025
+		't01#characteristics-of-ai'
 	),
 	q('u1-a2', 'Define an agent.', 't02#agents-and-environments'),
 	q(
@@ -74,7 +62,7 @@ export const twoMarks: ExamQuestion[] = [
 		'Define heuristic search strategy. State its advantages.',
 		't05#informed-heuristic-search-strategies'
 	),
-	q('u1-a7', 'Define heuristic function.', 't05#heuristic-functions', MAY_2025),
+	q('u1-a7', 'Define heuristic function.', 't05#heuristic-functions'),
 	q('u1-a8', 'Define adversarial search.', 't06#games-and-adversarial-search'),
 	q('u1-a9', 'Describe the minimax algorithm.', 't06#optimal-decisions-the-minimax-algorithm'),
 	q('u1-a10', 'Explain the purpose of alpha-beta pruning.', 't06#alpha-beta-pruning'),
@@ -98,8 +86,7 @@ export const twoMarks: ExamQuestion[] = [
 	q(
 		'u2-a1',
 		'Explain why knowledge representation is important for AI systems.',
-		't09#knowledge-representation-and-reasoning',
-		MAY_2025
+		't09#knowledge-representation-and-reasoning'
 	),
 	q('u2-a2', 'Define proposition. Give two examples.', 't10#propositions'),
 	q(
@@ -117,7 +104,7 @@ export const twoMarks: ExamQuestion[] = [
 		'List the limitations of propositional logic.',
 		't10#limitations-of-propositional-logic t11#propositional-logic-versus-first-order-logic'
 	),
-	q('u2-a6', "State Bayes' theorem (Bayes' rule).", 't12#bayes-rule', MAY_2025),
+	q('u2-a6', "State Bayes' theorem (Bayes' rule).", 't12#bayes-rule'),
 	q('u2-a7', 'Define uncertainty.', 't12#uncertainty'),
 	q('u2-a8', 'Define prior probability.', 't12#prior-and-conditional-probability'),
 	q('u2-a9', 'Define posterior probability.', 't12#prior-and-conditional-probability'),
@@ -138,8 +125,7 @@ export const twoMarks: ExamQuestion[] = [
 	q(
 		'u3-a4',
 		'Differentiate between artificial intelligence and machine learning.',
-		't16#differences-between-ai-ml-and-dl',
-		MAY_2025
+		't16#differences-between-ai-ml-and-dl'
 	),
 	q(
 		'u3-a5',
@@ -161,8 +147,7 @@ export const twoMarks: ExamQuestion[] = [
 	q(
 		'u3-a10',
 		'Explain reinforcement learning.',
-		't20#reinforcement-learning t17#reinforcement-learning',
-		MAY_2025
+		't20#reinforcement-learning t17#reinforcement-learning'
 	),
 	q(
 		'u3-a11',
@@ -204,8 +189,7 @@ export const twoMarks: ExamQuestion[] = [
 	q(
 		'u4-a2',
 		'Differentiate between least squares regression and multiple regression.',
-		't24#single-and-multiple-variables',
-		MAY_2025
+		't24#single-and-multiple-variables'
 	),
 	q(
 		'u4-a3',
@@ -314,7 +298,7 @@ export const twoMarks: ExamQuestion[] = [
 		'Explain how regularisation reduces overfitting.',
 		't25#regularisation t32#techniques-to-reduce-overfitting'
 	),
-	q('u4-a34', 'Define cross-validation. State why it is needed.', 't32#cross-validation', MAY_2025),
+	q('u4-a34', 'Define cross-validation. State why it is needed.', 't32#cross-validation'),
 	q('u4-a35', 'Explain k-fold cross-validation with an example.', 't32#k-fold-cross-validation'),
 	q(
 		'u4-a36',
@@ -344,7 +328,7 @@ export const twoMarks: ExamQuestion[] = [
 	),
 	// Unit 5
 	q('u5-a1', 'Define ensemble learning.', 't36#ensemble-learning'),
-	q('u5-a2', 'Define voting in ensemble learning. List its types.', 't36#voting', MAY_2025),
+	q('u5-a2', 'Define voting in ensemble learning. List its types.', 't36#voting'),
 	q('u5-a3', 'Define bagging.', 't36#bagging'),
 	q('u5-a4', 'Define boosting.', 't37#boosting'),
 	q('u5-a5', 'Define stacking.', 't36#stacking'),
@@ -356,7 +340,7 @@ export const twoMarks: ExamQuestion[] = [
 		'Define instance-based learning and K-Nearest Neighbours (KNN).',
 		't39#instance-based-learning'
 	),
-	q('u5-a10', 'Define Gaussian Mixture Model (GMM).', 't40#gaussian-mixture-model', MAY_2025),
+	q('u5-a10', 'Define Gaussian Mixture Model (GMM).', 't40#gaussian-mixture-model'),
 	q(
 		'u5-a11',
 		'Differentiate between K-means and Gaussian Mixture Models (GMM).',
@@ -366,10 +350,9 @@ export const twoMarks: ExamQuestion[] = [
 ];
 
 /**
- * Every 16-mark question, with the important problems of each unit after its
- * Part B. The sample outline of u1-b3 is in unit-1/b3.svx.
+ * Every Part B question. The important problems of a unit are the last ones. The sample outline of u1-b3 is in unit-1/b3.svx.
  */
-export const longQuestions: ExamQuestion[] = [
+export const partB: ExamQuestion[] = [
 	// Unit 1
 	q(
 		'u1-b1',
@@ -384,8 +367,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u1-b3',
 		'Compare and contrast uninformed and informed search strategies in terms of their components, advantages and limitations.',
-		't05#informed-versus-uninformed-search t04#uninformed-search-strategies',
-		MAY_2025
+		't05#informed-versus-uninformed-search t04#uninformed-search-strategies'
 	),
 	q(
 		'u1-b4',
@@ -396,7 +378,6 @@ export const longQuestions: ExamQuestion[] = [
 		'u1-b5',
 		'Define adversarial search. Explain the following with suitable examples:',
 		't06#optimal-decisions-the-minimax-algorithm',
-		undefined,
 		['Minimax algorithm', 'Alpha-beta pruning']
 	),
 	q(
@@ -407,8 +388,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u1-b7',
 		'Explain the structure of a CSP and differentiate it from other problem types. Explain how local search methods are applied in solving CSPs, and illustrate the process with an example.',
-		't07#properties-of-a-csp t08#local-search-for-csps',
-		MAY_2025
+		't07#properties-of-a-csp t08#local-search-for-csps'
 	),
 	q(
 		'u1-b8',
@@ -421,30 +401,29 @@ export const longQuestions: ExamQuestion[] = [
 		't07#inference-in-csps-constraint-propagation t08#forward-checking'
 	),
 	q(
-		'u1-p1',
+		'u1-b10',
 		'Solve the water jug problem using state-space representation.',
 		't03#toy-problem-the-water-jug-problem'
 	),
 	q(
-		'u1-p2',
+		'u1-b11',
 		'Solve the N-Queens problem using state-space representation.',
 		't03#toy-problem-the-8-queens-problem t08#worked-example-4-queens'
 	),
 	q(
-		'u1-p3',
+		'u1-b12',
 		'Solve the 8-puzzle problem using state-space representation.',
 		't03#toy-problem-the-8-puzzle t05#a-example-3-the-8-puzzle'
 	),
 	q(
-		'u1-p4',
+		'u1-b13',
 		'Solve the missionaries and cannibals problem using state-space representation.',
 		't03#toy-problem-missionaries-and-cannibals'
 	),
 	q(
-		'u1-p5',
+		'u1-b14',
 		'Solve the following cryptarithmetic problems using constraint satisfaction:',
 		't07#example-cryptarithmetic-puzzles',
-		undefined,
 		[
 			'SEND + MORE = MONEY',
 			'CROSS + ROADS = DANGER',
@@ -455,7 +434,7 @@ export const longQuestions: ExamQuestion[] = [
 		]
 	),
 	q(
-		'u1-p6',
+		'u1-b15',
 		'Solve the tic-tac-toe problem using the minimax algorithm.',
 		't06#minimax-example-2-tic-tac-toe'
 	),
@@ -474,14 +453,12 @@ export const longQuestions: ExamQuestion[] = [
 		'u2-b3',
 		'Construct truth tables for the following and identify each as a tautology, a contradiction or a contingency:',
 		't10#tautology-contradiction-and-contingency',
-		undefined,
 		['(P → Q) ↔ (¬P ∨ Q)', '(P ∧ Q) ∧ ¬P', 'P → (P ∧ Q)']
 	),
 	q(
 		'u2-b4',
 		'Apply the rules of inference to determine whether R can be concluded from the following premises. Show the rule used at each step.',
 		't10#inference-rules',
-		MAY_2025,
 		['P → Q', 'Q → R', 'P']
 	),
 	q(
@@ -508,7 +485,6 @@ export const longQuestions: ExamQuestion[] = [
 		'u2-b9',
 		'Use first-order logic to represent the following statements, and explain each predicate used:',
 		't11#translating-english-into-fol',
-		undefined,
 		[
 			'Every teacher who teaches AI is an expert in Machine Learning.',
 			'Some students in the class have taken both AI and Data Science courses.',
@@ -524,8 +500,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u2-b11',
 		'Apply exact inference to the burglar alarm Bayesian network to compute P(Burglary | JohnCalls = true, MaryCalls = true). Use the structure of the network to factor the joint probability, and identify the conditional probabilities needed for the calculation.',
-		't14#exact-inference t13#example-the-burglar-alarm',
-		MAY_2025
+		't14#exact-inference t13#example-the-burglar-alarm'
 	),
 	q(
 		'u2-b12',
@@ -548,7 +523,7 @@ export const longQuestions: ExamQuestion[] = [
 		't15#need-for-approximate-inference'
 	),
 	q(
-		'u2-p1',
+		'u2-b16',
 		'Solve the burglar alarm problem using a Bayesian network.',
 		't13#example-the-burglar-alarm t14#exact-inference'
 	),
@@ -566,8 +541,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u3-b3',
 		'Explain supervised learning, unsupervised learning and reinforcement learning with suitable algorithms and real-time examples.',
-		't17#types-of-machine-learning t18#two-supervised-tasks t19#unsupervised-learning t20#reinforcement-learning',
-		MAY_2025
+		't17#types-of-machine-learning t18#two-supervised-tasks t19#unsupervised-learning t20#reinforcement-learning'
 	),
 	q(
 		'u3-b4',
@@ -578,7 +552,6 @@ export const longQuestions: ExamQuestion[] = [
 		'u3-b5',
 		'The ages of five customers are recorded as 20, ?, 30, 40 and 50, where "?" is a missing value. Solve the following:',
 		't21#normalisation-and-standardisation',
-		undefined,
 		[
 			'Calculate the mean and use it to fill in the missing value.',
 			'Compute the normalised ages in the range [0, 1].',
@@ -598,8 +571,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u3-b8',
 		'Explain the working principle of gradient descent with a suitable diagram.',
-		't23#gradient-descent',
-		MAY_2025
+		't23#gradient-descent'
 	),
 	q(
 		'u3-b9',
@@ -620,8 +592,7 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u4-b1',
 		'Demonstrate linear regression using the least squares method for single and multiple variables. Problems may also be asked.',
-		't24#least-squares',
-		MAY_2025
+		't24#least-squares'
 	),
 	q(
 		'u4-b2',
@@ -662,14 +633,12 @@ export const longQuestions: ExamQuestion[] = [
 		'u4-b9',
 		'Demonstrate the working of the following with the algorithm, a diagram, merits and demerits (problems may also be asked):',
 		't28#naive-bayes-classifier t30#building-a-tree',
-		MAY_2025,
 		['Naive Bayes classifier (probabilistic generative model)', 'Decision tree']
 	),
 	q(
 		'u4-b10',
 		'Explain the following with the algorithm, a diagram, merits and demerits:',
 		't29#support-vector-machine t31#random-forest',
-		undefined,
 		['Support vector machine (maximum margin classifier)', 'Random forest']
 	),
 	q(
@@ -686,14 +655,12 @@ export const longQuestions: ExamQuestion[] = [
 	q(
 		'u5-b2',
 		'Explain the concept of ensemble learning. Illustrate its techniques with neat diagrams.',
-		't36#ensemble-learning t37#boosting',
-		MAY_2025
+		't36#ensemble-learning t37#boosting'
 	),
 	q(
 		'u5-b3',
 		'Define clustering. Demonstrate the working of K-means clustering with a suitable example. Problems may also be asked.',
-		't38#k-means-clustering t19#clustering',
-		MAY_2025
+		't38#k-means-clustering t19#clustering'
 	),
 	q(
 		'u5-b4',
@@ -708,14 +675,14 @@ export const longQuestions: ExamQuestion[] = [
 	q('u5-b6', 'Explain the Expectation Maximisation (EM) algorithm.', 't40#expectation-maximisation')
 ];
 
-const questions = [...twoMarks, ...longQuestions];
+const questions = [...partA, ...partB];
 
 export const partOf = (id: QuestionId) => id.split('-')[1][0] as QuestionPart;
 
-/** 16-mark questions have a sample outline, not a sample answer */
-export const isLong = (id: QuestionId) => partOf(id) !== 'a';
+/** Part B questions have a sample outline, not a sample answer */
+export const isLong = (id: QuestionId) => partOf(id) === 'b';
 
-/** A3 for u1-a3, and P1 for the first important problem */
+/** A3 for u1-a3 */
 export const questionNumber = (id: QuestionId) => id.split('-')[1].toUpperCase();
 
 /** The file of a sample answer or outline, in this folder */

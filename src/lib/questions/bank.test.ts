@@ -4,11 +4,11 @@ import { pageSections } from '#lib/search/sections';
 import {
 	answerFile,
 	isLong,
-	longQuestions,
+	partB,
 	partOf,
 	questionsForTopic,
 	questionsForUnit,
-	twoMarks
+	partA
 } from './bank';
 import { handwrittenLines } from './length';
 
@@ -23,9 +23,9 @@ const files = import.meta.glob<string>('./unit-*/*.svx', {
 	eager: true
 });
 
-const all = [...twoMarks, ...longQuestions];
-const answers = twoMarks.map((q) => [q.id, files[`./${answerFile(q.id)}`]]);
-const outlines = longQuestions.map((q) => [q.id, files[`./${answerFile(q.id)}`]]);
+const all = [...partA, ...partB];
+const answers = partA.map((q) => [q.id, files[`./${answerFile(q.id)}`]]);
+const outlines = partB.map((q) => [q.id, files[`./${answerFile(q.id)}`]]);
 
 const sectionsOf = (topicId: string) => {
 	const topic = topicById(topicId);
@@ -37,11 +37,11 @@ const sectionsOf = (topicId: string) => {
 describe('exam questions', () => {
 	it('are numbered in order in each unit', () => {
 		for (const unit of [1, 2, 3, 4, 5]) {
-			for (const part of ['a', 'b', 'p']) {
+			for (const part of ['a', 'b']) {
 				const ids = questionsForUnit(unit)
 					.map((q) => q.id)
 					.filter((id) => partOf(id) === part);
-				if (part !== 'p') expect(ids.length).toBeGreaterThan(0);
+				expect(ids.length).toBeGreaterThan(0);
 				expect(ids).toEqual(ids.map((_, i) => `u${unit}-${part}${i + 1}`));
 			}
 		}
@@ -78,14 +78,14 @@ describe('sample answers and outlines', () => {
 			expect.soft(source, file).not.toMatch(/\bmarks? (for|each)\b|\b(one|two|half|1|2) marks?\b/i);
 	});
 
-	it('fit in 10 handwritten lines for two marks, not counting the diagram', () => {
+	it('fit in 10 handwritten lines for Part A, not counting the diagram', () => {
 		for (const [id, source] of answers)
 			expect.soft(handwrittenLines(source), id).toBeLessThanOrEqual(10);
 	});
 });
 
 describe('sample outlines', () => {
-	it('are only for 16-mark questions', () => {
+	it('are only for Part B questions', () => {
 		for (const q of all)
 			expect.soft(files[`./${answerFile(q.id)}`].includes('<OutlinePart'), q.id).toBe(isLong(q.id));
 	});

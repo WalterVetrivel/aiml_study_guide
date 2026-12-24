@@ -35,14 +35,14 @@
 		[
 			{ id: 'key-points', label: 'Key points', icon: KeyRound, on: outline?.keyPoints },
 			{
-				id: 'two-mark-questions',
-				label: 'Two-mark questions',
+				id: 'part-a-questions',
+				label: 'Part A questions',
 				icon: FileQuestionMark,
 				on: questions.some((q) => !isLong(q.id))
 			},
 			{
-				id: 'sixteen-mark-questions',
-				label: '16-mark questions',
+				id: 'part-b-questions',
+				label: 'Part B questions',
 				icon: FilePenLine,
 				on: questions.some((q) => isLong(q.id))
 			},

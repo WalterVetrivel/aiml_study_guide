@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** A line along the bottom of the top bar that grows as the reader goes down a topic page */
+	/** A line along the bottom of the top bar that grows as the reader goes down a long page */
 	import type { Attachment } from 'svelte/attachments';
 	import { onRead } from './onRead';
 

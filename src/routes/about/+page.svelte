@@ -1,109 +1,130 @@
 <script lang="ts">
-	import { ExternalLink } from '@lucide/svelte';
+	import { onDestroy } from 'svelte';
+	import { ExternalLink, TriangleAlert } from '@lucide/svelte';
+	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
+	import { toc } from '#lib/components/layout/toc.svelte';
 	import { href } from '#lib/paths';
 	import photo from './walter-vetrivel.webp';
 	import { BOOKS, SITE_NAME } from '#lib/data/nav';
+
+	let article: HTMLElement | undefined = $state();
+	$effect(() => {
+		if (article) toc.scan(article);
+	});
+	onDestroy(() => toc.clear());
 </script>
 
 <svelte:head>
 	<title>About this guide | {SITE_NAME}</title>
 </svelte:head>
 
-<article class="prose about">
-	<h1>About this guide</h1>
+<div class="about">
+	<article class="prose" bind:this={article}>
+		<h1>About this guide</h1>
 
-	<p>
-		This is a free study guide for the course <strong>
-			Foundations of Artificial Intelligence and Machine Learning
-		</strong>. It explains every topic in the syllabus and in the unit notes, in plain English, with
-		interactive diagrams, key points and quizzes.
-	</p>
+		<p>
+			This is a free study guide for the course <strong>
+				Foundations of Artificial Intelligence and Machine Learning
+			</strong>. It explains every topic in the syllabus and in the unit notes, in plain English,
+			with interactive diagrams, key points and quizzes.
+		</p>
 
-	<h2 id="disclaimer">Disclaimer</h2>
-	<p>
-		This guide helps you study. It is <strong>not an official course resource</strong>. It can
-		contain mistakes, and it cannot replace your prescribed textbooks and class notes. Always check
-		against them. They are the final word for your exams.
-	</p>
-
-	<h2 id="sources">Sources</h2>
-	<p>Topic pages are written from these sources, in this order of priority:</p>
-	<ol>
-		<li><strong>The unit notes and slides</strong> for Units 1 to 5.</li>
-		<li><strong>The prescribed textbooks.</strong> {BOOKS.aima}; {BOOKS.alpaydin}.</li>
-		<li><strong>Other sources,</strong> only to fill gaps, and always cited on the page.</li>
-	</ol>
-	<p>
-		The guide gives section titles as well as numbers, so you can find the same material in other
-		editions of the textbooks.
-	</p>
-
-	<h2 id="author">Site author</h2>
-	<div class="card author">
-		<img src={photo} alt="Walter Vetrivel S" width="440" height="440" />
-		<div>
-			<h3>Walter Vetrivel S</h3>
+		<h2 id="disclaimer" data-toc-group="page">
+			<TriangleAlert size={24} aria-hidden="true" /> Disclaimer
+		</h2>
+		<div class="card disclaimer">
 			<p>
-				Assistant Professor,
-				{@render external(
-					'https://www.linkedin.com/showcase/cse-kiot/posts/',
-					'Department of Computer Science and Engineering'
-				)},
-				{@render external('https://kiot.ac.in', 'Knowledge Institute of Technology, Salem')}
+				<strong>Walter Vetrivel S made this guide using Claude,</strong> an AI assistant. The source materials
+				are the prescribed textbooks and the unit notes.
 			</p>
-			<div class="profiles">
-				<a
-					class="btn"
-					href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					LinkedIn <ExternalLink size={18} aria-hidden="true" />
-				</a>
-				<a
-					class="btn"
-					href="https://github.com/WalterVetrivel/"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					GitHub <ExternalLink size={18} aria-hidden="true" />
-				</a>
+			<p>
+				This guide helps you study. It is <strong>not an official course resource</strong>. It can
+				contain mistakes, and it cannot replace your prescribed textbooks and class notes. Always
+				check against them. They are the final word for your exams.
+			</p>
+		</div>
+
+		<h2 id="sources" data-toc-group="page">Sources</h2>
+		<p>Topic pages are written from these sources, in this order of priority:</p>
+		<ol>
+			<li><strong>The unit notes and slides</strong> for Units 1 to 5.</li>
+			<li><strong>The prescribed textbooks.</strong> {BOOKS.aima}; {BOOKS.alpaydin}.</li>
+			<li><strong>Other sources,</strong> only to fill gaps, and always cited on the page.</li>
+		</ol>
+		<p>
+			The guide gives section titles as well as numbers, so you can find the same material in other
+			editions of the textbooks.
+		</p>
+
+		<h2 id="author" data-toc-group="page">Site author</h2>
+		<div class="card author">
+			<img src={photo} alt="Walter Vetrivel S" width="440" height="440" />
+			<div>
+				<h3>Walter Vetrivel S</h3>
+				<p>
+					Assistant Professor,
+					{@render external(
+						'https://www.linkedin.com/showcase/cse-kiot/posts/',
+						'Department of Computer Science and Engineering'
+					)},
+					{@render external('https://kiot.ac.in', 'Knowledge Institute of Technology, Salem')}
+				</p>
+				<div class="profiles">
+					<a
+						class="btn"
+						href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						LinkedIn <ExternalLink size={18} aria-hidden="true" />
+					</a>
+					<a
+						class="btn"
+						href="https://github.com/WalterVetrivel/"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						GitHub <ExternalLink size={18} aria-hidden="true" />
+					</a>
+				</div>
 			</div>
 		</div>
-	</div>
-	<p>
-		Walter teaches Computer Science and Engineering at Knowledge Institute of Technology, Salem. His
-		subjects include Foundations of AI and ML, Database Management System, and Object-oriented
-		Programming using C++.
-	</p>
-	<p>
-		He has completed NPTEL's Cybersecurity and Privacy and Introduction to Machine Learning courses
-		from IIT Madras, in the top 1% of candidates.
-	</p>
-	<p>
-		Before joining KIOT, he taught IT and management subjects at the University of Canberra,
-		Australia. There he earned a Master of IT and Systems and the WIPRO Outstanding Graduate award.
-	</p>
-	<p>
-		He is interested in AI and cybersecurity, and he enjoys UI design and building web applications.
-		His main passions are theology, technology and teaching.
-	</p>
+		<p>
+			Walter teaches Computer Science and Engineering at Knowledge Institute of Technology, Salem.
+			His subjects include Foundations of AI and ML, Database Management System, and Object-oriented
+			Programming using C++.
+		</p>
+		<p>
+			He has completed NPTEL's Cybersecurity and Privacy and Introduction to Machine Learning
+			courses from IIT Madras, in the top 1% of candidates.
+		</p>
+		<p>
+			Before joining KIOT, he taught IT and management subjects at the University of Canberra,
+			Australia. There he earned a Master of IT and Systems and the WIPRO Outstanding Graduate
+			award.
+		</p>
+		<p>
+			He is interested in AI and cybersecurity, and he enjoys UI design and building web
+			applications. His main passions are theology, technology and teaching.
+		</p>
 
-	<h2 id="saved">What this site remembers</h2>
-	<p>
-		Your browser saves the last topic you read, your quiz scores and your display settings. They
-		stay in this browser and are not sent anywhere. You can delete your scores on the
-		<a href={href('/quiz')}>Quizzes</a> page.
-	</p>
+		<h2 id="saved" data-toc-group="page">What this site remembers</h2>
+		<p>
+			Your browser saves the last topic you read, your quiz scores and your display settings. They
+			stay in this browser and are not sent anywhere. You can delete your scores on the
+			<a href={href('/quiz')}>Quizzes</a> page.
+		</p>
 
-	<h2 id="errors">Reporting mistakes</h2>
-	<p>
-		Please tell your teacher, or open an issue on the
-		<a href="https://github.com/WalterVetrivel/aiml_study_guide/issues" rel="noopener noreferrer">
-			project's GitHub page
-		</a>.
-	</p>
-</article>
+		<h2 id="errors" data-toc-group="page">Reporting mistakes</h2>
+		<p>
+			Please tell your teacher, or open an issue on the
+			<a href="https://github.com/WalterVetrivel/aiml_study_guide/issues" rel="noopener noreferrer">
+				project's GitHub page
+			</a>.
+		</p>
+	</article>
+	<aside><OnThisPage /></aside>
+</div>
 
 {#snippet external(to: string, label: string)}
 	<a href={to} target="_blank" rel="noopener noreferrer">
@@ -112,7 +133,39 @@
 
 <style>
 	.about {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--rightnav-width);
+		gap: var(--space-7);
+		align-items: start;
 		padding: var(--space-4) 0 var(--space-6);
+	}
+
+	aside {
+		position: sticky;
+		top: calc(var(--topbar-height) + var(--space-4));
+		max-height: calc(100dvh - var(--topbar-height) - var(--space-6));
+		overflow-y: auto;
+		scrollbar-width: thin;
+		padding: var(--space-1);
+	}
+
+	#disclaimer {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	#disclaimer :global(svg) {
+		flex: none;
+		color: var(--second-ink);
+	}
+
+	.disclaimer {
+		padding: 18px 22px;
+	}
+
+	.disclaimer p + p {
+		margin-top: var(--space-3);
 	}
 
 	.author {
@@ -144,6 +197,16 @@
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		margin-top: var(--space-4);
+	}
+
+	@media (max-width: 1239px) {
+		.about {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		aside {
+			display: none;
+		}
 	}
 
 	@media (max-width: 559px) {

@@ -125,7 +125,7 @@ Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The top
 - Show the example from the notes first. Keep other correct examples after it.
 - Add a test for every numeric answer in `src/lib/examples/unit-N/examples.test.ts`.
 
-## Two-mark questions
+## Part A questions
 
 `src/lib/questions/bank.ts` lists the Part A questions of every unit, with the topic section that teaches each one. The sample answer to question 3 of Unit 1 is `src/lib/questions/unit-1/a3.svx`. The unit page of the question bank and the topic page both use these files, so an answer is written only once.
 
@@ -134,12 +134,12 @@ Each worked example is one file in `src/lib/examples/unit-N/<name>.svx`. The top
 - When the question asks for a list, advantages or disadvantages, write a short sentence for each item, not only a keyword.
 - For a problem, name the concept, write the formula, put in the numbers, show the steps and give the final answer.
 - Use the wording of the unit notes and the textbooks for definitions and keywords.
-- The answers are samples only. `<SampleWarning />` says so on every page that shows them. Never say how the marks are divided.
+- The answers are samples only. `<SampleWarning />` says so on every page that shows them. Never say how the marks are divided, how many marks a question has, or which exam asked it.
 - Diagrams are data in `sketches.ts`, drawn by `<Sketch>`. Keep them at most 340 wide, and simple enough to copy by hand.
 
-## 16-mark questions
+## Part B questions
 
-`longQuestions` in `src/lib/questions/bank.ts` lists the Part B questions (`u1-b3`) and the important problems (`u1-p1`) of every unit. Each one has a sample outline, such as `src/lib/questions/unit-1/b3.svx`. An outline is a plan, never a full answer.
+`partB` in `src/lib/questions/bank.ts` lists the Part B questions (`u1-b3`) of every unit. The important problems are the last ones. Each one has a sample outline, such as `src/lib/questions/unit-1/b3.svx`. An outline is a plan, never a full answer.
 
 - Start with one or two sentences that say what the question asks for.
 - Then put each part in `<OutlinePart kind="...">`, in this order: `definitions`, `cover`, `formulas` (if there are any), `diagrams` and `examples`.

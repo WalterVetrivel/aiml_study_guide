@@ -18,7 +18,8 @@
 
 	let { onnavigate }: Props = $props();
 
-	const groups: { key: TocGroup; label: string; icon: typeof BookOpen }[] = [
+	const groups: { key: TocGroup; label?: string; icon?: typeof BookOpen }[] = [
+		{ key: 'page' },
 		{ key: 'learn', label: 'Learn', icon: BookOpen },
 		{ key: 'revise', label: 'Revise', icon: Lightbulb },
 		{ key: 'practise', label: 'Practise', icon: GraduationCap }
@@ -26,8 +27,8 @@
 
 	const icons: Record<string, typeof BookOpen> = {
 		'key-points': KeyRound,
-		'two-mark-questions': FileQuestionMark,
-		'sixteen-mark-questions': FilePenLine,
+		'part-a-questions': FileQuestionMark,
+		'part-b-questions': FilePenLine,
 		quiz: ListChecks,
 		'further-reading': BookMarked
 	};
@@ -39,10 +40,12 @@
 		{@const items = toc.items.filter((item) => item.group === group.key)}
 		{#if items.length}
 			<div class="group {group.key}">
-				<p class="group-label">
-					<group.icon size={18} aria-hidden="true" />
-					{group.label}
-				</p>
+				{#if group.label}
+					<p class="group-label">
+						<group.icon size={18} aria-hidden="true" />
+						{group.label}
+					</p>
+				{/if}
 				<div class="line" {@attach marker('a[aria-current]', () => toc.active)}>
 					<ul>
 						{#each items as item (item.id)}

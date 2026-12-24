@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
-	 * The exam questions of a topic, after its key points: two-mark questions with
-	 * sample answers, then 16-mark questions with sample outlines. They come from
+	 * The exam questions of a topic, after its key points: Part A questions with
+	 * sample answers, then Part B questions with sample outlines. They come from
 	 * the +layout.ts of the unit.
 	 */
 	import { page } from '$app/state';
@@ -17,17 +17,19 @@
 	const groups = $derived(
 		[
 			{
-				id: 'two-mark-questions',
-				title: 'Two-mark questions',
+				id: 'part-a-questions',
+				title: 'Part A questions',
+				part: 'part-a',
 				icon: FileQuestionMark,
 				text: 'Answer each question on paper first. Then open the sample answer and compare.',
 				items: questions.filter((q) => !isLong(q.id))
 			},
 			{
-				id: 'sixteen-mark-questions',
-				title: '16-mark questions',
+				id: 'part-b-questions',
+				title: 'Part B questions',
+				part: 'part-b',
 				icon: FilePenLine,
-				text: 'Plan your own answer first. Then open the sample outline and compare. It is a sample only. A full answer is about 5 pages, and it must answer the actual question.',
+				text: 'Plan your own answer first. Then open the sample outline and compare. It is a sample only. A full answer can be about 5 pages, and it must answer the actual question.',
 				items: questions.filter((q) => isLong(q.id))
 			}
 		].filter((group) => group.items.length)
@@ -37,7 +39,7 @@
 {#if topic}
 	{@const unit = unitByNumber(topic.unit)}
 	{#each groups as group, i (group.id)}
-		<section aria-labelledby={group.id}>
+		<section class={group.part} aria-labelledby={group.id}>
 			<h2 id={group.id} data-toc-group="revise">
 				<group.icon size={24} aria-hidden="true" />
 				{group.title}
@@ -81,7 +83,7 @@
 
 	h2 :global(svg) {
 		flex: none;
-		color: var(--second-ink);
+		color: var(--accent-ink);
 	}
 
 	.list {

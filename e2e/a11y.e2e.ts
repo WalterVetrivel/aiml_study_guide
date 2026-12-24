@@ -282,6 +282,7 @@ test('the home page continues the last topic at its section', async ({ page }) =
 	await expect(bar).not.toHaveCSS('transform', 'matrix(0, 0, 0, 1, 0, 0)');
 	await open(page, '/');
 	await expect(bar).toHaveCount(0);
+	await expect(page.getByRole('link', { name: 'Start with Unit 1' })).toHaveCount(0);
 	await page.getByRole('link', { name: 'Continue reading Informed search' }).click();
 	await expect(page).toHaveURL(/informed-search#a-search$/);
 	await expect(page.locator('#a-search')).toBeInViewport();

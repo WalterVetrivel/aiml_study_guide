@@ -351,7 +351,8 @@
 
 /* Section colour helpers: set on any wrapper to recolour accents inside it */
 .accent-unit-1,
-.accent-unit-2 {
+.accent-unit-2,
+.part-a {
 	--accent: var(--first-tint);
 	--accent-ink: var(--first-ink);
 	--accent-strong: var(--first-strong);
@@ -361,7 +362,8 @@
 .accent-unit-3,
 .accent-unit-4,
 .accent-unit-5,
-.accent-highlight {
+.accent-highlight,
+.part-b {
 	--accent: var(--second-tint);
 	--accent-ink: var(--second-ink);
 	--accent-strong: var(--second-strong);
