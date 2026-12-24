@@ -1,4 +1,5 @@
 // Applies the saved colours, light or dark mode, and motion choices before the first paint, so the page never flashes.
+// On the home page it also shows the splash screen from the start.
 (function () {
 	var root = document.documentElement;
 	try {
@@ -17,5 +18,15 @@
 	} catch {
 		root.dataset.theme = 'light';
 		root.dataset.motion = 'full';
+	}
+
+	// This script is in the folder of the home page. A link to a part of the page goes straight there.
+	var home = new URL('.', document.currentScript.src).pathname;
+	if (location.pathname.replace(/\/?$/, '/') === home && !location.hash) {
+		root.dataset.splash = '';
+		// If the scripts of the site do not start, the splash screen must not stay in the way
+		setTimeout(function () {
+			if (!document.querySelector('.splash[open]')) delete root.dataset.splash;
+		}, 8000);
 	}
 })();

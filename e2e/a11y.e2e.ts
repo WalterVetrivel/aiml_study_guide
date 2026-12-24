@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { glossary } from '../src/lib/data/glossary';
-import { open } from './open';
+import { enter, open } from './open';
 
 // These tests look at finished pages. The other files test the pages in motion.
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -123,13 +123,21 @@ for (const { palette, theme } of looks) {
 				route.fulfill({ contentType: 'text/css', body: '' })
 			);
 			await page.goto(path);
+			const check = async () => {
+				const results = await new AxeBuilder({ page })
+					// Without this, axe fetches Fontshare's stylesheet itself, which the site rightly blocks
+					.options({ preload: false })
+					.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+					.analyze();
+				expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+			};
+			if (path === '/') {
+				await page.locator('.splash[open]').waitFor();
+				await check();
+				await enter(page);
+			}
 			await openAll(page);
-			const results = await new AxeBuilder({ page })
-				// Without this, axe fetches Fontshare's stylesheet itself, which the site rightly blocks
-				.options({ preload: false })
-				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-				.analyze();
-			expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+			await check();
 			expect(errors).toEqual([]);
 		});
 	}

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const MAIN_TESTS = ['**/interactions.e2e.ts', '**/navigation.e2e.ts'];
+const MAIN_TESTS = ['**/interactions.e2e.ts', '**/navigation.e2e.ts', '**/splash.e2e.ts'];
 
 export default defineConfig({
 	webServer: { command: 'npm run build && npm run preview', port: 4173, reuseExistingServer: true },

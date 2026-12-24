@@ -13,6 +13,7 @@
 	import { attempts } from '#lib/stores/attempts.svelte';
 	import { pageTurn } from '#lib/stores/pageTurn.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
+	import { splash } from '#lib/stores/splash';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { units, SITE_NAME, SITE_TAGLINE } from '#lib/data/nav';
 
@@ -24,7 +25,10 @@
 		reading.load();
 		attempts.load();
 	};
-	onMount(loadSaved);
+	onMount(() => {
+		loadSaved();
+		splash.entered = true;
+	});
 
 	const accent = $derived(
 		units.find((u) => page.url.pathname.includes(`/${u.slug}`))?.accent ?? 'accent-unit-1'

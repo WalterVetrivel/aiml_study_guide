@@ -70,13 +70,14 @@ e2e/              Playwright tests
 
 ## Style
 
-The look is a paper background with flat buttons, thin lines and very soft shadows. Every corner is 4 px (`--radius`). There are three colour themes, each with a light and a dark mode: _Sunset_ (orange and aubergine), the default, _Meadow_ (green and blue), and _Day_ and _Night_ (red, blue and near-black). Change them in `tokens.css`; components never type in a colour, and `npm run check:style` checks this. It also finds gradients, which buttons and cards do not have. Unit tests check the contrast of all six sets of colours.
+The look is a paper background with flat buttons, thin lines and very soft shadows. Every corner is 4 px (`--radius`). There are three colour themes, each with a light and a dark mode: _Autumn_ (orange and aubergine), the default, _Summer_ (green and blue), and _Winter_ (red, blue and near-black). In the code they are `sunset`, `meadow` and `sky`, the names that readers' browsers have saved. Change them in `tokens.css`; components never type in a colour, and `npm run check:style` checks this. It also finds gradients, which buttons and cards do not have. Unit tests check the contrast of all six sets of colours.
 
 - Pale colours (`--first-tint`, `--second-tint`, `--note`) go behind `--ink` text. Strong colours (`--first-strong`, `--second-strong`) go behind `--on-strong` text. `--accent` follows the section: the first colour for Units 1 and 2, the second for Units 3 to 5.
 - Right and wrong answers use `--correct` and `--incorrect`, and map colouring uses the `--map-` colours. These mean the same in every theme, so never use the first or second colour for them.
 - In diagrams, solid second colour with a thick outline is the current step, pale second colour with a dashed outline is waiting, pale first colour is finished, solid first colour is the answer, and red with a dashed outline is removed. Use the outline as well as the colour.
 - Movement is in `motion.css`. Take its times from the `--dur-` tokens and multiply its distances by `--move`. Reduce motion sets both to 0.
 - A card that is a link has the class `lift`. The chosen item of a menu or a group of options is a block that slides, made by `marker` in `components/ui/marker.svelte.ts`. Every button has an icon.
+- The splash screen (`pages/Splash.svelte`) opens each time the guide is entered at the home page. `theme-init.js` shows it before the first paint. Its scenery (`pages/Scenery.svelte`) then flies into the hero.
 - A new page opens at its top. For a moment it is a skeleton (`skeleton.css` and `stores/pageTurn.svelte.ts`), so nobody sees it scroll.
 
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component.

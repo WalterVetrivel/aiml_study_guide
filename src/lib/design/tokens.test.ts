@@ -23,12 +23,12 @@ const night = block(":root[data-palette='sky'][data-theme='dark']");
 
 /** The colours in the order the browser applies them */
 const looks: Record<string, Tokens> = {
-	'Sunset, light': light,
-	'Sunset, dark': { ...light, ...dark },
-	'Meadow, light': { ...light, ...meadow },
-	'Meadow, dark': { ...light, ...dark, ...meadow, ...meadowDark },
-	Day: { ...light, ...sky },
-	Night: { ...light, ...dark, ...sky, ...night }
+	'Autumn, light': light,
+	'Autumn, dark': { ...light, ...dark },
+	'Summer, light': { ...light, ...meadow },
+	'Summer, dark': { ...light, ...dark, ...meadow, ...meadowDark },
+	'Winter, light': { ...light, ...sky },
+	'Winter, dark': { ...light, ...dark, ...sky, ...night }
 };
 
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -107,5 +107,21 @@ describe.each(Object.entries(looks))('%s', (_, t) => {
 		for (let i = 1; i <= 5; i++)
 			expect(ratio(`--series-${i}`, '--surface'), `series ${i}`).toBeGreaterThanOrEqual(3);
 		expect(ratio('--ink', '--seq-high')).toBeGreaterThanOrEqual(4.5);
+	});
+});
+
+describe('the small pictures of the themes', () => {
+	it.each([
+		['.mini-sunset', 'Autumn, light', '--day-star'],
+		['.mini-meadow', 'Summer, light', '--day-star'],
+		['.mini-sky', 'Winter, light', '--day-star'],
+		[":root[data-theme='dark'] .mini-sunset", 'Autumn, dark', '--night-star'],
+		[":root[data-theme='dark'] .mini-meadow", 'Summer, dark', '--night-star'],
+		[":root[data-theme='dark'] .mini-sky", 'Winter, dark', '--night-star']
+	])('%s has the colours of %s', (selector, look, star) => {
+		const mini = block(selector);
+		expect(mini['--mini-sky']).toBe(looks[look]['--sky']);
+		expect(mini['--mini-star']).toBe(looks[look][star]);
+		for (const i of [1, 2, 3, 4]) expect(mini[`--mini-hill-${i}`]).toBe(looks[look][`--hill-${i}`]);
 	});
 });

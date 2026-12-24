@@ -53,6 +53,12 @@ await Promise.all(
 		const page = await context.newPage();
 		for (const path of only.length ? only : PAGES) {
 			await page.goto(site + path, { waitUntil: 'networkidle' });
+			// Past the splash screen of the home page
+			if (path === '/') {
+				await page.locator('.splash[open]').press('Escape');
+				await page.locator('.splash').waitFor({ state: 'detached' });
+				await page.waitForTimeout(1000);
+			}
 			await page.evaluate(() => document.fonts.ready);
 			const file = `${path.slice(1).replaceAll('/', '_') || 'home'}-${name}.png`;
 			await page.screenshot({ path: join(out, file), fullPage: true });
