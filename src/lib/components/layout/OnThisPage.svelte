@@ -1,14 +1,13 @@
 <script lang="ts">
 	import {
-		KeyRound,
-		Lightbulb,
-		ListChecks,
+		BookMarked,
 		BookOpen,
 		GraduationCap,
-		Compass,
-		BookMarked,
-		Video
+		KeyRound,
+		Lightbulb,
+		ListChecks
 	} from '@lucide/svelte';
+	import { marker } from '#lib/components/ui/marker.svelte';
 	import { toc, type TocGroup } from './toc.svelte';
 
 	interface Props {
@@ -20,20 +19,14 @@
 	const groups: { key: TocGroup; label: string; icon: typeof BookOpen }[] = [
 		{ key: 'learn', label: 'Learn', icon: BookOpen },
 		{ key: 'revise', label: 'Revise', icon: Lightbulb },
-		{ key: 'practise', label: 'Practise', icon: GraduationCap },
-		{ key: 'explore', label: 'Explore further', icon: Compass }
+		{ key: 'practise', label: 'Practise', icon: GraduationCap }
 	];
 
-	const iconFor = (id: string) =>
-		id === 'key-points'
-			? KeyRound
-			: id === 'quiz'
-				? ListChecks
-				: id === 'further-reading'
-					? BookMarked
-					: id === 'related-videos'
-						? Video
-						: null;
+	const icons: Record<string, typeof BookOpen> = {
+		'key-points': KeyRound,
+		quiz: ListChecks,
+		'further-reading': BookMarked
+	};
 </script>
 
 <nav class="otp" aria-label="On this page">
@@ -43,65 +36,83 @@
 		{#if items.length}
 			<div class="group {group.key}">
 				<p class="group-label">
-					<group.icon size={16} aria-hidden="true" />
+					<group.icon size={18} aria-hidden="true" />
 					{group.label}
 				</p>
-				<ul>
-					{#each items as item (item.id)}
-						{@const Icon = iconFor(item.id)}
-						<li class:sub={item.level === 3}>
-							<a
-								href={`#${item.id}`}
-								aria-current={toc.active === item.id ? 'location' : undefined}
-								onclick={onnavigate}
-							>
-								{#if Icon}<Icon size={15} aria-hidden="true" />{/if}
-								{item.text}
-							</a>
-						</li>
-					{/each}
-				</ul>
+				<div class="line" {@attach marker('a[aria-current]', () => toc.active)}>
+					<ul>
+						{#each items as item (item.id)}
+							{@const Icon = icons[item.id]}
+							<li>
+								<a
+									href={`#${item.id}`}
+									aria-current={toc.active === item.id ? 'location' : undefined}
+									onclick={onnavigate}
+								>
+									{#if Icon}<Icon size={18} aria-hidden="true" />{/if}
+									<span>{item.text}</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</div>
 			</div>
 		{/if}
 	{/each}
 </nav>
 
 <style>
-	.otp {
-		padding: var(--space-3);
-		border: var(--border);
-		border-radius: var(--radius);
-		background: var(--surface);
-		font-size: var(--text-small);
+	.title {
+		margin-bottom: 14px;
+		font-size: 1.0625rem;
+		font-weight: 700;
 	}
 
-	.title {
-		padding: 0 var(--space-2);
-		margin-bottom: var(--space-2);
-		font-size: var(--text-body);
-		font-weight: 600;
+	.group {
+		--tone: var(--second-ink);
+		--wash: var(--second-tint);
+	}
+
+	.learn {
+		--tone: var(--first-ink);
+		--wash: var(--first-tint);
 	}
 
 	.group + .group {
-		margin-top: var(--space-3);
-		padding-top: var(--space-3);
+		margin-top: 20px;
+		padding-top: 20px;
 		border-top: var(--border);
 	}
 
 	.group-label {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		gap: 6px;
-		padding: 1px var(--space-2);
-		margin-bottom: var(--space-1);
-		color: var(--first-ink);
+		gap: var(--space-2);
+		margin-bottom: var(--space-2);
+		color: var(--tone);
+		font-size: var(--text-small);
 		font-weight: 700;
 	}
 
-	.revise .group-label,
-	.practise .group-label,
-	.explore .group-label {
-		color: var(--second-ink);
+	.line {
+		position: relative;
+		margin-left: var(--space-2);
+	}
+
+	.line::before {
+		content: '';
+		position: absolute;
+		inset: 0 auto 0 0;
+		width: 1px;
+		background: var(--edge);
+		opacity: 0.55;
+	}
+
+	/* Only its left edge shows, over the line */
+	.line > :global(.marker) {
+		margin-left: -1px;
+		border-left: 3px solid var(--tone);
+		border-radius: 2px;
 	}
 
 	ul {
@@ -111,31 +122,45 @@
 	}
 
 	a {
+		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 6px;
-		padding: 5px var(--space-2);
-		border-radius: var(--radius);
-		color: var(--ink);
-		font-weight: 500;
+		gap: 10px;
+		min-height: 40px;
+		padding: 7px 10px 7px 18px;
+		border-radius: 0 var(--radius) var(--radius) 0;
+		color: var(--ink-muted);
+		font-size: 0.9375rem;
 		line-height: 1.35;
 		text-decoration: none;
+		transition:
+			color var(--dur-hover) var(--ease),
+			background-color var(--dur-hover) var(--ease),
+			padding var(--dur-hover) var(--ease);
 	}
 
-	li.sub a {
-		padding-left: var(--space-5);
-		color: var(--ink-muted);
-		font-weight: 400;
+	a :global(svg) {
+		flex: none;
 	}
 
 	a:hover {
-		background: var(--surface-muted);
+		padding-left: calc(18px + 4px * var(--move));
+		background: var(--wash);
 		color: var(--ink);
 	}
 
-	a[aria-current='location'],
-	li.sub a[aria-current='location'] {
-		background: var(--accent);
-		color: var(--ink);
+	a[aria-current] {
+		color: var(--tone);
+		font-weight: 600;
+	}
+
+	a:focus-visible {
+		outline-offset: -3px;
+	}
+
+	@media (max-width: 1239px) {
+		a {
+			min-height: 44px;
+		}
 	}
 </style>

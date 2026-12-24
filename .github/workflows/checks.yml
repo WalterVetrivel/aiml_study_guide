@@ -34,9 +34,9 @@ jobs:
           BASE_PATH: /${{ github.event.repository.name }}
       - name: Build
         run: npm run build
-      - name: Install browser for accessibility tests
-        run: npx playwright install --with-deps chromium
+      - name: Install the browsers for the tests
+        run: npx playwright install --with-deps chromium firefox webkit
       - name: Make the revision sheet PDFs
         run: npm run pdfs
-      - name: Accessibility and layout tests
+      - name: Accessibility, layout and navigation tests
         run: npm run test:e2e

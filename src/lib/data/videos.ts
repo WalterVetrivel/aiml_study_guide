@@ -1,8 +1,8 @@
-import type { ExternalLink } from '#lib/components/content/ExploreFurther.svelte';
+import type { ExternalLink } from '#lib/components/content/FurtherReading.svelte';
 
 /**
  * Videos chosen by the course teacher, listed by topic id (see nav.ts).
- * Each topic page shows its list under "Related videos" after the quiz.
+ * Each topic page shows its list under "Videos" in Further reading.
  * This is the one place to add, change or remove a video: no page needs editing.
  *
  * To add a video, copy an entry into the topic's list:

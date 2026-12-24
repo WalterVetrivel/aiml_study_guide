@@ -4,6 +4,8 @@
 	 * keywords. Pass the code as a plain string; indentation is kept. Keywords
 	 * are found by splitting on words, so no HTML is ever rendered from the text.
 	 */
+	import CodeWindow from './CodeWindow.svelte';
+
 	interface Props {
 		/** The algorithm's name, for example "Breadth-first search" */
 		title: string;
@@ -12,7 +14,7 @@
 		note?: string;
 	}
 
-	let { title, code, note }: Props = $props();
+	let { title: name, code, note }: Props = $props();
 	const uid = $props.id();
 
 	const KEYWORDS = new Set([
@@ -64,49 +66,40 @@
 </script>
 
 <figure class="pseudo" aria-labelledby={`${uid}-t`} data-toc-skip>
-	<figcaption id={`${uid}-t`}><span class="tag">Algorithm</span> {title}</figcaption>
-	<!-- A wide algorithm scrolls sideways, so the list must be reachable by keyboard -->
-	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<ol tabindex="0" aria-label={`${title}, ${lines.length} lines`}>
-		{#each lines as line, i (i)}
-			<li>
-				<code class="line l{line.indent}">
-					{#each line.tokens as tok, j (j)}{#if tok.k}<b>
-								{tok.t}
-							</b>{:else}{tok.t}{/if}{/each}{#if line.note}<span class="comment">
-							{line.note}
-						</span>{/if}
-				</code>
-			</li>
-		{/each}
-	</ol>
-	{#if note}<p class="note">{note}</p>{/if}
+	<CodeWindow text={() => code.replace(/^\n+|\s+$/g, '')}>
+		{#snippet title()}
+			<figcaption id={`${uid}-t`}><span class="tag">Algorithm</span> {name}</figcaption>
+		{/snippet}
+		<!-- A wide algorithm scrolls sideways, so the list must be reachable by keyboard -->
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<ol tabindex="0" aria-label={`${name}, ${lines.length} lines`}>
+			{#each lines as line, i (i)}
+				<li>
+					<code class="line l{line.indent}">
+						{#each line.tokens as tok, j (j)}{#if tok.k}<b>
+									{tok.t}
+								</b>{:else}{tok.t}{/if}{/each}{#if line.note}<span class="comment">
+								{line.note}
+							</span>{/if}
+					</code>
+				</li>
+			{/each}
+		</ol>
+		{#if note}<p class="note">{note}</p>{/if}
+	</CodeWindow>
 </figure>
 
 <style>
-	.pseudo {
-		overflow: hidden;
-		border: var(--border);
-		border-radius: var(--radius);
-		background: var(--terminal);
-		color: var(--terminal-ink);
-		box-shadow: var(--shadow-card);
-	}
-
 	figcaption {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-1) var(--space-2);
-		padding: var(--space-2) var(--space-4);
-		border-bottom: var(--border);
-		background: var(--surface-muted);
-		color: var(--ink);
-		font-weight: 600;
 	}
 
 	.tag {
 		background: var(--accent);
+		color: var(--ink);
 	}
 
 	ol {
@@ -124,12 +117,23 @@
 		outline-offset: -3px;
 	}
 
+	li {
+		padding-right: var(--space-2);
+		border-radius: 3px;
+		transition: background-color var(--dur-hover) var(--ease);
+	}
+
+	li:hover {
+		background: var(--terminal-hover);
+	}
+
 	li::marker {
 		color: var(--terminal-muted);
 		font-size: 0.8em;
 	}
 
 	.line {
+		padding: 0;
 		display: block;
 		white-space: pre;
 		font-family: inherit;

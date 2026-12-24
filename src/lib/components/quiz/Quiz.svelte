@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick, type Snippet } from 'svelte';
+	import { flip } from 'svelte/animate';
 	import {
 		ListChecks,
 		Check,
@@ -14,6 +15,9 @@
 	} from '@lucide/svelte';
 	import type { QuizQuestion } from './types';
 	import { grade, type Response } from './grade';
+	import { settings } from '#lib/stores/settings.svelte';
+	import ScoreDial from './ScoreDial.svelte';
+	import { slidePanes } from './slidePanes';
 
 	interface Props {
 		questions: QuizQuestion[];
@@ -28,7 +32,7 @@
 
 	let {
 		questions,
-		title = 'Quiz',
+		title = 'Quick quiz',
 		praise = 'Well done. You have this topic covered.',
 		onnew,
 		details
@@ -41,6 +45,8 @@
 	let results = $state<boolean[]>([]);
 	let response = $state<Response>(null);
 	let order = $state<number[]>([]);
+	/** 1 when the next question comes in from the right, -1 when the quiz goes back to the start */
+	let direction = 1;
 
 	const q = $derived(questions[index]);
 	const correct = $derived(checked ? grade(q, q.type === 'order' ? order : response) : false);
@@ -57,30 +63,47 @@
 		reset();
 	});
 
+	let stage: HTMLElement | undefined = $state();
 	let actions: HTMLElement | undefined = $state();
 	let legend: HTMLElement | undefined = $state();
 	let summary: HTMLElement | undefined = $state();
+	const panes = slidePanes(() => stage);
 
 	async function check() {
+		const before = panes.height();
 		checked = true;
 		results[index] = grade(q, q.type === 'order' ? order : response);
 		// The button that was pressed is gone, so keep the keyboard in the quiz
 		await tick();
-		actions?.querySelector('button')?.focus();
+		panes.resize(before);
+		actions?.querySelector('button')?.focus({ preventScroll: true });
 	}
 
 	async function next() {
+		direction = 1;
+		const leaving = panes.leave();
 		if (index < questions.length - 1) index += 1;
 		else finished = true;
-		await tick();
-		(finished ? summary : legend)?.focus();
+		await arrive(leaving);
 	}
 
-	function restart() {
+	/** Slides the new question or the score in, and moves the keyboard to it */
+	async function arrive(leaving: ReturnType<typeof panes.leave>) {
+		await tick();
+		panes.enter(leaving, direction);
+		(finished ? summary : legend)?.focus({ preventScroll: true });
+		// On a phone, the top of a long question can be above the window
+		if (stage && stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'start' });
+	}
+
+	async function restart() {
+		direction = -1;
+		const leaving = panes.leave();
 		results = [];
 		finished = false;
 		index = 0;
 		reset();
+		await arrive(leaving);
 	}
 
 	function toggleMultiple(i: number) {
@@ -114,181 +137,194 @@
 </script>
 
 <section class="quiz" aria-labelledby="quiz">
-	<h2 id="quiz" data-toc-group="revise" data-toc-label="Quiz">
+	<h2 id="quiz" data-toc-group="revise" data-toc-label="Quick quiz">
 		<ListChecks size={24} aria-hidden="true" />
 		{title}
 	</h2>
 
 	<div class="window">
-		{#if !finished}<p class="bar">Question {index + 1} of {questions.length}</p>{/if}
+		<p class="bar">
+			{finished ? 'Your score' : `Question ${index + 1} of ${questions.length}`}
+		</p>
 		<div class="steps" aria-hidden="true">
 			{#each questions as item, i (item.id)}
-				<span class:done={finished || i < index} class:now={!finished && i === index}></span>
+				<span
+					class:ok={results[i] === true}
+					class:bad={results[i] === false}
+					class:now={!finished && i === index && !checked}
+				></span>
 			{/each}
 		</div>
-		<div class="body">
-			{#if finished}
-				<div class="summary" role="status" tabindex="-1" bind:this={summary}>
-					<p class="score">You scored {score} out of {questions.length}.</p>
-					<p>
-						{score === questions.length
-							? praise
-							: 'Read the sections for the questions you missed, then try again.'}
-					</p>
-					{@render details?.(results)}
-					<ol class="review">
-						{#each questions as item, i (item.id)}
-							<li class={results[i] ? 'ok' : 'bad'}>
-								{#if results[i]}<CircleCheck size={16} aria-hidden="true" />{:else}<CircleX
-										size={16}
-										aria-hidden="true"
-									/>{/if}
-								<span>{item.prompt}</span>
-								{#if !results[i] && item.section}<a
-										href={item.section}
-										target={onnew && '_blank'}
-										rel={onnew && 'noopener'}
-									>
-										Review<span class="visually-hidden">
-											: {item.prompt}{onnew ? ' (opens in a new tab)' : ''}
-										</span>
-									</a>{/if}
-							</li>
-						{/each}
-					</ol>
-					<div class="actions">
-						{#if onnew}
-							<button type="button" class="btn primary" onclick={onnew}>
-								<Settings2 size={18} aria-hidden="true" /> Make a new quiz
-							</button>
-						{/if}
-						<button type="button" class="btn" class:primary={!onnew} onclick={restart}>
-							<RotateCcw size={18} aria-hidden="true" /> Start again
-						</button>
-					</div>
-				</div>
-			{:else}
-				<fieldset disabled={checked}>
-					<legend tabindex="-1" bind:this={legend}>{q.prompt}</legend>
-
-					{#if q.type === 'single'}
-						<div class="options">
-							{#each q.options ?? [] as option, i (i)}
-								<label class="option {markOf(i)}">
-									<input type="radio" name={`${uid}-${q.id}`} value={i} bind:group={response} />
-									{@render badge(markOf(i))}
-									<span>{option}</span>
-								</label>
-							{/each}
+		<div class="stage" bind:this={stage}>
+			<div class="body">
+				{#if finished}
+					<div class="summary" role="status" tabindex="-1" bind:this={summary}>
+						<div class="total">
+							<ScoreDial {score} total={questions.length} />
+							<div>
+								<p class="score">You scored {score} out of {questions.length}.</p>
+								<p>
+									{score === questions.length
+										? praise
+										: 'Read the sections for the questions you missed, then try again.'}
+								</p>
+							</div>
 						</div>
-					{:else if q.type === 'multiple'}
-						<p class="hint">Choose all that apply.</p>
-						<div class="options">
-							{#each q.options ?? [] as option, i (i)}
-								{@const chosen = Array.isArray(response) && response.includes(i)}
-								<label class="option {markOf(i)}">
-									<input type="checkbox" checked={chosen} onchange={() => toggleMultiple(i)} />
-									{@render badge(markOf(i) || (chosen ? 'chosen' : ''))}
-									<span>{option}</span>
-								</label>
-							{/each}
-						</div>
-					{:else if q.type === 'numeric'}
-						<label class="numeric">
-							<span>Your answer</span>
-							<input type="text" inputmode="decimal" bind:value={response} autocomplete="off" />
-						</label>
-					{:else if q.type === 'order'}
-						<p class="hint">Use the arrows to put the steps in order, first at the top.</p>
-						<ol class="order">
-							{#each order as optionIndex, pos (optionIndex)}
-								{@const mark = checked
-									? (q.answer as number[])[pos] === optionIndex
-										? 'right'
-										: 'wrong'
-									: ''}
-								<li class={mark}>
-									<span class="badge" aria-hidden="true"></span>
-									<span class="step">{q.options?.[optionIndex]}</span>
-									<span class="moves">
-										<button
-											type="button"
-											class="btn icon-only quiet"
-											aria-label={`Move "${q.options?.[optionIndex]}" up`}
-											disabled={pos === 0 || checked}
-											onclick={() => move(pos, -1)}
+						{@render details?.(results)}
+						<ol class="review">
+							{#each questions as item, i (item.id)}
+								<li class={results[i] ? 'ok' : 'bad'}>
+									{#if results[i]}<CircleCheck size={16} aria-hidden="true" />{:else}<CircleX
+											size={16}
+											aria-hidden="true"
+										/>{/if}
+									<span>{item.prompt}</span>
+									{#if !results[i] && item.section}<a
+											href={item.section}
+											target={onnew && '_blank'}
+											rel={onnew && 'noopener'}
 										>
-											<ChevronUp size={16} aria-hidden="true" />
-										</button>
-										<button
-											type="button"
-											class="btn icon-only quiet"
-											aria-label={`Move "${q.options?.[optionIndex]}" down`}
-											disabled={pos === order.length - 1 || checked}
-											onclick={() => move(pos, 1)}
-										>
-											<ChevronDown size={16} aria-hidden="true" />
-										</button>
-									</span>
+											Review<span class="visually-hidden">
+												: {item.prompt}{onnew ? ' (opens in a new tab)' : ''}
+											</span>
+										</a>{/if}
 								</li>
 							{/each}
 						</ol>
-					{/if}
-				</fieldset>
-
-				<div class="feedback" role="status" aria-live="polite">
-					{#if checked}
-						<div class={correct ? 'result ok' : 'result bad'}>
-							<p class="verdict">
-								{#if correct}<CircleCheck size={20} aria-hidden="true" /> Correct{:else}<CircleX
-										size={20}
-										aria-hidden="true"
-									/> Not quite{/if}
-							</p>
-							<p>{q.explanation}</p>
-							{#if q.type === 'order' && !correct}
-								<p>
-									Correct order: {(q.answer as number[])
-										.map((i) => q.options?.[i])
-										.join(', then ')}.
-								</p>
+						<div class="actions">
+							{#if onnew}
+								<button type="button" class="btn primary" onclick={onnew}>
+									<Settings2 size={18} aria-hidden="true" /> Make a new quiz
+								</button>
 							{/if}
-							{#if q.type === 'numeric' && !correct}
-								<p>The answer is {q.answer}.</p>
-							{/if}
-							{#if q.section}<p>
-									<a href={q.section} target={onnew && '_blank'} rel={onnew && 'noopener'}>
-										Read the section again{#if onnew}<span class="visually-hidden">
-												(opens in a new tab)
-											</span>{/if}
-									</a>
-								</p>{/if}
+							<button type="button" class="btn" class:primary={!onnew} onclick={restart}>
+								<RotateCcw size={18} aria-hidden="true" /> Start again
+							</button>
 						</div>
-					{/if}
-				</div>
+					</div>
+				{:else}
+					<fieldset disabled={checked}>
+						<legend tabindex="-1" bind:this={legend}>{q.prompt}</legend>
 
-				<div class="actions" bind:this={actions}>
-					{#if !checked}
-						<button type="button" class="btn primary" onclick={check} disabled={!canCheck}>
-							<Check size={18} aria-hidden="true" /> Check answer
-						</button>
-					{:else}
-						<button type="button" class="btn primary" onclick={next}>
-							<ArrowRight size={18} aria-hidden="true" />
-							{index < questions.length - 1 ? 'Next question' : 'See my score'}
-						</button>
-					{/if}
-					{#if onnew}
-						<button type="button" class="btn" onclick={onnew}>
-							<Settings2 size={18} aria-hidden="true" /> Leave this quiz
-						</button>
-					{:else}
-						<button type="button" class="btn" onclick={restart}>
-							<RotateCcw size={18} aria-hidden="true" /> Start again
-						</button>
-					{/if}
-				</div>
-			{/if}
+						{#if q.type === 'single'}
+							<div class="options">
+								{#each q.options ?? [] as option, i (i)}
+									<label class="option {markOf(i)}">
+										<input type="radio" name={`${uid}-${q.id}`} value={i} bind:group={response} />
+										{@render badge(markOf(i))}
+										<span>{option}</span>
+									</label>
+								{/each}
+							</div>
+						{:else if q.type === 'multiple'}
+							<p class="hint">Choose all that apply.</p>
+							<div class="options">
+								{#each q.options ?? [] as option, i (i)}
+									{@const chosen = Array.isArray(response) && response.includes(i)}
+									<label class="option {markOf(i)}">
+										<input type="checkbox" checked={chosen} onchange={() => toggleMultiple(i)} />
+										{@render badge(markOf(i) || (chosen ? 'chosen' : ''))}
+										<span>{option}</span>
+									</label>
+								{/each}
+							</div>
+						{:else if q.type === 'numeric'}
+							<label class="numeric">
+								<span>Your answer</span>
+								<input type="text" inputmode="decimal" bind:value={response} autocomplete="off" />
+							</label>
+						{:else if q.type === 'order'}
+							<p class="hint">Use the arrows to put the steps in order, first at the top.</p>
+							<ol class="order">
+								{#each order as optionIndex, pos (optionIndex)}
+									{@const mark = checked
+										? (q.answer as number[])[pos] === optionIndex
+											? 'right'
+											: 'wrong'
+										: ''}
+									<li class={mark} animate:flip={{ duration: settings.reduceMotion ? 0 : 260 }}>
+										<span class="badge" aria-hidden="true"></span>
+										<span class="step">{q.options?.[optionIndex]}</span>
+										<span class="moves">
+											<button
+												type="button"
+												class="btn icon-only quiet"
+												aria-label={`Move "${q.options?.[optionIndex]}" up`}
+												disabled={pos === 0 || checked}
+												onclick={() => move(pos, -1)}
+											>
+												<ChevronUp size={16} aria-hidden="true" />
+											</button>
+											<button
+												type="button"
+												class="btn icon-only quiet"
+												aria-label={`Move "${q.options?.[optionIndex]}" down`}
+												disabled={pos === order.length - 1 || checked}
+												onclick={() => move(pos, 1)}
+											>
+												<ChevronDown size={16} aria-hidden="true" />
+											</button>
+										</span>
+									</li>
+								{/each}
+							</ol>
+						{/if}
+					</fieldset>
+
+					<div class="feedback" role="status" aria-live="polite">
+						{#if checked}
+							<div class={correct ? 'result ok' : 'result bad'}>
+								<p class="verdict">
+									{#if correct}<CircleCheck size={20} aria-hidden="true" /> Correct{:else}<CircleX
+											size={20}
+											aria-hidden="true"
+										/> Not quite{/if}
+								</p>
+								<p>{q.explanation}</p>
+								{#if q.type === 'order' && !correct}
+									<p>
+										Correct order: {(q.answer as number[])
+											.map((i) => q.options?.[i])
+											.join(', then ')}.
+									</p>
+								{/if}
+								{#if q.type === 'numeric' && !correct}
+									<p>The answer is {q.answer}.</p>
+								{/if}
+								{#if q.section}<p>
+										<a href={q.section} target={onnew && '_blank'} rel={onnew && 'noopener'}>
+											Read the section again{#if onnew}<span class="visually-hidden">
+													(opens in a new tab)
+												</span>{/if}
+										</a>
+									</p>{/if}
+							</div>
+						{/if}
+					</div>
+
+					<div class="actions" bind:this={actions}>
+						{#if !checked}
+							<button type="button" class="btn primary" onclick={check} disabled={!canCheck}>
+								<Check size={18} aria-hidden="true" /> Check answer
+							</button>
+						{:else}
+							<button type="button" class="btn primary" onclick={next}>
+								{index < questions.length - 1 ? 'Next question' : 'See my score'}
+								<ArrowRight size={18} aria-hidden="true" />
+							</button>
+						{/if}
+						{#if onnew}
+							<button type="button" class="btn" onclick={onnew}>
+								<Settings2 size={18} aria-hidden="true" /> Leave this quiz
+							</button>
+						{:else}
+							<button type="button" class="btn" onclick={restart}>
+								<RotateCcw size={18} aria-hidden="true" /> Start again
+							</button>
+						{/if}
+					</div>
+				{/if}
+			</div>
 		</div>
 	</div>
 </section>
@@ -322,37 +358,60 @@
 	.window {
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
 
 	.bar {
-		padding: var(--space-2) var(--space-5);
-		background: var(--surface-muted);
+		padding: 14px 22px 10px;
 		font-weight: 600;
 	}
 
 	.steps {
 		display: flex;
-		gap: 2px;
-		background: var(--surface-muted);
+		gap: clamp(1px, 0.3vw, 4px);
+		padding: 0 22px;
 	}
 
 	.steps span {
 		flex: 1;
-		height: 4px;
+		height: 6px;
+		border-radius: 3px;
 		background: var(--line);
-		transition: background-color var(--dur-step) var(--ease);
+		transition:
+			background-color var(--dur-step) var(--ease),
+			transform var(--dur-play) var(--spring);
 	}
 
-	.steps .done,
 	.steps .now {
 		background: var(--second-ink);
+		transform: scaleY(calc(1 + 0.35 * var(--move)));
+	}
+
+	.steps .ok {
+		background: var(--correct);
+	}
+
+	.steps .bad {
+		background: var(--incorrect);
+	}
+
+	/* The old question leaves over the new one, so the card shows only what is inside it */
+	.stage {
+		position: relative;
+		overflow: hidden;
+		scroll-margin-top: calc(var(--topbar-height) + 72px);
+	}
+
+	.stage > :global(.leaving) {
+		position: absolute;
+		inset: 0 0 auto;
 	}
 
 	.body {
-		padding: var(--space-5);
+		grid-template-columns: minmax(0, 1fr);
+		padding: 20px 22px 22px;
 		display: grid;
 		gap: var(--space-4);
 	}
@@ -379,7 +438,7 @@
 
 	.options {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: 10px;
 		counter-reset: option;
 	}
@@ -389,19 +448,23 @@
 		display: flex;
 		align-items: center;
 		gap: 14px;
-		min-height: 58px;
-		padding: var(--space-2) var(--space-4) var(--space-2) 10px;
+		min-height: 54px;
+		padding: var(--space-2) var(--space-4) var(--space-2) 9px;
 		border: var(--border-control);
 		border-radius: var(--radius);
 		background: var(--button);
-		box-shadow: var(--shadow-button);
+		box-shadow: var(--shadow-soft);
 	}
 
 	.option {
 		position: relative;
 		counter-increment: option;
 		cursor: pointer;
-		transition: transform var(--dur-press) var(--ease);
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			border-color var(--dur-hover) var(--ease),
+			box-shadow var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
 	}
 
 	/* The real input covers the whole card, so it takes clicks, taps and keys */
@@ -432,12 +495,14 @@
 		content: counter(option, upper-alpha) / '';
 	}
 
-	.option:hover {
-		background: var(--button-hover);
+	fieldset:enabled .option:hover {
+		border-color: var(--second-ink);
+		box-shadow: var(--shadow-lift);
+		transform: translateX(calc(5px * var(--move)));
 	}
 
-	.option:active {
-		transform: scale(calc(1 - 0.02 * var(--move)));
+	fieldset:enabled .option:active {
+		transform: scale(calc(1 - 0.01 * var(--move)));
 	}
 
 	.badge {
@@ -490,7 +555,8 @@
 		}
 	}
 
-	.option:has(input:checked) {
+	.option:has(input:checked),
+	fieldset:enabled .option:has(input:checked) {
 		border-color: var(--second-ink);
 		background: var(--second-tint);
 		box-shadow: inset 0 0 0 1px var(--second-ink);
@@ -520,7 +586,7 @@
 	}
 
 	fieldset:disabled .right .badge {
-		background: var(--correct-strong);
+		background: var(--correct);
 		color: var(--on-strong);
 	}
 
@@ -593,16 +659,19 @@
 
 	.result {
 		padding: var(--space-3) var(--space-4);
-		border: 1px solid var(--correct);
 		border-radius: var(--radius);
 		background: var(--correct-tint);
+		animation: pop-in 300ms var(--ease);
 		display: grid;
 		gap: var(--space-2);
 	}
 
 	.result.bad {
-		border-color: var(--incorrect);
 		background: var(--incorrect-tint);
+	}
+
+	.verdict :global(svg) {
+		animation: pop 500ms var(--spring);
 	}
 
 	.verdict {
@@ -637,6 +706,13 @@
 		outline: none;
 	}
 
+	.total {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-5);
+	}
+
 	.score {
 		font-size: var(--text-section);
 		font-weight: 600;
@@ -654,6 +730,14 @@
 		display: flex;
 		gap: var(--space-3);
 		align-items: baseline;
+		margin: 0 calc(-1 * var(--space-2));
+		padding: var(--space-1) var(--space-2);
+		border-radius: var(--radius-small);
+		transition: background-color var(--dur-hover) var(--ease);
+	}
+
+	.review li:hover {
+		background: var(--surface-muted);
 	}
 
 	.review :global(svg) {

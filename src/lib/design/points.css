@@ -1,0 +1,100 @@
+/*
+ * Key points, on topic pages and revision sheets: each point has a tick in a
+ * circle. The marks are drawn here, so the Markdown stays a plain list.
+ */
+.points ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.points ul > li {
+	position: relative;
+	padding: 9px 0 9px 38px;
+	transition: transform var(--dur-hover) var(--ease);
+}
+
+.points ul > li + li {
+	margin: 0;
+	border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.points ul > li::before {
+	content: '';
+	position: absolute;
+	top: 10px;
+	left: 0;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--second-strong);
+	transition: transform var(--dur-play) var(--spring);
+}
+
+/* Two sides of a small box, turned to make a tick */
+.points ul > li::after {
+	content: '';
+	position: absolute;
+	top: 15px;
+	left: 8.5px;
+	width: 7px;
+	height: 12px;
+	border: solid var(--on-strong);
+	border-width: 0 2.4px 2.4px 0;
+	transform: rotate(42deg);
+	clip-path: inset(-3px);
+	transition: clip-path 320ms var(--ease) 120ms;
+}
+
+/* The ticks are drawn one after another when the list comes into view */
+.points.waiting ul > li::before {
+	transform: scale(0);
+}
+
+.points.waiting ul > li::after {
+	clip-path: inset(-3px 100% -3px -3px);
+}
+
+.points.drawing ul > li:nth-child(2)::before,
+.points.drawing ul > li:nth-child(2)::after {
+	transition-delay: 110ms;
+}
+
+.points.drawing ul > li:nth-child(3)::before,
+.points.drawing ul > li:nth-child(3)::after {
+	transition-delay: 220ms;
+}
+
+.points.drawing ul > li:nth-child(4)::before,
+.points.drawing ul > li:nth-child(4)::after {
+	transition-delay: 330ms;
+}
+
+.points.drawing ul > li:nth-child(n + 5)::before,
+.points.drawing ul > li:nth-child(n + 5)::after {
+	transition-delay: 440ms;
+}
+
+@media print {
+	/* Browsers leave out backgrounds on paper, so the tick itself is dark */
+	.points ul > li {
+		padding: 0 0 0 5mm;
+	}
+
+	.points ul > li + li {
+		border-top: 0;
+	}
+
+	.points ul > li::before {
+		display: none;
+	}
+
+	.points ul > li::after {
+		top: 0.6mm;
+		left: 1mm;
+		width: 1.4mm;
+		height: 2.6mm;
+		border-color: var(--second-ink);
+		border-width: 0 1.2pt 1.2pt 0;
+	}
+}

@@ -32,14 +32,14 @@ npm run pdfs       # make the PDF of each revision sheet in build/pdf, after a b
 ```sh
 npm run lint           # Prettier and ESLint
 npm run check          # svelte-check (types)
-npm run check:content  # no course codes anywhere; every <Term> is in the glossary
+npm run check:content  # no course codes anywhere; every <Term> is in the glossary; every topic has an introduction
 npm run check:style    # colours and sizes come from the design tokens
 npm run test:unit      # Vitest
-npm run test:e2e       # Playwright + axe accessibility tests (light and dark), and no sideways scroll at 320 px
+npm run test:e2e       # Playwright: accessibility with axe, no sideways scroll at 320 px, navigation and quizzes
 npm run verify         # everything above except the e2e tests, then a build
 ```
 
-Pull requests run all of these in the **Checks** workflow.
+Pull requests run all of these in the **Checks** workflow. There, the navigation and quiz tests also run in Firefox and in WebKit, the engine of Safari.
 
 ## Deploying
 
@@ -51,25 +51,27 @@ Every push to `main` runs the **Deploy to GitHub Pages** workflow. It builds the
 src/
   lib/
     components/   layout, content (callouts, terms, key points), quiz, ui, unit pages
-    data/         nav.ts (units, topics, order), glossary.ts, labs.ts, videos.ts
-    design/       tokens.css (every colour, size and time), base.css, code.css, motion.css
+    data/         nav.ts (units, topics, order), introductions.ts, glossary.ts, labs.ts, videos.ts
+    design/       tokens.css (every colour, size and time), base.css, code.css, motion.css, points.css, skeleton.css
     examples/     one worked example per file, shown on its topic page and in Worked problems
     revision/     the key points of each topic, shown on its topic page and on the revision sheet
     templates/    Topic.svelte, the layout every topic page uses
     viz/          core (stepper, figure, sliders) and charts
   routes/         one folder per page; topic pages are .svx files
 static/           favicon, theme-init.js (applies the saved theme before first paint)
-scripts/          check-content.mjs, check-style.mjs, make-pdfs.mjs, screenshots.mjs
+scripts/          check-content.mjs, check-style.mjs, make-pdfs.mjs, outlines.ts, screenshots.mjs
 e2e/              Playwright tests
 ```
 
 ## Style
 
-The look is a paper background with raised buttons and 4 px corners. There are two colour themes, each with a light and a dark mode: _Sunset_ (orange and aubergine), the default, and _Meadow_ (green and blue). Change them in `tokens.css`; components never type in a colour, and `npm run check:style` checks this. Unit tests check the contrast of all four sets of colours.
+The look is a paper background with flat buttons, thin lines and very soft shadows. Corners are 4, 6 or 8 px (`--radius-small`, `--radius`, `--radius-card`). There are two colour themes, each with a light and a dark mode: _Sunset_ (orange and aubergine), the default, and _Meadow_ (green and blue). Change them in `tokens.css`; components never type in a colour, and `npm run check:style` checks this. It also finds gradients, which buttons and cards do not have. Unit tests check the contrast of all four sets of colours.
 
 - Pale colours (`--first-tint`, `--second-tint`, `--note`) go behind `--ink` text. Strong colours (`--first-strong`, `--second-strong`) go behind `--on-strong` text. `--accent` follows the section: the first colour for Units 1 and 2, the second for Units 3 to 5.
 - Right and wrong answers use `--correct` and `--incorrect`, and map colouring uses the `--map-` colours. These mean the same in every theme, so never use the first or second colour for them.
 - In diagrams, solid second colour with a thick outline is the current step, pale second colour with a dashed outline is waiting, pale first colour is finished, solid first colour is the answer, and red with a dashed outline is removed. Use the outline as well as the colour.
-- Multiply playful movements by `--move`, so that Reduce motion turns them off.
+- Movement is in `motion.css`. Take its times from the `--dur-` tokens and multiply its distances by `--move`. Reduce motion sets both to 0.
+- A card that is a link has the class `lift`. The chosen item of a menu or a group of options is a block that slides, made by `marker` in `components/ui/marker.svelte.ts`. Every button has an icon.
+- A new page opens at its top. For a moment it is a skeleton (`skeleton.css` and `stores/pageTurn.svelte.ts`), so nobody sees it scroll.
 
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component.

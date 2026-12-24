@@ -58,6 +58,7 @@
 		align-items: center;
 		padding: var(--space-3) var(--space-4);
 		text-decoration: none;
+		transition: background-color var(--dur-hover) var(--ease);
 	}
 
 	.row:hover {
@@ -75,9 +76,14 @@
 		width: 36px;
 		height: 36px;
 		border-radius: var(--radius);
-		background: var(--accent);
-		color: var(--ink);
+		background: var(--accent-strong);
+		color: var(--on-strong);
 		font-weight: 600;
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.row:hover .index {
+		transform: scale(calc(1 + 0.1 * var(--move)));
 	}
 
 	.text {

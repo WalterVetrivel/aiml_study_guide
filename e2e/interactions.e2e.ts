@@ -69,10 +69,12 @@ test.describe('keyword tooltip', () => {
 test.describe('quiz', () => {
 	test('every question type can be answered with the keyboard', async ({ page }) => {
 		await open(page, '/styleguide');
-		const quiz = page.getByRole('region', { name: 'Quiz' });
+		const quiz = page.getByRole('region', { name: 'Quick quiz' });
 		const press = async (name: string) => {
 			await quiz.getByRole('button', { name }).focus();
 			await page.keyboard.press('Enter');
+			// The last question has slid away
+			await expect(quiz.locator('.leaving')).toHaveCount(0);
 		};
 
 		// One answer
@@ -111,7 +113,7 @@ test.describe('quiz', () => {
 
 	test('a wrong choice is marked beside the right one', async ({ page }) => {
 		await open(page, '/styleguide');
-		const quiz = page.getByRole('region', { name: 'Quiz' });
+		const quiz = page.getByRole('region', { name: 'Quick quiz' });
 		await quiz.getByRole('radio', { name: 'A stack' }).click();
 		await quiz.getByRole('button', { name: 'Check answer' }).click();
 		await expect(quiz.locator('.option.wrong')).toContainText('A stack');
@@ -169,37 +171,45 @@ test.describe('colour themes', () => {
 	const paper = (page: Page) =>
 		page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper'));
 
+	/** The radio button is hidden inside its label, so the click goes to the label */
+	const choose = (page: Page, name: string) =>
+		page.locator('label:visible').filter({ hasText: name }).click();
+
 	test('Sunset is the default, and the choice of Meadow is remembered', async ({ page }) => {
 		await open(page, '/');
 		const sunset = await paper(page);
-		const choice = page.getByRole('switch', { name: 'Green and blue colours' });
-		await expect(choice).not.toBeChecked();
-		await choice.click();
-		await expect(choice).toBeChecked();
+		const meadow = page.getByRole('radio', { name: 'Meadow' });
+		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
+		await choose(page, 'Meadow');
+		await expect(meadow).toBeChecked();
 		expect(await paper(page)).not.toBe(sunset);
 
 		await open(page, '/unit-1');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
-		await expect(choice).toBeChecked();
-		await choice.click();
-		expect(await paper(page)).toBe(sunset);
+		await expect(meadow).toBeChecked();
+		await meadow.focus();
+		await page.keyboard.press('ArrowLeft');
+		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
+		await expect.poll(() => paper(page)).toBe(sunset);
 	});
 
 	test('dark mode is a separate choice', async ({ page }) => {
 		await open(page, '/');
-		await page.getByRole('switch', { name: 'Green and blue colours' }).click();
-		await page.getByRole('switch', { name: 'Dark' }).click();
+		await choose(page, 'Meadow');
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await choose(page, 'Dark');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 	});
 
-	test('on a phone the switch is in the menu', async ({ page }) => {
+	test('on a phone the options are in the menu', async ({ page }) => {
 		await page.setViewportSize({ width: 360, height: 740 });
 		await open(page, '/');
-		const choice = page.getByRole('switch', { name: 'Green and blue colours' });
-		await expect(choice).toHaveCount(0);
+		const meadow = page.getByRole('radio', { name: 'Meadow' });
+		await expect(meadow).toHaveCount(0);
 		await page.getByRole('button', { name: 'Open navigation' }).click();
-		await choice.click();
+		await expect(meadow).toHaveCount(1);
+		await choose(page, 'Meadow');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 	});
 });

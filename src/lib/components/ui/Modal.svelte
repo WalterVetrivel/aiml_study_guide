@@ -51,14 +51,6 @@
 		box-shadow: var(--shadow-overlay);
 	}
 
-	.modal[open] {
-		animation: modal-in var(--dur-tip) var(--ease);
-	}
-
-	.modal::backdrop {
-		background: var(--backdrop);
-	}
-
 	.head {
 		display: flex;
 		justify-content: space-between;
@@ -121,11 +113,5 @@
 		border-radius: var(--radius);
 		background: var(--accent);
 		font-weight: 600;
-	}
-
-	@keyframes modal-in {
-		from {
-			opacity: 0;
-		}
 	}
 </style>

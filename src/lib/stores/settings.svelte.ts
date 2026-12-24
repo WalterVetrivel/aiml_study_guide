@@ -4,9 +4,9 @@
  */
 import { browser } from '$app/env';
 
-type Theme = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 /** Sunset (orange and aubergine) is the default; Meadow is green and blue */
-type Palette = 'sunset' | 'meadow';
+export type Palette = 'sunset' | 'meadow';
 type Motion = 'full' | 'reduce';
 
 function read<T extends string>(key: 'theme' | 'motion' | 'palette', fallback: T): T {
@@ -40,14 +40,6 @@ class Settings {
 		this.motion = motion;
 		document.documentElement.dataset.motion = motion;
 		localStorage.setItem('motion', motion);
-	}
-
-	toggleTheme() {
-		this.setTheme(this.theme === 'dark' ? 'light' : 'dark');
-	}
-
-	togglePalette() {
-		this.setPalette(this.palette === 'meadow' ? 'sunset' : 'meadow');
 	}
 
 	toggleMotion() {

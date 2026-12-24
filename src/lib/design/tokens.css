@@ -49,23 +49,24 @@
 	--accent-ink: var(--first-ink);
 	--accent-strong: var(--first-strong);
 
-	/* Buttons: a slight gradient with a light top edge */
-	--button: linear-gradient(#ffffff, #f4efeb);
-	--button-hover: linear-gradient(#ffffff, #fde4da);
-	--button-active: #f4efeb;
-	--button-main: linear-gradient(#c94615, #b83b10);
-	--button-main-hover: linear-gradient(#b83b10, #a5340d);
-	--button-main-active: #98300c;
-	--button-main-edge: #98300c;
-	--button-on: linear-gradient(#6a1c63, #7f2877);
-	--button-on-edge: #5e2750;
-	--top-edge: #ffffff;
+	/* Buttons: one flat colour for each state */
+	--button: var(--surface);
+	--button-hover: var(--first-tint);
+	--button-main: var(--first-strong);
+	--button-main-hover: color-mix(in oklab, var(--first-strong) 88%, #000000);
+	--button-on: var(--second-strong);
 
 	/* Terminal windows for code and algorithms, dark in every theme */
 	--terminal: #300a24;
 	--terminal-ink: #f6ecf2;
 	--terminal-muted: #cdb6c5;
 	--terminal-line: #54304a;
+	--terminal-bar: color-mix(in srgb, var(--terminal) 86%, #ffffff);
+	--terminal-hover: #ffffff12;
+	/* The window buttons of a terminal, lit while the pointer is over it */
+	--dot-1: #e95420;
+	--dot-2: #f0b429;
+	--dot-3: #73b84c;
 	--code-keyword: #ff9bcf;
 	--code-function: #9accf5;
 	--code-string: #a8dc84;
@@ -103,18 +104,24 @@
 	--hill-4: #5e2750;
 	--bark: #2c001e;
 
+	/* The two halves of the dot beside each theme's name, the same in every look */
+	--swatch-sunset-1: #e95420;
+	--swatch-sunset-2: #77216f;
+	--swatch-meadow-1: #4f8a30;
+	--swatch-meadow-2: #1f5f99;
+
 	/* Borders, corners and shadows */
 	--border: 1px solid var(--line);
 	--border-small: 1px solid var(--line);
 	--border-control: 1px solid var(--edge);
-	--radius: 4px;
-	--shadow-card: 0 2px 6px #2c001e08, 0 12px 32px #2c001e12;
-	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #2c001e17;
-	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #2c001e1f;
-	--shadow-button-main: inset 0 1px 0 #ffffff33, 0 1px 2px #2c001e17;
+	--radius-small: 4px;
+	--radius: 6px;
+	--radius-card: 8px;
+	/* Cards and buttons at rest, and while the pointer lifts them */
+	--shadow-soft: 0 1px 2px #2c001e14;
+	--shadow-lift: 0 2px 4px #2c001e0f, 0 6px 16px #2c001e17;
+	--shadow-card: var(--shadow-soft);
 	--shadow-paper: #2c001e24;
-	--shadow-pressed: inset 0 1px 3px #00000033;
-	--shadow-bar: 0 1px 2px #2c001e08, 0 2px 6px #2c001e0d;
 	--shadow-overlay: 0 4px 12px #2c001e14, 0 20px 48px #2c001e24;
 	--backdrop: #00000080;
 
@@ -130,10 +137,10 @@
 
 	/* Layout */
 	--measure: 72ch;
-	--sidebar-width: 264px;
+	--sidebar-width: 272px;
 	--sidebar-rail: 64px;
-	--rightnav-width: 232px;
-	--topbar-height: 64px;
+	--rightnav-width: 248px;
+	--topbar-height: 60px;
 
 	/* Type */
 	--font-sans: 'Google Sans', system-ui, sans-serif;
@@ -145,21 +152,22 @@
 	--text-sub: 1.125rem;
 	--text-section: 1.5625rem;
 	--text-page: 2.375rem;
-	--text-display: 2.5rem;
 	--leading-body: 1.6;
 	--leading-tight: 1.2;
 
 	/* Motion */
-	--dur-press: 120ms;
-	--dur-hover: 160ms;
+	--dur-press: 100ms;
+	--dur-hover: 180ms;
 	--dur-tip: 120ms;
-	--dur-step: 240ms;
+	--dur-step: 280ms;
 	--dur-play: 400ms;
 	--ease: cubic-bezier(0.2, 0, 0, 1);
 	/* Goes a little too far and settles, for icons and badges */
 	--spring: linear(0, 0.36 12%, 0.86 26%, 1.08 38%, 1.11 45%, 1.03 60%, 0.99 74%, 1);
 	/* Multiplies every playful movement; Reduce motion sets it to 0 */
 	--move: 1;
+	/* How long the skeleton of a new page shows, read by stores/pageTurn.svelte.ts */
+	--dur-skeleton: 420ms;
 
 	/* Charts: next-door colours in this order pass a colour-blindness check */
 	--chart-grid: var(--line);
@@ -193,11 +201,6 @@
 	--incorrect: #ffabbb;
 	--incorrect-tint: #4d1a28;
 
-	--button: linear-gradient(#3b2b36, #2d2029);
-	--button-hover: linear-gradient(#3b2b36, #4d2414);
-	--button-active: #2d2029;
-	--top-edge: #ffffff17;
-
 	--sky: #2c001e;
 	--sun: #f3d9cc;
 	--hill-1: #4d1738;
@@ -217,7 +220,8 @@
 	--map-blue-ink: #93c6f0;
 	--map-blue-tint: #1c374d;
 
-	--shadow-card: 0 12px 32px #00000044;
+	--shadow-soft: 0 1px 2px #0000004d;
+	--shadow-lift: 0 2px 4px #00000047, 0 8px 20px #00000057;
 	--shadow-overlay: 0 20px 48px #00000088;
 
 	--series-1: #a873c9;
@@ -248,15 +252,6 @@
 	--correct: #3b7522;
 	--incorrect: #a5291f;
 	--incorrect-tint: #fbe6e2;
-	--button: linear-gradient(#ffffff, #edf1e7);
-	--button-hover: linear-gradient(#ffffff, #e2f0d6);
-	--button-active: #edf1e7;
-	--button-main: linear-gradient(#48802b, #3a6f20);
-	--button-main-hover: linear-gradient(#427827, #33641b);
-	--button-main-active: #335f1c;
-	--button-main-edge: #305c1a;
-	--button-on: linear-gradient(#1b568d, #22659f);
-	--button-on-edge: #174a79;
 	--terminal: #10201b;
 	--terminal-ink: #dff0df;
 	--terminal-muted: #a9b8ab;
@@ -272,12 +267,9 @@
 	--hill-3: #86b65c;
 	--hill-4: #4f8a30;
 	--bark: #5b4632;
-	--shadow-card: 0 2px 6px #1d382808, 0 12px 32px #1d382812;
-	--shadow-button: inset 0 1px 0 var(--top-edge), 0 1px 2px #1d382817;
-	--shadow-button-hover: inset 0 1px 0 var(--top-edge), 0 3px 8px #1d38281f;
-	--shadow-button-main: inset 0 1px 0 #ffffff33, 0 1px 2px #1d382817;
+	--shadow-soft: 0 1px 2px #1d382814;
+	--shadow-lift: 0 2px 4px #1d38280f, 0 6px 16px #1d382817;
 	--shadow-paper: #0a2a3a24;
-	--shadow-bar: 0 1px 2px #1d382808, 0 2px 6px #1d38280d;
 	--shadow-overlay: 0 4px 12px #1d382814, 0 20px 48px #1d382824;
 	--series-1: #2170b8;
 	--series-3: #8a4fa3;
@@ -304,9 +296,6 @@
 	--correct: #a0d47d;
 	--incorrect: #ffb0a6;
 	--incorrect-tint: #47211d;
-	--button: linear-gradient(#2f3731, #232a25);
-	--button-hover: linear-gradient(#2f3731, #293d1f);
-	--button-active: #232a25;
 	--sky: #15242e;
 	--sun: #cdd6d3;
 	--hill-1: #1c3a4b;
@@ -320,7 +309,8 @@
 	--series-1: #4a92cf;
 	--series-3: #a873c9;
 	--seq-high: #2f6ea5;
-	--shadow-card: 0 12px 32px #00000044;
+	--shadow-soft: 0 1px 2px #0000004d;
+	--shadow-lift: 0 2px 4px #00000047, 0 8px 20px #00000057;
 	--shadow-overlay: 0 20px 48px #00000088;
 }
 
@@ -330,6 +320,7 @@
 	--dur-tip: 0ms;
 	--dur-step: 0ms;
 	--dur-play: 0ms;
+	--dur-skeleton: 0ms;
 	--move: 0;
 }
 

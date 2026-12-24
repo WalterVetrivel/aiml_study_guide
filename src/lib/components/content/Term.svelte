@@ -125,12 +125,16 @@
 		text-decoration-thickness: 2px;
 		text-underline-offset: 4px;
 		cursor: help;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			text-underline-offset var(--dur-hover) var(--ease);
 	}
 
 	.trigger:hover,
 	.trigger[aria-expanded='true'] {
 		background: var(--second-tint);
 		color: var(--ink);
+		text-underline-offset: 3px;
 	}
 
 	/* Fixed, so that a scrolling table cannot cut it off */
@@ -158,12 +162,13 @@
 
 	.tip.shown {
 		display: block;
-		animation: show var(--dur-tip) var(--ease);
+		animation: show var(--dur-hover) var(--ease);
 	}
 
 	@keyframes show {
 		from {
 			opacity: 0;
+			transform: translateY(calc(5px * var(--move)));
 		}
 	}
 

@@ -1,11 +1,30 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
+
+const MAIN_TESTS = ['**/interactions.e2e.ts', '**/navigation.e2e.ts'];
 
 export default defineConfig({
 	webServer: { command: 'npm run build && npm run preview', port: 4173, reuseExistingServer: true },
 	use: {
-		baseURL: 'http://localhost:4173',
-		// Use a locally installed Chromium when one is provided
-		launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}
+		baseURL: 'http://localhost:4173'
 	},
+	projects: [
+		{
+			name: 'chromium',
+			use: {
+				...devices['Desktop Chrome'],
+				// Use a locally installed Chromium when one is provided
+				launchOptions: process.env.CHROMIUM_PATH
+					? { executablePath: process.env.CHROMIUM_PATH }
+					: {}
+			}
+		},
+		// The main tests also run in the engines of Firefox and Safari, on GitHub
+		...(process.env.CI
+			? [
+					{ name: 'firefox', use: devices['Desktop Firefox'], testMatch: MAIN_TESTS },
+					{ name: 'webkit', use: devices['Desktop Safari'], testMatch: MAIN_TESTS }
+				]
+			: [])
+	],
 	testMatch: '**/*.e2e.{ts,js}'
 });

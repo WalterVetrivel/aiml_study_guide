@@ -111,7 +111,7 @@
 	}
 
 	.rule.fires {
-		border-color: var(--button-on-edge);
+		border-color: var(--second-strong);
 		background: var(--button-on);
 		color: var(--on-strong);
 	}

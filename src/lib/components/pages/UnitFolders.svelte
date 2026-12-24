@@ -13,10 +13,13 @@
 
 	const uid = $props.id();
 	let chosen = $state(0);
+	/** The first panel is there from the start, so it does not move */
+	let moved = $state(false);
 	const tabs: HTMLButtonElement[] = $state([]);
 	const panels: HTMLElement[] = $state([]);
 
 	async function choose(i: number) {
+		moved = true;
 		chosen = i;
 		await tick();
 		// On a phone the topics can be below the screen
@@ -36,12 +39,13 @@
 		}[e.key];
 		if (target === undefined) return;
 		e.preventDefault();
+		moved = true;
 		chosen = target;
 		tabs[target]?.focus();
 	}
 </script>
 
-<div class="window">
+<div class="window" class:moved>
 	<div class="folders" role="tablist" aria-labelledby="units">
 		{#each units as unit, i (unit.id)}
 			<button
@@ -108,7 +112,7 @@
 <style>
 	.window {
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -134,6 +138,22 @@
 		font: inherit;
 		line-height: 1.3;
 		cursor: pointer;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			border-color var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
+	}
+
+	.folder > :global(svg) {
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.folder:hover > :global(svg) {
+		transform: translateY(calc(-4px * var(--move))) scale(calc(1 + 0.05 * var(--move)));
+	}
+
+	.folder:active {
+		transform: scale(calc(1 - 0.03 * var(--move)));
 	}
 
 	.folder:hover {
@@ -153,6 +173,11 @@
 	.panel {
 		padding: var(--space-4) var(--space-5) var(--space-5);
 		scroll-margin-block: calc(var(--topbar-height) + var(--space-4)) var(--space-4);
+	}
+
+	/* The panel of the chosen folder comes up as it opens */
+	.moved .panel {
+		animation: rise var(--dur-step) var(--ease);
 	}
 
 	.head {
@@ -200,6 +225,9 @@
 		font-weight: 500;
 		line-height: 1.3;
 		text-decoration: none;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
 	}
 
 	.topic :global(svg) {
@@ -207,6 +235,7 @@
 	}
 
 	a.topic:hover {
+		transform: translateX(calc(4px * var(--move)));
 		background: var(--accent);
 	}
 

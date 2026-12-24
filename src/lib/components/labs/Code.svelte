@@ -4,53 +4,21 @@
 	 * scrolls sideways on small screens, so its region takes keyboard focus.
 	 */
 	import type { Snippet } from 'svelte';
-	import { Copy } from '@lucide/svelte';
-	import { toasts } from '#lib/components/ui/toast.svelte';
+	import CodeWindow from '#lib/components/content/CodeWindow.svelte';
 
 	let { children }: { children: Snippet } = $props();
 	let region: HTMLElement | undefined = $state();
-
-	async function copy() {
-		await navigator.clipboard.writeText(region?.querySelector('pre')?.textContent ?? '');
-		toasts.show('Code copied');
-	}
 </script>
 
-<div class="window">
-	<div class="bar">
-		<span>Python</span>
-		<button type="button" class="btn quiet" onclick={copy}>
-			<Copy size={16} aria-hidden="true" /> Copy
-		</button>
-	</div>
+<CodeWindow text={() => region?.querySelector('pre')?.textContent ?? ''}>
+	{#snippet title()}Python{/snippet}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div class="scroll" role="region" aria-label="Python code" tabindex="0" bind:this={region}>
 		{@render children()}
 	</div>
-</div>
+</CodeWindow>
 
 <style>
-	.window {
-		overflow: hidden;
-		border: var(--border);
-		border-radius: var(--radius);
-		background: var(--terminal);
-		box-shadow: var(--shadow-card);
-	}
-
-	.bar {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 2px var(--space-1) 2px var(--space-4);
-		background: var(--surface-muted);
-		font-weight: 600;
-	}
-
-	.bar .btn {
-		min-height: 36px;
-	}
-
 	.scroll {
 		overflow-x: auto;
 	}

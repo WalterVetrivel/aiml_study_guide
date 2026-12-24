@@ -17,9 +17,18 @@ id: t04
 
 The `id` links the page to its entry in `nav.ts`. The title, summary, unit and textbook references come from there. Add `title`, `summary` or `refs` to the frontmatter only to override them.
 
+### Introduction and outcomes
+
+The top of the page has a short introduction, a list called "After this page you can", and links to the sections. Write the first two in `src/lib/data/introductions.ts`, under the id of the topic. The links come from the `##` headings of the page.
+
+- The introduction is two sentences: what the topic is, and what the page covers.
+- Give three to five outcomes. Each one starts with a verb, such as Define, Calculate, Trace or Compare, and the page must teach it.
+
+`npm run check:content` fails when a ready topic has no introduction or outcomes.
+
 ### Further reading
 
-Some topics have good outside reading. List it in the frontmatter, and the template adds a **Further reading** section after the quiz, under "Explore further" in the On this page menu. Leave the list out when there is nothing worth adding.
+Every topic page ends with a **Further reading** section. It lists the textbook sections from `refs` in `nav.ts`, the lab exercise on the topic, if there is one, and the outside links. Some topics have good outside reading. List it in the frontmatter. Leave the list out when there is nothing worth adding.
 
 ```yaml
 ---
@@ -36,7 +45,7 @@ reading:
 
 Videos are chosen by the course teacher only. Do not add videos when writing a page.
 
-All videos live in one file, `src/lib/data/videos.ts`, listed by topic id. Add an entry to a topic's list and its page shows a **Related videos** section after the quiz; no page needs editing. The file has a copy-ready example at the top.
+All videos live in one file, `src/lib/data/videos.ts`, listed by topic id. Add an entry to a topic's list and its page shows the videos in **Further reading**; no page needs editing. The file has a copy-ready example at the top.
 
 ```ts
 export const topicVideos: Record<string, ExternalLink[]> = {
@@ -81,7 +90,9 @@ Svelte blocks such as `{#snippet}` do not work inside Markdown. Put that markup 
 2. An **In short** callout at the end of long sections.
 3. `<KeyPoints>` near the end.
 4. `<Quiz>` last in the Markdown.
-5. Further reading (from the frontmatter) and Related videos (from `videos.ts`), if any, appear after the quiz.
+5. Further reading appears after the quiz by itself.
+
+The page starts with its introduction, so do not repeat it at the top of the Markdown.
 
 Every algorithm has an interactive `Figure` with a step-through or chart, and a table alternative.
 
@@ -124,7 +135,7 @@ The questions of a topic are in `quiz.ts` next to its page. The master quiz at `
 
 ## Key points
 
-The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`, and the unit's revision sheet shows it with the other topics. The PDF is made from the sheet, so there is nothing else to edit. Keep tables to four short columns, so that they fit the printed page.
+The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Write it as a plain Markdown list; the style adds a tick to each point. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`, and the unit's revision sheet shows it with the other topics. The PDF is made from the sheet, so there is nothing else to edit. Keep tables to four short columns, so that they fit the printed page.
 
 ## Lab pages
 

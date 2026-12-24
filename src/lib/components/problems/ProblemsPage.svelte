@@ -80,7 +80,7 @@
 	header {
 		padding: var(--space-5);
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -143,7 +143,7 @@
 		padding: var(--space-1);
 	}
 
-	@media (max-width: 1199px) {
+	@media (max-width: 1239px) {
 		.layout {
 			grid-template-columns: minmax(0, 1fr);
 		}

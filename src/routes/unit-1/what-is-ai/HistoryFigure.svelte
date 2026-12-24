@@ -189,11 +189,11 @@
 	}
 
 	.era:hover {
-		box-shadow: var(--shadow-button-hover);
+		box-shadow: var(--shadow-lift);
 	}
 
 	.era[aria-pressed='true'] {
-		border: 1px solid var(--button-on-edge);
+		border: 1px solid var(--second-strong);
 		background: var(--button-on);
 		color: var(--on-strong);
 	}

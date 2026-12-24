@@ -1,0 +1,112 @@
+/*
+ * A new page as a skeleton, for a moment (stores/pageTurn.svelte.ts). The real page
+ * is already in place: its boxes stay, and its text and pictures turn into bars, so
+ * nothing moves when the content appears.
+ */
+main.enter > :not(.topic),
+main.enter > .topic > .header,
+main.enter .main-col > *,
+main.enter .rightnav {
+	animation: rise 420ms var(--ease) backwards;
+}
+
+main.enter > .page-bar + *,
+main.enter > .topic > .header {
+	animation-delay: 60ms;
+}
+
+main.enter .main-col > *,
+main.enter .rightnav {
+	animation-delay: 120ms;
+}
+
+main.skeleton {
+	--bone: color-mix(in oklab, var(--ink) 11%, var(--surface));
+	--glow: color-mix(in oklab, var(--ink) 4%, var(--surface));
+}
+
+main.skeleton :is(*, *::before, *::after) {
+	transition: none !important;
+}
+
+/* Text becomes a soft bar on each line */
+main.skeleton
+	:is(
+		h1,
+		h2,
+		h3,
+		p,
+		legend,
+		caption,
+		dt,
+		dd,
+		th,
+		td,
+		figcaption,
+		label,
+		.title,
+		.desc,
+		.tag,
+		li:not(:has(p, ul, ol, div, a, .title))
+	),
+main.skeleton :is(.btn, .chip, .icon, .index, .badge, li > a, li > span) {
+	border-color: transparent;
+	border-radius: var(--radius-small);
+	background: linear-gradient(100deg, transparent 35%, var(--glow) 50%, transparent 65%) fixed 0 0 /
+		200% 100% no-repeat var(--bone);
+	box-shadow: none;
+	color: transparent !important;
+	animation: shimmer 1.1s linear infinite;
+}
+
+main.skeleton :is(h1, h2, h3, p, legend, .title, .desc, li:not(:has(p, ul, ol, div, a, .title))) {
+	width: fit-content;
+	mask: linear-gradient(transparent 20%, var(--ink) 20% 80%, transparent 80%) 0 0 / 100% 1lh
+		repeat-y;
+}
+
+main.skeleton
+	:is(h1, h2, h3, p, legend, li, a, button, th, td, label, figcaption, .tag, .title, .desc)
+	* {
+	border-color: transparent !important;
+	color: transparent !important;
+}
+
+/* A bar inside a bar would show twice */
+main.skeleton :is(td, th, p, label, .btn, .chip, li > a, li > span) :is(*, *::before) {
+	background: none;
+	animation: none;
+}
+
+main.skeleton :is(svg, math, input, progress, .marker, li::marker, .tick) {
+	visibility: hidden;
+}
+
+/* Pictures and code keep their size as one plain block */
+main.skeleton :is(figure, .window, .codeblock, .visual) {
+	background: var(--surface);
+}
+
+main.skeleton :is(pre, .pseudo ol, .scroll) {
+	background: var(--bone);
+}
+
+main.skeleton :is(pre, .pseudo ol, .scroll) * {
+	background: none !important;
+	color: transparent !important;
+}
+
+@keyframes shimmer {
+	from {
+		background-position: 130% 0;
+	}
+	to {
+		background-position: -70% 0;
+	}
+}
+
+@media (forced-colors: active) {
+	main.skeleton * {
+		visibility: hidden;
+	}
+}

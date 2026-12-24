@@ -136,7 +136,7 @@
 		align-items: center;
 		padding: var(--space-5) var(--space-6);
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -177,7 +177,7 @@
 		padding: 0;
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -197,6 +197,7 @@
 	summary {
 		list-style: none;
 		cursor: pointer;
+		transition: background-color var(--dur-hover) var(--ease);
 	}
 
 	summary::-webkit-details-marker {
@@ -215,6 +216,18 @@
 		transition: transform var(--dur-step) var(--ease);
 	}
 
+	summary .index {
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	summary:hover .index {
+		transform: scale(calc(1 + 0.1 * var(--move)));
+	}
+
+	summary:hover > :global(svg) {
+		transform: translateX(calc(3px * var(--move)));
+	}
+
 	details[open] > summary > :global(svg) {
 		transform: rotate(90deg);
 	}
@@ -230,12 +243,13 @@
 		width: 36px;
 		height: 36px;
 		border-radius: var(--radius);
-		background: var(--accent);
-		color: var(--ink);
+		background: var(--accent-strong);
+		color: var(--on-strong);
 		font-weight: 600;
 	}
 
 	.row.planned .index {
+		color: var(--ink);
 		background: var(--surface-muted);
 	}
 

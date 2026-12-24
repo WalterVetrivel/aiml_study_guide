@@ -1,18 +1,21 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import '#lib/design/base.css';
-	import { page } from '$app/state';
+	import { navigating, page } from '$app/state';
 	import Landscape from '#lib/components/layout/Landscape.svelte';
 	import TopBar from '#lib/components/layout/TopBar.svelte';
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
-	import Breadcrumb from '#lib/components/layout/Breadcrumb.svelte';
+	import PageBar from '#lib/components/layout/PageBar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
+	import { glideOnClick } from '#lib/components/layout/glide';
+	import { pageTurn } from '#lib/stores/pageTurn.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { units, SITE_NAME, SITE_TAGLINE } from '#lib/data/nav';
 
 	let { children }: { children: Snippet } = $props();
+	const turn = pageTurn();
 
 	const accent = $derived(
 		units.find((u) => page.url.pathname.includes(`/${u.slug}`))?.accent ?? 'accent-unit-1'
@@ -24,15 +27,25 @@
 	<meta property="og:site_name" content={SITE_NAME} />
 </svelte:head>
 
+<svelte:window onclick={glideOnClick} />
+
 <div class="site {accent}">
 	<a class="skip" href="#main">Skip to content</a>
 	<Landscape />
 	<TopBar />
+	<!-- Shows only when a page takes longer than a moment to arrive -->
+	{#if navigating.to}<div class="loading" aria-hidden="true"></div>{/if}
 	<div class="shell" class:collapsed={ui.sidebarCollapsed}>
 		<Sidebar />
 		<div class="content">
-			<main id="main" tabindex="-1">
-				<Breadcrumb />
+			<main
+				id="main"
+				tabindex="-1"
+				class:skeleton={turn.phase === 'skeleton'}
+				class:enter={turn.phase === 'enter'}
+				aria-busy={turn.phase === 'skeleton'}
+			>
+				<PageBar />
 				{@render children()}
 			</main>
 		</div>
@@ -67,6 +80,39 @@
 
 	.skip:focus {
 		top: var(--space-2);
+	}
+
+	.loading {
+		position: fixed;
+		inset: var(--topbar-height) 0 auto;
+		z-index: 31;
+		height: 3px;
+		overflow: hidden;
+		animation: appear 1ms 150ms backwards;
+	}
+
+	.loading::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		width: 40%;
+		background: var(--second-ink);
+		animation: pass 1.1s var(--ease) infinite;
+	}
+
+	@keyframes appear {
+		from {
+			visibility: hidden;
+		}
+	}
+
+	@keyframes pass {
+		from {
+			transform: translateX(-100%);
+		}
+		to {
+			transform: translateX(250%);
+		}
 	}
 
 	.shell {

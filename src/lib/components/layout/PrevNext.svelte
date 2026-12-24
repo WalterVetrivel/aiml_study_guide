@@ -16,7 +16,7 @@
 {#if prev || next}
 	<nav class="prevnext" aria-label={`Previous and next ${kind}`}>
 		{#if prev}
-			<a class="card prev" href={href(prev.path)}>
+			<a class="card lift prev" href={href(prev.path)}>
 				<span class="dir"><ArrowLeft size={18} aria-hidden="true" /> Previous</span>
 				<span class="title">{prev.title}</span>
 			</a>
@@ -24,7 +24,7 @@
 			<span></span>
 		{/if}
 		{#if next}
-			<a class="card next" href={href(next.path)}>
+			<a class="card lift next" href={href(next.path)}>
 				<span class="dir">Next <ArrowRight size={18} aria-hidden="true" /></span>
 				<span class="title">{next.title}</span>
 			</a>
@@ -44,27 +44,12 @@
 		display: grid;
 		gap: 2px;
 		padding: var(--space-3) var(--space-4);
-		border: var(--border-control);
-		background: var(--button);
-		box-shadow: var(--shadow-button);
 		color: var(--ink);
 		text-decoration: none;
-		transition:
-			transform var(--dur-hover) var(--ease),
-			box-shadow var(--dur-hover) var(--ease);
 	}
 
 	a:hover {
-		background: var(--button-hover);
-		box-shadow: var(--shadow-button-hover);
 		color: var(--ink);
-	}
-
-	a:active {
-		background: var(--button-active);
-		box-shadow: var(--shadow-pressed);
-		transform: scale(calc(1 - 0.02 * var(--move)));
-		transition-duration: var(--dur-press);
 	}
 
 	.next {
