@@ -205,17 +205,6 @@
 		display: none;
 	}
 
-	/* Only the dots of the two themes fit here */
-	@media (max-width: 1099px) {
-		.settings :global(.swatch + .text) {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
-		}
-	}
-
 	@media (max-width: 1479px) {
 		.pages {
 			display: none;

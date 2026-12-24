@@ -5,6 +5,7 @@
 	 */
 	import type { Component } from 'svelte';
 	import { marker } from './marker.svelte';
+	import Swatch from './Swatch.svelte';
 
 	interface Option {
 		value: T;
@@ -42,7 +43,7 @@
 				disabled={option.disabled}
 				onchange={(e) => onchange(option.value, e.currentTarget.parentElement!)}
 			/>
-			{#if option.swatch}<span class="swatch {option.swatch}" aria-hidden="true"></span>{/if}
+			{#if option.swatch}<Swatch theme={option.swatch} />{/if}
 			{#if option.icon}<option.icon size={18} aria-hidden="true" />{/if}
 			<span class="text">{option.label}</span>
 		</label>
@@ -139,28 +140,6 @@
 	label:has(:focus-visible) {
 		outline: 3px solid var(--second-ink);
 		outline-offset: 2px;
-	}
-
-	.swatch {
-		flex: none;
-		width: 18px;
-		height: 18px;
-		border: 2px solid var(--on-strong);
-		border-radius: 50%;
-		box-shadow: 0 0 0 1px var(--edge);
-		transition: transform var(--dur-play) var(--spring);
-	}
-
-	.sunset {
-		background: linear-gradient(90deg, var(--swatch-sunset-1) 50%, var(--swatch-sunset-2) 50%);
-	}
-
-	.meadow {
-		background: linear-gradient(90deg, var(--swatch-meadow-1) 50%, var(--swatch-meadow-2) 50%);
-	}
-
-	label:hover .swatch {
-		transform: rotate(calc(180deg * var(--move))) scale(calc(1 + 0.12 * var(--move)));
 	}
 
 	@media (forced-colors: active) {

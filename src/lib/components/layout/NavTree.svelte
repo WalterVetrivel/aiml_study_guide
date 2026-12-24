@@ -3,6 +3,8 @@
 	import { ChevronRight, House } from '@lucide/svelte';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
+	import DisplaySettings from './DisplaySettings.svelte';
+	import ThemeChoice from './ThemeChoice.svelte';
 	import { aboutLink, labsLink, studyTools, unitLinks, type ExtraLink } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { labPath, labs } from '#lib/data/labs';
@@ -78,6 +80,9 @@
 			{/each}
 		</ul>
 		<ul>{@render icon(labsLink)}</ul>
+		<ul>
+			<li><ThemeChoice rail /></li>
+		</ul>
 		<ul>{@render icon(aboutLink)}</ul>
 	</div>
 {:else}
@@ -210,6 +215,14 @@
 					</div>
 				</li>
 			</ul>
+		</div>
+
+		<div class="section">
+			<p>Display</p>
+			<div class="display">
+				<ThemeChoice />
+				<div class="phone"><DisplaySettings inMenu /></div>
+			</div>
 		</div>
 
 		<div class="section">
@@ -432,6 +445,20 @@
 	/* The last item of a section has no extra space under it, so both sides of the line match */
 	.section > ul > li:last-child > .fold.open {
 		margin-bottom: 0;
+	}
+
+	.display {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: 0 10px;
+	}
+
+	/* Wider screens have these in the top bar */
+	@media (min-width: 700px) {
+		.phone {
+			display: none;
+		}
 	}
 
 	@media (forced-colors: active) {

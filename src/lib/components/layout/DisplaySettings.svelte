@@ -1,25 +1,15 @@
 <script lang="ts">
-	/** Colour theme, light or dark, and reduced motion. In the top bar, and in the menu on phones. */
+	/** Light or dark, and reduced motion. In the top bar, and in the menu on phones. */
 	import { Footprints, Moon, Sun } from '@lucide/svelte';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
 	import { recolour } from '#lib/stores/recolour';
-	import { settings, type Palette, type Theme } from '#lib/stores/settings.svelte';
+	import { settings, type Theme } from '#lib/stores/settings.svelte';
 
 	/** In the menu there is room for every label */
 	let { inMenu = false }: { inMenu?: boolean } = $props();
 </script>
 
 <div class="settings" class:in-menu={inMenu}>
-	<OptionGroup
-		legend="Colour theme"
-		options={[
-			{ value: 'sunset', label: 'Sunset', swatch: 'sunset' },
-			{ value: 'meadow', label: 'Meadow', swatch: 'meadow' }
-		]}
-		value={settings.palette}
-		onchange={(palette: Palette, from: Element) =>
-			recolour(() => settings.setPalette(palette), from)}
-	/>
 	<OptionGroup
 		legend="Light or dark"
 		compact={!inMenu}
