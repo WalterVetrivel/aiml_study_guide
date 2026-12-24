@@ -181,6 +181,7 @@ test.describe('colour themes', () => {
 		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
 		await choose(page, 'Meadow');
 		await expect(meadow).toBeChecked();
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		// The colours change a moment after the choice, in a view transition
 		await expect.poll(() => paper(page)).not.toBe(sunset);
 
@@ -191,6 +192,17 @@ test.describe('colour themes', () => {
 		await page.keyboard.press('ArrowLeft');
 		await expect(page.getByRole('radio', { name: 'Sunset' })).toBeChecked();
 		await expect.poll(() => paper(page)).toBe(sunset);
+	});
+
+	test('a choice counts even when the browser never starts the movement', async ({ page }) => {
+		await page.addInitScript(() => {
+			const never = new Promise<never>(() => {});
+			document.startViewTransition = () =>
+				({ ready: never, finished: never, skipTransition() {} }) as unknown as ViewTransition;
+		});
+		await open(page, '/');
+		await choose(page, 'Meadow');
+		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 	});
 
 	test('dark mode is a separate choice', async ({ page }) => {
