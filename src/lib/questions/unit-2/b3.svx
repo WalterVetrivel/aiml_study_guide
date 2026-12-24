@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions first. Then draw one truth table for each statement, with a column for every smaller part, and name the result.
+
+<OutlinePart kind="definitions">
+
+- *Proposition:* a declarative statement that is either true or false, but not both.
+- *Tautology:* a statement that is always true.
+- *Contradiction:* a statement that is always false.
+- *Contingency:* a statement that is sometimes true and sometimes false.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1 page): define a proposition, a truth table and the three kinds of statements. See <See at="t10#propositions">Propositions</See> and <See at="t10#tautology-contradiction-and-contingency">Three kinds of statements</See>.
+2. *Connectives used* (1 page): give the truth tables of ¬, ∧, ∨, → and ↔. See <See at="t10#truth-tables">Truth tables</See>.
+3. *Part (i)* (1 page): add the columns P → Q, ¬P and ¬P ∨ Q before the last column.
+4. *Part (ii)* (½ page): add the columns P ∧ Q and ¬P before the last column.
+5. *Part (iii)* (½ page): add the column P ∧ Q before the last column.
+6. *Results* (1 page): write one sentence for each part, with the reason from its last column. Say what each result means.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Rows in a truth table with n propositions: 2ⁿ. With P and Q, there are 4 rows.
+- P → Q is false only when P is true and Q is false.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Three neat truth tables, one for each part
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- These are the same three statements: <See at="t10#worked-example-a-tautology">part (i)</See>, <See at="t10#worked-example-a-contradiction">part (ii)</See> and <See at="t10#worked-example-a-contingency">part (iii)</See>
+
+</OutlinePart>

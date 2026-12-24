@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Derive the rule from the product rule. Then explain its terms and its use, and solve one numeric problem.
+
+<OutlinePart kind="definitions">
+
+- *Conditional probability P(A | B):* the probability of A when B is known to be true.
+- *Prior and posterior probability:* our belief in A before the evidence, and after the evidence.
+- *Likelihood P(B | A):* the probability of the evidence B if A is true.
+- *Bayes' rule:* a rule that finds the posterior from the prior, the likelihood and the evidence.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define uncertainty and probabilistic reasoning. See <See at="t12#probabilistic-reasoning">Probabilistic reasoning</See>.
+2. *Conditional probability and product rule* (½ page): give both formulas. See <See at="t12#product-rule">Product rule</See>.
+3. *Derivation* (1 page): write P(A ∩ B) in two ways, make them equal and divide by P(B). See <See at="t12#derivation">Derivation</See>.
+4. *Meaning of the terms* (½ page): explain prior, likelihood, evidence and posterior. See <See at="t12#key-terms">Key terms</See>.
+5. *Example* (1½ pages): write the given values, the formula, the substitution and the answer. Explain the result.
+6. *Use in AI* (1 page): explain cause and effect, spam filters, medical diagnosis and naive Bayes. See <See at="t12#cause-and-effect">Cause and effect</See> and <See at="t12#importance-of-bayes-rule-in-ai">Importance in AI</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Product rule: $`P(A \cap B) =`$ $`P(A \mid B) \, P(B) =`$ $`P(B \mid A) \, P(A)`$
+- Bayes' theorem: $`P(A \mid B) = \dfrac{P(B \mid A) \, P(A)}{P(B)}`$
+- Total probability: $`P(B) =`$ $`P(B \mid A) \, P(A) +`$ $`P(B \mid \lnot A) \, P(\lnot A)`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A simple flow: prior, then evidence, then posterior
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Choose one. See <See at="t12#worked-example-meningitis">Meningitis</See> and <See at="t12#worked-example-an-email-with-offer">An email with "offer"</See>.
+
+</OutlinePart>

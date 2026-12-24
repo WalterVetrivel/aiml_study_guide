@@ -1,0 +1,49 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Divide the space between the two models. For each one, write the definition, algorithm, diagram, a solved example, merits and demerits. If your question gives a dataset, use it.
+
+<OutlinePart kind="definitions">
+
+- *Naive Bayes:* a probabilistic generative model for classification. It uses Bayes' theorem and assumes that the features are conditionally independent given the class.
+- *Decision tree:* a tree-based model that splits the data by asking questions about the features. Each split tries to make the groups as pure as possible.
+- *Entropy:* a measure of how mixed the classes in a group are. It is 0 for a pure group.
+- *Information gain:* the entropy before a split minus the average entropy after it.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *(i) Naive Bayes: idea and algorithm* (1 page): explain why it is generative, its assumption and its steps. See <See at="t28#naive-bayes-classifier">Naive Bayes</See> and <See at="t28#steps-of-naive-bayes">Steps</See>.
+2. *(i) Naive Bayes: example* (1 page): find the priors, the likelihoods and the class of a new example.
+3. *(i) Merits and demerits* (½ page): include the zero probability problem. See <See at="t28#zero-probability-problem">Zero probability</See> and <See at="t28#applications-advantages-and-disadvantages">Advantages and disadvantages</See>.
+4. *(ii) Decision tree: idea and algorithm* (1 page): explain the parts of a tree and the choice of the best split. See <See at="t30#building-a-tree">Building a tree</See> and <See at="t30#splitting-criteria">Splitting criteria</See>.
+5. *(ii) Decision tree: example* (1 page): find the root node with the information gain or the Gini index, and draw the tree.
+6. *(ii) Merits and demerits* (½ page): include overfitting and pruning. See <See at="t30#stopping-and-pruning">Pruning</See> and <See at="t30#advantages-disadvantages-and-applications">Advantages and disadvantages</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Naive Bayes: choose the class with the largest $`P(y) \prod_{i} P(x_i \mid y)`$.
+- Entropy: $`H = -\sum p \log_2 p`$
+- Information gain: the entropy before the split − the weighted average entropy after it
+- Gini index: $`G = 1 - \sum p^2`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Naive Bayes: a class node with an arrow to each feature
+- Decision tree: root node, internal nodes, branches and leaf nodes
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t28#worked-example-play-tennis">Play tennis with naive Bayes</See> and <See at="t28#worked-example-laplace-smoothing">Laplace smoothing</See>
+- <See at="t30#worked-example-the-root-node">The root node</See>, <See at="t30#worked-example-the-complete-tree">The complete tree</See> and <See at="t30#worked-example-a-split-with-the-gini-index">Gini index</See>
+
+</OutlinePart>

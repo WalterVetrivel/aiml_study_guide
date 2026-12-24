@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Divide the space between the two models. For each one, write the definition, algorithm, diagram, an example, merits and demerits.
+
+<OutlinePart kind="definitions">
+
+- *Support vector machine (SVM):* a classifier that finds the hyperplane with the maximum margin between two classes.
+- *Support vectors:* the training points that are closest to the hyperplane. They decide its position.
+- *Random forest:* an ensemble of decision trees. It uses bootstrap aggregation (bagging) and feature randomness to make the trees different from each other.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *(i) SVM: idea* (1 page): explain the hyperplane, the margin, the support vectors and why it is a maximum margin classifier. See <See at="t29#support-vector-machine">Support vector machine</See> and <See at="t29#key-terms">Key terms</See>.
+2. *(i) SVM: algorithm* (1 page): explain the hard margin, the soft margin and the kernel trick, with a small example. See <See at="t29#hard-margin-svm">Hard margin</See>, <See at="t29#soft-margin-svm">Soft margin</See> and <See at="t29#kernel-trick">Kernel trick</See>.
+3. *(i) Merits and demerits* (½ page): write two or three of each. See <See at="t29#advantages-disadvantages-and-applications">Advantages and disadvantages</See>.
+4. *(ii) Random forest: idea* (½ page): explain bagging and feature randomness. See <See at="t31#random-forest">Random forest</See> and <See at="t31#two-sources-of-randomness">Two sources of randomness</See>.
+5. *(ii) Random forest: algorithm and example* (1½ pages): write the steps and combine the votes of a few trees. See <See at="t31#algorithm-steps">Algorithm steps</See>.
+6. *(ii) Merits and demerits* (½ page): compare it with one decision tree. See <See at="t31#advantages-disadvantages-and-applications">Advantages and disadvantages</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Hyperplane: $`w^T x + b = 0`$
+- Margin: $`\dfrac{2}{\lVert w \rVert}`$
+- Hard margin: minimise $`\dfrac{1}{2} \lVert w \rVert^2`$, with $`y_i (w^T x_i + b) \ge 1`$ for every point.
+- Soft margin: minimise $`\dfrac{1}{2} \lVert w \rVert^2 + C \sum \xi_i`$, with $`y_i (w^T x_i + b) \ge 1 - \xi_i`$ and $`\xi_i \ge 0`$.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- SVM: two classes, the hyperplane, the two margin lines and the support vectors
+- Random forest: the data, the bootstrap samples, the trees, the vote and the final answer
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t29#worked-example-two-points">SVM with two points</See>
+- <See at="t31#worked-example-loan-application">Loan application</See> and <See at="t31#worked-example-majority-vote">Majority vote</See>
+
+</OutlinePart>

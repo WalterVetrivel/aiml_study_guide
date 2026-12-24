@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowUp, List, X } from '@lucide/svelte';
+	import { ArrowUp, ChevronsDownUp, ChevronsUpDown, List, X } from '@lucide/svelte';
 	import OnThisPage from './OnThisPage.svelte';
 	import { glide } from './glide';
 	import { onRead } from './onRead';
@@ -43,6 +43,15 @@
 			<List size={18} aria-hidden="true" /> On this page
 		</button>
 	{/if}
+	{#if ui.showAll}
+		<button type="button" class="btn" onclick={ui.showAll.toggle}>
+			{#if ui.showAll.open}
+				<ChevronsDownUp size={18} aria-hidden="true" /> Hide all
+			{:else}
+				<ChevronsUpDown size={18} aria-hidden="true" /> Show all
+			{/if}
+		</button>
+	{/if}
 	<button
 		type="button"
 		class="btn icon-only top"
@@ -81,6 +90,7 @@
 
 	.floating .btn {
 		box-shadow: var(--shadow-lift);
+		white-space: nowrap;
 	}
 
 	.top {
@@ -164,6 +174,13 @@
 	@media (max-width: 1239px) {
 		.otp-button {
 			display: inline-flex;
+		}
+	}
+
+	/* The three buttons fit a very narrow phone without their icons */
+	@media (max-width: 359px) {
+		.floating .btn:not(.top) > :global(svg) {
+			display: none;
 		}
 	}
 </style>

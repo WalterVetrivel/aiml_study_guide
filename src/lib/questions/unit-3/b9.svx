@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+The main part of the answer is the learning rate. Explain gradient descent in short, and then compare a small, a good and a large learning rate.
+
+<OutlinePart kind="definitions">
+
+- *Learning rate α:* a small positive number that sets the size of each step of gradient descent.
+- *Convergence:* the state in which the cost stops decreasing, because the weights are at or near a minimum.
+- *Divergence:* the state in which the cost increases in each step, and the weights move away from the minimum.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Gradient descent* (1 page): define it and write the update rule. See <See at="t23#gradient-descent">Gradient descent</See>.
+2. *Role of the learning rate* (½ page): explain what α does in the update rule. See <See at="t23#learning-rate">Learning rate</See>.
+3. *Learning rate too low* (1 page): the steps are very small, so the training is slow. It can stop before the minimum.
+4. *Learning rate too high* (1 page): the steps jump over the minimum. The cost can go up and down, or diverge.
+5. *Good learning rate* (1 page): show the same calculation with three values of α.
+6. *Choosing the learning rate* (½ page): try values such as 0.1, 0.01 and 0.001, watch the cost curve, or reduce α during the training. See <See at="t34#common-hyperparameters">Common hyperparameters</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Update rule: $`w \leftarrow w - \alpha \, \dfrac{\partial J}{\partial w}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Three cost curves: small steps, good steps, and steps that jump across the minimum
+- A graph of the cost against the iterations for the three learning rates
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- For J(w) = (w − 4)² and w = 0, the gradient is −8. With α = 0.01, w becomes 0.08. With α = 0.1, w becomes 0.8. With α = 1.1, w becomes 8.8, which is past the minimum.
+- <See at="t23#worked-example-three-steps-towards-4">Three steps with α = 0.1</See>
+
+</OutlinePart>

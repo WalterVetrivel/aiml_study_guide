@@ -8,7 +8,7 @@ id: t03
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import GraphSearchFigure from '#lib/engines/search/GraphSearchFigure.svelte';
 	import VacuumStateSpaceFigure from './VacuumStateSpaceFigure.svelte';
@@ -239,6 +239,6 @@ Learn these four measures and three letters. They are used for every algorithm o
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

@@ -1,0 +1,45 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+This is a comparison. Describe both logics in short, and then write the same facts in both to show the difference.
+
+<OutlinePart kind="definitions">
+
+- *Propositional logic:* logic in which whole statements are true or false.
+- *First-order logic (FOL):* logic that extends propositional logic with predicates and quantifiers. It can describe objects, their properties and the relationships between them.
+- *Predicate:* a property of an object or a relationship between objects, such as Loves(John, Mary).
+- *Quantifier:* a symbol that says how many objects a statement is about. ∀ means "for all" and ∃ means "there exists".
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Propositional logic* (1 page): define it, and list its connectives and limitations. See <See at="t10#syntax-of-propositional-logic">Syntax</See> and <See at="t10#limitations-of-propositional-logic">Limitations</See>.
+2. *First-order logic* (1½ pages): define it, and explain constants, variables, predicates, functions and quantifiers. See <See at="t11#components-of-first-order-logic">Components of FOL</See> and <See at="t11#quantifiers">Quantifiers</See>.
+3. *Table of differences* (1 page): compare the basic unit, objects, quantifiers, power, complexity and use. See <See at="t11#propositional-logic-versus-first-order-logic">Propositional logic versus FOL</See>.
+4. *Examples* (1 page): write two or three English sentences in both logics.
+5. *Conclusion* (½ page): say when each logic is a better choice, and that neither can handle uncertainty. See <See at="t11#limitations-of-first-order-logic">Limitations of FOL</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- "All A are B": `∀x (A(x) → B(x))`
+- "Some A are B": `∃x (A(x) ∧ B(x))`
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- No diagram is needed. A clear table of differences is more useful.
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- "All humans are mortal": one symbol P in propositional logic, but `∀x (Human(x) → Mortal(x))` in FOL
+- <See at="t11#worked-example-four-english-sentences">Four English sentences in FOL</See>
+
+</OutlinePart>

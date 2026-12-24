@@ -90,13 +90,13 @@ export const introductions: Record<string, Introduction | undefined> = {
 	},
 	t08: {
 		intro:
-			'Backtracking search solves a CSP by giving a value to one variable at a time and going back when no value fits. This page shows how to make it faster.',
+			'Backtracking search solves a CSP by giving a value to one variable at a time and going back when no value fits. This page shows how to make it faster, and how local search repairs a complete assignment.',
 		outcomes: [
 			'Trace backtracking search on the 4-queens problem.',
 			'Choose the next variable and value with the MRV, degree and LCV heuristics.',
 			'Apply forward checking to a map colouring problem.',
-			'Compare forward checking with constraint propagation.',
-			'Explain back-jumping.'
+			'Compare forward checking, constraint propagation and back-jumping.',
+			'Solve a CSP by local search with the min-conflicts heuristic.'
 		]
 	},
 

@@ -7,7 +7,7 @@ id: t10
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import TautologyExample from '#lib/examples/unit-2/tautology.svx';
 	import ContradictionExample from '#lib/examples/unit-2/contradiction.svx';
@@ -196,6 +196,6 @@ First-order logic solves the first two problems. Probability solves the last one
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

@@ -1,0 +1,37 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define all three, show how one is inside the other, and then compare them in a table with examples.
+
+<OutlinePart kind="definitions">
+
+- *Artificial intelligence (AI):* the simulation of human intelligence processes by machines, especially computer systems.
+- *Machine learning (ML):* a branch of AI that enables systems to automatically learn and improve from experience without being explicitly programmed.
+- *Deep learning (DL):* a part of ML that uses neural networks with many layers. It learns the features from raw data.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Artificial intelligence* (1 page): define it, and give its aim, types and two examples. See <See at="t01#definitions-of-ai">Definitions of AI</See> and <See at="t01#types-of-ai-by-capability">Types of AI</See>.
+2. *Machine learning* (1 page): define it, name its types and give two examples. See <See at="t16#definition-of-machine-learning">Definition of ML</See> and <See at="t17#types-of-machine-learning">Types of ML</See>.
+3. *Deep learning* (1 page): define it, explain the layers of a neural network and give two examples.
+4. *Relationship and table of differences* (1½ pages): compare the meaning, data, features, hardware, training time, interpretability and examples. See <See at="t16#ai-machine-learning-and-deep-learning">AI, ML and DL</See> and <See at="t16#differences-between-ai-ml-and-dl">Table of differences</See>.
+5. *Conclusion* (½ page): use one application, and show what each of the three does in it.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Three circles, one inside the other: AI, ML and DL
+- A neural network with an input layer, hidden layers and an output layer
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- AI: a chess program with rules. ML: a spam filter. DL: face recognition in photos.
+
+</OutlinePart>

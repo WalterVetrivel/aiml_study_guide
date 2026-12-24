@@ -1,0 +1,43 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, define N-Queens by its five components, and then solve it for a small N. If your question gives N, use that value.
+
+<OutlinePart kind="definitions">
+
+- *N-Queens problem:* place N queens on an N × N board so that no queen attacks another. A queen attacks along its row, column and diagonals.
+- *State space:* all the states that can be reached from the initial state.
+- *Backtracking:* going back to change an earlier choice when no safe place is left.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *State-space search* (1 page): define a state, the state space, a solution and the five components. See <See at="t03#well-defined-problems-and-solutions">Well-defined problems</See>.
+2. *Problem formulation* (1 page): write the initial state, actions, transition model, goal test and path cost. See <See at="t03#toy-problem-the-8-queens-problem">8-queens problem</See>.
+3. *Method* (½ page): place one queen in each column, and backtrack when no row is safe. See <See at="t08#the-backtracking-algorithm">Backtracking algorithm</See>.
+4. *Solution* (1½ pages): show each placement, each failure and each step back.
+5. *Search tree and answer* (1 page): draw the tree and the final board.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Two queens in columns i and j, with rows $`Q_i`$ and $`Q_j`$, are safe if $`Q_i \ne Q_j`$ and $`\lvert Q_i - Q_j \rvert \ne \lvert i - j \rvert`$.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The state-space tree, with the failed branches marked
+- The final board
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t08#worked-example-4-queens">4-queens with backtracking</See>, with the solution [2, 4, 1, 3]
+
+</OutlinePart>

@@ -1,0 +1,42 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define adversarial search and minimax first. Then draw the game tree from the board given in your question, and find the best move.
+
+<OutlinePart kind="definitions">
+
+- *Adversarial search:* search in a competitive environment, where the goals of the agents are in conflict.
+- *Minimax algorithm:* finds the best move for MAX, assuming that MIN also plays in the best way.
+- *Utility:* the value of a finished game. Here it is +1 if X wins, −1 if O wins and 0 for a draw.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Adversarial search* (1 page): define it, and explain MAX, MIN and zero-sum games. See <See at="t06#games-and-adversarial-search">Games and adversarial search</See>.
+2. *Tic-tac-toe as a game* (1 page): write the initial state, players, actions, result, terminal test and utility. See <See at="t06#formal-definition-of-a-game">Formal definition of a game</See>.
+3. *Minimax algorithm* (½ page): write the steps. See <See at="t06#optimal-decisions-the-minimax-algorithm">Minimax algorithm</See>.
+4. *Solution* (2 pages): draw the tree from the given board, write the utility of each finished game, and pass the values up. For an empty board, draw only the first levels, because the full tree is very large.
+5. *Answer* (½ page): state the best move and its value.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- MAX node: the maximum of its children. MIN node: the minimum of its children.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The game tree, with a small board at each node and the minimax values
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t06#minimax-example-2-tic-tac-toe">Tic-tac-toe near the end of the game</See>
+
+</OutlinePart>

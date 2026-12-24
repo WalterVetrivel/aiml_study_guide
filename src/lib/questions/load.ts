@@ -4,7 +4,7 @@ import { answerFile, questionsForTopic, type AnsweredQuestion } from './bank';
 
 const answers = import.meta.glob<Component>('./unit-*/*.svx', { import: 'default' });
 
-/** The two-mark questions of a topic page, with their answers. Other pages get none. */
+/** The exam questions of a topic page, with their sample answers and outlines. Other pages get none. */
 export async function topicQuestions(route: string | null): Promise<AnsweredQuestion[]> {
 	const topic = topics.find((t) => topicPath(t) === route);
 	if (!topic) return [];

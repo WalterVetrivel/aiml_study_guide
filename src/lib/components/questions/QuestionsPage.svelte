@@ -1,18 +1,20 @@
 <script lang="ts">
-	/** The two-mark questions of a unit, under the topic that teaches each one */
-	import { onDestroy, type Component } from 'svelte';
-	import { ChevronsDownUp, ChevronsUpDown } from '@lucide/svelte';
+	/** The exam questions of a unit, under the topic that teaches each one or by part */
+	import { onDestroy, tick, type Component } from 'svelte';
+	import { BookOpen, ListOrdered } from '@lucide/svelte';
 	import { SITE_NAME, topicsForUnit, unitByNumber } from '#lib/data/nav';
-	import { answerFile, questionsForUnit } from '#lib/questions/bank';
+	import { answerFile, isLong, partOf, questionsForUnit } from '#lib/questions/bank';
 	import UnitTabs from '#lib/components/pages/UnitTabs.svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import { toc } from '#lib/components/layout/toc.svelte';
+	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
+	import { ui } from '#lib/stores/ui.svelte';
 	import QuestionCard from './QuestionCard.svelte';
-	import SampleNote from './SampleNote.svelte';
+	import SampleWarning from './SampleWarning.svelte';
 
 	interface Props {
 		number: number;
-		/** File path to the sample answer in it */
+		/** File path to the sample answer or outline in it */
 		answers: Record<string, Component>;
 	}
 
@@ -24,32 +26,66 @@
 			Body: answers[`/src/lib/questions/${answerFile(q.id)}`]
 		}))
 	);
-	/** A question with more than one topic is under its first one */
+	const longCount = $derived(questions.filter((q) => isLong(q.id)).length);
+	const shortCount = $derived(questions.length - longCount);
+
+	let grouping = $state<'topic' | 'part'>('topic');
+	const parts = [
+		{ id: 'part-a', title: 'Part A: two-mark questions', part: 'a' },
+		{ id: 'part-b', title: 'Part B: 16-mark questions', part: 'b' },
+		{ id: 'important-problems', title: 'Important problems (16 marks)', part: 'p' }
+	];
+	/** By topic, a question with more than one topic is under its first one */
 	const groups = $derived(
-		topicsForUnit(number)
-			.map((topic) => ({ topic, items: questions.filter((q) => q.topics[0].id === topic.id) }))
-			.filter((group) => group.items.length)
+		(grouping === 'topic'
+			? topicsForUnit(number).map((topic) => ({
+					id: topic.slug,
+					title: topic.title,
+					items: questions.filter((q) => q.topics[0].id === topic.id)
+				}))
+			: parts.map(({ id, title, part }) => ({
+					id,
+					title,
+					items: questions.filter((q) => partOf(q.id) === part)
+				}))
+		).filter((group) => group.items.length)
 	);
 
+	let list: HTMLElement | undefined = $state();
 	let open = $state<Record<string, boolean>>({});
 	const allOpen = $derived(questions.every((q) => open[q.id]));
-	const toggleAll = () => {
+
+	/** Shows or hides everything, and keeps the question that the reader is at in its place */
+	const toggleAll = async () => {
+		const cards = Array.from(list?.querySelectorAll('details') ?? []);
+		const current = cards.find((card) => card.getBoundingClientRect().bottom > innerHeight * 0.2);
+		const before = current?.getBoundingClientRect().top ?? 0;
 		const show = !allOpen;
 		open = Object.fromEntries(questions.map((q) => [q.id, show]));
+		await tick();
+		if (current && before < innerHeight)
+			scrollBy({ top: current.getBoundingClientRect().top - before, behavior: 'instant' });
 	};
 
-	let list: HTMLElement | undefined = $state();
+	// The button is next to "Back to top", in FloatingControls
 	$effect(() => {
-		if (list) toc.scan(list);
+		ui.showAll = { open: allOpen, toggle: () => void toggleAll() };
 	});
-	onDestroy(() => toc.clear());
+
+	$effect(() => {
+		if (list && groups) toc.scan(list);
+	});
+	onDestroy(() => {
+		ui.showAll = undefined;
+		toc.clear();
+	});
 </script>
 
 <svelte:head>
 	<title>Unit {number} question bank | {SITE_NAME}</title>
 	<meta
 		name="description"
-		content={`${questions.length} two-mark questions with sample answers for Unit ${number}: ${unit.title}.`}
+		content={`${shortCount} two-mark questions with sample answers and ${longCount} 16-mark questions with sample outlines for Unit ${number}: ${unit.title}.`}
 	/>
 </svelte:head>
 
@@ -57,29 +93,36 @@
 	<UnitTabs base="/questions" current={number} label="Question bank" />
 
 	<header>
-		<p class="tag filled">{questions.length} two-mark questions</p>
+		<p class="counts">
+			<span class="tag filled">Two-mark questions: {shortCount}</span>
+			<span class="tag filled">16-mark questions: {longCount}</span>
+		</p>
 		<h1>Unit {number}: {unit.title}</h1>
 		<p>
-			These are the Part A questions of the unit. Answer each one on paper first. Then open the
-			sample answer and compare. A two-mark answer is short: at most about 10 handwritten lines on
-			an A4 page.
+			Answer each question on paper first. Then open the sample and compare. A two-mark answer is at
+			most about 10 handwritten lines on an A4 page. A 16-mark answer is about 5 pages.
 		</p>
 	</header>
 
-	<SampleNote />
+	<SampleWarning sticky />
 
 	<div class="layout">
 		<div class="groups" bind:this={list}>
-			<button type="button" class="btn" onclick={toggleAll}>
-				{#if allOpen}
-					<ChevronsDownUp size={18} aria-hidden="true" /> Hide all answers
-				{:else}
-					<ChevronsUpDown size={18} aria-hidden="true" /> Show all answers
-				{/if}
-			</button>
-			{#each groups as { topic, items } (topic.id)}
-				<section aria-labelledby={topic.slug}>
-					<h2 id={topic.slug} data-toc-group="practise">{topic.title}</h2>
+			<div class="grouping">
+				<span aria-hidden="true">Group by</span>
+				<OptionGroup
+					legend="Group by"
+					options={[
+						{ value: 'topic', label: 'Topic', icon: BookOpen },
+						{ value: 'part', label: 'Part A and Part B', icon: ListOrdered }
+					]}
+					value={grouping}
+					onchange={(value: 'topic' | 'part') => (grouping = value)}
+				/>
+			</div>
+			{#each groups as { id, title, items } (id)}
+				<section aria-labelledby={id}>
+					<h2 {id} data-toc-group="practise">{title}</h2>
 					{#each items as item (item.id)}
 						<QuestionCard
 							{item}
@@ -95,8 +138,11 @@
 
 <style>
 	.questions-page {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		--sticky-height: 68px;
+		--warning-gap: var(--space-5);
+		/* Not a grid, because the warning could not stay on screen in its own row */
+		display: flex;
+		flex-direction: column;
 		gap: var(--space-5);
 		padding-bottom: var(--space-6);
 	}
@@ -111,6 +157,12 @@
 
 	header > p:last-child {
 		max-width: var(--measure);
+	}
+
+	.counts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
 	h1 {
@@ -135,8 +187,12 @@
 		gap: var(--space-6);
 	}
 
-	.groups > .btn {
-		justify-self: start;
+	.grouping {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-3);
+		align-items: center;
+		font-weight: 600;
 	}
 
 	section {
@@ -147,8 +203,8 @@
 
 	aside {
 		position: sticky;
-		top: calc(var(--topbar-height) + var(--space-4));
-		max-height: calc(100dvh - var(--topbar-height) - var(--space-6));
+		top: calc(var(--topbar-height) + var(--sticky-height));
+		max-height: calc(100dvh - var(--topbar-height) - var(--sticky-height) - var(--space-6));
 		overflow-y: auto;
 		scrollbar-width: thin;
 		padding: var(--space-1);

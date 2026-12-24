@@ -6,7 +6,7 @@ id: t34
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SearchFigure from './SearchFigure.svelte';
 	import GridSearchCountExample from '#lib/examples/unit-4/grid-search-count.svx';
@@ -130,6 +130,6 @@ It usually needs *fewer trials* than grid or random search. It is useful when ea
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

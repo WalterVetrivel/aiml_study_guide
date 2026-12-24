@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+This is a comparison. Describe each group in short, and use most of the space for the similarities and differences.
+
+<OutlinePart kind="definitions">
+
+- *Uninformed search:* search with no extra information about the states. It is also called blind search.
+- *Informed search:* search that uses problem-specific knowledge, given by a heuristic function.
+- *Heuristic function h(n):* the estimated cost of the cheapest path from node n to the goal.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define both groups and list the strategies in each one. See <See at="t04#uninformed-search-strategies">Uninformed strategies</See> and <See at="t05#informed-heuristic-search-strategies">Informed strategies</See>.
+2. *Common components* (½ page): both use a problem definition, a search tree, a frontier and an explored set. See <See at="t03#searching-for-solutions">Searching for solutions</See>.
+3. *One example of each* (1½ pages): solve one small graph with an uninformed strategy and with A\*. Compare the number of nodes expanded.
+4. *Table of differences* (1 page): compare the knowledge used, evaluation function, speed, memory, completeness, optimality and examples. See <See at="t05#informed-versus-uninformed-search">Informed versus uninformed</See>.
+5. *Advantages and limitations* (1 page): write two or three sentences for each group. See <See at="t04#comparing-uninformed-search-strategies">Comparing uninformed strategies</See> and <See at="t05#advantages-of-heuristic-search">Advantages of heuristic search</See>.
+6. *Conclusion* (½ page): say when to choose each group.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Uniform-cost search uses $`g(n)`$, greedy search uses $`h(n)`$, and A\* uses $`f(n) = g(n) + h(n)`$.
+- An admissible heuristic never overestimates: $`h(n) \le \text{the real cost to the goal}`$.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A tree of the types of search strategies
+- One graph, solved by both kinds of search
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t04#ucs-example-sibiu-to-bucharest">Uniform-cost search from Sibiu</See> and <See at="t05#a-example-2-arad-to-bucharest">A* from Arad to Bucharest</See>
+- The straight-line distance to a city as a heuristic
+
+</OutlinePart>

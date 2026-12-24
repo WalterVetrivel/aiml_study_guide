@@ -4,14 +4,17 @@
 	 * it, and links to its sections and study tools.
 	 */
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import {
 		BookMarked,
+		FilePenLine,
 		FileQuestionMark,
 		GraduationCap,
 		KeyRound,
 		ListChecks,
 		Target
 	} from '@lucide/svelte';
+	import { isLong } from '#lib/questions/bank';
 
 	interface Props {
 		title: string;
@@ -27,6 +30,7 @@
 
 	let { title, intro, outcomes = [], outline, reading = false, tag, children }: Props = $props();
 
+	const questions = $derived(page.data.examQuestions ?? []);
 	const tools = $derived(
 		[
 			{ id: 'key-points', label: 'Key points', icon: KeyRound, on: outline?.keyPoints },
@@ -34,7 +38,13 @@
 				id: 'two-mark-questions',
 				label: 'Two-mark questions',
 				icon: FileQuestionMark,
-				on: outline?.twoMarks
+				on: questions.some((q) => !isLong(q.id))
+			},
+			{
+				id: 'sixteen-mark-questions',
+				label: '16-mark questions',
+				icon: FilePenLine,
+				on: questions.some((q) => isLong(q.id))
 			},
 			{ id: 'quiz', label: 'Quick quiz', icon: ListChecks, on: outline?.quiz },
 			{ id: 'further-reading', label: 'Further reading', icon: BookMarked, on: reading }

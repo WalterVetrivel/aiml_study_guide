@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the idea and the steps of the algorithm. Then use one small example from the start to the normalised answer.
+
+<OutlinePart kind="definitions">
+
+- *Exact inference:* computing the exact probability distribution of some variables, given the observed evidence.
+- *Variable elimination:* a method that sums out the hidden variables one by one. It stores the results in tables, so it does not repeat calculations.
+- *Factor:* a table of numbers for a combination of variables, made from the CPTs.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define a Bayesian network, and query, evidence and hidden variables. See <See at="t14#exact-inference">Exact inference</See>.
+2. *Idea* (½ page): explain why storing the factors saves work.
+3. *Algorithm* (1 page): write the steps: factorise, fix the evidence, sum out each hidden variable, multiply and normalise. See <See at="t14#variable-elimination">Variable elimination</See>.
+4. *Solved example* (2 pages): show each factor in a table.
+5. *Order of elimination* (½ page): explain that the answer is the same, but the amount of work can change.
+6. *Advantages and limitations* (½ page): it is exact, but it can need exponential time in large networks. See <See at="t14#challenges-of-exact-inference">Challenges</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Exact inference: $`P(X \mid e) =`$ $`\alpha \sum_{\text{hidden}}`$ (product of the CPT values)
+- $`\alpha = 1 \div`$ (total of the values before normalising)
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The network of the example, with its CPTs
+- The factor table after each elimination
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t14#worked-example-1-weather-and-fever">Weather and fever</See> and <See at="t14#worked-example-2-john-calls">John calls</See>
+- <See at="t14#worked-example-3-another-order">The same query in another order</See>
+
+</OutlinePart>

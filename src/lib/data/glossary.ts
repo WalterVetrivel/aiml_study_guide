@@ -371,6 +371,20 @@ export const glossary: GlossaryTerm[] = [
 		taught: '/unit-1/backtracking-search#back-jumping'
 	},
 	{
+		id: 'local-search',
+		term: 'Local search',
+		definition:
+			'Search that starts with a complete assignment and changes one variable at a time until no constraint is broken.',
+		taught: '/unit-1/backtracking-search#local-search-for-csps'
+	},
+	{
+		id: 'min-conflicts',
+		term: 'Min-conflicts heuristic',
+		definition:
+			'In local search, give a variable the value that has the fewest conflicts with the other variables.',
+		taught: '/unit-1/backtracking-search#min-conflicts-heuristic'
+	},
+	{
 		id: 'knowledge-base',
 		term: 'Knowledge base (KB)',
 		definition: 'The set of facts and rules that an agent knows.',

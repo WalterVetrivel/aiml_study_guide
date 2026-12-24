@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the six steps in order. Give a small example with data for each one, before and after the step.
+
+<OutlinePart kind="definitions">
+
+- *Data preprocessing:* the process of cleaning, transforming and organising raw data into a structured format that is suitable for analysis or modelling.
+- *Outlier:* a value that is very different from the other values.
+- *Normalisation and standardisation:* normalisation gives values from 0 to 1. Standardisation gives mean 0 and standard deviation 1.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define data preprocessing, say why it is needed and list the steps. See <See at="t21#data-preprocessing">Data preprocessing</See>.
+2. *Data collection and cleaning* (1½ pages): explain missing values, repeated rows, wrong values and outliers. See <See at="t21#data-cleaning">Data cleaning</See> and <See at="t21#methods-for-missing-values">Missing values</See>.
+3. *Data integration* (½ page): explain how data from two sources is joined. See <See at="t21#data-integration">Data integration</See>.
+4. *Data transformation* (1½ pages): explain scaling, encoding and the log transformation. See <See at="t21#data-transformation">Data transformation</See>.
+5. *Data reduction and splitting* (½ page): explain fewer features or rows, and the training, validation and test sets. See <See at="t21#data-reduction-and-splitting">Reduction and splitting</See>.
+6. *Conclusion* (½ page): say how good data improves the model.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Normalisation: $`x' = \dfrac{x - \text{min}}{\text{max} - \text{min}}`$
+- Standardisation: $`z = \dfrac{x - \mu}{\sigma}`$
+- Interquartile range: $`IQR = Q_3 - Q_1`$. A value is an outlier if it is below $`Q_1 - 1.5 \times IQR`$ or above $`Q_3 + 1.5 \times IQR`$.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A flow chart from raw data to clean data, with the six steps
+- A small table before and after cleaning
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t21#worked-example-a-missing-value">A missing value</See> and <See at="t21#worked-example-an-outlier">An outlier</See>
+- <See at="t21#worked-example-filling-and-scaling">Filling and scaling</See> and <See at="t21#worked-example-encoding-cities">Encoding cities</See>
+
+</OutlinePart>

@@ -7,3 +7,5 @@
 - Forward checking is often about 100 times faster than plain backtracking. With MRV, it is often about 10,000 times faster.
 - *Constraint propagation* (MAC) checks arcs between unassigned variables too. It finds more failures than forward checking.
 - *Back-jumping* goes back to the variable that caused the failure, using the *conflict set*.
+- *Local search* starts with a complete assignment and changes one variable at a time until no constraint is broken.
+- *Min-conflicts* gives a variable in conflict the value with the fewest conflicts. It is fast on large problems, but it can get stuck and cannot show that there is no solution.

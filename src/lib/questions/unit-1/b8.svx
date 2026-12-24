@@ -1,0 +1,40 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the algorithm first. Then use it on a map. Show at least one point where the search goes back.
+
+<OutlinePart kind="definitions">
+
+- *CSP:* a problem defined by variables, domains and constraints.
+- *Backtracking search:* a depth-first search that gives a value to one variable at a time, and goes back when a variable has no value that fits.
+- *Map colouring:* give a colour to each region so that no two neighbours have the same colour.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define a CSP and backtracking search. See <See at="t08#searching-for-a-csp-solution">Searching for a CSP solution</See>.
+2. *Algorithm* (1 page): write the steps or the pseudocode. See <See at="t08#the-backtracking-algorithm">Backtracking algorithm</See>.
+3. *Map colouring as a CSP* (½ page): list the variables, domains and constraints, and draw the constraint graph. See <See at="t07#example-map-colouring">Map colouring</See>.
+4. *Solution step by step* (1½ pages): show each assignment in a table, with the colours that are left.
+5. *Improving the search* (1 page): explain MRV, the degree heuristic, LCV and forward checking in short. See <See at="t08#variable-and-value-ordering">Variable and value ordering</See> and <See at="t08#forward-checking">Forward checking</See>.
+6. *Conclusion* (½ page): state the final colours, and one problem of plain backtracking. See <See at="t08#problems-with-plain-backtracking">Problems with plain backtracking</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The constraint graph of the map
+- The search tree, with the failed branch marked
+- The final coloured map
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t07#worked-example-colouring-australia">Colouring Australia</See> and <See at="t08#worked-example-colouring-all-seven-regions">Colouring with MRV and degree</See>
+- <See at="t08#worked-example-4-queens">4-queens, which shows how the search goes back</See>
+
+</OutlinePart>

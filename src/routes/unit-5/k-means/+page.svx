@@ -6,7 +6,7 @@ id: t38
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PaletteFigure from './PaletteFigure.svelte';
 	import KMeansFigure from '#lib/engines/ml/KMeansFigure.svelte';
@@ -175,6 +175,6 @@ The two steps of K-means are a simple form of the *expectation-maximisation (EM)
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

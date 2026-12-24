@@ -1,0 +1,48 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the problem of hidden variables, the two steps, and the convergence. Use a Gaussian mixture model as the example.
+
+<OutlinePart kind="definitions">
+
+- *Expectation-maximisation (EM):* an algorithm that finds the parameters of a model with hidden variables. It repeats two steps until the likelihood stops changing.
+- *Latent (hidden) variable:* a variable that we cannot observe in the data.
+- *Likelihood:* the probability of the observed data for the given parameters.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define hidden variables and maximum likelihood, and say why EM is needed. See <See at="t40#learning-the-parameters">Learning the parameters</See> and <See at="t22#maximum-likelihood-estimation">Maximum likelihood</See>.
+2. *Algorithm* (1 page): explain the start, the E-step, the M-step and the check for convergence. See <See at="t40#algorithm-steps">Algorithm steps</See>.
+3. *E-step and M-step for a GMM* (1 page): write the formulas and explain each symbol. See <See at="t40#e-step">E-step</See> and <See at="t40#m-step">M-step</See>.
+4. *Example* (1½ pages): show the responsibilities and the new parameters for one iteration.
+5. *Properties* (½ page): the likelihood never goes down, but EM can stop at a local maximum. See <See at="t40#properties-of-em">Properties of EM</See>.
+6. *Advantages, disadvantages and applications* (½ page): include the link to K-means. See <See at="t38#link-to-expectation-maximisation">Link to K-means</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- E-step: $`\gamma_k = \dfrac{\pi_k \, N(x \mid \mu_k, \Sigma_k)}{\sum_j \pi_j \, N(x \mid \mu_j, \Sigma_j)}`$
+- M-step, mean: $`\mu_k = \dfrac{\sum \gamma_k x}{N_k}`$, where $`N_k = \sum \gamma_k`$
+- M-step, variance for one feature: $`\sigma_k^2 = \dfrac{\sum \gamma_k (x - \mu_k)^2}{N_k}`$
+- M-step, mixing coefficient: $`\pi_k = \dfrac{N_k}{N}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A flow chart: start, E-step, M-step, check, stop
+- The Gaussian curves before and after the training
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t40#worked-example-three-points">EM on three points</See> and <See at="t40#worked-example-four-points">EM on four points</See>
+- <See at="t40#em-step-by-step">EM step by step</See>
+
+</OutlinePart>

@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Give the general definitions, draw the network with its tables, write the factored joint probability, and then calculate step by step.
+
+<OutlinePart kind="definitions">
+
+- *Bayesian network:* a directed acyclic graph that represents random variables and their conditional dependencies.
+- *Exact inference:* computing the exact probability distribution of some variables, given the observed evidence.
+- *Joint probability:* the probability that all the variables have certain values at the same time.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1 page): define a Bayesian network, a CPT, and query, evidence and hidden variables. See <See at="t13#bayesian-networks">Bayesian networks</See> and <See at="t14#exact-inference">Exact inference</See>.
+2. *The burglar alarm network* (1 page): explain the story, draw the network and write all the CPTs. See <See at="t13#example-the-burglar-alarm">Burglar alarm</See>.
+3. *Factored joint probability* (½ page): Burglary is the query, John and Mary are the evidence, and Earthquake and Alarm are hidden.
+4. *Calculation* (2 pages): sum over e and a for a burglary, and again for no burglary.
+5. *Answer* (½ page): normalise the two values and explain the result.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Joint probability: $`P(b, e, a, j, m) =`$ $`P(b) \, P(e)`$ $`P(a \mid b, e)`$ $`P(j \mid a) \, P(m \mid a)`$
+- Query: $`P(b \mid j, m) =`$ $`\alpha \, P(b) \sum_e P(e)`$ $`\sum_a P(a \mid b, e)`$ $`P(j \mid a) \, P(m \mid a)`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The burglar alarm network, with the CPT next to each node
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Question 4 of this example is the same query, and its answer is 0.284. See <See at="t13#worked-example-reasoning-with-the-network">Reasoning with the network</See>.
+- The method in tables: <See at="t14#worked-example-2-john-calls">John calls</See>
+
+</OutlinePart>

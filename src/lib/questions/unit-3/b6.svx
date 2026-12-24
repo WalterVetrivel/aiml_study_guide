@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define feature engineering and explain each step with a small example. Use one dataset, such as house prices, through the whole answer.
+
+<OutlinePart kind="definitions">
+
+- *Feature:* an input variable that the model uses to make a prediction.
+- *Feature engineering:* the process of selecting, transforming and creating relevant features from raw data to improve the performance of a machine learning model.
+- *Feature selection:* keeping only the features that are useful for the prediction.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define a feature and feature engineering, and state its importance. See <See at="t21#feature-engineering">Feature engineering</See>.
+2. *Feature creation* (1 page): make a new feature from the old ones, such as BMI from weight and height.
+3. *Feature transformation* (1½ pages): explain scaling, encoding and the log transformation. See <See at="t21#normalisation-and-standardisation">Scaling</See>, <See at="t21#encoding-categorical-data">Encoding</See> and <See at="t21#log-transformation">Log transformation</See>.
+4. *Feature selection* (1 page): explain filter, wrapper and embedded methods, with one example each. See <See at="t21#methods-of-feature-selection">Methods of feature selection</See>.
+5. *Dimensionality reduction* (½ page): explain PCA in short. See <See at="t19#dimensionality-reduction">Dimensionality reduction</See>.
+6. *Conclusion* (½ page): compare it with data preprocessing. See <See at="t21#differences-between-data-preprocessing-and-feature-engineering">Differences</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Normalisation: $`x' = \dfrac{x - \text{min}}{\text{max} - \text{min}}`$
+- Standardisation: $`z = \dfrac{x - \mu}{\sigma}`$
+- Body mass index: $`BMI = \dfrac{\text{weight in kg}}{(\text{height in m})^2}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A flow chart: raw data, feature engineering, features, model
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t21#worked-example-encoding-cities">One-hot encoding of cities</See>
+- Price per square foot from the price and the area, or the day of the week from a date
+
+</OutlinePart>

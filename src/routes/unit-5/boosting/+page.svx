@@ -6,7 +6,7 @@ id: t37
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import { href } from '#lib/paths';
 	import AdaboostFirstUpdateExample from '#lib/examples/unit-5/adaboost-first-update.svx';
@@ -157,6 +157,6 @@ The training error can reach 0, and the margin can still grow in the next rounds
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

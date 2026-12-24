@@ -8,7 +8,7 @@ id: t25
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PenaltyFigure from './PenaltyFigure.svelte';
 	import RidgeLassoSlopeExample from '#lib/examples/unit-4/ridge-lasso-slope.svx';
@@ -128,6 +128,6 @@ A good λ gives the lowest total error on new data. Remember to *scale the featu
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

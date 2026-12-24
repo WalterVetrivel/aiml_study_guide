@@ -1,0 +1,50 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain the model and its parameters. Then show how EM estimates the parameters, with a small numeric example.
+
+<OutlinePart kind="definitions">
+
+- *Gaussian mixture model (GMM):* a model that describes data as a weighted sum of several Gaussian distributions. Each Gaussian is one component, or cluster.
+- *Mixing coefficient π:* the weight of a component. All the mixing coefficients add up to 1.
+- *Latent variable:* a hidden variable. Here, it is the component that each point came from.
+- *Responsibility:* the probability that a component made a point.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define soft clustering and a GMM. See <See at="t40#hard-and-soft-clustering">Hard and soft clustering</See> and <See at="t40#gaussian-mixture-model">Gaussian mixture model</See>.
+2. *Parameters* (½ page): explain the mean, covariance and mixing coefficient of each component.
+3. *Problem of estimation* (½ page): the component of each point is hidden, so maximum likelihood has no direct solution. See <See at="t40#learning-the-parameters">Learning the parameters</See>.
+4. *Estimation by EM* (1½ pages): explain the start, the E-step, the M-step and the stopping rule. See <See at="t40#e-step">E-step</See> and <See at="t40#m-step">M-step</See>.
+5. *Example* (1½ pages): show one iteration with a few points.
+6. *Comparison and applications* (½ page): compare it with K-means in a short table. See <See at="t40#differences-between-k-means-and-gmm">K-means and GMM</See> and <See at="t40#advantages-disadvantages-and-applications">Applications</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Mixture: $`p(x) = \sum_{k=1}^{K} \pi_k \, N(x \mid \mu_k, \Sigma_k)`$
+- Responsibility: $`\gamma_k = \dfrac{\pi_k \, N(x \mid \mu_k, \Sigma_k)}{\sum_j \pi_j \, N(x \mid \mu_j, \Sigma_j)}`$
+- New mean: $`\mu_k = \dfrac{\sum \gamma_k x}{N_k}`$, where $`N_k`$ is the sum of the responsibilities of component k
+- New covariance: $`\Sigma_k = \dfrac{\sum \gamma_k (x - \mu_k)(x - \mu_k)^T}{N_k}`$
+- New mixing coefficient: $`\pi_k = \dfrac{N_k}{N}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Two Gaussian curves and their sum
+- The loop between the E-step and the M-step
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t40#worked-example-four-points">EM on four points</See> and <See at="t40#worked-example-three-points">EM on three points</See>
+- The heights of a group of adults and children as a mixture of two Gaussians
+
+</OutlinePart>

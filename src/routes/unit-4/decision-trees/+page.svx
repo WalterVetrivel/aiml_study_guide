@@ -7,7 +7,7 @@ id: t30
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import NodeImpurityExample from '#lib/examples/unit-4/node-impurity.svx';
 	import TennisRootExample from '#lib/examples/unit-4/tennis-root.svx';
@@ -163,6 +163,6 @@ A tree that grows until every leaf is pure often *overfits*. It learns the noise
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

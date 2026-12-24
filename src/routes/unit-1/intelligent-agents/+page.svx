@@ -7,7 +7,7 @@ id: t02
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import AgentLoopFigure from './AgentLoopFigure.svelte';
 	import VacuumWorldFigure from './VacuumWorldFigure.svelte';
@@ -234,6 +234,6 @@ These agents *improve with experience*. They have four parts:
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

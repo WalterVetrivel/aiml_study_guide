@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+The question has two parts: why we need Bayesian networks, and how they are built. Explain the structure with one complete network.
+
+<OutlinePart kind="definitions">
+
+- *Bayesian network:* a directed acyclic graph (DAG) that represents a set of random variables and their conditional dependencies.
+- *Conditional probability table (CPT):* the table of a node. It gives the probability of the node for each combination of its parents' values.
+- *Conditional independence:* a node is independent of its non-descendants, given its parents.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define uncertainty and a Bayesian network. See <See at="t12#uncertainty">Uncertainty</See> and <See at="t13#bayesian-networks">Bayesian networks</See>.
+2. *Need for Bayesian networks* (1 page): explain that the full joint table is too large, and that the network is compact and clear. See <See at="t13#need-for-bayesian-networks">Need for Bayesian networks</See>.
+3. *Structure* (1 page): explain nodes, directed edges, parents, children, CPTs and why there is no cycle. See <See at="t13#components-of-a-bayesian-network">Components</See>.
+4. *Example network* (1½ pages): draw the burglar alarm network with all its CPTs, and find one joint probability. See <See at="t13#example-the-burglar-alarm">Burglar alarm</See> and <See at="t13#semantics-of-a-bayesian-network">Joint probability</See>.
+5. *Conditional independence* (½ page): explain it and the Markov blanket. See <See at="t13#conditional-independence">Conditional independence</See>.
+6. *Applications* (½ page): give three or four, such as medical diagnosis. See <See at="t13#applications-of-bayesian-networks">Applications</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Joint probability: $`P(x_1, \dots, x_n) =`$ $`\prod_{i=1}^{n} P(x_i \mid \text{parents of } X_i)`$
+- The full joint table needs $`2^n - 1`$ numbers. A network with at most k parents for each node needs at most $`n \times 2^k`$.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The burglar alarm network, with the CPT next to each node
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t13#worked-example-counting-the-numbers">Counting the numbers: 10 and not 31</See> and <See at="t13#worked-example-a-joint-probability">A joint probability</See>
+
+</OutlinePart>

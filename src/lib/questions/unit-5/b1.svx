@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain why we combine learners, how the learners are made different, and then each method of combining them.
+
+<OutlinePart kind="definitions">
+
+- *Ensemble learning:* combining several models to get a better prediction than one model alone.
+- *Base learner:* each model in the group.
+- *Voting:* the simplest way to combine learners. It takes a weighted sum of their outputs.
+- *Weak learner:* a learner that is only a little better than guessing.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define ensemble learning and base learners, and explain how to make them different. See <See at="t36#ensemble-learning">Ensemble learning</See> and <See at="t36#making-the-learners-different">Making the learners different</See>.
+2. *Voting and other combination rules* (1½ pages): explain simple, weighted, plurality and majority voting. Then explain the median, minimum, maximum and product rules. See <See at="t36#types-of-voting">Types of voting</See> and <See at="t36#combination-rules">Combination rules</See>.
+3. *Bagging* (1 page): explain bootstrap samples and voting. See <See at="t36#bagging">Bagging</See>.
+4. *Boosting* (1 page): explain learners in sequence and AdaBoost. See <See at="t37#boosting">Boosting</See> and <See at="t37#adaboost">AdaBoost</See>.
+5. *Stacking* (½ page): explain the meta-model. See <See at="t36#stacking">Stacking</See>.
+6. *Comparison* (½ page): compare the methods in a table. See <See at="t36#differences-between-bagging-boosting-and-stacking">Differences</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Weighted sum: $`y = \sum_{j=1}^{L} w_j d_j`$, with weights that add up to 1
+- Variance of the average of L independent learners: $`\dfrac{\text{Var}(d)}{L}`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Voting: the input, the base learners, the combiner and the output
+- One small diagram each for bagging, boosting and stacking
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t36#worked-example-combining-three-learners">Combining three learners</See> and <See at="t36#worked-example-the-majority-of-three">The majority of three</See>
+
+</OutlinePart>

@@ -1,0 +1,42 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Group the applications by area. For each one, say what the input is, what the model predicts, and how it helps.
+
+<OutlinePart kind="definitions">
+
+- *Machine learning (ML):* a branch of AI that enables systems to automatically learn and improve from experience without being explicitly programmed.
+- *Model:* the output of a learning algorithm applied to data. It is used to make predictions.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define ML and its types, and say why it is used. See <See at="t16#definition-of-machine-learning">Definition</See> and <See at="t16#significance-of-machine-learning">Significance</See>.
+2. *Main applications* (3 pages): explain six to eight areas in a short paragraph each. See <See at="t16#applications-of-machine-learning">Applications of ML</See>.
+   - Healthcare: finding diseases from images and records
+   - Finance: detecting fraud and giving credit scores
+   - Retail: recommending products and forecasting demand
+   - Transport: self-driving cars and route planning
+   - Language: translation, chatbots and spam filters
+   - Education, farming and manufacturing
+3. *One application in detail* (1 page): explain its data, features, model and output, step by step. See <See at="t16#machine-learning-life-cycle">Life cycle</See>.
+4. *Challenges and conclusion* (½ page): include data quality, privacy and bias. See <See at="t16#issues-in-machine-learning">Issues in ML</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A chart with ML in the centre and the application areas around it
+- A block diagram of the application that you explain in detail
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t16#example-spam-detection">Spam detection</See>
+- Uses of each type of learning: <See at="t18#applications">regression and classification</See>, <See at="t19#applications">unsupervised learning</See> and <See at="t20#applications-of-reinforcement-learning">reinforcement learning</See>
+
+</OutlinePart>

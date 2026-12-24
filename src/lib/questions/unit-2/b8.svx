@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+This question has many short parts. Answer each one under its own heading, so that nothing is missed.
+
+<OutlinePart kind="definitions">
+
+- *Uncertain knowledge:* knowledge that is not complete or not certain, so the agent cannot be sure if a statement is true.
+- *Prior probability P(A):* the degree of belief in A when there is no other information.
+- *Conditional probability P(A | B):* the probability of A when B is known to be true.
+- *Belief network:* another name for a Bayesian network, a directed acyclic graph of random variables with a CPT for each node.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Uncertain knowledge* (½ page): define it and give its causes: laziness, theoretical ignorance and practical ignorance. See <See at="t12#uncertainty">Uncertainty</See>.
+2. *Prior and conditional probability* (1 page): define both, with a formula and a numeric example. See <See at="t12#prior-and-conditional-probability">Prior and conditional probability</See>.
+3. *Bayes' theorem* (1 page): state it, derive it from the product rule and name its four terms. See <See at="t12#bayes-rule">Bayes' rule</See> and <See at="t12#derivation">Derivation</See>.
+4. *Decisions under uncertainty* (1½ pages): solve one problem, and explain the decision with probability and utility. See <See at="t12#using-bayes-rule-to-make-decisions">Using Bayes' rule to make decisions</See> and <See at="t12#making-rational-decisions">Rational decisions</See>.
+5. *Belief networks* (1 page): define the nodes, edges and CPTs, and draw a small network. See <See at="t13#components-of-a-bayesian-network">Components of a Bayesian network</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Conditional probability: $`P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}`$
+- Bayes' theorem: $`P(A \mid B) = \dfrac{P(B \mid A) \, P(A)}{P(B)}`$
+- Decision theory = probability theory + utility theory
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A small belief network, such as the burglar alarm
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t12#worked-example-meningitis">Meningitis</See> and <See at="t12#worked-example-two-dice">Two dice</See>
+- <See at="t13#example-the-burglar-alarm">Burglar alarm network</See>
+
+</OutlinePart>

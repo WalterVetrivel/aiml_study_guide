@@ -8,7 +8,7 @@ id: t24
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
-	import TwoMarkQuestions from '#lib/components/questions/TwoMarkQuestions.svelte';
+	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import { href } from '#lib/paths';
 	import HoursLeastSquaresExample from '#lib/examples/unit-4/hours-least-squares.svx';
@@ -189,6 +189,6 @@ w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
 
 </KeyPoints>
 
-<TwoMarkQuestions />
+<ExamQuestions />
 
 <Quiz questions={quiz} />

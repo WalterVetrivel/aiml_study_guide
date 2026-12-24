@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain how the network represents uncertainty and how it answers questions. Then use one real application through the whole answer.
+
+<OutlinePart kind="definitions">
+
+- *Uncertainty:* the state in which an agent does not have enough information to know if a statement is true.
+- *Bayesian network:* a directed acyclic graph that represents random variables and their conditional dependencies.
+- *Inference:* finding the probability of a query variable, given the evidence.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define uncertainty and a Bayesian network. See <See at="t12#uncertainty">Uncertainty</See> and <See at="t13#bayesian-networks">Bayesian networks</See>.
+2. *Structure* (1 page): explain the nodes, edges, CPTs and the joint probability. See <See at="t13#components-of-a-bayesian-network">Components</See> and <See at="t13#semantics-of-a-bayesian-network">Semantics</See>.
+3. *Kinds of reasoning* (1 page): explain causal reasoning, diagnostic reasoning and explaining away. See <See at="t13#worked-example-reasoning-with-the-network">Reasoning with the network</See>.
+4. *Steps to use a network* (½ page): construct the DAG, define the CPTs, perform inference and learn the parameters. See <See at="t13#steps-to-work-with-a-bayesian-network">Steps</See>.
+5. *Real-world application* (1½ pages): draw a network for medical diagnosis or an alarm system. Give its CPTs and answer one query.
+6. *Other applications and conclusion* (½ page): name three more. See <See at="t13#applications-of-bayesian-networks">Applications</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Joint probability: $`P(x_1, \dots, x_n) =`$ $`\prod_{i=1}^{n} P(x_i \mid \text{parents of } X_i)`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The network of the application, with its CPTs
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Medical: <See at="t13#worked-example-weather-sickness-and-fever">Weather, sickness and fever</See>
+- Security: <See at="t13#example-the-burglar-alarm">Burglar alarm</See>
+
+</OutlinePart>

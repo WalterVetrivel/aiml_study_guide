@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define instance-based learning first. Then explain KNN and classify a new point, with every distance shown. If your question gives data, use it.
+
+<OutlinePart kind="definitions">
+
+- *Instance-based learning:* learning that stores the training examples in memory. To classify a new example, it compares it with the stored ones.
+- *K-nearest neighbours (KNN):* a supervised learning algorithm that finds the K closest training examples to a new point. The point gets the most common class among them.
+- *Lazy learner:* an algorithm that does no training before it gets a new example.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Instance-based learning* (1 page): define it, and give its three components and its algorithms. See <See at="t39#instance-based-learning">Instance-based learning</See> and <See at="t39#components">Components</See>.
+2. *KNN algorithm* (1 page): write the steps and the distance measures. See <See at="t39#algorithm-steps">Algorithm steps</See> and <See at="t39#distance-measures">Distance measures</See>.
+3. *Solved example* (1½ pages): make a table of the distances, sort them, choose the K nearest and take the vote.
+4. *Choosing K* (½ page): explain a small K and a large K. See <See at="t39#effect-of-k">Effect of K</See> and <See at="t39#choosing-k">Choosing K</See>.
+5. *Advantages, disadvantages and applications* (1 page): include feature scaling and slow prediction. See <See at="t39#advantages-disadvantages-and-applications">Advantages and applications</See> and <See at="t39#feature-scaling">Feature scaling</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Euclidean distance: $`\sqrt{\sum (x_i - y_i)^2}`$
+- Manhattan distance: $`\sum \lvert x_i - y_i \rvert`$
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- Two classes of points, the new point, and a circle around its K nearest neighbours
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t39#worked-example-classify-the-point-4-4">Classify the point (4, 4)</See> and <See at="t39#worked-example-classify-the-point-3-3">Classify the point (3, 3)</See>
+- <See at="t39#worked-example-regression">KNN for regression</See>
+
+</OutlinePart>

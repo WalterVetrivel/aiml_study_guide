@@ -1,0 +1,47 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Explain where the uncertainty comes from, how a distribution shows it, and how it changes with more data.
+
+<OutlinePart kind="definitions">
+
+- *Uncertainty:* how unsure the model is about its weights and its predictions.
+- *Posterior distribution:* the distribution of the weights after we see the data.
+- *Predictive distribution:* the distribution of the output for a new input. It has a mean and a variance.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define Bayesian linear regression and explain why uncertainty is important. See <See at="t26#reasons-to-use-a-distribution">Reasons to use a distribution</See>.
+2. *Sources of uncertainty* (1 page): explain noise in the data, and uncertainty about the weights.
+3. *Uncertainty of the weights* (1 page): explain the prior, the posterior and the covariance. See <See at="t26#prior-likelihood-and-posterior">Prior, likelihood and posterior</See>.
+4. *Uncertainty of a prediction* (1 page): explain the two parts of the variance. See <See at="t26#predictive-distribution">Predictive distribution</See>.
+5. *Example* (1 page): find the mean and the variance for one weight, and give a range for a prediction.
+6. *Effect of data and conclusion* (½ page): the uncertainty is smaller near the data and with more data. See <See at="t26#advantages-disadvantages-and-applications">Advantages and applications</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Mean of a prediction: $`x^T \mu`$
+- Variance of a prediction: $`x^T \Sigma x + \sigma^2`$
+- The part $`x^T \Sigma x`$ comes from the weights, and $`\sigma^2`$ comes from the noise.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The regression line with a band around it: narrow near the data and wide far from it
+- A wide prior curve and a narrow posterior curve
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t26#worked-example-one-weight">One weight</See>
+- "The dose is 50 mg, and I am 95% sure that it is between 45 and 55 mg"
+
+</OutlinePart>

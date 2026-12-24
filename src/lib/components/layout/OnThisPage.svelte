@@ -2,6 +2,7 @@
 	import {
 		BookMarked,
 		BookOpen,
+		FilePenLine,
 		FileQuestionMark,
 		GraduationCap,
 		KeyRound,
@@ -26,6 +27,7 @@
 	const icons: Record<string, typeof BookOpen> = {
 		'key-points': KeyRound,
 		'two-mark-questions': FileQuestionMark,
+		'sixteen-mark-questions': FilePenLine,
 		quiz: ListChecks,
 		'further-reading': BookMarked
 	};

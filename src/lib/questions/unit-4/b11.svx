@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define interpretability and its importance. Then explain the techniques in two groups: from the model itself, and after the training.
+
+<OutlinePart kind="definitions">
+
+- *Interpretability:* how well a human can understand, explain and trust the predictions of a model.
+- *Black-box model:* a model whose decisions are hard to understand, such as a neural network.
+- *Global and local explanations:* a global explanation is for the whole model. A local explanation is for one prediction.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction and importance* (1 page): explain trust, debugging, bias and laws. See <See at="t35#importance-of-interpretability">Importance</See>.
+2. *Interpretable and black-box models* (½ page): give examples of each. See <See at="t35#interpretable-and-black-box-models">Interpretable and black-box models</See>.
+3. *Model-based techniques* (1 page): explain the coefficients of linear models and the decision paths of trees. See <See at="t35#model-based-interpretability">Model-based interpretability</See>.
+4. *Post-hoc techniques* (1½ pages): explain feature importance, the partial dependence plot, SHAP and LIME. See <See at="t35#post-hoc-interpretability">Post-hoc interpretability</See>.
+5. *Example* (½ page): explain one prediction with SHAP values.
+6. *Advantages and challenges* (½ page): include the trade-off between accuracy and interpretability. See <See at="t35#advantages-and-challenges">Advantages and challenges</See>.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- SHAP: average prediction + all SHAP values = this prediction
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- A tree of the techniques: model-based and post-hoc
+- A bar chart of feature importance
+- A small decision tree with one path marked
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t35#worked-example-one-patient">SHAP values for one patient</See>
+- A bank that must explain why it refused a loan
+
+</OutlinePart>

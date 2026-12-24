@@ -1,0 +1,46 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Define inference. Then explain the three techniques in order, and use one map colouring example in all of them.
+
+<OutlinePart kind="definitions">
+
+- *Inference:* using the constraints to find new information that reduces the search space.
+- *Forward checking:* when a variable gets a value, remove the values that do not fit from the unassigned variables connected to it.
+- *Arc consistency:* X is arc-consistent with Y if, for every value of X, there is at least one value of Y that satisfies the constraint between them.
+- *Constraint propagation:* passing the effects of each constraint to the other variables, until nothing changes.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *Introduction* (½ page): define a CSP and inference, and say why inference is needed. See <See at="t07#inference-in-csps-constraint-propagation">Inference in CSPs</See>.
+2. *Forward checking* (1 page): explain the steps and show the domains in a table after each assignment. See <See at="t08#forward-checking">Forward checking</See>.
+3. *Arc consistency* (1½ pages): define it, write the AC-3 algorithm and solve one example. See <See at="t07#arc-consistency">Arc consistency</See> and <See at="t07#the-ac-3-algorithm">AC-3 algorithm</See>.
+4. *Constraint propagation* (1 page): show a failure that forward checking misses. See <See at="t08#constraint-propagation">Constraint propagation</See>.
+5. *Comparison* (½ page): compare what each one checks, its cost and its strength.
+6. *Conclusion* (½ page): say how inference is used together with backtracking search.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- AC-3 takes $`O(c d^3)`$ time, with c constraints and at most d values in each domain.
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The constraint graph of the map
+- A table of the domains after each step
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- <See at="t08#forward-checking-example-1-map-colouring">Forward checking on the map</See> and <See at="t07#arc-consistency-example-1-y--x">Arc consistency for Y = X²</See>
+- <See at="t07#worked-example-ac-3-on-x--y--z">AC-3 on X &lt; Y &lt; Z</See> and <See at="t08#worked-example-constraint-propagation">Propagation on the map</See>
+
+</OutlinePart>

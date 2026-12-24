@@ -1,0 +1,44 @@
+<script>
+	import OutlinePart from '#lib/components/questions/OutlinePart.svelte';
+	import See from '#lib/components/questions/See.svelte';
+</script>
+
+Read which probability your question asks for. Give the general definitions, draw the network with its tables, and then calculate that probability.
+
+<OutlinePart kind="definitions">
+
+- *Bayesian network:* a directed acyclic graph that represents random variables and their conditional dependencies.
+- *Conditional probability table (CPT):* the table that gives the probability of a node for each combination of its parents' values.
+- *Joint probability:* the probability that all the variables have certain values at the same time.
+
+</OutlinePart>
+
+<OutlinePart kind="cover">
+
+1. *General definitions* (1 page): define a Bayesian network, its nodes, edges and CPTs, and inference. See <See at="t13#components-of-a-bayesian-network">Components</See>.
+2. *The network* (1 page): explain the story, draw the five nodes and write the CPTs. See <See at="t13#example-the-burglar-alarm">Burglar alarm</See>.
+3. *Formula for the query* (½ page): write the joint probability as a product. For a conditional query, name the hidden variables. See <See at="t13#semantics-of-a-bayesian-network">Semantics</See>.
+4. *Calculation* (2 pages): put in the values and show each step.
+5. *Answer* (½ page): state the probability and explain it in one or two sentences.
+
+</OutlinePart>
+
+<OutlinePart kind="formulas">
+
+- Joint probability: $`P(b, e, a, j, m) =`$ $`P(b) \, P(e)`$ $`P(a \mid b, e)`$ $`P(j \mid a) \, P(m \mid a)`$
+- Exact inference: $`P(X \mid e) =`$ $`\alpha \sum_{\text{hidden}}`$ (product of the CPT values)
+
+</OutlinePart>
+
+<OutlinePart kind="diagrams">
+
+- The burglar alarm network, with the CPT next to each node
+
+</OutlinePart>
+
+<OutlinePart kind="examples">
+
+- Both calls, an alarm, but no burglary and no earthquake: <See at="t13#worked-example-a-joint-probability">A joint probability</See>
+- A burglary, given the calls: <See at="t13#worked-example-reasoning-with-the-network">Reasoning with the network</See> and <See at="t14#worked-example-2-john-calls">John calls</See>
+
+</OutlinePart>
