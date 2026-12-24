@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import '#lib/design/base.css';
 	import { navigating, page } from '$app/state';
 	import Landscape from '#lib/components/layout/Landscape.svelte';
@@ -10,12 +10,21 @@
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import { glideOnClick } from '#lib/components/layout/glide';
+	import { attempts } from '#lib/stores/attempts.svelte';
 	import { pageTurn } from '#lib/stores/pageTurn.svelte';
+	import { reading } from '#lib/stores/reading.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { units, SITE_NAME, SITE_TAGLINE } from '#lib/data/nav';
 
 	let { children }: { children: Snippet } = $props();
 	const turn = pageTurn();
+
+	/** What this browser remembers. Another tab can change it. */
+	const loadSaved = () => {
+		reading.load();
+		attempts.load();
+	};
+	onMount(loadSaved);
 
 	const accent = $derived(
 		units.find((u) => page.url.pathname.includes(`/${u.slug}`))?.accent ?? 'accent-unit-1'
@@ -27,7 +36,7 @@
 	<meta property="og:site_name" content={SITE_NAME} />
 </svelte:head>
 
-<svelte:window onclick={glideOnClick} />
+<svelte:window onclick={glideOnClick} onstorage={loadSaved} />
 
 <div class="site {accent}">
 	<a class="skip" href="#main">Skip to content</a>

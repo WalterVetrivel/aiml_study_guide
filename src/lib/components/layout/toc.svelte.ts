@@ -8,7 +8,7 @@ export interface TocItem {
 	group: TocGroup;
 }
 
-class Toc {
+export class Toc {
 	items = $state<TocItem[]>([]);
 	active = $state<string | null>(null);
 	#headings: HTMLElement[] = [];

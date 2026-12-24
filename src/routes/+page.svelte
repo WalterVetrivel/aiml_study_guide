@@ -13,6 +13,7 @@
 	import { labs } from '#lib/data/labs';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
 	import HeroArt from '#lib/components/pages/HeroArt.svelte';
+	import { reading } from '#lib/stores/reading.svelte';
 	import { href } from '#lib/paths';
 	import type { PageProps } from './$types';
 
@@ -30,7 +31,17 @@
 				<span class="line">Foundations of</span>
 				<span class="line"><span class="hl">AI</span> and <span class="hl alt">ML</span></span>
 			</h1>
-			<a class="btn primary" href={href('/unit-1')}>
+			{#if reading.last}
+				{@const { topic, section, path } = reading.last}
+				<div class="continue">
+					<a class="btn primary" href={href(path)}>
+						<BookOpen size={18} aria-hidden="true" />
+						Continue reading {topic.title}
+					</a>
+					<p>Unit {topic.unit}{section ? `, at “${section.text}”` : ''}</p>
+				</div>
+			{/if}
+			<a class="btn" class:primary={!reading.last} href={href('/unit-1')}>
 				Start with Unit 1 <ArrowRight size={18} aria-hidden="true" />
 			</a>
 		</div>
@@ -59,9 +70,9 @@
 			</a>
 			<a class="card lift more" href={href('/quiz')}>
 				<span class="icon" aria-hidden="true"><ListChecks size={22} /></span>
-				<span class="title">Master quiz</span>
+				<span class="title">Quizzes</span>
 				<span class="tag">{data.questions} questions</span>
-				<span class="desc">Choose your units and up to 50 questions, and see your score.</span>
+				<span class="desc">A quiz for each unit, or a custom quiz from the units you choose.</span>
 			</a>
 			<a class="card lift more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
@@ -96,7 +107,7 @@
 			<li>
 				<span class="icon" aria-hidden="true"><ListChecks size={22} /></span>
 				<span>
-					<strong>Check</strong> yourself with the quiz at the end of each topic, and then with the master
+					<strong>Check</strong> yourself with the quiz at the end of each topic, and then with the unit
 					quiz.
 				</span>
 			</li>
@@ -150,6 +161,21 @@
 		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-overlay);
+	}
+
+	.continue {
+		display: grid;
+		gap: var(--space-1);
+		justify-items: start;
+	}
+
+	.continue .btn > :global(svg) {
+		flex: none;
+	}
+
+	.continue p {
+		color: var(--ink-muted);
+		font-size: var(--text-small);
 	}
 
 	h1 {

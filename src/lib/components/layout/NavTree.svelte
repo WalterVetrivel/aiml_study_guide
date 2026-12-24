@@ -3,7 +3,7 @@
 	import { ChevronRight, House } from '@lucide/svelte';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
-	import { aboutLink, labsLink, studyTools, type ExtraLink } from './extraLinks';
+	import { aboutLink, labsLink, studyTools, unitLinks, type ExtraLink } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { labPath, labs } from '#lib/data/labs';
 	import { href } from '#lib/paths';
@@ -19,8 +19,12 @@
 	const uid = $props.id();
 
 	const path = $derived(page.url.pathname);
+	/** True on a page and on the pages in its folder */
+	const inside = (folder: string) => `${path}/`.startsWith(`${href(folder)}/`);
+	/** The quiz or revision sheet of a unit is shown under the unit, not under Study tools */
+	const onUnitLink = (slug: string) => unitLinks(slug).some((link) => path === href(link.path));
 	const currentUnit = $derived(
-		units.find((u) => `${path}/`.startsWith(`${href(`/${u.slug}`)}/`))?.number
+		units.find((u) => inside(`/${u.slug}`) || onUnitLink(u.slug))?.number
 	);
 
 	// Units start open when they hold the current page
@@ -28,14 +32,16 @@
 	const isOpen = (n: number) => open[n] ?? n === currentUnit;
 	const toggle = (n: number) => (open = { ...open, [n]: !isOpen(n) });
 
-	/** True on a page and on the pages in its folder */
-	const inside = (folder: string) => `${path}/`.startsWith(`${href(folder)}/`);
 	const inLabs = $derived(inside('/labs'));
 	let labsChoice = $state<boolean>();
 	const labsOpen = $derived(labsChoice ?? inLabs);
 
 	const current = (to: string) =>
-		path === href(to) ? 'page' : inside(to) ? ('true' as const) : undefined;
+		path === href(to)
+			? 'page'
+			: inside(to) && !units.some((u) => onUnitLink(u.slug))
+				? ('true' as const)
+				: undefined;
 </script>
 
 {#if rail}
@@ -145,6 +151,19 @@
 												</span>
 											</span>
 										{/if}
+									</li>
+								{/each}
+								{#each unitLinks(unit.slug) as link, i (link.path)}
+									<li class:apart={!i}>
+										<a
+											class="item sub"
+											href={href(link.path)}
+											aria-current={path === href(link.path) ? 'page' : undefined}
+											onclick={onnavigate}
+										>
+											<link.icon size={16} aria-hidden="true" />
+											<span>{link.label}</span>
+										</a>
 									</li>
 								{/each}
 							</ul>
@@ -329,6 +348,17 @@
 		gap: 6px;
 		font-size: var(--text-small);
 		font-weight: 400;
+	}
+
+	.sub > :global(.lucide-icon) {
+		width: 18px;
+	}
+
+	/* A line between the topics and what else the unit has */
+	.apart {
+		margin-top: 6px;
+		padding-top: 6px;
+		border-top: var(--border);
 	}
 
 	.sub[aria-current] {

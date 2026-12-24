@@ -2,6 +2,7 @@
 	import { ArrowUp, List, X } from '@lucide/svelte';
 	import OnThisPage from './OnThisPage.svelte';
 	import { glide } from './glide';
+	import { onRead } from './onRead';
 	import { toc } from './toc.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
@@ -10,15 +11,11 @@
 	let sheet: HTMLDialogElement | undefined = $state();
 
 	$effect(() => {
-		const onScroll = () => {
-			const end = document.documentElement.scrollHeight - innerHeight;
+		return onRead((read) => {
 			scrolled = scrollY > 400;
 			// The ring fills as the reader goes down the page
-			ring?.style.setProperty('--read', String(end > 0 ? Math.min(1, scrollY / end) : 0));
-		};
-		onScroll();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
+			ring?.style.setProperty('--read', String(read));
+		});
 	});
 
 	$effect(() => {

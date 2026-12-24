@@ -1,43 +1,46 @@
 <script lang="ts">
-	/** Choose units and a number of questions, and take a quiz from the topic quizzes */
+	/**
+	 * Makes a quiz from the topic quizzes. With `unit`, it is the quiz of that unit.
+	 * Without it, the reader chooses the units.
+	 */
 	import { tick } from 'svelte';
-	import { page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
 	import { Check, CheckCheck, Play, X } from '@lucide/svelte';
 	import { units } from '#lib/data/nav';
 	import { loadBank, type BankQuestion } from './bank';
-	import { pickQuestions, QUIZ_LENGTHS, share } from './pick';
+	import { CUSTOM_LENGTHS, pickQuestions, share, UNIT_LENGTHS } from './pick';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
 	import Quiz from './Quiz.svelte';
 
 	/** How many questions each unit has, in unit order */
-	let { counts }: { counts: number[] } = $props();
+	let { counts, unit: only }: { counts: number[]; unit?: number } = $props();
 
+	const lengths = $derived<readonly number[]>(only ? UNIT_LENGTHS : CUSTOM_LENGTHS);
 	let chosen = $state(units.map((unit) => unit.number));
-	let total = $state<number>(20);
+	let wanted = $state<number>(20);
 	let questions = $state.raw<BankQuestion[]>([]);
 	let view = $state<'choose' | 'loading' | 'failed' | 'quiz'>('choose');
 	let box: HTMLElement | undefined = $state();
 
-	const picked = $derived([...chosen].sort((a, b) => a - b));
+	const picked = $derived(only ? [only] : [...chosen].sort((a, b) => a - b));
 	const everyUnit = $derived(chosen.length === units.length);
+	const fits = (length: number) =>
+		!picked.length || share(picked, length).every(({ unit, count }) => count <= counts[unit - 1]);
+	/** One unit may not have enough questions for the longest quiz */
+	const total = $derived(lengths.findLast((n) => n <= wanted && fits(n)) ?? lengths[0]);
+	const tooLong = $derived(lengths.find((n) => !fits(n)));
 	const shares = $derived(share(picked, total));
 	const summary = $derived(
 		!picked.length
 			? 'Choose at least one unit.'
 			: picked.length === 1
-				? `${total} questions from Unit ${picked[0]}.`
+				? `${total} questions from Unit ${picked[0]}.${
+						tooLong ? ` For ${tooLong} questions, choose another unit too.` : ''
+					}`
 				: `${total} questions: ${shares
 						.map(({ unit, count }) => `${count} from Unit ${unit}`)
 						.join(', ')
 						.replace(/, ([^,]*)$/, ' and $1')}.`
 	);
-
-	// A unit page links here with its own unit chosen, as /quiz?unit=3
-	afterNavigate(() => {
-		const unit = Number(page.url.searchParams.get('unit'));
-		if (units.some((u) => u.number === unit)) chosen = [unit];
-	});
 
 	async function start(event: SubmitEvent) {
 		event.preventDefault();
@@ -72,12 +75,13 @@
 		}));
 </script>
 
-<div class="master" tabindex="-1" bind:this={box}>
+<div class="maker" tabindex="-1" bind:this={box}>
 	{#if view === 'quiz'}
 		{#key questions}
 			<Quiz
 				{questions}
-				title="Your quiz"
+				title={only ? `Unit ${only} quiz` : 'Your quiz'}
+				saveAs={only ? { quiz: `unit-${only}` } : { quiz: 'custom', units: picked }}
 				praise="Well done. Every answer is right."
 				onnew={choose}
 				details={scores}
@@ -85,42 +89,42 @@
 		{/key}
 	{:else}
 		<form class="card" onsubmit={start}>
-			<fieldset>
-				<legend>Units</legend>
-				<div class="units">
-					{#each units as unit, i (unit.id)}
-						<label class="choice {unit.accent}">
-							<input type="checkbox" value={unit.number} bind:group={chosen} />
-							<span class="mark" aria-hidden="true">{unit.number}</span>
-							<span class="text">
-								<span class="name">Unit {unit.number}: {unit.short}</span>
-								<span class="count">{counts[i]} questions</span>
-							</span>
-							<span class="tick" aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
-						</label>
-					{/each}
-				</div>
-				<button
-					type="button"
-					class="btn"
-					onclick={() => (chosen = everyUnit ? [] : units.map((unit) => unit.number))}
-				>
-					{#if everyUnit}<X size={18} aria-hidden="true" />{:else}<CheckCheck
-							size={18}
-							aria-hidden="true"
-						/>{/if}
-					{everyUnit ? 'Clear all units' : 'Choose all units'}
-				</button>
-			</fieldset>
+			{#if !only}<fieldset>
+					<legend>Units</legend>
+					<div class="units">
+						{#each units as unit, i (unit.id)}
+							<label class="choice {unit.accent}">
+								<input type="checkbox" value={unit.number} bind:group={chosen} />
+								<span class="mark" aria-hidden="true">{unit.number}</span>
+								<span class="text">
+									<span class="name">Unit {unit.number}: {unit.short}</span>
+									<span class="count">{counts[i]} questions</span>
+								</span>
+								<span class="tick" aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
+							</label>
+						{/each}
+					</div>
+					<button
+						type="button"
+						class="btn"
+						onclick={() => (chosen = everyUnit ? [] : units.map((unit) => unit.number))}
+					>
+						{#if everyUnit}<X size={18} aria-hidden="true" />{:else}<CheckCheck
+								size={18}
+								aria-hidden="true"
+							/>{/if}
+						{everyUnit ? 'Clear all units' : 'Choose all units'}
+					</button>
+				</fieldset>{/if}
 
 			<div class="lengths">
 				<p class="legend" aria-hidden="true">Number of questions</p>
 				<OptionGroup
 					legend="Number of questions"
 					large
-					options={QUIZ_LENGTHS.map((length) => ({ value: length, label: String(length) }))}
+					options={lengths.map((n) => ({ value: n, label: String(n), disabled: !fits(n) }))}
 					value={total}
-					onchange={(length: number) => (total = length)}
+					onchange={(length: number) => (wanted = length)}
 				/>
 			</div>
 
@@ -155,15 +159,15 @@
 {/snippet}
 
 <style>
-	.master {
+	.maker {
 		scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
 	}
 
-	.master:focus {
+	.maker:focus {
 		outline: none;
 	}
 
-	.master :global(.quiz) {
+	.maker :global(.quiz) {
 		margin-top: 0;
 	}
 

@@ -8,6 +8,7 @@
 	import { ArrowRight, FileText } from '@lucide/svelte';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
+	import { unitLinks } from '#lib/components/layout/extraLinks';
 	import { settings } from '#lib/stores/settings.svelte';
 	import { href } from '#lib/paths';
 
@@ -105,6 +106,14 @@
 					</li>
 				{/each}
 			</ul>
+			<div class="links">
+				{#each unitLinks(unit.slug) as link (link.path)}
+					<a class="btn" href={href(link.path)}>
+						<link.icon size={18} aria-hidden="true" />
+						<span><span class="visually-hidden">Unit {unit.number}: </span>{link.label}</span>
+					</a>
+				{/each}
+			</div>
 		</div>
 	{/each}
 </div>
@@ -242,6 +251,15 @@
 	.soon {
 		color: var(--ink-muted);
 		font-weight: 400;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-3);
+		padding-top: var(--space-4);
+		border-top: var(--border);
 	}
 
 	.when {

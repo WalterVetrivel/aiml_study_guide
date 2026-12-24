@@ -12,6 +12,7 @@
 		icon?: Component<{ size?: number; 'aria-hidden'?: 'true' }>;
 		/** The class of a two-colour dot, instead of an icon */
 		swatch?: 'sunset' | 'meadow';
+		disabled?: boolean;
 	}
 
 	interface Props {
@@ -38,6 +39,7 @@
 				name={uid}
 				value={option.value}
 				checked={option.value === value}
+				disabled={option.disabled}
 				onchange={(e) => onchange(option.value, e.currentTarget.parentElement!)}
 			/>
 			{#if option.swatch}<span class="swatch {option.swatch}" aria-hidden="true"></span>{/if}
@@ -107,7 +109,16 @@
 		cursor: pointer;
 	}
 
-	label:not(:has(:checked)):hover {
+	label:has(:disabled) {
+		color: var(--ink-muted);
+		text-decoration: line-through;
+	}
+
+	input:disabled {
+		cursor: not-allowed;
+	}
+
+	label:not(:has(:checked, :disabled)):hover {
 		background: var(--second-tint);
 	}
 

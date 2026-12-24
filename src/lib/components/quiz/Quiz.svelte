@@ -11,10 +11,14 @@
 		CircleX,
 		ChevronUp,
 		ChevronDown,
+		History,
 		Settings2
 	} from '@lucide/svelte';
 	import type { QuizQuestion } from './types';
 	import { grade, type Response } from './grade';
+	import { page } from '$app/state';
+	import { topicPath, topics } from '#lib/data/nav';
+	import { attemptDate, attempts, best, type Attempt } from '#lib/stores/attempts.svelte';
 	import { settings } from '#lib/stores/settings.svelte';
 	import ScoreDial from './ScoreDial.svelte';
 	import { slidePanes } from './slidePanes';
@@ -26,6 +30,8 @@
 		praise?: string;
 		/** Given by the master quiz. Section links then open in a new tab, so that the quiz is not lost. */
 		onnew?: () => void;
+		/** What to save the score as. On a topic page, it is the topic. */
+		saveAs?: Pick<Attempt, 'quiz' | 'units'>;
 		/** More about the score, after the last question */
 		details?: Snippet<[boolean[]]>;
 	}
@@ -35,9 +41,14 @@
 		title = 'Quick quiz',
 		praise = 'Well done. You have this topic covered.',
 		onnew,
+		saveAs,
 		details
 	}: Props = $props();
 	const uid = $props.id();
+
+	const topicId = topics.find((topic) => topicPath(topic) === page.route.id)?.id;
+	const past = $derived(topicId ? attempts.of(topicId) : []);
+	const top = $derived(best(past));
 
 	let index = $state(0);
 	let checked = $state(false);
@@ -83,7 +94,11 @@
 		direction = 1;
 		const leaving = panes.leave();
 		if (index < questions.length - 1) index += 1;
-		else finished = true;
+		else {
+			finished = true;
+			const as = saveAs ?? (topicId ? { quiz: topicId } : undefined);
+			if (as) attempts.add({ ...as, score, total: questions.length });
+		}
 		await arrive(leaving);
 	}
 
@@ -141,6 +156,16 @@
 		<ListChecks size={24} aria-hidden="true" />
 		{title}
 	</h2>
+
+	{#if past.length && top}
+		<p class="past">
+			<History size={18} aria-hidden="true" />
+			<span>
+				Last score: {past[0].score} out of {past[0].total}, on {attemptDate(past[0])}.
+				{#if past.length > 1}Best of {past.length} attempts: {top.score} out of {top.total}.{/if}
+			</span>
+		</p>
+	{/if}
 
 	<div class="window">
 		<p class="bar">
@@ -353,6 +378,18 @@
 
 	h2 :global(svg) {
 		color: var(--second-ink);
+	}
+
+	.past {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-bottom: var(--space-3);
+		color: var(--ink-muted);
+	}
+
+	.past :global(svg) {
+		flex: none;
 	}
 
 	.window {
