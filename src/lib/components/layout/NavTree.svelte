@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { ChevronRight, House } from '@lucide/svelte';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
@@ -37,6 +38,15 @@
 	const inLabs = $derived(inside('/labs'));
 	let labsChoice = $state<boolean>();
 	const labsOpen = $derived(labsChoice ?? inLabs);
+
+	// A new page opens its own unit, or the labs, also when the reader closed it before
+	$effect(() => {
+		void path;
+		untrack(() => {
+			if (currentUnit) delete open[currentUnit];
+			if (inLabs) labsChoice = undefined;
+		});
+	});
 
 	const current = (to: string) =>
 		path === href(to)
@@ -86,7 +96,7 @@
 		<ul>{@render icon(aboutLink)}</ul>
 	</div>
 {:else}
-	<div class="tree" {@attach marker('a[aria-current]', () => [path, open, labsOpen])}>
+	<div class="tree" {@attach marker('a[aria-current]', () => [path, open, labsOpen], '.fold')}>
 		<ul>
 			<li>
 				<a

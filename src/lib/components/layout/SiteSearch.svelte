@@ -164,7 +164,13 @@
 			<p class="hint">No matches for “{query}”. Try fewer or shorter words.</p>
 		{/if}
 
-		<ul id={`${uid}-list`} role="listbox" aria-label="Results" hidden={!results.length}>
+		<ul
+			id={`${uid}-list`}
+			class="accent-highlight"
+			role="listbox"
+			aria-label="Results"
+			hidden={!results.length}
+		>
 			{#each results as r, i (r.path + r.title)}
 				{@const Icon = icons[r.kind]}
 				<li
@@ -174,6 +180,7 @@
 					class:active={i === active}
 				>
 					<a
+						class="nudge"
 						href={href(r.path)}
 						tabindex="-1"
 						onclick={(e) => {
@@ -348,15 +355,6 @@
 		border-radius: var(--radius);
 		color: var(--ink);
 		text-decoration: none;
-		transition:
-			background-color var(--dur-hover) var(--ease),
-			transform var(--dur-hover) var(--ease);
-	}
-
-	li.active a {
-		transform: translateX(calc(3px * var(--move)));
-		border-color: var(--second-ink);
-		background: var(--second-tint);
 	}
 
 	.icon {

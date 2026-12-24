@@ -24,8 +24,8 @@ const styles = (file) => {
 	);
 };
 
-/** The two-colour dots of the theme options, and the light that passes over a loading page */
-const GRADIENTS = ['ui/Swatch.svelte', 'design/skeleton.css'];
+/** The two-colour dots of the theme options, the light that passes over a loading page, and lines under links */
+const GRADIENTS = ['ui/Swatch.svelte', 'design/skeleton.css', 'content/PageIntro.svelte'];
 
 const rules = [
 	{ name: 'a typed-in colour; use a token', test: /#[0-9a-f]{3,8}\b|\b(rgb|hsl|oklch)a?\(/i },

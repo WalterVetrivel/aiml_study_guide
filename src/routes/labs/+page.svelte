@@ -60,7 +60,7 @@
 					<ul>
 						{#each experiment.labs as lab (lab.slug)}
 							<li>
-								<a href={href(labPath(lab))}>
+								<a class="nudge" href={href(labPath(lab))}>
 									<span class="text">
 										<span class="title">
 											{#if experiment.labs.length > 1}{lab.no}{/if}
@@ -152,7 +152,7 @@
 		padding: 0;
 	}
 
-	li + li {
+	ul > li + li {
 		border-top: var(--border-small);
 	}
 
@@ -163,11 +163,6 @@
 		align-items: center;
 		padding: var(--space-3) var(--space-4);
 		text-decoration: none;
-	}
-
-	ul a:hover {
-		background: var(--accent);
-		color: var(--ink);
 	}
 
 	ul a:focus-visible {
