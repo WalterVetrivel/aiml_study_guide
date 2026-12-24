@@ -121,7 +121,7 @@
 
 	.outcomes {
 		padding: 18px 22px 20px;
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--accent);
 	}
 
@@ -224,7 +224,7 @@
 	ol + .tools {
 		margin-top: 14px;
 		padding-top: var(--space-4);
-		border-top: 1px dashed var(--edge);
+		border-top: 1px dashed var(--line-control);
 	}
 
 	.tools p {

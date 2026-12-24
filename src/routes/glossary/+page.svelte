@@ -162,7 +162,7 @@
 		margin-bottom: var(--space-5);
 		padding: var(--space-3) var(--space-4);
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}

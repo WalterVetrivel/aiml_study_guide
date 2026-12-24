@@ -100,7 +100,7 @@
 		display: grid;
 		place-items: center;
 		border: 0;
-		border-radius: 2px;
+		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);
 		font: inherit;

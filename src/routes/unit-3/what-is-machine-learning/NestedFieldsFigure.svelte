@@ -43,7 +43,7 @@
 		>
 			{#each keys as k (k)}
 				{@const b = box[k]}
-				<rect class={k} class:on={k === chosen} x={b.x} y={b.y} width={b.w} height={b.h} rx="8" />
+				<rect class={k} class:on={k === chosen} x={b.x} y={b.y} width={b.w} height={b.h} rx="4" />
 				<text class:light={k === 'dl'} x="260" y={b.y + 30}>{fields[k].name}</text>
 			{/each}
 			<text class="small" x="260" y="58">rule-based systems, search</text>

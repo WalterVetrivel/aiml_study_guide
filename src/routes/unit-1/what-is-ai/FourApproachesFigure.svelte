@@ -231,7 +231,7 @@
 	}
 
 	.cell[aria-pressed='true'] {
-		border-color: var(--second-strong);
+		border-color: var(--line-second);
 		background: var(--button-on);
 		box-shadow: none;
 		color: var(--on-strong);

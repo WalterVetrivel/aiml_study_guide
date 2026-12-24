@@ -395,7 +395,7 @@
 	.window {
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -414,7 +414,7 @@
 	.steps span {
 		flex: 1;
 		height: 6px;
-		border-radius: 3px;
+		border-radius: var(--radius);
 		background: var(--line);
 		transition:
 			background-color var(--dur-step) var(--ease),
@@ -533,7 +533,7 @@
 	}
 
 	fieldset:enabled .option:hover {
-		border-color: var(--second-ink);
+		border-color: var(--line-second);
 		box-shadow: var(--shadow-lift);
 		transform: translateX(calc(5px * var(--move)));
 	}
@@ -594,9 +594,9 @@
 
 	.option:has(input:checked),
 	fieldset:enabled .option:has(input:checked) {
-		border-color: var(--second-ink);
+		border-color: var(--line-second);
 		background: var(--second-tint);
-		box-shadow: inset 0 0 0 1px var(--second-ink);
+		box-shadow: inset 0 0 0 1px var(--line-second);
 	}
 
 	.option:has(input:checked) .badge {
@@ -617,9 +617,9 @@
 	}
 
 	fieldset:disabled .right {
-		border-color: var(--correct);
+		border-color: var(--line-correct);
 		background: var(--correct-tint);
-		box-shadow: inset 0 0 0 1px var(--correct);
+		box-shadow: inset 0 0 0 1px var(--line-correct);
 	}
 
 	fieldset:disabled .right .badge {
@@ -628,9 +628,9 @@
 	}
 
 	fieldset:disabled .wrong {
-		border-color: var(--incorrect);
+		border-color: var(--line-incorrect);
 		background: var(--incorrect-tint);
-		box-shadow: inset 0 0 0 1px var(--incorrect);
+		box-shadow: inset 0 0 0 1px var(--line-incorrect);
 	}
 
 	fieldset:disabled .wrong .badge {
@@ -769,7 +769,7 @@
 		align-items: baseline;
 		margin: 0 calc(-1 * var(--space-2));
 		padding: var(--space-1) var(--space-2);
-		border-radius: var(--radius-small);
+		border-radius: var(--radius);
 		transition: background-color var(--dur-hover) var(--ease);
 	}
 

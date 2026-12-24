@@ -5,8 +5,11 @@
 import { browser } from '$app/env';
 
 export type Theme = 'light' | 'dark';
-/** Sunset (orange and aubergine) is the default; Meadow is green and blue */
-export type Palette = 'sunset' | 'meadow';
+/**
+ * Sunset (orange and aubergine) is the default. Meadow is green and blue. Sky is red,
+ * blue and near-black, and readers see it as Day in light mode and Night in dark mode.
+ */
+export type Palette = 'sunset' | 'meadow' | 'sky';
 type Motion = 'full' | 'reduce';
 
 function read<T extends string>(key: 'theme' | 'motion' | 'palette', fallback: T): T {

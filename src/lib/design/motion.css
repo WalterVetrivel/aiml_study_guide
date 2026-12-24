@@ -139,7 +139,7 @@ label:hover .lucide-moon {
 }
 
 .lift:hover {
-	border-color: var(--second-ink);
+	border-color: var(--line-second);
 	box-shadow: var(--shadow-lift);
 	transform: translateY(calc(-3px * var(--move)));
 }
@@ -224,7 +224,7 @@ details:not([open])::details-content {
 
 /* A heading that a link on the page jumped to is marked for a moment */
 main :is(h2, h3):target {
-	border-radius: var(--radius-small);
+	border-radius: var(--radius);
 	animation: jumped-to 1600ms var(--ease) 200ms;
 }
 

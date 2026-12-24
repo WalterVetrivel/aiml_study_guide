@@ -78,7 +78,7 @@
 		width: 100%;
 		height: 2.5rem;
 		border: var(--border);
-		border-radius: 2px;
+		border-radius: var(--radius);
 	}
 
 	.track {

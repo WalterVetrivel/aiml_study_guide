@@ -2,12 +2,15 @@
  * Design tokens. Every colour, size, border, shadow and duration on the site
  * comes from here. Components must not hard-code these values.
  *
- * There are two themes, each in light and dark: Sunset (orange and aubergine),
- * the default, and Meadow (green and blue). The four blocks of colours are:
+ * There are three themes, each in light and dark: Sunset (orange and aubergine),
+ * the default, Meadow (green and blue), and Day and Night (red, blue and
+ * near-black). The six blocks of colours are:
  *   :root                                          Sunset, light
  *   :root[data-theme='dark']                       Sunset, dark
  *   :root[data-palette='meadow']                   Meadow, light
  *   :root[data-palette='meadow'][data-theme='dark'] Meadow, dark
+ *   :root[data-palette='sky']                      Day
+ *   :root[data-palette='sky'][data-theme='dark']   Night
  */
 
 :root {
@@ -19,7 +22,7 @@
 	--ink-muted: #5f5058;
 	/* Card borders and dividers */
 	--line: #e2dad4;
-	/* Borders of buttons and inputs: 3:1 on the paper and on cards */
+	/* Lines in diagrams: 3:1 on the paper and on cards. Buttons and inputs have a softer one. */
 	--edge: #918680;
 
 	/*
@@ -48,6 +51,7 @@
 	--accent: var(--first-tint);
 	--accent-ink: var(--first-ink);
 	--accent-strong: var(--first-strong);
+	--line-accent: var(--line-first);
 
 	/* Buttons: one flat colour for each state */
 	--button: var(--surface);
@@ -109,14 +113,22 @@
 	--swatch-sunset-2: #77216f;
 	--swatch-meadow-1: #4f8a30;
 	--swatch-meadow-2: #1f5f99;
+	--swatch-sky-1: #f5085c;
+	--swatch-sky-2: #003176;
 
 	/* Borders, corners and shadows */
 	--border: 1px solid var(--line);
 	--border-small: 1px solid var(--line);
-	--border-control: 1px solid var(--edge);
-	--radius-small: 4px;
-	--radius: 6px;
-	--radius-card: 8px;
+	/* Buttons, inputs and choices: a little stronger than a card, and never dark */
+	--line-control: color-mix(in srgb, var(--edge) 45%, var(--line));
+	--border-control: 1px solid var(--line-control);
+	/* Around what is chosen or under the pointer, which also has a pale background or a shadow */
+	--line-first: color-mix(in srgb, var(--first-ink) 40%, var(--line));
+	--line-second: color-mix(in srgb, var(--second-ink) 40%, var(--line));
+	--line-correct: color-mix(in srgb, var(--correct) 50%, var(--line));
+	--line-incorrect: color-mix(in srgb, var(--incorrect) 50%, var(--line));
+	/* One size everywhere. Only round things, such as dots, have another. */
+	--radius: 4px;
 	/* Cards and buttons at rest, and while the pointer lifts them */
 	--shadow-soft: 0 1px 2px #2c001e14;
 	--shadow-lift: 0 2px 4px #2c001e0f, 0 6px 16px #2c001e17;
@@ -315,6 +327,89 @@
 	--shadow-overlay: 0 20px 48px #00000088;
 }
 
+:root[data-palette='sky'] {
+	--paper: #f2f5fa;
+	--surface: #fdfeff;
+	--surface-muted: #f5f7fc;
+	--ink: #050a18;
+	--ink-muted: #475069;
+	--line: #d8deea;
+	--edge: #7d88a1;
+	--first-ink: #b00440;
+	--first-tint: #fde2ea;
+	--first-strong: #c2044a;
+	--second-ink: #003a8c;
+	--second-tint: #dce7f8;
+	--second-strong: #003176;
+	--note: #eae8f8;
+	--incorrect: #a5291f;
+	--incorrect-tint: #fbe6e2;
+	--terminal: #040a1c;
+	--terminal-ink: #e6ecfa;
+	--terminal-muted: #a3b0cc;
+	--terminal-line: #24314f;
+	--tip: #050a18;
+	--tip-ink: #f2f5fc;
+	--tip-link: #ff9dbd;
+	--folder-first-back: #8f0033;
+	--folder-first-front: #e0336b;
+	--folder-second-back: #00245c;
+	--folder-second-front: #2f66b8;
+	--folder-ink: #02040a;
+	--sky: #d6e4f7;
+	--sun: #fffdf5;
+	--hill-1: #a9c4e8;
+	--hill-2: #5f8fcf;
+	--hill-3: #b3124f;
+	--hill-4: #001a4a;
+	--bark: #02040a;
+	--shadow-soft: 0 1px 2px #00154014;
+	--shadow-lift: 0 2px 4px #0015400f, 0 6px 16px #00154017;
+	--shadow-paper: #00154024;
+	--shadow-overlay: 0 4px 12px #00154014, 0 20px 48px #00154024;
+	--series-1: #2170b8;
+	--series-3: #8a4fa3;
+	--seq-high: #7fa6dd;
+}
+
+:root[data-palette='sky'][data-theme='dark'] {
+	--paper: #03060f;
+	--surface: #0a1020;
+	--surface-muted: #0f172b;
+	--ink: #eef2fb;
+	--ink-muted: #b1bcd4;
+	--line: #202c48;
+	--edge: #6d7d9f;
+	--first-ink: #ff7fa6;
+	--first-tint: #4a0a24;
+	--second-ink: #8fbcff;
+	--second-tint: #0d2a5c;
+	--second-strong: #1450a8;
+	--note: #1f2240;
+	--incorrect: #ffb0a6;
+	--incorrect-tint: #47211d;
+	--tip: #eef2fb;
+	--tip-ink: #050a18;
+	--tip-link: #003a8c;
+	--folder-first-back: #a8003a;
+	--folder-first-front: #f0457d;
+	--folder-second-back: #0b3b86;
+	--folder-second-front: #4a86dd;
+	--sky: #020818;
+	--sun: #f4f7ff;
+	--hill-1: #0a1f4d;
+	--hill-2: #0b3580;
+	--hill-3: #8f0a3c;
+	--hill-4: #050b1c;
+	--bark: #8fa3cc;
+	--shadow-soft: 0 1px 2px #0000004d;
+	--shadow-lift: 0 2px 4px #00000047, 0 8px 20px #00000057;
+	--shadow-overlay: 0 20px 48px #00000088;
+	--series-1: #4a92cf;
+	--series-3: #a873c9;
+	--seq-high: #1f4f9c;
+}
+
 :root[data-motion='reduce'] {
 	--dur-press: 0ms;
 	--dur-hover: 0ms;
@@ -356,6 +451,7 @@
 	--accent: var(--first-tint);
 	--accent-ink: var(--first-ink);
 	--accent-strong: var(--first-strong);
+	--line-accent: var(--line-first);
 	--folder-back: var(--folder-first-back);
 	--folder-front: var(--folder-first-front);
 }
@@ -367,6 +463,7 @@
 	--accent: var(--second-tint);
 	--accent-ink: var(--second-ink);
 	--accent-strong: var(--second-strong);
+	--line-accent: var(--line-second);
 	--folder-back: var(--folder-second-back);
 	--folder-front: var(--folder-second-front);
 }

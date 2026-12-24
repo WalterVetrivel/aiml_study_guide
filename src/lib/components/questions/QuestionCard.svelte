@@ -117,7 +117,7 @@
 	.number {
 		min-width: 48px;
 		padding: 2px var(--space-2);
-		border-radius: var(--radius-small);
+		border-radius: var(--radius);
 		background: var(--accent-strong);
 		color: var(--on-strong);
 		font-weight: 600;

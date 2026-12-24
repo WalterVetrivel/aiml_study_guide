@@ -103,7 +103,9 @@ const looks = [
 	{ palette: 'sunset', theme: 'light' },
 	{ palette: 'sunset', theme: 'dark' },
 	{ palette: 'meadow', theme: 'light' },
-	{ palette: 'meadow', theme: 'dark' }
+	{ palette: 'meadow', theme: 'dark' },
+	{ palette: 'sky', theme: 'light' },
+	{ palette: 'sky', theme: 'dark' }
 ] as const;
 
 for (const { palette, theme } of looks) {

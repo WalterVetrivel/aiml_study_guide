@@ -121,7 +121,7 @@
 <style>
 	.window {
 		border: var(--border);
-		border-radius: var(--radius-card);
+		border-radius: var(--radius);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -170,7 +170,7 @@
 	}
 
 	.folder[aria-selected='true'] {
-		border-color: var(--accent-ink);
+		border-color: var(--line-accent);
 		background: var(--accent);
 	}
 

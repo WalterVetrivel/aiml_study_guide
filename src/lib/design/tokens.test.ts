@@ -18,13 +18,17 @@ const light = block(':root');
 const dark = block(":root[data-theme='dark']");
 const meadow = block(":root[data-palette='meadow']");
 const meadowDark = block(":root[data-palette='meadow'][data-theme='dark']");
+const sky = block(":root[data-palette='sky']");
+const night = block(":root[data-palette='sky'][data-theme='dark']");
 
 /** The colours in the order the browser applies them */
 const looks: Record<string, Tokens> = {
 	'Sunset, light': light,
 	'Sunset, dark': { ...light, ...dark },
 	'Meadow, light': { ...light, ...meadow },
-	'Meadow, dark': { ...light, ...dark, ...meadow, ...meadowDark }
+	'Meadow, dark': { ...light, ...dark, ...meadow, ...meadowDark },
+	Day: { ...light, ...sky },
+	Night: { ...light, ...dark, ...sky, ...night }
 };
 
 const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -98,7 +102,7 @@ describe.each(Object.entries(looks))('%s', (_, t) => {
 		}
 	});
 
-	it('button edges and chart colours stand out from the page', () => {
+	it('lines in diagrams and chart colours stand out from the page', () => {
 		for (const paper of papers) expect(ratio('--edge', paper)).toBeGreaterThanOrEqual(3);
 		for (let i = 1; i <= 5; i++)
 			expect(ratio(`--series-${i}`, '--surface'), `series ${i}`).toBeGreaterThanOrEqual(3);

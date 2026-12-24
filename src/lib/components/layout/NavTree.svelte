@@ -461,7 +461,6 @@
 		display: grid;
 		justify-items: start;
 		gap: var(--space-3);
-		padding: 0 10px;
 	}
 
 	/* Wider screens have these in the top bar */
@@ -505,7 +504,7 @@
 	}
 
 	.rail a[aria-current] {
-		border-color: var(--accent-ink);
+		border-color: var(--line-accent);
 		background: var(--accent);
 	}
 </style>

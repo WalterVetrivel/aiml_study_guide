@@ -120,7 +120,7 @@
 	.line > :global(.marker) {
 		margin-left: -1px;
 		border-left: 3px solid var(--tone);
-		border-radius: 2px;
+		border-radius: var(--radius);
 	}
 
 	ul {

@@ -225,7 +225,7 @@
 	}
 
 	.choice:hover {
-		border-color: var(--accent-ink);
+		border-color: var(--line-accent);
 		box-shadow: var(--shadow-lift);
 		transform: translateX(calc(5px * var(--move)));
 	}
@@ -260,9 +260,9 @@
 	}
 
 	.choice:has(input:checked) {
-		border-color: var(--accent-ink);
+		border-color: var(--line-accent);
 		background: var(--accent);
-		box-shadow: inset 0 0 0 1px var(--accent-ink);
+		box-shadow: inset 0 0 0 1px var(--line-accent);
 	}
 
 	.choice:has(input:focus-visible) {
