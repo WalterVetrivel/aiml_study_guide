@@ -4,6 +4,7 @@
  * 1. No course or subject code appears anywhere in the published site or repo text.
  * 2. Every <Term id="..."> points at a term that exists in the glossary.
  * 3. Links between pages use href(), so they work when the site is in a sub-folder.
+ * 4. Every topic has an introduction and three to five outcomes for the top of its page.
  * Exits with code 1 and lists every problem it finds.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -77,6 +78,25 @@ for (const file of files.filter((f) => /\.(svelte|svx)$/.test(f))) {
 			);
 		}
 	});
+}
+
+// 4. Introductions and outcomes
+const navSrc = readFileSync(join(root, 'src/lib/data/nav.ts'), 'utf8');
+const introSrc = readFileSync(join(root, 'src/lib/data/introductions.ts'), 'utf8');
+const introductions = new Map(
+	[...introSrc.matchAll(/^\t(t\d+): \{([\s\S]*?)^\t\}/gm)].map((m) => [m[1], m[2]])
+);
+for (const id of new Set([...navSrc.matchAll(/'(t\d{2})'/g)].map((m) => m[1]))) {
+	const entry = introductions.get(id) ?? '';
+	const outcomes = entry.split('outcomes: [')[1]?.match(/^\t{3}['"]/gm)?.length ?? 0;
+	if (!/intro:\s*['"]\S/.test(entry)) {
+		problems.push(`src/lib/data/introductions.ts has no introduction for topic ${id}`);
+	}
+	if (outcomes < 3 || outcomes > 5) {
+		problems.push(
+			`src/lib/data/introductions.ts has ${outcomes} outcomes for topic ${id}. It needs three to five`
+		);
+	}
 }
 
 if (problems.length) {

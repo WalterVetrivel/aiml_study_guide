@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Copy } from '@lucide/svelte';
-	import { toasts } from '#lib/components/ui/toast.svelte';
+	/** A short piece of code, with its output */
+	import CodeWindow from './CodeWindow.svelte';
 
 	interface Props {
 		code: string;
@@ -9,52 +9,18 @@
 	}
 
 	let { code, language = 'python', output }: Props = $props();
-
-	async function copy() {
-		await navigator.clipboard.writeText(code);
-		toasts.show('Code copied');
-	}
 </script>
 
-<div class="codeblock">
-	<div class="bar">
-		<span class="lang">{language}</span>
-		<button type="button" class="btn quiet" onclick={copy}>
-			<Copy size={16} aria-hidden="true" /> Copy
-		</button>
-	</div>
+<CodeWindow text={() => code}>
+	{#snippet title()}<span class="lang">{language}</span>{/snippet}
 	<pre class="code"><code>{code}</code></pre>
 	{#if output}
 		<p class="out-label">Expected output</p>
 		<pre class="code"><code>{output}</code></pre>
 	{/if}
-</div>
+</CodeWindow>
 
 <style>
-	.codeblock {
-		overflow: hidden;
-		border: var(--border);
-		border-radius: var(--radius);
-		box-shadow: var(--shadow-card);
-	}
-
-	.bar,
-	.out-label {
-		background: var(--surface-muted);
-		font-weight: 600;
-	}
-
-	.bar {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 2px var(--space-1) 2px var(--space-4);
-	}
-
-	.bar .btn {
-		min-height: 36px;
-	}
-
 	.lang {
 		text-transform: capitalize;
 	}
@@ -65,7 +31,10 @@
 	}
 
 	.out-label {
+		margin: 0;
 		padding: var(--space-2) var(--space-4);
+		background: var(--terminal-bar);
 		font-size: var(--text-small);
+		font-weight: 600;
 	}
 </style>

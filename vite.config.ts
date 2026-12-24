@@ -4,6 +4,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { mdsvex } from 'mdsvex';
 import { temml_math } from 'mdsvex/math';
 import temml from 'temml';
+import { outlines } from './scripts/outlines.ts';
 
 /**
  * Maths is rendered to MathML at build time. Temml adds inline style
@@ -16,6 +17,7 @@ const math = (latex: string, info: Parameters<typeof renderMath>[1]) =>
 
 export default defineConfig({
 	plugins: [
+		outlines(),
 		mdsvex({
 			extensions: ['.svx'],
 			heading_ids: true,

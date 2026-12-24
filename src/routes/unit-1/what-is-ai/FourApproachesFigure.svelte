@@ -214,7 +214,7 @@
 		border-radius: var(--radius);
 		background: var(--button);
 		color: var(--ink);
-		box-shadow: var(--shadow-button);
+		box-shadow: var(--shadow-soft);
 		cursor: pointer;
 		font: inherit;
 		transition: transform var(--dur-press) var(--ease);
@@ -222,18 +222,18 @@
 
 	.cell:hover {
 		background: var(--button-hover);
-		box-shadow: var(--shadow-button-hover);
+		box-shadow: var(--shadow-lift);
 	}
 
 	.cell:active {
-		box-shadow: var(--shadow-pressed);
+		box-shadow: none;
 		transform: scale(0.98);
 	}
 
 	.cell[aria-pressed='true'] {
-		border-color: var(--button-on-edge);
+		border-color: var(--second-strong);
 		background: var(--button-on);
-		box-shadow: var(--shadow-pressed);
+		box-shadow: none;
 		color: var(--on-strong);
 	}
 

@@ -9,23 +9,25 @@
 	 * Template for every topic page written in Markdown (.svx).
 	 * Frontmatter: id (topic id from nav.ts), and optionally title and summary
 	 * for pages that are not topics, such as the style guide. An optional
-	 * `reading` list adds Further reading after the quiz. Related videos come
-	 * from src/lib/data/videos.ts, keyed by topic id.
+	 * `reading` list adds web pages to Further reading. The introduction and what
+	 * the reader learns come from src/lib/data/introductions.ts, and videos from
+	 * src/lib/data/videos.ts, both by topic id.
 	 * Lab pages set `lab` (a slug from labs.ts) instead of id.
 	 */
 	import type { Snippet } from 'svelte';
 	import { onDestroy } from 'svelte';
+	import { page } from '$app/state';
+	import { outlines } from 'virtual:outlines';
 	import { prevNext, topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
 	import { labBySlug, labsForTopic, labTopics, prevNextLab, topicLink } from '#lib/data/labs';
-	import LabLinks from '#lib/components/labs/LabLinks.svelte';
 	import LabSource from '#lib/components/labs/LabSource.svelte';
-	import TextbookRefs from '#lib/components/content/TextbookRefs.svelte';
-	import DisclaimerNote from '#lib/components/content/DisclaimerNote.svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import PrevNext from '#lib/components/layout/PrevNext.svelte';
 	import { toc } from '#lib/components/layout/toc.svelte';
 	import { videosFor } from '#lib/data/videos';
-	import ExploreFurther, { type ExternalLink } from '#lib/components/content/ExploreFurther.svelte';
+	import { introductions } from '#lib/data/introductions';
+	import PageIntro from '#lib/components/content/PageIntro.svelte';
+	import FurtherReading, { type ExternalLink } from '#lib/components/content/FurtherReading.svelte';
 
 	interface Props {
 		id?: string;
@@ -55,6 +57,7 @@
 		return { prev: prev && topicLink(prev), next: next && topicLink(next) };
 	});
 	const pageRefs = $derived(topic?.refs ?? refs ?? []);
+	const introduction = $derived(id ? introductions[id] : undefined);
 	const videos = $derived(videosFor(id));
 
 	let article: HTMLElement | undefined = $state();
@@ -72,23 +75,25 @@
 </svelte:head>
 
 <div class="topic {accent}">
-	<header class="header">
-		{#if unit}<p class="tag filled">Unit {unit.number}: {unit.title}</p>{/if}
-		{#if lab}<p class="tag filled">Exercise {lab.no}</p>{/if}
-		<h1>{pageTitle}</h1>
-		{#if pageSummary}<p class="summary">{pageSummary}</p>{/if}
-		<TextbookRefs refs={pageRefs} />
+	<PageIntro
+		title={pageTitle}
+		intro={introduction?.intro ?? pageSummary}
+		outcomes={introduction?.outcomes}
+		outline={outlines[page.route.id ?? '']}
+		reading={!lab}
+		tag={lab && `Exercise ${lab.no}`}
+	>
 		{#if lab}<LabSource {lab} />{/if}
-	</header>
+	</PageIntro>
 
 	<div class="layout">
 		<div class="main-col">
-			<DisclaimerNote />
 			<article class="prose" bind:this={article}>
 				{@render children()}
-				<ExploreFurther {reading} {videos} />
+				{#if !lab}
+					<FurtherReading refs={pageRefs} labs={relatedLabs} {reading} {videos} />
+				{/if}
 			</article>
-			{#if relatedLabs.length}<LabLinks labs={relatedLabs} />{/if}
 			<PrevNext {...links} kind={lab ? 'exercises' : 'topics'} />
 		</div>
 		<aside class="rightnav">
@@ -98,28 +103,6 @@
 </div>
 
 <style>
-	.header {
-		display: grid;
-		gap: var(--space-3);
-		justify-items: start;
-		padding: var(--space-5);
-		margin-bottom: var(--space-5);
-		border: var(--border);
-		border-radius: var(--radius);
-		background: var(--surface);
-		box-shadow: var(--shadow-card);
-	}
-
-	/* A long unit title wraps instead of making a phone page scroll sideways */
-	.header .tag {
-		white-space: normal;
-	}
-
-	.summary {
-		font-size: var(--text-sub);
-		max-width: var(--measure);
-	}
-
 	.layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) var(--rightnav-width);
@@ -134,9 +117,13 @@
 		min-width: 0;
 	}
 
-	/* Fills the column, so its right edge meets the study note and the Next button */
+	/* Fills the column, so its right edge meets the Next button */
 	.main-col > .prose {
 		max-width: none;
+	}
+
+	.main-col > .prose > :global(h2:first-child) {
+		margin-top: 0;
 	}
 
 	.rightnav {
@@ -148,19 +135,12 @@
 		padding: var(--space-1);
 	}
 
-	@media (max-width: 1199px) {
+	@media (max-width: 1239px) {
 		.layout {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.rightnav {
 			display: none;
-		}
-	}
-
-	/* Long words such as "representation" must fit on the smallest phones */
-	@media (max-width: 399px) {
-		h1 {
-			font-size: var(--text-section);
 		}
 	}
 </style>

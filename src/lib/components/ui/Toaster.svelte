@@ -29,12 +29,13 @@
 		color: var(--tip-ink);
 		font-weight: 500;
 		box-shadow: var(--shadow-overlay);
-		animation: toast-in var(--dur-tip) var(--ease);
+		animation: toast-in var(--dur-play) var(--spring);
 	}
 
 	@keyframes toast-in {
 		from {
 			opacity: 0;
+			transform: translateY(calc(24px * var(--move))) scale(calc(1 - 0.06 * var(--move)));
 		}
 	}
 </style>

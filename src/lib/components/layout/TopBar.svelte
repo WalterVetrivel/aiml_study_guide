@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Menu, Moon, Footprints, Palette, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
-	import Switch from '#lib/components/ui/Switch.svelte';
-	import { settings } from '#lib/stores/settings.svelte';
+	import { Menu, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
+	import { marker } from '#lib/components/ui/marker.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { SITE_NAME } from '#lib/data/nav';
 	import { href } from '#lib/paths';
+	import DisplaySettings from './DisplaySettings.svelte';
 	import SiteSearch from './SiteSearch.svelte';
 
 	/** Site-wide pages. Units and topics are in the sidebar and the search. */
@@ -53,7 +53,7 @@
 		</a>
 	</div>
 
-	<nav class="pages" aria-label="Site">
+	<nav class="pages" aria-label="Site" {@attach marker('[aria-current]', () => page.route.id)}>
 		<ul>
 			{#each links as link (link.path)}
 				<li>
@@ -67,33 +67,7 @@
 
 	<SiteSearch />
 
-	<div class="settings">
-		<div class="wide">
-			<Switch
-				label="Green and blue colours"
-				icon={Palette}
-				compact
-				checked={settings.palette === 'meadow'}
-				onchange={() => settings.togglePalette()}
-			/>
-		</div>
-		<Switch
-			label="Dark"
-			icon={Moon}
-			compact
-			checked={settings.theme === 'dark'}
-			onchange={() => settings.toggleTheme()}
-		/>
-		<div class="wide">
-			<Switch
-				label="Reduce motion"
-				icon={Footprints}
-				compact
-				checked={settings.motion === 'reduce'}
-				onchange={() => settings.toggleMotion()}
-			/>
-		</div>
-	</div>
+	<div class="settings"><DisplaySettings /></div>
 </header>
 
 <style>
@@ -106,9 +80,8 @@
 		gap: var(--space-4);
 		height: var(--topbar-height);
 		padding: 0 var(--space-4);
-		background: var(--surface-muted);
+		background: var(--surface);
 		border-bottom: var(--border);
-		box-shadow: var(--shadow-bar);
 	}
 
 	.left {
@@ -140,11 +113,18 @@
 		width: 36px;
 		height: 36px;
 		flex: none;
-		border: 1px solid var(--button-main-edge);
 		border-radius: var(--radius);
 		background: var(--button-main);
 		color: var(--on-strong);
 		font-size: 0.95rem;
+		transition:
+			transform var(--dur-play) var(--spring),
+			background-color var(--dur-hover) var(--ease);
+	}
+
+	.brand:hover .mark {
+		background: var(--second-strong);
+		transform: rotate(calc(-8deg * var(--move))) scale(calc(1 + 0.06 * var(--move)));
 	}
 
 	.name {
@@ -154,53 +134,84 @@
 	}
 
 	.pages {
+		position: relative;
 		margin-left: auto;
 	}
 
 	.pages ul {
 		display: flex;
-		gap: var(--space-1);
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
 	.pages a {
+		position: relative;
 		display: grid;
 		align-items: center;
 		min-height: 40px;
 		padding: 0 var(--space-3);
-		border: 1px solid transparent;
 		border-radius: var(--radius);
 		color: var(--ink);
 		font-weight: 500;
 		white-space: nowrap;
 		text-decoration: none;
+		transition: color var(--dur-hover) var(--ease);
 	}
 
-	.pages a:hover {
-		border-color: var(--edge);
-		background: var(--button-hover);
-		box-shadow: var(--shadow-button);
+	/* A line grows under the link */
+	.pages a:not([aria-current])::after {
+		content: '';
+		position: absolute;
+		inset: auto var(--space-3) 5px;
+		height: 2px;
+		border-radius: 1px;
+		background: var(--first-ink);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--dur-step) var(--ease);
 	}
 
-	.pages a[aria-current='page'] {
-		border-color: var(--button-on-edge);
+	.pages a:hover::after {
+		transform: scaleX(1);
+	}
+
+	.pages a[aria-current] {
 		background: var(--button-on);
-		box-shadow: var(--shadow-pressed);
 		color: var(--on-strong);
 	}
 
-	.settings {
-		display: flex;
-		gap: var(--space-2);
+	.pages:global([data-marker]) a[aria-current] {
+		background: none;
+	}
+
+	.pages > :global(.marker) {
+		border-radius: var(--radius);
+		background: var(--button-on);
+	}
+
+	@media (forced-colors: active) {
+		.pages a[aria-current] {
+			outline: 2px solid Highlight;
+		}
 	}
 
 	.menu {
 		display: none;
 	}
 
-	@media (max-width: 1459px) {
+	/* Only the dots of the two themes fit here */
+	@media (max-width: 1099px) {
+		.settings :global(.swatch + .text) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+
+	@media (max-width: 1479px) {
 		.pages {
 			display: none;
 		}
@@ -222,9 +233,9 @@
 		}
 	}
 
-	/* On phones these two switches are in the menu */
-	@media (max-width: 639px) {
-		.wide {
+	/* On phones these are in the menu */
+	@media (max-width: 699px) {
+		.settings {
 			display: none;
 		}
 	}

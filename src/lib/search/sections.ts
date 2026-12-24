@@ -1,6 +1,6 @@
 /** The sections of a Markdown page, read from its headings. */
 import { heading_slug } from 'mdsvex';
-import { headingText } from './slug';
+import { headingText } from './slug.ts';
 
 export interface Section {
 	/** 2 for a section, 3 for a sub-section */

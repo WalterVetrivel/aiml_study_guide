@@ -62,7 +62,7 @@
 		gap: var(--space-3);
 		padding: var(--space-3) var(--space-4);
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}

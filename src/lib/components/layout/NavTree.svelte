@@ -1,14 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { ChevronDown, ChevronRight, FileText, House } from '@lucide/svelte';
+	import { ChevronRight, House } from '@lucide/svelte';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
-	import { extraLinks } from './extraLinks';
+	import { marker } from '#lib/components/ui/marker.svelte';
+	import { aboutLink, labsLink, studyTools, type ExtraLink } from './extraLinks';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { labPath, labs } from '#lib/data/labs';
 	import { href } from '#lib/paths';
 
 	interface Props {
-		/** Show only unit number blocks (collapsed desktop rail) */
+		/** Show only icons (collapsed desktop rail) */
 		rail?: boolean;
 		onnavigate?: () => void;
 	}
@@ -32,159 +33,207 @@
 	const inLabs = $derived(inside('/labs'));
 	let labsChoice = $state<boolean>();
 	const labsOpen = $derived(labsChoice ?? inLabs);
+
+	const current = (to: string) =>
+		path === href(to) ? 'page' : inside(to) ? ('true' as const) : undefined;
 </script>
 
 {#if rail}
-	<ul class="rail">
-		<li>
-			<a href={href('/')} title="Home" aria-label="Home" onclick={onnavigate}>
-				<House size={20} aria-hidden="true" />
-			</a>
-		</li>
-		{#each units as unit (unit.id)}
-			<li class={unit.accent}>
-				<a
-					href={href(`/${unit.slug}`)}
-					title={`Unit ${unit.number}: ${unit.title}`}
-					aria-label={`Unit ${unit.number}: ${unit.title}`}
-					aria-current={currentUnit === unit.number ? 'true' : undefined}
-					onclick={onnavigate}
-				>
-					<FolderIcon size={34} mark={unit.number} />
-				</a>
-			</li>
-		{/each}
-		{#each extraLinks as link, i (link.path)}
-			<li class="extra" class:first={i === 0}>
-				<a
-					href={href(link.path)}
-					title={link.label}
-					aria-label={link.label}
-					aria-current={inside(link.path) ? 'true' : undefined}
-					onclick={onnavigate}
-				>
-					<link.icon size={20} aria-hidden="true" />
-				</a>
-			</li>
-		{/each}
-	</ul>
-{:else}
-	<ul class="tree">
-		<li>
-			<a
-				class="plain"
-				href={href('/')}
-				aria-current={path === href('/') ? 'page' : undefined}
-				onclick={onnavigate}
-			>
-				<House size={20} aria-hidden="true" />
-				Home
-			</a>
-		</li>
-		{#each units as unit (unit.id)}
-			{@const expanded = isOpen(unit.number)}
-			<li class={unit.accent}>
-				<div class="unit-row">
-					<a
-						class="unit"
-						href={href(`/${unit.slug}`)}
-						aria-current={path === href(`/${unit.slug}`) ? 'page' : undefined}
-						onclick={onnavigate}
-					>
-						<FolderIcon size={24} open={expanded} />
-						<span>{unit.short}</span>
-					</a>
-					<button
-						type="button"
-						class="expander"
-						aria-expanded={expanded}
-						aria-controls={`${uid}-unit-${unit.number}`}
-						aria-label={`${expanded ? 'Hide' : 'Show'} Unit ${unit.number} topics`}
-						onclick={() => toggle(unit.number)}
-					>
-						{#if expanded}<ChevronDown size={18} aria-hidden="true" />{:else}<ChevronRight
-								size={18}
-								aria-hidden="true"
-							/>{/if}
-					</button>
-				</div>
-				<ul id={`${uid}-unit-${unit.number}`} class="topics" hidden={!expanded}>
-					{#each topicsForUnit(unit.number) as topic (topic.id)}
-						{@const ready = topic.status === 'ready'}
-						<li>
-							{#if ready}
-								<a
-									href={href(topicPath(topic))}
-									aria-current={path === href(topicPath(topic)) ? 'page' : undefined}
-									onclick={onnavigate}
-								>
-									<FileText size={16} aria-hidden="true" />
-									<span>{topic.title}</span>
-								</a>
-							{:else}
-								<span class="soon" title="Coming soon">
-									<FileText size={16} aria-hidden="true" />
-									<span>{topic.title}<span class="visually-hidden"> (coming soon)</span></span>
-								</span>
-							{/if}
-						</li>
-					{/each}
-				</ul>
-			</li>
-		{/each}
-		<li class="divider" aria-hidden="true"></li>
-		{#each extraLinks as link (link.path)}
+	<div class="rail">
+		<ul>
 			<li>
-				<div class="unit-row">
+				<a
+					href={href('/')}
+					title="Home"
+					aria-label="Home"
+					aria-current={path === href('/') ? 'page' : undefined}
+					onclick={onnavigate}
+				>
+					<House size={20} aria-hidden="true" />
+				</a>
+			</li>
+		</ul>
+		<ul>
+			{#each studyTools as link (link.path)}{@render icon(link)}{/each}
+		</ul>
+		<ul>
+			{#each units as unit (unit.id)}
+				<li class={unit.accent}>
 					<a
-						class="plain"
-						href={href(link.path)}
-						aria-current={path === href(link.path)
-							? 'page'
-							: inside(link.path)
-								? 'true'
-								: undefined}
+						href={href(`/${unit.slug}`)}
+						title={`Unit ${unit.number}: ${unit.title}`}
+						aria-label={`Unit ${unit.number}: ${unit.title}`}
+						aria-current={currentUnit === unit.number ? 'true' : undefined}
 						onclick={onnavigate}
 					>
-						<link.icon size={20} aria-hidden="true" />
-						{link.label}
+						<FolderIcon size={34} mark={unit.number} />
 					</a>
-					{#if link.path === '/labs'}
-						<button
-							type="button"
-							class="expander"
-							aria-expanded={labsOpen}
-							aria-controls={`${uid}-labs`}
-							aria-label={`${labsOpen ? 'Hide' : 'Show'} lab exercises`}
-							onclick={() => (labsChoice = !labsOpen)}
-						>
-							{#if labsOpen}<ChevronDown size={18} aria-hidden="true" />{:else}<ChevronRight
-									size={18}
-									aria-hidden="true"
-								/>{/if}
-						</button>
-					{/if}
-				</div>
-				{#if link.path === '/labs'}
-					<ul id={`${uid}-labs`} class="topics" hidden={!labsOpen}>
-						{#each labs as lab (lab.slug)}
-							<li>
-								<a
-									href={href(labPath(lab))}
-									aria-current={path === href(labPath(lab)) ? 'page' : undefined}
-									onclick={onnavigate}
-								>
-									<span class="lab-no">{lab.no}</span>
-									<span>{lab.title}</span>
-								</a>
-							</li>
-						{/each}
-					</ul>
-				{/if}
+				</li>
+			{/each}
+		</ul>
+		<ul>{@render icon(labsLink)}</ul>
+		<ul>{@render icon(aboutLink)}</ul>
+	</div>
+{:else}
+	<div class="tree" {@attach marker('a[aria-current]', () => [path, open, labsOpen])}>
+		<ul>
+			<li>
+				<a
+					class="item"
+					href={href('/')}
+					aria-current={path === href('/') ? 'page' : undefined}
+					onclick={onnavigate}
+				>
+					<House size={20} aria-hidden="true" />
+					<span>Home</span>
+				</a>
 			</li>
-		{/each}
-	</ul>
+		</ul>
+
+		<div class="section">
+			<p id={`${uid}-tools`}>Study tools</p>
+			<ul aria-labelledby={`${uid}-tools`}>
+				{#each studyTools as link (link.path)}<li>{@render item(link)}</li>{/each}
+			</ul>
+		</div>
+
+		<div class="section">
+			<p id={`${uid}-units`}>Units</p>
+			<ul aria-labelledby={`${uid}-units`}>
+				{#each units as unit (unit.id)}
+					{@const expanded = isOpen(unit.number)}
+					<li class={unit.accent}>
+						<div class="row">
+							<a
+								class="item"
+								href={href(`/${unit.slug}`)}
+								aria-current={path === href(`/${unit.slug}`) ? 'page' : undefined}
+								onclick={onnavigate}
+							>
+								<FolderIcon size={24} open={expanded} />
+								<span>{unit.short}</span>
+							</a>
+							{@render expander(
+								expanded,
+								`${uid}-unit-${unit.number}`,
+								`Unit ${unit.number} topics`,
+								() => toggle(unit.number)
+							)}
+						</div>
+						<div
+							id={`${uid}-unit-${unit.number}`}
+							class="fold"
+							class:open={expanded}
+							inert={!expanded}
+						>
+							<ul>
+								{#each topicsForUnit(unit.number) as topic (topic.id)}
+									<li>
+										{#if topic.status === 'ready'}
+											<a
+												class="item sub"
+												href={href(topicPath(topic))}
+												aria-current={path === href(topicPath(topic)) ? 'page' : undefined}
+												onclick={onnavigate}
+											>
+												<span>{topic.title}</span>
+											</a>
+										{:else}
+											<span class="item sub soon" title="Coming soon">
+												<span>
+													{topic.title}<span class="visually-hidden"> (coming soon)</span>
+												</span>
+											</span>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		</div>
+
+		<div class="section">
+			<p id={`${uid}-labs-title`}>Labs</p>
+			<ul aria-labelledby={`${uid}-labs-title`}>
+				<li>
+					<div class="row">
+						<a
+							class="item"
+							href={href(labsLink.path)}
+							aria-current={path === href(labsLink.path) ? 'page' : undefined}
+							onclick={onnavigate}
+						>
+							<labsLink.icon size={20} aria-hidden="true" />
+							<span>{labsLink.label}</span>
+						</a>
+						{@render expander(labsOpen, `${uid}-labs`, 'lab exercises', () => {
+							labsChoice = !labsOpen;
+						})}
+					</div>
+					<div id={`${uid}-labs`} class="fold" class:open={labsOpen} inert={!labsOpen}>
+						<ul>
+							{#each labs as lab (lab.slug)}
+								<li>
+									<a
+										class="item sub"
+										href={href(labPath(lab))}
+										aria-current={path === href(labPath(lab)) ? 'page' : undefined}
+										onclick={onnavigate}
+									>
+										<span class="lab-no">{lab.no}</span>
+										<span>{lab.title}</span>
+									</a>
+								</li>
+							{/each}
+						</ul>
+					</div>
+				</li>
+			</ul>
+		</div>
+
+		<div class="section">
+			<ul>
+				<li>{@render item(aboutLink)}</li>
+			</ul>
+		</div>
+	</div>
 {/if}
+
+{#snippet icon(link: ExtraLink)}
+	<li>
+		<a
+			href={href(link.path)}
+			title={link.label}
+			aria-label={link.label}
+			aria-current={current(link.path)}
+			onclick={onnavigate}
+		>
+			<link.icon size={20} aria-hidden="true" />
+		</a>
+	</li>
+{/snippet}
+
+{#snippet item(link: ExtraLink)}
+	<a class="item" href={href(link.path)} aria-current={current(link.path)} onclick={onnavigate}>
+		<link.icon size={20} aria-hidden="true" />
+		<span>{link.label}</span>
+	</a>
+{/snippet}
+
+{#snippet expander(expanded: boolean, controls: string, what: string, onclick: () => void)}
+	<button
+		type="button"
+		class="expander"
+		aria-expanded={expanded}
+		aria-controls={controls}
+		aria-label={`${expanded ? 'Hide' : 'Show'} ${what}`}
+		{onclick}
+	>
+		<ChevronRight size={18} aria-hidden="true" />
+	</button>
+{/snippet}
 
 <style>
 	ul {
@@ -198,79 +247,91 @@
 		text-decoration: none;
 	}
 
-	.tree a,
-	.soon {
-		display: flex;
-		align-items: center;
-		gap: 10px;
+	.tree {
+		position: relative;
+	}
+
+	.tree > :global(.marker) {
 		border-radius: var(--radius);
-		line-height: 1.3;
+		background: var(--accent-strong);
 	}
 
-	.tree > li + li {
-		margin-top: 2px;
+	/* The same space on both sides of each line, whether the item above it is open or not */
+	.section {
+		margin-top: 20px;
+		padding-top: 20px;
+		border-top: var(--border);
 	}
 
-	.plain,
-	.unit {
+	.section > p {
+		padding: 0 10px var(--space-2);
+		color: var(--ink-muted);
+		font-size: var(--text-small);
+		font-weight: 700;
+	}
+
+	.item {
+		position: relative;
+		display: flex;
+		flex: 1;
+		align-items: center;
+		gap: 11px;
+		min-width: 0;
 		min-height: 44px;
-		padding: var(--space-1) var(--space-2);
+		padding: 5px 10px;
+		border-radius: var(--radius);
 		font-weight: 500;
+		line-height: 1.3;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			color var(--dur-hover) var(--ease);
 	}
 
-	.plain :global(svg) {
-		width: 24px;
+	.item > :global(.lucide-icon) {
 		flex: none;
+		width: 24px;
 	}
 
-	.tree a:hover {
+	.item > span {
+		transition: transform var(--dur-hover) var(--ease);
+	}
+
+	a.item:not([aria-current]):hover {
 		background: var(--accent);
 	}
 
-	.tree a[aria-current] {
+	a.item:not([aria-current]):hover > span {
+		transform: translateX(calc(3px * var(--move)));
+	}
+
+	.item[aria-current] {
 		background: var(--accent-strong);
 		color: var(--on-strong);
-		font-weight: 500;
 	}
 
-	.unit-row {
-		display: flex;
-		align-items: stretch;
-	}
-
-	.unit-row > a {
-		flex: 1;
-		min-width: 0;
-	}
-
-	.expander {
-		display: grid;
-		place-items: center;
-		width: 36px;
-		border: 0;
-		border-radius: var(--radius);
+	.tree:global([data-marker]) .item[aria-current] {
 		background: none;
-		color: var(--ink);
-		cursor: pointer;
 	}
 
-	.expander:hover {
-		background: var(--accent);
+	/* Inside a fold, which cuts off what is outside it */
+	.item:focus-visible,
+	.expander:focus-visible {
+		outline-offset: -3px;
 	}
 
-	.topics {
-		margin: 2px 0 var(--space-2) 20px;
+	.item[aria-current]:focus-visible {
+		outline-color: var(--on-strong);
 	}
 
-	.topics a,
-	.soon {
-		min-height: 32px;
-		padding: 5px var(--space-2);
+	.sub {
+		min-height: 34px;
+		gap: 6px;
 		font-size: var(--text-small);
+		font-weight: 400;
 	}
 
-	.topics :global(svg) {
-		flex: none;
+	.sub[aria-current] {
+		font-weight: 500;
 	}
 
 	.soon {
@@ -283,15 +344,82 @@
 		font-weight: 600;
 	}
 
-	.divider {
-		margin: var(--space-3) 0;
-		border-top: var(--border);
+	.row {
+		display: flex;
+		gap: 2px;
 	}
 
-	.rail {
+	.expander {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		border: 0;
+		border-radius: var(--radius);
+		background: none;
+		color: var(--ink);
+		cursor: pointer;
+		transition: background-color var(--dur-hover) var(--ease);
+	}
+
+	.expander:hover {
+		background: var(--accent);
+	}
+
+	.expander :global(.lucide-icon) {
+		transition: transform var(--dur-step) var(--ease);
+	}
+
+	.expander[aria-expanded='true'] :global(.lucide-icon) {
+		transform: rotate(90deg);
+	}
+
+	.fold {
+		display: grid;
+		grid-template-rows: 0fr;
+		visibility: hidden;
+		transition:
+			grid-template-rows var(--dur-step) var(--ease),
+			margin var(--dur-step) var(--ease),
+			visibility var(--dur-step);
+	}
+
+	.fold > ul {
+		min-height: 0;
+		margin-left: 21px;
+		padding-left: var(--space-2);
+		overflow: hidden;
+		border-left: var(--border);
+	}
+
+	.fold.open {
+		grid-template-rows: 1fr;
+		margin: 2px 0 var(--space-2);
+		visibility: visible;
+	}
+
+	/* The last item of a section has no extra space under it, so both sides of the line match */
+	.section > ul > li:last-child > .fold.open {
+		margin-bottom: 0;
+	}
+
+	@media (forced-colors: active) {
+		.item[aria-current] {
+			outline: 2px solid Highlight;
+			outline-offset: -2px;
+		}
+	}
+
+	.rail ul {
 		display: grid;
 		gap: var(--space-1);
 		justify-items: center;
+	}
+
+	.rail ul + ul {
+		margin-top: var(--space-3);
+		padding-top: var(--space-3);
+		border-top: var(--border);
 	}
 
 	.rail a {
@@ -301,17 +429,14 @@
 		height: 44px;
 		border: 1px solid transparent;
 		border-radius: var(--radius);
+		transition: background-color var(--dur-hover) var(--ease);
 	}
 
 	.rail a:hover {
 		background: var(--accent);
 	}
 
-	.rail .extra.first {
-		margin-top: var(--space-3);
-	}
-
-	.rail a[aria-current='true'] {
+	.rail a[aria-current] {
 		border-color: var(--accent-ink);
 		background: var(--accent);
 	}

@@ -1,6 +1,9 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// These tests look at finished pages. The other files test the pages in motion.
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
 const pages = [
 	'/',
 	'/unit-1',
@@ -179,7 +182,7 @@ test('the master quiz asks from the chosen units and gives a score for each', as
 	await expect(page.getByRole('button', { name: 'Start the quiz' })).toBeDisabled();
 	await page.getByRole('checkbox', { name: 'Unit 2' }).check();
 	await page.getByRole('checkbox', { name: 'Unit 5' }).check();
-	await page.getByRole('radio', { name: '10', exact: true }).check();
+	await page.getByRole('radio', { name: '10', exact: true }).check({ force: true });
 	await expect(page.getByText('10 questions: 5 from Unit 2 and 5 from Unit 5.')).toBeVisible();
 	await page.getByRole('button', { name: 'Start the quiz' }).click();
 
@@ -204,6 +207,23 @@ test('the master quiz asks from the chosen units and gives a score for each', as
 	expect(results.violations.map((v) => v.id)).toEqual([]);
 	await page.getByRole('button', { name: 'Make a new quiz' }).click();
 	await expect(page.getByRole('button', { name: 'Start the quiz' })).toBeVisible();
+});
+
+test('the longest master quiz can be finished', async ({ page }) => {
+	await page.goto('/quiz', { waitUntil: 'networkidle' });
+	await page.getByRole('radio', { name: '50', exact: true }).check({ force: true });
+	await page.getByRole('button', { name: 'Start the quiz' }).click();
+	for (let n = 1; n <= 50; n++) {
+		await expect(page.getByText(`Question ${n} of 50`)).toBeVisible();
+		const option = page.locator('.quiz .option input').first();
+		const number = page.locator('.quiz .numeric input');
+		if (await option.count()) await option.check();
+		else if (await number.count()) await number.fill('1');
+		await page.getByRole('button', { name: 'Check answer' }).click();
+		await page.getByRole('button', { name: /Next question|See my score/ }).click();
+	}
+	await expect(page.getByText(/You scored \d+ out of 50/)).toBeVisible();
+	await expect(page.getByRole('row')).toHaveCount(5);
 });
 
 test('a unit page opens the master quiz with its unit chosen', async ({ page }) => {

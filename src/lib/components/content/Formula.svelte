@@ -22,7 +22,7 @@
 	.formula {
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}

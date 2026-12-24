@@ -1,14 +1,21 @@
 <script lang="ts">
 	import { ArrowUp, List, X } from '@lucide/svelte';
 	import OnThisPage from './OnThisPage.svelte';
+	import { glide } from './glide';
 	import { toc } from './toc.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
 	let scrolled = $state(false);
+	let ring: SVGCircleElement | undefined = $state();
 	let sheet: HTMLDialogElement | undefined = $state();
 
 	$effect(() => {
-		const onScroll = () => (scrolled = window.scrollY > 600);
+		const onScroll = () => {
+			const end = document.documentElement.scrollHeight - innerHeight;
+			scrolled = scrollY > 400;
+			// The ring fills as the reader goes down the page
+			ring?.style.setProperty('--read', String(end > 0 ? Math.min(1, scrollY / end) : 0));
+		};
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => window.removeEventListener('scroll', onScroll);
@@ -21,6 +28,7 @@
 	});
 
 	const toTop = () => {
+		glide();
 		window.scrollTo({ top: 0 });
 		document.getElementById('main')?.focus({ preventScroll: true });
 	};
@@ -46,6 +54,10 @@
 		title="Back to top"
 		onclick={toTop}
 	>
+		<svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
+			<circle cx="22" cy="22" r="20" />
+			<circle class="read" cx="22" cy="22" r="20" pathLength="1" bind:this={ring} />
+		</svg>
 		<ArrowUp size={20} aria-hidden="true" />
 	</button>
 </div>
@@ -71,11 +83,44 @@
 	}
 
 	.floating .btn {
-		box-shadow: var(--shadow-overlay);
+		box-shadow: var(--shadow-lift);
+	}
+
+	.top {
+		position: relative;
+		border-color: transparent;
+		border-radius: 50%;
+		transition:
+			opacity var(--dur-hover) var(--ease),
+			visibility var(--dur-hover),
+			transform var(--dur-play) var(--spring),
+			background-color var(--dur-hover) var(--ease);
 	}
 
 	.hidden {
 		visibility: hidden;
+		opacity: 0;
+		transform: translateY(12px) scale(0.8);
+	}
+
+	.ring {
+		position: absolute;
+		inset: -1px;
+		width: 44px;
+		height: 44px;
+		transform: rotate(-90deg);
+	}
+
+	.ring circle {
+		fill: none;
+		stroke: var(--line);
+		stroke-width: 3;
+	}
+
+	.ring .read {
+		stroke: var(--second-ink);
+		stroke-dasharray: 1;
+		stroke-dashoffset: calc(1 - var(--read, 0));
 	}
 
 	.otp-button {
@@ -90,10 +135,25 @@
 		padding: var(--space-4);
 		border: 0;
 		border-top: var(--border);
-		border-radius: var(--radius) var(--radius) 0 0;
+		border-radius: 12px 12px 0 0;
 		background: var(--surface);
 		color: var(--ink);
 		box-shadow: var(--shadow-overlay);
+		transform: translateY(100%);
+		transition:
+			transform var(--dur-step) var(--ease),
+			overlay var(--dur-step) allow-discrete,
+			display var(--dur-step) allow-discrete;
+	}
+
+	.sheet[open] {
+		transform: none;
+	}
+
+	@starting-style {
+		.sheet[open] {
+			transform: translateY(100%);
+		}
 	}
 
 	.sheet::backdrop {
@@ -101,11 +161,10 @@
 	}
 
 	.sheet-head {
-		display: flex;
-		justify-content: flex-end;
+		float: right;
 	}
 
-	@media (max-width: 1199px) {
+	@media (max-width: 1239px) {
 		.otp-button {
 			display: inline-flex;
 		}

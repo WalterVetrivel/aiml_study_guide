@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Keeps the look in one place. Fails when a component types in a colour, forces
- * capitals, uses a weight the fonts do not have, or uses a token that does not exist.
+ * capitals, puts a gradient on a button, uses a weight the fonts do not have, or uses a token that does not exist.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -24,10 +24,17 @@ const styles = (file) => {
 	);
 };
 
+/** The two-colour dots of the theme options, and the light that passes over a loading page */
+const GRADIENTS = ['ui/OptionGroup.svelte', 'design/skeleton.css'];
+
 const rules = [
 	{ name: 'a typed-in colour; use a token', test: /#[0-9a-f]{3,8}\b|\b(rgb|hsl|oklch)a?\(/i },
 	{ name: 'forced small capitals', test: /font-variant-caps:\s*(?!normal)/ },
 	{ name: 'forced capitals', test: /text-transform:\s*uppercase/ },
+	{
+		name: 'a gradient; buttons and cards are flat',
+		test: /(background[\w-]*|--button[\w-]*):.*gradient\(/
+	},
 	{ name: 'a weight above 700', test: /font-weight:\s*[89]00/ }
 ];
 
@@ -52,6 +59,7 @@ for (const file of files) {
 			const at = `${relative(root, file)}:${i + 1}`;
 			for (const rule of rules) {
 				if (isTokens && rule === rules[0]) continue;
+				if (GRADIENTS.some((f) => file.endsWith(f)) && rule.name.startsWith('a gradient')) continue;
 				if (rule.test.test(line)) problems.push(`${at}: ${rule.name}\n    ${line.trim()}`);
 			}
 			for (const [, name] of line.matchAll(/var\((--[\w-]+)/g))

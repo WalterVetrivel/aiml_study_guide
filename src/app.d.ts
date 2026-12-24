@@ -8,6 +8,14 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+
+	/** Made by scripts/outlines.ts */
+	interface PageOutline {
+		/** The ## headings of the page */
+		sections: { id: string; text: string }[];
+		keyPoints: boolean;
+		quiz: boolean;
+	}
 }
 
 export {};

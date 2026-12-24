@@ -3,10 +3,11 @@
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { Play } from '@lucide/svelte';
+	import { Check, CheckCheck, Play, X } from '@lucide/svelte';
 	import { units } from '#lib/data/nav';
 	import { loadBank, type BankQuestion } from './bank';
 	import { pickQuestions, QUIZ_LENGTHS, share } from './pick';
+	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
 	import Quiz from './Quiz.svelte';
 
 	/** How many questions each unit has, in unit order */
@@ -95,6 +96,7 @@
 								<span class="name">Unit {unit.number}: {unit.short}</span>
 								<span class="count">{counts[i]} questions</span>
 							</span>
+							<span class="tick" aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
 						</label>
 					{/each}
 				</div>
@@ -103,21 +105,24 @@
 					class="btn"
 					onclick={() => (chosen = everyUnit ? [] : units.map((unit) => unit.number))}
 				>
+					{#if everyUnit}<X size={18} aria-hidden="true" />{:else}<CheckCheck
+							size={18}
+							aria-hidden="true"
+						/>{/if}
 					{everyUnit ? 'Clear all units' : 'Choose all units'}
 				</button>
 			</fieldset>
 
-			<fieldset>
-				<legend>Number of questions</legend>
-				<div class="lengths">
-					{#each QUIZ_LENGTHS as length (length)}
-						<label class="choice length">
-							<input type="radio" name="length" value={length} bind:group={total} />
-							{length}
-						</label>
-					{/each}
-				</div>
-			</fieldset>
+			<div class="lengths">
+				<p class="legend" aria-hidden="true">Number of questions</p>
+				<OptionGroup
+					legend="Number of questions"
+					large
+					options={QUIZ_LENGTHS.map((length) => ({ value: length, label: String(length) }))}
+					value={total}
+					onchange={(length: number) => (total = length)}
+				/>
+			</div>
 
 			<p role="status">
 				{view === 'failed'
@@ -181,7 +186,8 @@
 		border: 0;
 	}
 
-	legend {
+	legend,
+	.legend {
 		margin-bottom: var(--space-3);
 		padding: 0;
 		font-size: var(--text-sub);
@@ -190,7 +196,7 @@
 
 	.units {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 		width: 100%;
 	}
@@ -205,12 +211,37 @@
 		border: var(--border-control);
 		border-radius: var(--radius);
 		background: var(--button);
-		box-shadow: var(--shadow-button);
+		box-shadow: var(--shadow-soft);
 		cursor: pointer;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			border-color var(--dur-hover) var(--ease),
+			box-shadow var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
 	}
 
 	.choice:hover {
-		background: var(--button-hover);
+		border-color: var(--accent-ink);
+		box-shadow: var(--shadow-lift);
+		transform: translateX(calc(5px * var(--move)));
+	}
+
+	.tick {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		margin-left: auto;
+		border-radius: 50%;
+		background: var(--accent-strong);
+		color: var(--on-strong);
+		transform: scale(0);
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.choice:has(input:checked) .tick {
+		transform: none;
 	}
 
 	/* The real input covers the whole card, so it takes clicks, taps and keys */
@@ -262,19 +293,6 @@
 
 	.count {
 		font-size: var(--text-small);
-	}
-
-	.lengths {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-
-	.length {
-		justify-content: center;
-		min-width: 56px;
-		min-height: 48px;
-		font-weight: 600;
 	}
 
 	@media (forced-colors: active) {

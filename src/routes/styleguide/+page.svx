@@ -8,6 +8,7 @@ summary: Every building block a topic page can use, in one place. Topic writers 
 	import Term from '#lib/components/content/Term.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
+	import ButtonsDemo from './ButtonsDemo.svelte';
 	import CodeBlock from '#lib/components/content/CodeBlock.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
 	import InfoDemo from './InfoDemo.svelte';
@@ -22,6 +23,12 @@ summary: Every building block a topic page can use, in one place. Topic writers 
 Topic pages use short sentences and common words. Keywords an examiner looks for are in *bold*. Technical terms link to the glossary: hover over or tap <Term id="heuristic">heuristic</Term>, <Term id="frontier">frontier</Term> or <Term id="admissible">admissible heuristic</Term> to see what they mean.
 
 In Markdown on this site, write *bold* with single asterisks and _italic_ with underscores.
+
+## Buttons and options
+
+Buttons are flat, with a very soft shadow, and each one has an icon. The icon moves a little under the pointer. Use the main colour once in a group. When there are a few options, show all of them.
+
+<ButtonsDemo />
 
 ## Callout boxes
 
@@ -85,6 +92,8 @@ Suppose a suboptimal goal G2 is on the frontier, and n is an unexpanded node on 
 
 ## Code
 
+The three dots light up under the pointer, and the button says when the code is copied.
+
 <CodeBlock code={'def bfs(graph, start):\n    frontier = [start]\n    explored = set()\n    return frontier, explored'} output={'(["A"], set())'} />
 
 ## Step-through figures
@@ -105,7 +114,7 @@ Suppose a suboptimal goal G2 is on the frontier, and n is an unexpanded node on 
 
 <KeyPoints>
 
-- Topic pages end with *key points* for quick revision.
+- Topic pages end with *key points* for quick revision. Each point has a tick, which the style adds.
 - Keywords are in *bold*, and terms show their meaning on hover or tap.
 - Every algorithm has an interactive figure with a table alternative.
 

@@ -211,21 +211,31 @@
 		border: var(--border-control);
 		border-radius: var(--radius);
 		background: var(--button);
-		box-shadow: var(--shadow-button);
+		box-shadow: var(--shadow-soft);
 		color: var(--ink);
 		font: inherit;
 		font-weight: 500;
 		cursor: pointer;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			box-shadow var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
 	}
 
 	.trigger:hover {
+		transform: translateY(calc(-1px * var(--move)));
 		background: var(--button-hover);
-		box-shadow: var(--shadow-button-hover);
+		box-shadow: var(--shadow-lift);
+	}
+
+	.trigger:hover :global(.lucide-search) {
+		transform: rotate(calc(-12deg * var(--move))) scale(calc(1 + 0.2 * var(--move)));
 	}
 
 	.trigger:active {
-		background: var(--button-active);
-		box-shadow: var(--shadow-pressed);
+		transform: none;
+		background: var(--button-hover);
+		box-shadow: none;
 	}
 
 	kbd {
@@ -255,11 +265,6 @@
 	.search[open] {
 		display: flex;
 		flex-direction: column;
-		animation: modal-in var(--dur-tip) var(--ease);
-	}
-
-	.search::backdrop {
-		background: var(--backdrop);
 	}
 
 	.bar {
@@ -316,9 +321,13 @@
 		font-size: var(--text-small);
 		font-weight: 500;
 		cursor: pointer;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
 	}
 
 	.chip:hover {
+		transform: translateY(calc(-2px * var(--move)));
 		background: var(--button-hover);
 	}
 
@@ -339,9 +348,13 @@
 		border-radius: var(--radius);
 		color: var(--ink);
 		text-decoration: none;
+		transition:
+			background-color var(--dur-hover) var(--ease),
+			transform var(--dur-hover) var(--ease);
 	}
 
 	li.active a {
+		transform: translateX(calc(3px * var(--move)));
 		border-color: var(--second-ink);
 		background: var(--second-tint);
 	}
@@ -393,12 +406,6 @@
 
 	.foot kbd {
 		margin-right: 2px;
-	}
-
-	@keyframes modal-in {
-		from {
-			opacity: 0;
-		}
 	}
 
 	@media (max-width: 1199px) {

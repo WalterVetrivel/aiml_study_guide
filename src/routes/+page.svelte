@@ -43,7 +43,7 @@
 		<h2 id="units">Units</h2>
 		<UnitFolders />
 		<div class="tools">
-			<a class="card more" href={href('/revision')}>
+			<a class="card lift more" href={href('/revision')}>
 				<span class="icon" aria-hidden="true"><ScrollText size={22} /></span>
 				<span class="title">Revision sheets</span>
 				<span class="tag">{units.length} sheets</span>
@@ -51,19 +51,19 @@
 					The key points and formulas of each unit, to read, print or download.
 				</span>
 			</a>
-			<a class="card more" href={href('/problems')}>
+			<a class="card lift more" href={href('/problems')}>
 				<span class="icon" aria-hidden="true"><NotebookPen size={22} /></span>
 				<span class="title">Worked problems</span>
 				<span class="tag">{data.problems} problems</span>
 				<span class="desc">Try a problem, then show the solution step by step.</span>
 			</a>
-			<a class="card more" href={href('/quiz')}>
+			<a class="card lift more" href={href('/quiz')}>
 				<span class="icon" aria-hidden="true"><ListChecks size={22} /></span>
 				<span class="title">Master quiz</span>
 				<span class="tag">{data.questions} questions</span>
 				<span class="desc">Choose your units and up to 50 questions, and see your score.</span>
 			</a>
-			<a class="card more" href={href('/labs')}>
+			<a class="card lift more" href={href('/labs')}>
 				<span class="icon" aria-hidden="true"><FlaskConical size={22} /></span>
 				<span class="title">Labs</span>
 				<span class="tag">{labs.length} exercises</span>
@@ -129,7 +129,7 @@
 		padding: var(--space-4) var(--space-6);
 		overflow: hidden;
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--sky);
 		box-shadow: var(--shadow-card);
 	}
@@ -218,12 +218,18 @@
 		padding: var(--space-3) var(--space-4);
 		color: var(--ink);
 		text-decoration: none;
-		transition: box-shadow var(--dur-hover) var(--ease);
 	}
 
 	.more:hover {
-		background: var(--button-hover);
 		color: var(--ink);
+	}
+
+	.steps li .icon :global(svg) {
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.steps li:hover .icon :global(svg) {
+		transform: rotate(calc(-10deg * var(--move))) scale(calc(1 + 0.15 * var(--move)));
 	}
 
 	.more .icon {

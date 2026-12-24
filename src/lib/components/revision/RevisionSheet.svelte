@@ -80,7 +80,7 @@
 		gap: var(--space-4) var(--space-6);
 		padding: var(--space-5);
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -106,7 +106,7 @@
 		margin-bottom: var(--space-5);
 		padding: var(--space-4) var(--space-5) var(--space-5);
 		border: var(--border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-card);
 		background: var(--surface);
 		box-shadow: var(--shadow-card);
 	}
@@ -133,18 +133,8 @@
 		font-size: var(--text-body);
 	}
 
-	.points :global(ul) {
-		display: grid;
-		gap: var(--space-2);
-		padding-left: var(--space-5);
-	}
-
 	.points > :global(ul:first-child) {
 		margin: 0;
-	}
-
-	.points :global(li::marker) {
-		color: var(--accent-ink);
 	}
 
 	.points :global(.table-scroll) {
@@ -233,10 +223,6 @@
 
 		.points > :global(h3 + ul) {
 			margin-top: 1mm;
-		}
-
-		.points :global(ul) {
-			display: block;
 		}
 
 		.points :global(ul > li:first-child) {
