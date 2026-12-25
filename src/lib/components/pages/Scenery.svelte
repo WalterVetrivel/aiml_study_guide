@@ -2,12 +2,17 @@
 	/** Stars in the same places every time. SVG attributes, because the site's security policy blocks inline styles. */
 	let seed = 7;
 	const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-	const stars = Array.from({ length: 70 }, (_, i) => ({
+	const stars = Array.from({ length: 70 }, () => ({
 		x: `${(random() * 100).toFixed(1)}%`,
 		y: `${(random() * 72).toFixed(1)}%`,
-		r: (0.5 + random() * 1.1).toFixed(2),
-		beat: i % 6
+		r: (0.5 + random() * 1.1).toFixed(2)
 	}));
+	/**
+	 * Stars twinkle in groups, each in a picture of its own. The browser can fade a whole
+	 * picture without drawing it again, but a single star makes it draw the scene every time.
+	 */
+	const GROUPS = 4;
+	const sky = Array.from({ length: GROUPS }, (_, g) => stars.filter((_, i) => i % GROUPS === g));
 
 	/** Paper bits for each theme: leaves in autumn, petals in summer, snow in winter */
 	const seasons = {
@@ -192,9 +197,13 @@
 {/snippet}
 
 <div class="scene" class:landed class:flying class:play aria-hidden="true" bind:this={scene}>
-	<svg class="stars">
-		{#each stars as s, i (i)}<circle class="b{s.beat}" cx={s.x} cy={s.y} r={s.r} />{/each}
-	</svg>
+	<div class="stars">
+		{#each sky as group, g (g)}
+			<svg class="b{g}">
+				{#each group as s, i (i)}<circle cx={s.x} cy={s.y} r={s.r} />{/each}
+			</svg>
+		{/each}
+	</div>
 	<svg class="meteor" viewBox="0 0 130 2" bind:this={meteor}><path d="M0 1L130 0V2z" /></svg>
 	<div class="wheel" bind:this={wheel}>
 		<div class="orbit">
@@ -292,10 +301,15 @@
 		max-width: none;
 	}
 
-	.stars {
+	.stars,
+	.stars svg {
+		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
+	}
+
+	.stars {
 		fill: var(--night-star);
 		opacity: 0;
 		transition: opacity var(--turn) ease;
@@ -708,33 +722,31 @@
 		}
 	}
 
-	:global(:root[data-motion='full']) .stars circle {
-		animation: twinkle 3400ms ease-in-out infinite;
+	/* Only at night, because the stars do not show by day */
+	:global(:root[data-motion='full'][data-theme='dark']) .stars svg {
+		animation: twinkle var(--beat) ease-in-out var(--from) infinite;
 	}
 
-	.stars .b1 {
-		animation-duration: 2600ms;
-		animation-delay: -900ms;
+	/* The scenery of the hero waits behind the splash screen */
+	:global(:root[data-splash] .hero-art) .stars svg {
+		animation-play-state: paused;
 	}
 
-	.stars .b2 {
-		animation-duration: 4300ms;
-		animation-delay: -2100ms;
+	.b0 {
+		--beat: 3400ms;
+		--from: 0ms;
 	}
-
-	.stars .b3 {
-		animation-duration: 5200ms;
-		animation-delay: -3700ms;
+	.b1 {
+		--beat: 2600ms;
+		--from: -900ms;
 	}
-
-	.stars .b4 {
-		animation-duration: 3000ms;
-		animation-delay: -1500ms;
+	.b2 {
+		--beat: 4300ms;
+		--from: -2100ms;
 	}
-
-	.stars .b5 {
-		animation-duration: 6000ms;
-		animation-delay: -4400ms;
+	.b3 {
+		--beat: 5200ms;
+		--from: -3700ms;
 	}
 
 	/* The goal answers the button of the splash */

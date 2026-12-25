@@ -170,7 +170,7 @@
 		width: 36px;
 		height: 36px;
 		flex: 0 0 auto;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);

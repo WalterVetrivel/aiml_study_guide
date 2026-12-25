@@ -12,7 +12,7 @@
 	const id = $props.id();
 </script>
 
-<div class="expandable" class:open>
+<div class="expandable opens" class:open>
 	<button
 		type="button"
 		aria-expanded={open}
@@ -29,7 +29,7 @@
 
 <style>
 	.expandable {
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 	}

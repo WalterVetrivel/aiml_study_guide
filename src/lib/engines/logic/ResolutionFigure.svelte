@@ -77,7 +77,7 @@
 		gap: var(--space-2);
 		align-items: center;
 		padding: var(--space-1) var(--space-2);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 	}

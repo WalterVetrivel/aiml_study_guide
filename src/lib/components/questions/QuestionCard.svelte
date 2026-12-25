@@ -35,7 +35,7 @@
 	});
 </script>
 
-<details id={item.id} class="card part-{partOf(item.id)}" class:long bind:open>
+<details id={item.id} class="card opens part-{partOf(item.id)}" class:long bind:open>
 	<summary class="nudge">
 		<ChevronRight size={20} aria-hidden="true" />
 		<span class="number">{questionNumber(item.id)}</span>
@@ -91,6 +91,11 @@
 		display: none;
 	}
 
+	/* The border around the card takes the place of the line at the left */
+	summary.nudge {
+		box-shadow: none;
+	}
+
 	details[open] > summary {
 		background: var(--accent);
 	}
@@ -101,10 +106,6 @@
 
 	details[open] > summary > :global(svg) {
 		transform: rotate(90deg);
-	}
-
-	.long > summary {
-		align-items: start;
 	}
 
 	.parts {
@@ -175,7 +176,6 @@
 
 	@media (max-width: 639px) {
 		summary {
-			align-items: start;
 			padding: var(--space-3);
 		}
 

@@ -53,7 +53,7 @@
 				type="button"
 				role="tab"
 				id={`${uid}-tab-${unit.number}`}
-				class="folder {unit.accent}"
+				class="folder clickable {unit.accent}"
 				aria-selected={chosen === i}
 				aria-controls={`${uid}-panel-${unit.number}`}
 				tabindex={chosen === i ? 0 : -1}
@@ -120,10 +120,9 @@
 
 <style>
 	.window {
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	.folders {
@@ -140,17 +139,13 @@
 		align-content: start;
 		gap: 2px;
 		padding: var(--space-4) var(--space-2) var(--space-3);
-		border: 1px solid transparent;
+		border: 0;
 		border-radius: var(--radius);
 		background: none;
 		color: var(--ink);
 		font: inherit;
 		line-height: 1.3;
 		cursor: pointer;
-		transition:
-			background-color var(--dur-hover) var(--ease),
-			border-color var(--dur-hover) var(--ease),
-			transform var(--dur-hover) var(--ease);
 	}
 
 	.folder > :global(svg) {
@@ -161,16 +156,11 @@
 		transform: translateY(calc(-4px * var(--move))) scale(calc(1 + 0.05 * var(--move)));
 	}
 
-	.folder:active {
-		transform: scale(calc(1 - 0.03 * var(--move)));
-	}
-
 	.folder:hover {
 		background: var(--accent);
 	}
 
 	.folder[aria-selected='true'] {
-		border-color: var(--line-accent);
 		background: var(--accent);
 	}
 

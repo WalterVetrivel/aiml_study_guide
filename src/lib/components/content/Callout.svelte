@@ -48,9 +48,10 @@
 
 <style>
 	.callout {
-		--box: var(--surface-muted);
+		/* A card inside a card is a little darker, see .card in base.css */
+		--box: var(--inner-surface, var(--surface));
 		padding: var(--space-3) var(--space-4) var(--space-4);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--box);
 	}

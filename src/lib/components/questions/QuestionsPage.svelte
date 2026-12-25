@@ -173,10 +173,9 @@
 
 	header {
 		padding: var(--space-5);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	header > p:last-child {
@@ -235,10 +234,11 @@
 		gap: var(--space-2) var(--space-3);
 		align-items: center;
 		padding: var(--space-2) var(--space-3);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
+		/* Page colour below it, so it does not run into the cards that scroll past */
+		box-shadow: 0 var(--space-2) var(--paper);
 		font-weight: 600;
 	}
 
@@ -246,9 +246,16 @@
 	.grouping::before {
 		content: '';
 		position: absolute;
-		inset: calc(-1 * var(--space-2) - 1px) -4px auto;
+		inset: calc(-1 * var(--space-2)) -4px auto;
 		height: var(--space-2);
 		background: var(--paper);
+	}
+
+	/* Cards have a border in high contrast, which must stay in view */
+	@media (forced-colors: active) {
+		.grouping::before {
+			translate: 0 -1px;
+		}
 	}
 
 	/* A link to a question must not leave it behind the bar */

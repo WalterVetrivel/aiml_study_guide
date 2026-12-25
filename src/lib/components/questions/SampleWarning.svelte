@@ -47,8 +47,7 @@
 <style>
 	.strip,
 	.more {
-		border: var(--border);
-		border-color: color-mix(in srgb, var(--incorrect) 22%, var(--line));
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--incorrect-tint);
 	}
@@ -73,16 +72,22 @@
 		position: sticky;
 		top: calc(var(--topbar-height) + var(--space-2));
 		z-index: 5;
-		box-shadow: var(--shadow-card);
 	}
 
 	/* Hides the questions that scroll past in the gap below the top bar */
 	.sticky::before {
 		content: '';
 		position: absolute;
-		inset: calc(-1 * var(--space-2) - 1px) -4px auto;
+		inset: calc(-1 * var(--space-2)) -4px auto;
 		height: var(--space-2);
 		background: var(--paper);
+	}
+
+	/* Cards have a border in high contrast, which must stay in view */
+	@media (forced-colors: active) {
+		.sticky::before {
+			translate: 0 -1px;
+		}
 	}
 
 	/* Links and the keyboard must not leave their target behind the strip */

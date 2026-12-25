@@ -25,18 +25,21 @@ test.describe('the splash screen', () => {
 
 	test('the scenery lands exactly where the hero has it', async ({ page }) => {
 		await openSplash(page);
+		// Measured when the flight ends and just before the splash closes, however few frames
+		// the browser draws
 		await page.evaluate(() => {
-			let last: DOMRect;
-			let tree: DOMRect;
-			const note = () => {
-				const scene = document.querySelector('.splash .scene');
-				if (scene) {
-					last = scene.getBoundingClientRect();
-					tree = scene.querySelector('.tree')!.getBoundingClientRect();
-				} else Object.assign(window, { landed: [last, tree].map((r) => [r.x, r.y, r.width]) });
-				if (scene) requestAnimationFrame(note);
-			};
-			note();
+			new MutationObserver((_, observer) => {
+				observer.disconnect();
+				const scene = document.querySelector('.splash .scene')!;
+				const flight = scene.getAnimations().find((a) => !(a instanceof CSSTransition))!;
+				void flight.finished.then(() => {
+					const landed = [scene, scene.querySelector('.tree')!].map((el) => {
+						const r = el.getBoundingClientRect();
+						return [r.x, r.y, r.width];
+					});
+					Object.assign(window, { landed });
+				});
+			}).observe(document.documentElement, { attributeFilter: ['data-arriving'] });
 		});
 		await page.getByRole('button', { name: 'Enter the study guide' }).click();
 		await expect(splash(page)).toHaveCount(0);

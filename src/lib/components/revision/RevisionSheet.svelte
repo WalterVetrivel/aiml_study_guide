@@ -79,10 +79,9 @@
 		justify-content: space-between;
 		gap: var(--space-4) var(--space-6);
 		padding: var(--space-5);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	h1 {
@@ -105,10 +104,9 @@
 		break-inside: avoid;
 		margin-bottom: var(--space-5);
 		padding: var(--space-4) var(--space-5) var(--space-5);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	h2 {
@@ -139,7 +137,7 @@
 
 	.points :global(.table-scroll) {
 		overflow-x: auto;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 	}
 

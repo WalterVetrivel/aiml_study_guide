@@ -130,24 +130,45 @@ label:hover .lucide-moon {
 	translate: calc(8px * var(--move)) 0;
 }
 
-/* Cards that are links rise under the pointer */
-.lift {
+/*
+ * Cards that can be clicked get a border under the pointer. On .clickable the
+ * whole card is the target, on .opens only its head. It is an outline inside the
+ * edge, so it lies over coloured sections and nothing moves.
+ */
+.clickable,
+.opens {
+	--hover-line: color-mix(in srgb, var(--second-ink) 70%, var(--surface));
 	transition:
-		transform var(--dur-hover) var(--ease),
-		box-shadow var(--dur-hover) var(--ease),
-		border-color var(--dur-hover) var(--ease);
+		outline-color var(--dur-step) ease-in-out,
+		background-color var(--dur-step) ease-in-out,
+		transform var(--dur-press) var(--ease);
 }
 
-.lift:hover {
-	border-color: var(--line-second);
-	box-shadow: var(--shadow-lift);
-	transform: translateY(calc(-3px * var(--move)));
+/* Unit folders and questions have the colour of their unit or part */
+.clickable[role='tab'],
+.opens {
+	--hover-line: color-mix(in srgb, var(--accent-ink) 70%, var(--surface));
 }
 
-.lift:active {
-	box-shadow: none;
+:is(.clickable, .opens):not(:focus-visible) {
+	outline: var(--hover-width) solid transparent;
+	outline-offset: calc(-1 * var(--hover-width));
+}
+
+/* The keyboard ring shows at once */
+.clickable:focus-visible {
+	transition: none;
+}
+
+@media (hover: hover) {
+	.clickable:hover:not(:focus-visible),
+	.opens:has(> :is(summary, button):hover) {
+		outline-color: var(--hover-line);
+	}
+}
+
+.clickable:active {
 	transform: scale(calc(1 - 0.015 * var(--move)));
-	transition-duration: var(--dur-press);
 }
 
 /* Dialogs come up from below and go back the same way */

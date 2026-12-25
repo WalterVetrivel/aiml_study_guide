@@ -40,7 +40,7 @@
 
 	<section aria-labelledby="custom">
 		<h2 id="custom">Custom quiz</h2>
-		<a class="card lift custom" href={href('/quiz/custom')}>
+		<a class="card clickable custom" href={href('/quiz/custom')}>
 			<span class="icon" aria-hidden="true"><Settings2 size={22} /></span>
 			<span class="text">
 				<span class="title">Make a custom quiz</span>

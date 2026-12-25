@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import { open } from './open';
 
 test.describe('keyword tooltip', () => {
@@ -330,4 +330,29 @@ test('a page shows at once when Fontshare does not answer', async ({ page }) => 
 			[...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family)
 		);
 	await expect.poll(async () => (await loaded()).join()).toContain('Google Sans');
+});
+
+test('only cards that can be clicked get a border under the pointer', async ({ page }) => {
+	const outline = (card: Locator) =>
+		card.evaluate((el) => {
+			const { outlineStyle, outlineWidth, outlineColor } = getComputedStyle(el);
+			return outlineStyle === 'solid' && !outlineColor.endsWith(', 0)') ? outlineWidth : 'none';
+		});
+
+	await open(page, '/questions/unit-1');
+	const question = page.locator('details.card').first();
+	expect(await outline(question)).toBe('none');
+	await question.locator('summary').hover();
+	await expect.poll(() => outline(question)).toBe('2px');
+
+	await open(page, '/');
+	const tool = page.locator('a.card').first();
+	expect(await outline(tool)).toBe('none');
+	await tool.hover();
+	await expect.poll(() => outline(tool)).toBe('2px');
+
+	await open(page, '/about');
+	const plain = page.locator('.card').first();
+	await plain.hover();
+	expect(await outline(plain)).toBe('none');
 });

@@ -145,10 +145,9 @@
 		gap: var(--space-4) var(--space-6);
 		align-items: center;
 		padding: var(--space-5) var(--space-6);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	.hero .tag {
@@ -186,10 +185,9 @@
 		margin: 0;
 		padding: 0;
 		overflow: hidden;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
-		box-shadow: var(--shadow-card);
 	}
 
 	.topic-list > li + li {

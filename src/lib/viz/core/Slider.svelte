@@ -43,7 +43,7 @@
 	output {
 		font-variant-numeric: tabular-nums;
 		padding: 0 var(--space-2);
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 	}

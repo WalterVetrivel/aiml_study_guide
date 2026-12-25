@@ -90,7 +90,6 @@
 		height: var(--topbar-height);
 		padding: 0 var(--space-4);
 		background: var(--surface);
-		border-bottom: var(--border);
 	}
 
 	.left {

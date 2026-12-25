@@ -262,7 +262,7 @@
 		max-height: min(560px, calc(100dvh - 48px));
 		margin: 10vh auto auto;
 		padding: 0;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--ink);

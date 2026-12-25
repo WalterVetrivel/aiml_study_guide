@@ -16,7 +16,7 @@
 {#if prev || next}
 	<nav class="prevnext" aria-label={`Previous and next ${kind}`}>
 		{#if prev}
-			<a class="card lift prev" href={href(prev.path)}>
+			<a class="card clickable prev" href={href(prev.path)}>
 				<span class="dir"><ArrowLeft size={18} aria-hidden="true" /> Previous</span>
 				<span class="title">{prev.title}</span>
 			</a>
@@ -24,7 +24,7 @@
 			<span></span>
 		{/if}
 		{#if next}
-			<a class="card lift next" href={href(next.path)}>
+			<a class="card clickable next" href={href(next.path)}>
 				<span class="dir">Next <ArrowRight size={18} aria-hidden="true" /></span>
 				<span class="title">{next.title}</span>
 			</a>

@@ -73,7 +73,7 @@
 		display: block;
 		width: 100%;
 		height: 1.5rem;
-		border: var(--border);
+		border: var(--border-card);
 		border-radius: var(--radius);
 	}
 
