@@ -20,6 +20,7 @@
 	import { outlines } from 'virtual:outlines';
 	import { prevNext, topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
 	import { labBySlug, labsForTopic, labTopics, prevNextLab, topicLink } from '#lib/data/labs';
+	import GameLinks from '#lib/games/ui/GameLinks.svelte';
 	import LabNote from '#lib/components/labs/LabNote.svelte';
 	import LabSource from '#lib/components/labs/LabSource.svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
@@ -106,6 +107,7 @@
 					<FurtherReading refs={pageRefs} labs={relatedLabs} {reading} {videos} />
 				{/if}
 			</article>
+			{#if id}<GameLinks topic={id} />{/if}
 			<PrevNext {...links} kind={lab ? 'exercises' : 'topics'} />
 		</div>
 		<aside class="rightnav">

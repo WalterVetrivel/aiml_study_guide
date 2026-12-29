@@ -19,6 +19,7 @@ const PAGES = [
 	'/problems/unit-1',
 	'/quiz',
 	'/games',
+	'/games/dust-duty',
 	'/glossary',
 	'/labs',
 	'/questions',

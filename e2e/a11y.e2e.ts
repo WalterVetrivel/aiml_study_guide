@@ -39,6 +39,8 @@ const pages = [
 	'/labs/hierarchical-clustering',
 	'/labs/dbscan',
 	'/games',
+	'/games/dust-duty',
+	'/games/dust-duty?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',
