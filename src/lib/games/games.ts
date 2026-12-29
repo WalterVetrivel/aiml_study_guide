@@ -10,6 +10,8 @@ export interface Game {
 	topics: string[];
 	/** Earned by finishing the last level */
 	badge: string;
+	/** The names of the levels. A game without them is not built yet. */
+	levels?: string[];
 }
 
 export const games: Game[] = [
@@ -19,7 +21,8 @@ export const games: Game[] = [
 		summary:
 			'Write the rules of a robot vacuum cleaner, and clean the house before the battery runs out.',
 		topics: ['t02', 't03'],
-		badge: 'Agent designer'
+		badge: 'Agent designer',
+		levels: ['Two rooms', 'Save power', 'Dark house', 'Dust returns', 'Low battery']
 	},
 	{
 		id: 'city-courier',
@@ -43,3 +46,9 @@ export const games: Game[] = [
 		badge: 'Star analyst'
 	}
 ];
+
+export const gameById = (id: GameId) => games.find((game) => game.id === id)!;
+export const gamePath = (id: GameId) => `/games/${id}`;
+/** The games that a student can play now and that practise this topic */
+export const gamesForTopic = (topic: string) =>
+	games.filter((game) => game.levels && game.topics.includes(topic));

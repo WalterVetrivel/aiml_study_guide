@@ -10,9 +10,11 @@
 		dirt?: 0 | 1 | 2;
 		/** The robot cannot see this room */
 		dark?: boolean;
+		/** A dark room that the robot remembers */
+		visited?: boolean;
 	}
 
-	let { kind, dirt = 0, dark = false }: Props = $props();
+	let { kind, dirt = 0, dark = false, visited = false }: Props = $props();
 	const cool = $derived(['kitchen', 'bathroom', 'study', 'store'].includes(kind));
 </script>
 
@@ -203,9 +205,12 @@
 		/>
 	{/if}
 	{#if dark}
-		<rect class="night" width="200" height="170" /><text x="100" y="104" text-anchor="middle">
-			?
-		</text>
+		<rect class="night" width="200" height="170" />
+		{#if visited}
+			<path class="tick" d="M84 86L96 98L118 72" />
+		{:else}
+			<text x="100" y="104" text-anchor="middle">?</text>
+		{/if}
 	{/if}
 	<rect class="edge" width="200" height="170" />
 </g>
@@ -366,5 +371,12 @@
 		fill: none;
 		stroke: var(--surface);
 		stroke-width: 6;
+	}
+	.tick {
+		fill: none;
+		stroke: var(--art-lamp);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 9;
 	}
 </style>

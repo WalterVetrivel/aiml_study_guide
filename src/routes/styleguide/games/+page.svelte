@@ -121,10 +121,7 @@
 
 	<section>
 		<h2 id="screens">Screens on a phone</h2>
-		<p>
-			Sketches of a level in each game. The levels are not built yet. In City Courier, the D-pad
-			drives the van.
-		</p>
+		<p>Sketches of a level in each game. In City Courier, the D-pad drives the van.</p>
 		<div class="phones">
 			<Phone title="Dust Duty" level="Level 2">
 				{#snippet meters()}

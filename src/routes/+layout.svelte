@@ -11,6 +11,7 @@
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import { glideOnClick } from '#lib/components/layout/glide';
 	import { attempts } from '#lib/stores/attempts.svelte';
+	import { progress } from '#lib/stores/games.svelte';
 	import { pageTurn } from '#lib/stores/pageTurn.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
 	import { splash } from '#lib/stores/splash';
@@ -24,6 +25,7 @@
 	const loadSaved = () => {
 		reading.load();
 		attempts.load();
+		progress.load();
 	};
 	onMount(() => {
 		loadSaved();

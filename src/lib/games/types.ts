@@ -23,3 +23,18 @@ export const roomNames = {
 };
 export type RoomKind = keyof typeof roomNames;
 export const rooms = Object.keys(roomNames) as RoomKind[];
+
+/** A short question about what just happened in a level */
+export interface Puzzle {
+	question: string;
+	options: string[];
+	/** The index of the right option */
+	answer: number;
+	why: string;
+}
+
+/** The section of a topic page that explains a level */
+export interface Lesson {
+	path: string;
+	title: string;
+}
