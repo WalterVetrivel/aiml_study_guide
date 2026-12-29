@@ -58,7 +58,7 @@ src/
     components/   layout, content (callouts, terms, key points), quiz, ui, unit pages
     data/         nav.ts (units, topics, order), introductions.ts, glossary.ts, labs.ts, videos.ts
     design/       tokens.css (every colour, size and time), base.css, code.css, motion.css, points.css, skeleton.css
-    games/        the mini-games: dust-duty/ and city-courier/ (the rules, levels and screens of a game), art/ (drawings), city/ (the 3D town), ui/ (controls, sounds, and the level, puzzle and result screens), games.ts (the list of games)
+    games/        the mini-games: dust-duty/, city-courier/ and stick-detective/ (the rules, levels and screens of a game), art/ (drawings), city/ (the 3D town), ui/ (controls, sounds, and the level, puzzle and result screens), games.ts (the list of games)
     examples/     one worked example per file, shown on its topic page and in Worked problems
     questions/    the question bank: bank.ts lists the questions, unit-N/ has one sample answer per file, sketches.ts draws the diagrams
     revision/     the key points of each topic, shown on its topic page and on the revision sheet

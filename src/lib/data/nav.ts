@@ -698,6 +698,7 @@ export const pages: Record<string, string> = {
 	'/games': 'Games',
 	'/games/dust-duty': 'Dust Duty',
 	'/games/city-courier': 'City Courier',
+	'/games/stick-detective': 'Stick Detective',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',

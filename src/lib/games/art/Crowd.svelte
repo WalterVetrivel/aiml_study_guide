@@ -15,7 +15,6 @@
 	let { tones, columns = 20, label }: Props = $props();
 	const id = $props.id();
 	const rows = $derived(Math.ceil(tones.length / columns));
-	const steps = (tone: Tone) => (tone === 'match' || tone === 'guilty' ? 5 : 0);
 </script>
 
 <svg viewBox={`0 0 ${columns * 26} ${rows * 56 + 12}`} role="img" aria-label={label}>
@@ -28,9 +27,9 @@
 	{#each tones as tone, i (i)}
 		<use
 			href={`#${id}-one`}
-			class={tone}
+			class={[tone, { moving: tones.length <= 200 }]}
 			x={(i % columns) * 26}
-			y={Math.floor(i / columns) * 56 + 2 + steps(tone)}
+			y={Math.floor(i / columns) * 56 + 2}
 			width="26"
 			height="52"
 		/>
@@ -50,6 +49,16 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		stroke-width: 3.5;
+	}
+	.moving {
+		transition:
+			transform var(--dur-play) var(--ease),
+			color var(--dur-play) var(--ease),
+			fill var(--dur-play) var(--ease);
+	}
+	/* Those who match the clue step forward */
+	:is(.match, .guilty) {
+		transform: translateY(5px);
 	}
 	.match {
 		color: var(--second-ink);

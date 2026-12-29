@@ -43,6 +43,8 @@ const pages = [
 	'/games/dust-duty?level=1',
 	'/games/city-courier',
 	'/games/city-courier?level=1',
+	'/games/stick-detective',
+	'/games/stick-detective?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',
