@@ -1,0 +1,70 @@
+<script lang="ts">
+	/** Something that runs out, or a target that fills up: battery, time, trust or money */
+	import { BatteryMedium, Clock, Handshake, IndianRupee, Trophy } from '@lucide/svelte';
+
+	interface Props {
+		kind: 'battery' | 'time' | 'trust' | 'money' | 'score';
+		label: string;
+		value: number;
+		max: number;
+		/** The value in words, such as "₹40,000" */
+		text?: string;
+	}
+
+	let { kind, label, value, max, text }: Props = $props();
+	const icons = {
+		battery: BatteryMedium,
+		time: Clock,
+		trust: Handshake,
+		money: IndianRupee,
+		score: Trophy
+	};
+	const Icon = $derived(icons[kind]);
+	const share = $derived(Math.max(0, Math.min(1, value / max)));
+	const low = $derived(kind !== 'score' && kind !== 'money' && share <= 0.25);
+</script>
+
+<div class={['meter', { low }]}>
+	<Icon size={18} aria-hidden="true" />
+	<span class="label">{label}</span>
+	<span class="value">{text ?? `${value} of ${max}`}</span>
+	<svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+		<rect class="track" width="100" height="6" /><rect
+			class="fill"
+			width={share * 100}
+			height="6"
+		/>
+	</svg>
+</div>
+
+<style>
+	.meter {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		gap: 2px var(--space-2);
+		align-items: center;
+		font-size: var(--text-small);
+	}
+	.value {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+	svg {
+		grid-column: 1 / -1;
+		width: 100%;
+		height: 6px;
+		border-radius: var(--radius);
+	}
+	.track {
+		fill: var(--line);
+	}
+	.fill {
+		fill: var(--second-strong);
+	}
+	.low .fill {
+		fill: var(--art-alarm);
+	}
+	.low .value {
+		color: var(--incorrect);
+	}
+</style>

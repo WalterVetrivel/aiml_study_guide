@@ -695,6 +695,7 @@ export const pages: Record<string, string> = {
 	'/quiz/unit-4': 'Unit 4 quiz',
 	'/quiz/unit-5': 'Unit 5 quiz',
 	'/quiz/custom': 'Custom quiz',
+	'/games': 'Games',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',

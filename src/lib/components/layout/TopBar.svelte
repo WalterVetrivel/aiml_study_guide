@@ -16,6 +16,7 @@
 		{ path: '/revision', label: 'Revision' },
 		{ path: '/problems', label: 'Problems' },
 		{ path: '/quiz', label: 'Quizzes' },
+		{ path: '/games', label: 'Games' },
 		{ path: '/labs', label: 'Labs' },
 		{ path: '/questions', label: 'Question bank' },
 		{ path: '/glossary', label: 'Glossary' }

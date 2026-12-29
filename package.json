@@ -37,6 +37,7 @@
 		"@types/d3-scale": "^4.0.9",
 		"@types/d3-shape": "^3.2.0",
 		"@types/node": "^22",
+		"@types/three": "^0.188.0",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.24.1",
@@ -59,6 +60,7 @@
 		"d3-scale": "^4.0.3",
 		"d3-shape": "^3.2.1",
 		"mdsvex": "^1.2.0",
-		"temml": "^0.14.0"
+		"temml": "^0.14.0",
+		"three": "^0.188.0"
 	}
 }

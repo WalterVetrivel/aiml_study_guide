@@ -1,0 +1,45 @@
+/** The mini-games, in order. The Games page and the badges read from this file. */
+export type GameId = 'dust-duty' | 'city-courier' | 'stick-detective' | 'dont-get-fired';
+
+export interface Game {
+	id: GameId;
+	title: string;
+	/** What the student does, in one sentence */
+	summary: string;
+	/** Ids of the topics that the game practises */
+	topics: string[];
+	/** Earned by finishing the last level */
+	badge: string;
+}
+
+export const games: Game[] = [
+	{
+		id: 'dust-duty',
+		title: 'Dust Duty',
+		summary:
+			'Write the rules of a robot vacuum cleaner, and clean the house before the battery runs out.',
+		topics: ['t02', 't03'],
+		badge: 'Agent designer'
+	},
+	{
+		id: 'city-courier',
+		title: 'City Courier',
+		summary: 'Choose a search algorithm to find the route, then drive it before time runs out.',
+		topics: ['t04', 't05'],
+		badge: 'Route finder'
+	},
+	{
+		id: 'stick-detective',
+		title: 'Stick Detective',
+		summary: "Use clues and Bayes' rule to find out who took the last samosa.",
+		topics: ['t12'],
+		badge: 'Bayes detective'
+	},
+	{
+		id: 'dont-get-fired',
+		title: "Don't Get Fired",
+		summary: 'Choose the right algorithm for each task, make a profit and keep the boss happy.',
+		topics: ['t18', 't19', 't28', 't30', 't33', 't38'],
+		badge: 'Star analyst'
+	}
+];
