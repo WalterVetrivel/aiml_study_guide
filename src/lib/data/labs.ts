@@ -27,6 +27,8 @@ export interface Experiment {
 
 export const LAB_REPO = 'https://github.com/WalterVetrivel/aiml_lab_2026';
 
+export const COLAB = 'https://colab.research.google.com/';
+
 export const experiments: Experiment[] = [
 	{
 		number: 1,

@@ -20,6 +20,7 @@
 	import { outlines } from 'virtual:outlines';
 	import { prevNext, topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
 	import { labBySlug, labsForTopic, labTopics, prevNextLab, topicLink } from '#lib/data/labs';
+	import LabNote from '#lib/components/labs/LabNote.svelte';
 	import LabSource from '#lib/components/labs/LabSource.svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import PrevNext from '#lib/components/layout/PrevNext.svelte';
@@ -91,7 +92,10 @@
 		reading={!lab}
 		tag={lab && `Exercise ${lab.no}`}
 	>
-		{#if lab}<LabSource {lab} />{/if}
+		{#if lab}
+			<LabSource {lab} />
+			<LabNote />
+		{/if}
 	</PageIntro>
 
 	<div class="layout">

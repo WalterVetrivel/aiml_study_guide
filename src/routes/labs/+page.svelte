@@ -1,8 +1,13 @@
 <script lang="ts">
-	import { ArrowRight, ExternalLink, FolderGit2 } from '@lucide/svelte';
+	import { ArrowRight, ExternalLink, FolderGit2, NotebookPen } from '@lucide/svelte';
 	import { SITE_NAME, unitByNumber } from '#lib/data/nav';
-	import { experiments, labPath, labs, labTopics, LAB_REPO, type Lab } from '#lib/data/labs';
+	import Code from '#lib/components/labs/Code.svelte';
+	import LabNote from '#lib/components/labs/LabNote.svelte';
+	import { COLAB, experiments, labPath, labs, labTopics, LAB_REPO, type Lab } from '#lib/data/labs';
 	import { href } from '#lib/paths';
+
+	const repoName = LAB_REPO.split('/').at(-1);
+	const colabSetup = `!git clone ${LAB_REPO}\n%cd ${repoName}/notebooks`;
 
 	const accent = (lab: Lab) => unitByNumber(labTopics(lab)[0].unit).accent;
 </script>
@@ -23,6 +28,8 @@
 		how to read them, and the result.
 	</p>
 
+	<LabNote />
+
 	<section aria-labelledby="setup">
 		<h2 id="setup">Run the programs yourself</h2>
 		<div class="card setup">
@@ -42,6 +49,41 @@
 			<a class="btn primary" href={LAB_REPO} target="_blank" rel="noopener noreferrer">
 				<FolderGit2 size={18} aria-hidden="true" />
 				Open the lab repository
+				<ExternalLink size={16} aria-hidden="true" />
+				<span class="visually-hidden">(opens in a new tab)</span>
+			</a>
+		</div>
+	</section>
+
+	<section aria-labelledby="colab">
+		<h2 id="colab">Or run them on Google Colab</h2>
+		<div class="card setup">
+			<p>
+				You can also run the notebooks on Google Colab. It runs in the browser, so there is nothing
+				to install. You need a Google account.
+			</p>
+			<ol>
+				<li>
+					Open Google Colab and choose <strong>File</strong>, then <strong>Open notebook</strong>,
+					then <strong>GitHub</strong>.
+				</li>
+				<li>
+					Paste <code>{LAB_REPO}</code> in the search box and choose a notebook.
+				</li>
+				<li>
+					Add a code cell at the top with these two lines and run it first. It downloads the
+					datasets and opens the folder that the programs read them from.
+				</li>
+			</ol>
+			<div class="cell">
+				<Code><pre><code>{colabSetup}</code></pre></Code>
+			</div>
+			<p>
+				For exercise 3, also run <code>%pip install pgmpy</code> before the program.
+			</p>
+			<a class="btn primary" href={COLAB} target="_blank" rel="noopener noreferrer">
+				<NotebookPen size={18} aria-hidden="true" />
+				Open Google Colab
 				<ExternalLink size={16} aria-hidden="true" />
 				<span class="visually-hidden">(opens in a new tab)</span>
 			</a>
@@ -109,8 +151,18 @@
 		margin-top: var(--space-2);
 	}
 
-	.setup code {
+	.setup :is(li, p) code {
 		overflow-wrap: anywhere;
+	}
+
+	.cell {
+		width: 100%;
+		min-width: 0;
+	}
+
+	.cell :global(pre) {
+		margin: 0;
+		padding: var(--space-3) var(--space-4);
 	}
 
 	.list {
