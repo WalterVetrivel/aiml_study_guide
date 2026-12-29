@@ -20,6 +20,7 @@ const PAGES = [
 	'/quiz',
 	'/games',
 	'/games/dust-duty',
+	'/games/city-courier',
 	'/glossary',
 	'/labs',
 	'/questions',

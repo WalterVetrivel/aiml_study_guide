@@ -11,10 +11,14 @@
 		town: Town;
 		/** The junction where the van is */
 		van: string;
+		/** Where the parcel goes. It is the goal of the town if this is left out. */
+		goal?: string;
 		marks?: Partial<Record<string, Mark>>;
+		/** Called when the device cannot show it */
+		onfail?: () => void;
 	}
 
-	let { town, van, marks = {} }: Props = $props();
+	let { town, van, goal = town.goal, marks = {}, onfail }: Props = $props();
 	let canvas = $state<HTMLCanvasElement>();
 	let failed = $state(false);
 	let scene = $state.raw<ReturnType<typeof makeScene>>();
@@ -41,7 +45,10 @@
 						scene = made;
 					})
 					// No WebGL on this device
-					.catch(() => (failed = true));
+					.catch(() => {
+						failed = true;
+						onfail?.();
+					});
 			},
 			{ rootMargin: '300px' }
 		);
@@ -55,7 +62,7 @@
 		};
 	});
 
-	$effect(() => scene?.mark(marks));
+	$effect(() => scene?.mark(marks, goal));
 	$effect(() => scene?.drive(van, settings.reduceMotion ? 0 : 650));
 	$effect(() => {
 		void [settings.theme, settings.palette];

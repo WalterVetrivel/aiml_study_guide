@@ -91,6 +91,7 @@ export function makeScene(canvas: HTMLCanvasElement, town: Town, first: Palette)
 	const van = new Group();
 	let marked: Partial<Record<string, Mark>> = {};
 	let here = town.start;
+	let target = town.goal;
 	let frame = 0;
 	const focus = at(here);
 
@@ -290,7 +291,7 @@ export function makeScene(canvas: HTMLCanvasElement, town: Town, first: Palette)
 					token: mark === 'searched' ? '--art-road' : '--art-lamp'
 				});
 		}
-		const goal = at(town.goal);
+		const goal = at(target);
 		pins.push({ at: [goal.x, 1.5, goal.z], size: [1.3, -1.5, 1.3], token: '--art-alarm' });
 		discs.push({ at: [goal.x, 2.35, goal.z], size: [1.3, 0.35, 1.3], token: '--art-alarm' });
 		discs.push({ at: [goal.x, 2.56, goal.z], size: [0.6, 0.1, 0.6], token: '--art-white' });
@@ -332,8 +333,9 @@ export function makeScene(canvas: HTMLCanvasElement, town: Town, first: Palette)
 			camera.updateProjectionMatrix();
 			draw();
 		},
-		mark(next: Partial<Record<string, Mark>>) {
+		mark(next: Partial<Record<string, Mark>>, goal = town.goal) {
 			marked = next;
+			target = goal;
 			for (const child of marks.children) (child as InstancedMesh).dispose();
 			buildMarks();
 			draw();
