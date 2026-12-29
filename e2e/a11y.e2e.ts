@@ -45,6 +45,8 @@ const pages = [
 	'/games/city-courier?level=1',
 	'/games/stick-detective',
 	'/games/stick-detective?level=1',
+	'/games/dont-get-fired',
+	'/games/dont-get-fired?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

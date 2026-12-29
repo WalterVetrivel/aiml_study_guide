@@ -60,6 +60,9 @@
 		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 	}
+	.meter > :global(:first-child) {
+		min-width: 18px;
+	}
 	svg {
 		grid-column: 1 / -1;
 		width: 100%;
