@@ -134,7 +134,11 @@ test('questions of a quiz slide, and only one stays', async ({ page }) => {
 	const quiz = page.locator('.quiz');
 	await quiz.getByRole('radio').first().check({ force: true });
 	await quiz.getByRole('button', { name: 'Check answer' }).click();
-	await quiz.getByRole('button', { name: 'Next question' }).click();
+	// The quiz moves the keyboard to this button. A click would also scroll the page smoothly
+	// while the card grows, and Firefox can then press beside the button.
+	const next = quiz.getByRole('button', { name: 'Next question' });
+	await expect(next).toBeFocused();
+	await next.press('Enter');
 	await expect(quiz.getByText('Question 2 of')).toBeVisible();
 	await expect(quiz.locator('.leaving')).toHaveCount(0);
 	await expect(quiz.getByRole('group')).toHaveCount(1);

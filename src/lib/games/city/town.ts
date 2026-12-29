@@ -96,11 +96,17 @@ export function exits(town: Town, from: string): Partial<Record<Direction, Road>
 }
 
 /** Finding a route, for the search engines of the topic pages. The heuristic counts blocks, so it is admissible. */
-export function routeProblem(town: Town, from = town.start): SearchProblem<string> {
-	const goal = place(town, town.goal);
+export function routeProblem(
+	town: Town,
+	from = town.start,
+	to = town.goal,
+	/** Minutes that a broken sign adds to the estimate at its junction */
+	signs: Partial<Record<string, number>> = {}
+): SearchProblem<string> {
+	const goal = place(town, to);
 	return {
 		initial: from,
-		isGoal: (name) => name === town.goal,
+		isGoal: (name) => name === to,
 		successors: (name) =>
 			Object.entries(exits(town, name)).map(([action, road]) => ({
 				action,
@@ -110,7 +116,8 @@ export function routeProblem(town: Town, from = town.start): SearchProblem<strin
 		key: (name) => name,
 		h: (name) => {
 			const [c, r] = place(town, name);
-			return Math.abs(c - goal[0]) + Math.abs(r - goal[1]);
+			const wrong = name === to ? 0 : (signs[name] ?? 0);
+			return Math.abs(c - goal[0]) + Math.abs(r - goal[1]) + wrong;
 		},
 		label: (name) => name
 	};

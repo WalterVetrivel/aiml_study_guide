@@ -6,15 +6,19 @@
 	interface Props {
 		town: Town;
 		van: string;
+		/** Where the parcel goes. It is the goal of the town if this is left out. */
+		goal?: string;
 		marks?: Partial<Record<string, Mark>>;
+		/** Broken signs, with the minutes that each one adds */
+		signs?: Partial<Record<string, number>>;
 		label: string;
 	}
 
-	let { town, van, marks = {}, label }: Props = $props();
+	let { town, van, goal = town.goal, marks = {}, signs = {}, label }: Props = $props();
 	const GAP = 62;
 	const xy = (name: string) => place(town, name).map((n) => n * GAP + 30);
 	const [vx, vy] = $derived(xy(van));
-	const [gx, gy] = $derived(xy(town.goal));
+	const [gx, gy] = $derived(xy(goal));
 </script>
 
 <svg
@@ -51,6 +55,16 @@
 		<g transform={`translate(${x},${y})`}>
 			<circle class={['junction', marks[name]]} r="12.500" /><text class={marks[name]} dy="4.500">
 				{name}
+			</text>
+		</g>
+	{/each}
+	{#each Object.entries(signs) as [name, extra] (name)}
+		{@const [x, y] = xy(name)}
+		<g
+			transform={`translate(${x + (place(town, name)[0] === town.cols - 1 ? -21 : 21)},${y + 19})`}
+		>
+			<rect class="sign" x="-12" y="-9" width="24" height="18" rx="3" /><text dy="4.500">
+				+{extra}
 			</text>
 		</g>
 	{/each}
@@ -111,7 +125,12 @@
 		font-weight: 700;
 		text-anchor: middle;
 	}
-	.cost + text {
+	.sign {
+		fill: var(--art-lamp);
+		stroke: var(--art-outline);
+		stroke-width: 1.5;
+	}
+	:is(.cost, .sign) + text {
 		fill: var(--art-outline);
 	}
 	.junction {

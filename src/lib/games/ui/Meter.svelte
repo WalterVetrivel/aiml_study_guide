@@ -1,9 +1,9 @@
 <script lang="ts">
 	/** Something that runs out, or a target that fills up: battery, time, trust or money */
-	import { BatteryMedium, Clock, Handshake, IndianRupee, Trophy } from '@lucide/svelte';
+	import { BatteryMedium, Clock, Handshake, IndianRupee, Package, Trophy } from '@lucide/svelte';
 
 	interface Props {
-		kind: 'battery' | 'time' | 'trust' | 'money' | 'score';
+		kind: 'battery' | 'time' | 'trust' | 'money' | 'score' | 'parcels';
 		label: string;
 		value: number;
 		max: number;
@@ -17,11 +17,12 @@
 		time: Clock,
 		trust: Handshake,
 		money: IndianRupee,
-		score: Trophy
+		score: Trophy,
+		parcels: Package
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));
-	const low = $derived(kind !== 'score' && kind !== 'money' && share <= 0.25);
+	const low = $derived(!['score', 'money', 'parcels'].includes(kind) && share <= 0.25);
 </script>
 
 <div class={['meter', { low }]}>
@@ -47,6 +48,7 @@
 	}
 	.value {
 		font-weight: 700;
+		white-space: nowrap;
 		font-variant-numeric: tabular-nums;
 	}
 	svg {

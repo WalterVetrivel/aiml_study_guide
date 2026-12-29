@@ -29,7 +29,8 @@ export const games: Game[] = [
 		title: 'City Courier',
 		summary: 'Choose a search algorithm to find the route, then drive it before time runs out.',
 		topics: ['t04', 't05'],
-		badge: 'Route finder'
+		badge: 'Route finder',
+		levels: ['Quiet town', 'Rush hour', 'Tight clock', 'Broken signs']
 	},
 	{
 		id: 'stick-detective',

@@ -10,7 +10,7 @@ test('the Games page is in the top bar and the sidebar, and links to the topics'
 	await page.locator('.topbar').getByRole('link', { name: 'Games' }).click();
 	const main = page.getByRole('main');
 	await expect(main.getByRole('heading', { name: 'Games', level: 1 })).toBeVisible();
-	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(3);
+	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(2);
 	await main.getByRole('link', { name: 'Informed search', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Informed search', level: 1 })).toBeVisible();
 });
@@ -26,14 +26,17 @@ test('the D-pad drives the van, and does nothing where there is no road', async 
 	await expect(says).toContainText('junction F.');
 });
 
-/** Opens a level of Dust Duty with the levels before it won */
-async function level(page: Page, number: number) {
+/** Opens a level with the levels before it won */
+async function level(page: Page, number: number, game = 'dust-duty') {
 	const stars = Array.from({ length: number - 1 }, () => 1);
-	await page.addInitScript((list) => {
-		if (!localStorage.getItem('games'))
-			localStorage.setItem('games', JSON.stringify({ stars: { 'dust-duty': list } }));
-	}, stars);
-	await open(page, `/games/dust-duty?level=${number}`);
+	await page.addInitScript(
+		([game, list]) => {
+			if (!localStorage.getItem('games'))
+				localStorage.setItem('games', JSON.stringify({ stars: { [game]: list } }));
+		},
+		[game, stars] as const
+	);
+	await open(page, `/games/${game}?level=${number}`);
 	await expect(page.getByRole('heading', { name: `Level ${number}` })).toBeVisible();
 }
 
@@ -114,4 +117,78 @@ test('on a phone, the picture and the controls of a level are on the screen toge
 		ratio: 0.99
 	});
 	await expect(page.getByRole('button', { name: 'End' })).toBeInViewport({ ratio: 0.99 });
+});
+
+const map = (page: Page) => page.getByRole('img', { name: /^Map of the town/ });
+
+/** Drives the van along the route that the map gives, with the arrow keys or the D-pad */
+async function follow(page: Page, by: 'keys' | 'pad') {
+	const path = (await map(page).getAttribute('aria-label'))!.match(/route is ([A-Y, ]+)\./)![1];
+	for (const to of path.split(', ').slice(1)) {
+		const roads = (await map(page).getAttribute('aria-label'))!;
+		const way = roads.match(new RegExp(`(up|left|right|down) to ${to},`))![1];
+		const name = way[0].toUpperCase() + way.slice(1);
+		if (by === 'keys') await page.keyboard.press(`Arrow${name}`);
+		else await page.getByRole('button', { name, exact: true }).click();
+		await expect(page.locator(`[aria-label*="The van is at ${to}."]`)).toHaveCount(1);
+	}
+}
+
+test('City Courier: a wrong algorithm loses, and the right one wins with the D-pad', async ({
+	page
+}) => {
+	await level(page, 1, 'city-courier');
+	await page.getByRole('button', { name: /^Depth-first search/ }).click();
+	await page.getByRole('button', { name: 'Skip to the route' }).click();
+	for (const way of ['up', 'up', 'up', 'right', 'right', 'right', 'down', 'left'])
+		await page.keyboard.press(`Arrow${way[0].toUpperCase()}${way.slice(1)}`);
+	await page.getByRole('button', { name: 'See what went wrong' }).click();
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).click();
+
+	await page.getByRole('button', { name: /^Breadth-first search/ }).click();
+	await page.getByRole('button', { name: 'Skip to the route' }).click();
+	await follow(page, 'pad');
+	await page.getByRole('button', { name: 'Deliver' }).click();
+	await page.getByRole('button', { name: 'N', exact: true }).click();
+	await page.getByRole('button', { name: 'Next puzzle' }).click();
+	await page.getByRole('button', { name: /^It follows one path/ }).click();
+	await page.getByRole('button', { name: 'See your result' }).click();
+	await expect(page.getByRole('heading', { name: 'You won!' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Level 2' })).toBeVisible();
+});
+
+test('City Courier is won on the map alone, with the keyboard, where there is no WebGL', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		HTMLCanvasElement.prototype.getContext = () => null;
+	});
+	await level(page, 4, 'city-courier');
+	for (let parcel = 1; parcel <= 3; parcel++) {
+		await page.getByRole('button', { name: /^A\* that counts roads/ }).press('Enter');
+		await page.getByRole('button', { name: 'Skip to the route' }).press('Enter');
+		await follow(page, 'keys');
+		await expect(page.getByRole('button', { name: 'Deliver' })).toBeFocused();
+		await page.keyboard.press('Enter');
+	}
+	await page.getByRole('button', { name: 'R', exact: true }).press('Enter');
+	await page.getByRole('button', { name: 'Next puzzle' }).press('Enter');
+	await page.getByRole('button', { name: 'It is never higher than the real cost' }).press('Enter');
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Route finder')).toBeVisible();
+});
+
+test('on a phone, the map and all the controls of the van are on the screen together', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await level(page, 3, 'city-courier');
+	await page.getByRole('button', { name: /^A\*/ }).click();
+	await page.getByRole('button', { name: 'Skip to the route' }).click();
+	await page.getByRole('button', { name: 'Map', exact: true }).click();
+	await expect(map(page)).toBeInViewport({ ratio: 0.99 });
+	for (const name of ['Down', 'Deliver'])
+		await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 0.99 });
 });

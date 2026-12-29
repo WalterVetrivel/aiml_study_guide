@@ -30,7 +30,9 @@
 	$effect(() => {
 		void view;
 		// After the page has put its own scroll position back
-		const wait = requestAnimationFrame(() => frame.scrollIntoView({ block: 'start' }));
+		const wait = requestAnimationFrame(() =>
+			frame.scrollIntoView({ block: 'start', behavior: 'instant' })
+		);
 		return () => cancelAnimationFrame(wait);
 	});
 </script>
@@ -71,7 +73,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
 		padding: var(--space-3);
-		scroll-margin-top: calc(var(--topbar-height) + var(--space-2));
+		/* Just below the top bar. The page itself already leaves --space-5 there. */
+		scroll-margin-top: calc(var(--space-2) - var(--space-5));
 		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
