@@ -12,6 +12,7 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - [mdsvex](https://github.com/pngwn/MDsveX) for topic pages written in Markdown (`.svx`)
 - [temml](https://temml.org) to turn maths into MathML at build time
 - d3-scale, d3-shape and d3-contour for chart maths; the charts themselves are plain SVG components
+- [Three.js](https://threejs.org) for the 3D town of one mini-game, loaded only when it is on screen
 - Lucide icons, stored with the site
 - Plein for headings and Satoshi for text, loaded from [Fontshare](https://www.fontshare.com); JetBrains Mono for code, stored with the site
 - Google Sans and Google Sans Code, stored with the site, for symbols the other fonts lack and for when Fontshare cannot be reached
@@ -57,6 +58,7 @@ src/
     components/   layout, content (callouts, terms, key points), quiz, ui, unit pages
     data/         nav.ts (units, topics, order), introductions.ts, glossary.ts, labs.ts, videos.ts
     design/       tokens.css (every colour, size and time), base.css, code.css, motion.css, points.css, skeleton.css
+    games/        the mini-games: art/ (drawings), city/ (the 3D town), ui/ (controls and sounds), games.ts (the list of games)
     examples/     one worked example per file, shown on its topic page and in Worked problems
     questions/    the question bank: bank.ts lists the questions, unit-N/ has one sample answer per file, sketches.ts draws the diagrams
     revision/     the key points of each topic, shown on its topic page and on the revision sheet
@@ -80,4 +82,4 @@ The look is flat: cards have no border and no shadow, and stand out from the pag
 - The splash screen (`pages/Splash.svelte`) opens each time the guide is entered at the home page. `theme-init.js` shows it before the first paint. Its scenery (`pages/Scenery.svelte`) then flies into the hero.
 - A new page opens at its top. For a moment it is a skeleton (`skeleton.css` and `stores/pageTurn.svelte.ts`), so nobody sees it scroll.
 
-See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component.
+See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component. `/styleguide/games` has the artwork of the games. It uses the `--art-` colours for real things, such as wood and leaves, and the theme colours for the rest.

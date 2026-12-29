@@ -122,6 +122,30 @@
 	--swatch-sky-1: #f5085c;
 	--swatch-sky-2: #003176;
 
+	/* The artwork of the games (lib/games/art). Real things keep their colour in every theme. */
+	--art-outline: #2b2230;
+	--art-white: #fffdf8;
+	--art-visor: #1c2233;
+	--art-skin: #b87a52;
+	--art-skin-shade: #9c623e;
+	--art-hair: #2b1d1a;
+	--art-wood: #c08e5c;
+	--art-wood-dark: #92653c;
+	--art-metal: #aeb7c4;
+	--art-metal-dark: #7c8798;
+	--art-dust: #93806c;
+	--art-dust-light: #bba890;
+	--art-leaf: #5c9b40;
+	--art-leaf-dark: #41752b;
+	--art-water: #5aa5dc;
+	--art-lamp: #ffd35c;
+	--art-samosa: #e0a043;
+	--art-samosa-dark: #b87420;
+	--art-road: #5d6474;
+	--art-road-line: #f3efe2;
+	--art-ground: #cfe0b8;
+	--art-alarm: #d43d2f;
+
 	/* Borders, corners and shadows */
 	--border: 1px solid var(--line);
 	/* Cards have no border: their colour sets them apart from the page. Paper and high contrast need one. */
@@ -207,6 +231,12 @@
 }
 
 :root[data-theme='dark'] {
+	--art-outline: #120d16;
+	--art-road: #333a49;
+	--art-road-line: #b9b4a4;
+	--art-ground: #24361f;
+	--art-water: #2f6f9f;
+
 	--paper: #120a10;
 	--surface: #2b1c27;
 	--surface-muted: #382632;
