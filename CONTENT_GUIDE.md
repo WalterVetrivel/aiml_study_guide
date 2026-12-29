@@ -166,6 +166,7 @@ Each lab exercise is a page at `src/routes/labs/<slug>/+page.svx`. Its frontmatt
 
 - Sections: Aim, Algorithm, Program (one or more), Result, Key points.
 - Put each part of the program in `<Code>` with a `python` fence, and each output in `<Output>` with a `text` fence. For a plot, use `<Output src={plot1} alt="..." width={...} height={...} />` and describe what the plot shows in `alt`.
+- The template adds the note that asks students to write the code themselves first. It is in `LabNote.svelte`, and the Labs page shows it too. Do not repeat it in the page.
 - Copy the code and outputs from the notebooks in the lab repository without changes. If a notebook changes, update the page too.
 
 ## Sources

@@ -6,9 +6,10 @@ import { browser } from '$app/env';
 
 export type Theme = 'light' | 'dark';
 /**
- * The colour themes. Readers see them as Autumn (sunset: orange and aubergine, the default),
- * Summer (meadow: green and blue) and Winter (sky: red, blue and near-black). The values here
- * are the older names, because they are saved in the browsers of readers.
+ * The colour themes. Readers see them as Autumn (sunset: orange and aubergine),
+ * Summer (meadow: green and blue) and Winter (sky: red, blue and near-black, the default, set
+ * on <html> in app.html). The values here are the older names, because they are saved in the
+ * browsers of readers.
  */
 export type Palette = 'sunset' | 'meadow' | 'sky';
 type Motion = 'full' | 'reduce';
@@ -21,7 +22,7 @@ function read<T extends string>(key: 'theme' | 'motion' | 'palette', fallback: T
 
 class Settings {
 	theme = $state<Theme>(read<Theme>('theme', 'light'));
-	palette = $state<Palette>(read<Palette>('palette', 'sunset'));
+	palette = $state<Palette>(read<Palette>('palette', 'sky'));
 	motion = $state<Motion>(read<Motion>('motion', 'full'));
 
 	get reduceMotion(): boolean {
@@ -37,6 +38,9 @@ class Settings {
 	setPalette(palette: Palette) {
 		this.palette = palette;
 		document.documentElement.dataset.palette = palette;
+		// The icon in the browser tab: static/favicon-<palette>.svg
+		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+		if (icon) icon.href = icon.href.replace(/favicon-\w+/, `favicon-${palette}`);
 		localStorage.setItem('palette', palette);
 	}
 

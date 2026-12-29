@@ -63,7 +63,7 @@ src/
     templates/    Topic.svelte, the layout every topic page uses
     viz/          core (stepper, figure, sliders) and charts
   routes/         one folder per page; topic pages are .svx files
-static/           favicon, theme-init.js (applies the saved theme before first paint), fonts.js (asks Fontshare for the fonts)
+static/           favicon-<theme>.svg (the tab icon in the colour of each theme), theme-init.js (applies the saved theme before first paint), fonts.js (asks Fontshare for the fonts)
 scripts/          check-content.mjs, check-style.mjs, make-pdfs.mjs, outlines.ts, screenshots.mjs
 e2e/              Playwright tests
 ```
