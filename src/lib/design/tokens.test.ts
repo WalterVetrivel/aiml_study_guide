@@ -130,3 +130,12 @@ describe('the small pictures of the themes', () => {
 		for (const i of [1, 2, 3, 4]) expect(mini[`--mini-hill-${i}`]).toBe(looks[look][`--hill-${i}`]);
 	});
 });
+
+it.each([
+	['sunset', light],
+	['meadow', meadow],
+	['sky', sky]
+])('the tab icon of %s has the main colour of its theme', (name, tokens) => {
+	const icon = readFileSync(`static/favicon-${name}.svg`, 'utf8');
+	expect(icon).toContain(`fill="${tokens['--first-strong']}"`);
+});

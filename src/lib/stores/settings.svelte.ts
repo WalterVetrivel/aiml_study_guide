@@ -38,6 +38,9 @@ class Settings {
 	setPalette(palette: Palette) {
 		this.palette = palette;
 		document.documentElement.dataset.palette = palette;
+		// The icon in the browser tab: static/favicon-<palette>.svg
+		const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+		if (icon) icon.href = icon.href.replace(/favicon-\w+/, `favicon-${palette}`);
 		localStorage.setItem('palette', palette);
 	}
 

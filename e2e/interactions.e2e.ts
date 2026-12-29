@@ -170,6 +170,8 @@ test.describe('colour themes', () => {
 	const paper = (page: Page) =>
 		page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper'));
 
+	const icon = (page: Page) => page.locator('link[rel="icon"]');
+
 	/** The radio button is hidden inside its label, so the click goes to the label */
 	const choose = (page: Page, name: string) =>
 		page.locator('label:visible').filter({ hasText: name }).click();
@@ -210,6 +212,27 @@ test.describe('colour themes', () => {
 		await open(page, '/');
 		await choose(page, 'Summer');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+	});
+
+	test('the tab icon has the colour of the theme', async ({ page }) => {
+		await open(page, '/');
+		await expect(icon(page)).toHaveAttribute('href', /favicon-sky\.svg$/);
+		await choose(page, 'Summer');
+		await expect(icon(page)).toHaveAttribute('href', /favicon-meadow\.svg$/);
+		await choose(page, 'Autumn');
+		await expect(icon(page)).toHaveAttribute('href', /favicon-sunset\.svg$/);
+
+		// The saved theme sets it when a page opens
+		await open(page, '/unit-1');
+		await expect(icon(page)).toHaveAttribute('href', /favicon-sunset\.svg$/);
+		// And the address still works after a move to a page in another folder
+		await page.locator('.sidebar').getByRole('link', { name: 'Lab exercises' }).click();
+		await page.locator('main').getByRole('link', { name: 'K-means clustering' }).click();
+		await expect(page).toHaveURL(/labs\/k-means$/);
+		await choose(page, 'Winter');
+		await expect(icon(page)).toHaveAttribute('href', /favicon-sky\.svg$/);
+		const address = await icon(page).evaluate((link: HTMLLinkElement) => link.href);
+		expect((await page.request.get(address)).headers()['content-type']).toContain('image/svg');
 	});
 
 	test('dark mode is a separate choice', async ({ page }) => {
