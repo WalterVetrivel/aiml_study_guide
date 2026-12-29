@@ -10,7 +10,7 @@ test('the Games page is in the top bar and the sidebar, and links to the topics'
 	await page.locator('.topbar').getByRole('link', { name: 'Games' }).click();
 	const main = page.getByRole('main');
 	await expect(main.getByRole('heading', { name: 'Games', level: 1 })).toBeVisible();
-	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(1);
+	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(0);
 	await main.getByRole('link', { name: 'Informed search', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Informed search', level: 1 })).toBeVisible();
 });
@@ -187,8 +187,12 @@ test('on a phone, the map and all the controls of the van are on the screen toge
 	await level(page, 3, 'city-courier');
 	await page.getByRole('button', { name: /^A\*/ }).click();
 	await page.getByRole('button', { name: 'Skip to the route' }).click();
-	await page.getByRole('button', { name: 'Map', exact: true }).click();
-	await expect(map(page)).toBeInViewport({ ratio: 0.99 });
+	// Without WebGL, the map comes by itself and there is no button
+	const button = page.getByRole('button', { name: 'Map', exact: true });
+	await expect(async () => {
+		if (await button.isVisible()) await button.click({ timeout: 1000 });
+		await expect(map(page)).toBeInViewport({ ratio: 0.99, timeout: 1000 });
+	}).toPass({ timeout: 15_000 });
 	for (const name of ['Down', 'Deliver'])
 		await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 0.99 });
 });
@@ -259,4 +263,60 @@ test('on a phone, the crowd and the controls of the detective are on the screen 
 		await expect(page.getByRole('img', { name: /^A crowd of/ })).toBeInViewport({ ratio: 0.99 });
 		await expect(page.getByRole('button', { name: button })).toBeInViewport({ ratio: 0.99 });
 	}
+});
+
+/** The best answers for the tasks of Don't Get Fired: the type, the model and the reason */
+const plans: Record<string, [string, string, RegExp]> = {
+	'Sales forecast': ['Regression', 'Linear regression', /^It predicts a number/],
+	'Spam filter': ['Classification', 'Naive Bayes', /^It learns from the labels/],
+	'A model that fails': [
+		'Overfitting',
+		'Cross-validation, then a random forest',
+		/^It tests on data that was held back/
+	],
+	'House prices': ['Regression', 'Lasso regression', /^It makes the weights of useless columns/]
+};
+
+/** The task that is on the screen. Their order is new in each game. */
+async function planOf(page: Page) {
+	const title = await page.getByRole('heading', { name: /^Task \d of 2/ }).textContent();
+	return plans[title!.split(': ')[1].trim()];
+}
+
+test("Don't Get Fired: the best plans win the last quarter with the badge", async ({ page }) => {
+	await level(page, 4, 'dont-get-fired');
+	for (const after of ['Next task', 'End of the quarter']) {
+		for (const name of await planOf(page))
+			await page.getByRole('button', { name, exact: true }).press('Enter');
+		await expect(page.getByText(/right answers × ₹15,000/)).toBeVisible();
+		await page.getByRole('button', { name: after }).press('Enter');
+	}
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Star analyst')).toBeVisible();
+});
+
+test("Don't Get Fired: three wrong types of problem, and the student is fired", async ({
+	page
+}) => {
+	await level(page, 1, 'dont-get-fired');
+	const [right] = await planOf(page);
+	const wrong = ['Regression', 'Classification', 'Clustering', 'Association rules'].filter(
+		(name) => name !== right
+	);
+	for (const name of wrong) await page.getByRole('button', { name, exact: true }).press('Enter');
+	await expect(page.getByText(/You are fired!/)).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+	await expect(page.getByRole('heading', { name: /^Task 1 of 2/ })).toBeVisible();
+});
+
+test('on a phone, the office and every answer are on the screen together', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await level(page, 4, 'dont-get-fired');
+	for (const name of await planOf(page)) {
+		const answers = page.getByRole('group').getByRole('button');
+		await expect(answers.last()).toBeInViewport({ ratio: 0.99 });
+		await expect(page.getByRole('heading', { name: 'Level 4' })).toBeInViewport({ ratio: 0.99 });
+		await page.getByRole('button', { name, exact: true }).click();
+	}
+	await expect(page.getByRole('button', { name: 'Next task' })).toBeInViewport({ ratio: 0.99 });
 });

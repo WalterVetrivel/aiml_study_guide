@@ -22,6 +22,7 @@ const PAGES = [
 	'/games/dust-duty',
 	'/games/city-courier',
 	'/games/stick-detective',
+	'/games/dont-get-fired',
 	'/glossary',
 	'/labs',
 	'/questions',

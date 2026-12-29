@@ -17,12 +17,14 @@
 </script>
 
 <g>
-	<rect class="wall" width="480" height="200" /><rect
+	<!-- The wall and floor go on past the sides, for a picture that is wider than the office -->
+	<rect class="wall" x="-200" width="880" height="200" /><rect
 		class="floor"
+		x="-200"
 		y="200"
-		width="480"
+		width="880"
 		height="70"
-	/><rect class="skirting" y="196" width="480" height="6" />
+	/><rect class="skirting" x="-200" y="196" width="880" height="6" />
 	<rect class="frame" x="176" y="20" width="150" height="104" /><rect
 		class="sky"
 		x="182"

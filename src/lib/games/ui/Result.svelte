@@ -14,6 +14,8 @@
 		won: boolean;
 		/** Every puzzle was right at the first try */
 		puzzles?: boolean;
+		/** What the second star is for, in a game whose puzzles are part of the play */
+		puzzleGoal?: string;
 		/** What the third star is for, such as "Score 19 points", and if it was reached */
 		goal: string;
 		reached?: boolean;
@@ -29,6 +31,7 @@
 		level,
 		won,
 		puzzles = false,
+		puzzleGoal = 'Get every puzzle right the first time',
 		goal,
 		reached = false,
 		reason,
@@ -41,7 +44,7 @@
 	const last = $derived(level === info.levels?.length);
 	const stars = $derived([
 		{ text: 'Win the level', got: won },
-		{ text: 'Get every puzzle right the first time', got: won && puzzles },
+		{ text: puzzleGoal, got: won && puzzles },
 		{ text: goal, got: won && reached }
 	]);
 	const count = $derived(stars.filter((star) => star.got).length as StarCount);

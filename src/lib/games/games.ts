@@ -44,8 +44,9 @@ export const games: Game[] = [
 		id: 'dont-get-fired',
 		title: "Don't Get Fired",
 		summary: 'Choose the right algorithm for each task, make a profit and keep the boss happy.',
-		topics: ['t18', 't19', 't28', 't30', 't33', 't38'],
-		badge: 'Star analyst'
+		topics: ['t18', 't19', 't25', 't28', 't30', 't32', 't33', 't38'],
+		badge: 'Star analyst',
+		levels: ['New job', 'No labels', 'Costly mistakes', 'Bad models']
 	}
 ];
 
