@@ -13,6 +13,11 @@
 	}
 
 	let { puzzle, number, count, onnext }: Props = $props();
+	// The levels often list the right answer first, so the order is new each time
+	// svelte-ignore state_referenced_locally
+	const order = puzzle.options
+		.map((option, i) => ({ option, i, at: Math.random() }))
+		.sort((a, b) => a.at - b.at);
 	let chosen = $state<number>();
 	let next = $state<HTMLButtonElement>();
 	const right = $derived(chosen === puzzle.answer);
@@ -34,7 +39,7 @@
 		{puzzle.question}
 	</h2>
 	<div class="options">
-		{#each puzzle.options as option, i (option)}
+		{#each order as { option, i } (option)}
 			{@const shown = chosen !== undefined && (i === puzzle.answer || i === chosen)}
 			<button
 				type="button"

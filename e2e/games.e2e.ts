@@ -10,7 +10,7 @@ test('the Games page is in the top bar and the sidebar, and links to the topics'
 	await page.locator('.topbar').getByRole('link', { name: 'Games' }).click();
 	const main = page.getByRole('main');
 	await expect(main.getByRole('heading', { name: 'Games', level: 1 })).toBeVisible();
-	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(2);
+	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(1);
 	await main.getByRole('link', { name: 'Informed search', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Informed search', level: 1 })).toBeVisible();
 });
@@ -191,4 +191,72 @@ test('on a phone, the map and all the controls of the van are on the screen toge
 	await expect(map(page)).toBeInViewport({ ratio: 0.99 });
 	for (const name of ['Down', 'Deliver'])
 		await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 0.99 });
+});
+
+/** Moves the slider to a guess and checks it */
+async function guess(page: Page, value: number) {
+	await page.getByRole('slider', { name: 'Your guess' }).fill(String(value));
+	await page.getByRole('button', { name: 'Check my guess' }).press('Enter');
+}
+
+test('Stick Detective: three wrong guesses lose the level, and good ones win it', async ({
+	page
+}) => {
+	await level(page, 1, 'stick-detective');
+	for (const value of [90, 80, 10]) await guess(page, value);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await guess(page, 33);
+	await expect(
+		page.getByRole('img', { name: '9 guilty and 18 innocent ones match' })
+	).toBeVisible();
+	await page.getByRole('button', { name: 'Next question' }).press('Enter');
+	await guess(page, 74);
+	await page.getByRole('button', { name: 'Close the case' }).press('Enter');
+	await page.getByRole('button', { name: '0.9 × 0.1 ÷ 0.27' }).press('Enter');
+	await page.getByRole('button', { name: 'Next puzzle' }).press('Enter');
+	await page.getByRole('button', { name: /^The prior is higher/ }).press('Enter');
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Stick Detective: clues, coins and the 75% rule win the last level', async ({ page }) => {
+	await level(page, 4, 'stick-detective');
+	const press = (name: string | RegExp) => page.getByRole('button', { name }).press('Enter');
+	await press(/^Look for crumbs/);
+	await press(/^Look at the fingers/);
+	await press('Accuse');
+	await expect(page.getByText(/Arun was guilty: 10 points more/)).toBeVisible();
+	await press('Next suspect');
+	await press(/^Look for crumbs/);
+	await press('Accuse');
+	await press('Next suspect');
+	await press(/^Look for crumbs/);
+	await press('Let go');
+	await press('Next suspect');
+	await press('Let go');
+	await press('Close the case');
+	await press(/^0 points/);
+	await press('Next puzzle');
+	await press('From 50%');
+	await press('See your result');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Bayes detective')).toBeVisible();
+});
+
+test('on a phone, the crowd and the controls of the detective are on the screen together', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	for (const [number, button] of [
+		// The last level first, because its saved stars open the others too
+		[4, 'Accuse'],
+		[3, 'Check my guess'],
+		[1, 'Check my guess']
+	] as const) {
+		await level(page, number, 'stick-detective');
+		await expect(page.getByRole('img', { name: /^A crowd of/ })).toBeInViewport({ ratio: 0.99 });
+		await expect(page.getByRole('button', { name: button })).toBeInViewport({ ratio: 0.99 });
+	}
 });

@@ -37,7 +37,8 @@ export const games: Game[] = [
 		title: 'Stick Detective',
 		summary: "Use clues and Bayes' rule to find out who took the last samosa.",
 		topics: ['t12'],
-		badge: 'Bayes detective'
+		badge: 'Bayes detective',
+		levels: ['Crumbs', 'Second clue', 'Rare fever', 'Your call']
 	},
 	{
 		id: 'dont-get-fired',
