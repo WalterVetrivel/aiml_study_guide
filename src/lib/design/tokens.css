@@ -3,7 +3,7 @@
  * comes from here. Components must not hard-code these values.
  *
  * There are three themes, each in light and dark: Autumn (orange and aubergine),
- * the default, Summer (green and blue), and Winter (red, blue and near-black).
+ * Summer (green and blue), and Winter (red, blue and near-black), the default.
  * Their values in data-palette are older names. The six blocks of colours are:
  *   :root                                          Autumn, light
  *   :root[data-theme='dark']                       Autumn, dark

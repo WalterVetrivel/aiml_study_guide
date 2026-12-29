@@ -4,7 +4,7 @@
 	var root = document.documentElement;
 	try {
 		var palette = localStorage.getItem('palette');
-		if (palette === 'meadow' || palette === 'sky') root.dataset.palette = palette;
+		if (palette === 'sunset' || palette === 'meadow' || palette === 'sky') root.dataset.palette = palette;
 		var theme = localStorage.getItem('theme');
 		var motion = localStorage.getItem('motion');
 		var dark =

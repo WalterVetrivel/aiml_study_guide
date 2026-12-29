@@ -94,15 +94,16 @@ test.describe('the splash screen', () => {
 
 	test('the choices count on the page behind, and are remembered', async ({ page }) => {
 		await openSplash(page);
-		await splash(page).getByRole('radio', { name: 'Winter' }).check();
+		await expect(splash(page).getByRole('radio', { name: 'Winter' })).toBeChecked();
+		await splash(page).getByRole('radio', { name: 'Autumn' }).check();
 		await splash(page).getByRole('radio', { name: 'Dark' }).check();
-		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
+		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 		await enter(page);
 		await expect(page.locator('.topbar').getByRole('radio', { name: 'Dark' })).toBeChecked();
 
 		await openSplash(page);
-		await expect(splash(page).getByRole('radio', { name: 'Winter' })).toBeChecked();
+		await expect(splash(page).getByRole('radio', { name: 'Autumn' })).toBeChecked();
 		await expect(splash(page).getByRole('radio', { name: 'Dark' })).toBeChecked();
 	});
 

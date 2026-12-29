@@ -174,16 +174,19 @@ test.describe('colour themes', () => {
 	const choose = (page: Page, name: string) =>
 		page.locator('label:visible').filter({ hasText: name }).click();
 
-	test('Autumn is the default, and the choice of Summer is remembered', async ({ page }) => {
+	test('Winter is the default, and the choices of Summer and Autumn are remembered', async ({
+		page
+	}) => {
 		await open(page, '/');
-		const sunset = await paper(page);
+		const sky = await paper(page);
+		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
 		const meadow = page.getByRole('radio', { name: 'Summer' });
-		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
+		await expect(page.getByRole('radio', { name: 'Winter' })).toBeChecked();
 		await choose(page, 'Summer');
 		await expect(meadow).toBeChecked();
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
 		// The colours change a moment after the choice, in a view transition
-		await expect.poll(() => paper(page)).not.toBe(sunset);
+		await expect.poll(() => paper(page)).not.toBe(sky);
 
 		await open(page, '/unit-1');
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
@@ -191,7 +194,11 @@ test.describe('colour themes', () => {
 		await meadow.focus();
 		await page.keyboard.press('ArrowLeft');
 		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
-		await expect.poll(() => paper(page)).toBe(sunset);
+		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
+
+		await open(page, '/');
+		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
+		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
 	});
 
 	test('a choice counts even when the browser never starts the movement', async ({ page }) => {
@@ -227,11 +234,11 @@ test.describe('colour themes', () => {
 		await expect(topbar.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
 		await expect(topbar.getByRole('button', { name: 'Reduce motion' })).toBeVisible();
 		await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+		await sidebar.getByRole('button', { name: 'Use the Autumn theme' }).click();
+		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
 		await sidebar.getByRole('button', { name: 'Use the Summer theme' }).click();
 		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
-		await sidebar.getByRole('button', { name: 'Use the Winter theme' }).click();
-		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
-		await expect(sidebar.getByRole('button', { name: 'Use the Autumn theme' })).toBeVisible();
+		await expect(sidebar.getByRole('button', { name: 'Use the Winter theme' })).toBeVisible();
 	});
 
 	test('on a phone the options are in the menu', async ({ page }) => {
