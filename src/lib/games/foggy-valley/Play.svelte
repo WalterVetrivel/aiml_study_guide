@@ -137,7 +137,7 @@
 		/>
 	{/snippet}
 	{#snippet scene()}
-		<div class={['land', { flat: !canShow }]}>
+		<div class={['land', { flat: !canShow, clear: phase !== 'walk' }]}>
 			{#if canShow}
 				<Scene {valley} {path} open={phase !== 'walk'} onfail={() => (canShow = false)} />
 			{/if}
@@ -244,6 +244,11 @@
 		.land {
 			height: 46dvh;
 		}
+	}
+	/* The camp must not be behind the map */
+	.clear .map {
+		width: 24%;
+		max-width: 130px;
 	}
 	/* The map alone, where there is no WebGL */
 	.flat .map {
