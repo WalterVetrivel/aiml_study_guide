@@ -132,3 +132,13 @@ test.describe('with less motion', () => {
 		}
 	}
 });
+
+test('the greeting stays under the top bar at the end of a page', async ({ page }) => {
+	await open(page, '/games/dont-get-fired');
+	const greeting = page.locator('.sidebar .hello');
+	const top = async () => (await greeting.boundingBox())?.y;
+	const start = await top();
+	await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+	await expect(page.locator('.footer')).toBeInViewport();
+	expect(await top()).toBe(start);
+});
