@@ -97,8 +97,8 @@
 <div class="page">
 	<h1>Game artwork</h1>
 	<p class="lead">
-		The characters, scenes and controls of the mini-games. Change the theme or turn on dark
-		mode to see them in other colours.
+		The characters, scenes and controls of the mini-games. Change the theme or turn on dark mode to
+		see them in other colours.
 	</p>
 
 	<section>
