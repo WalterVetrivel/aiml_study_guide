@@ -47,21 +47,23 @@
 </dialog>
 
 <style>
+	/* As tall as the page, so that the greeting stays in place to the end of it */
 	.sidebar {
-		position: sticky;
-		top: var(--topbar-height);
-		align-self: start;
-		height: calc(100dvh - var(--topbar-height));
-		overflow: hidden;
+		--hello-height: 61px;
+
+		overflow: clip;
 		background: color-mix(in srgb, var(--surface) 70%, transparent);
-		display: flex;
-		flex-direction: column;
+	}
+
+	.collapsed {
+		--hello-height: 0px;
 	}
 
 	/* The links scroll under the greeting, which stays */
 	.links {
-		flex: 1;
-		min-height: 0;
+		position: sticky;
+		top: calc(var(--topbar-height) + var(--hello-height));
+		height: calc(100dvh - var(--topbar-height) - var(--hello-height));
 		overflow: hidden auto;
 		padding: var(--space-4) var(--space-3);
 		scrollbar-width: thin;
@@ -72,8 +74,14 @@
 	}
 
 	.hello {
+		position: sticky;
+		top: var(--topbar-height);
+		z-index: 1;
+		height: var(--hello-height);
 		padding: var(--space-2) var(--space-3);
 		border-bottom: var(--border);
+		/* The colour of the sidebar, but solid */
+		background: color-mix(in srgb, var(--surface) 70%, var(--paper));
 	}
 
 	.collapsed > .links {

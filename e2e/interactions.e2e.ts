@@ -160,13 +160,14 @@ test('the page background hills never catch a click or reach a screen reader', a
 	await expect(hills).toBeHidden();
 });
 
-test('the home page shows the units, then the games, before how to use the guide', async ({
+test('the home page shows the units, the games and the progress, before how to use the guide', async ({
 	page
 }) => {
 	await open(page, '/');
 	await expect(page.locator('main h2')).toHaveText([
 		'Units',
 		'Games',
+		'Your progress',
 		'Using this guide',
 		'Disclaimer'
 	]);
