@@ -57,6 +57,8 @@ const pages = [
 	'/games/foggy-valley?level=1',
 	'/games/twenty-questions',
 	'/games/twenty-questions?level=1',
+	'/games/pizza-hubs',
+	'/games/pizza-hubs?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

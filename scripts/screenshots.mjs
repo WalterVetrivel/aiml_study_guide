@@ -28,6 +28,7 @@ const PAGES = [
 	'/games/cave-of-clues',
 	'/games/foggy-valley',
 	'/games/twenty-questions',
+	'/games/pizza-hubs',
 	'/glossary',
 	'/labs',
 	'/questions',

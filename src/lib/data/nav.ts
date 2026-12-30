@@ -705,6 +705,7 @@ export const pages: Record<string, string> = {
 	'/games/cave-of-clues': 'Cave of Clues',
 	'/games/foggy-valley': 'Foggy Valley',
 	'/games/twenty-questions': 'Twenty Questions',
+	'/games/pizza-hubs': 'Pizza Hubs',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',

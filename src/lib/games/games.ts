@@ -8,7 +8,8 @@ export type GameId =
 	| 'timetable-tamer'
 	| 'cave-of-clues'
 	| 'foggy-valley'
-	| 'twenty-questions';
+	| 'twenty-questions'
+	| 'pizza-hubs';
 
 export interface Game {
 	id: GameId;
@@ -96,6 +97,14 @@ export const games: Game[] = [
 		topics: ['t30'],
 		badge: 'Master of questions',
 		levels: ['Cut in half', 'Three answers', 'Lunch time', 'New animal', 'The whole tree']
+	},
+	{
+		id: 'pizza-hubs',
+		title: 'Pizza Hubs',
+		summary: 'Choose where pizza hubs open, and let k-means move them until no pizza is late.',
+		topics: ['t38'],
+		badge: 'Cluster chef',
+		levels: ['Two hubs', 'Good starts', 'How many?', 'Far away', 'Big town']
 	}
 ];
 

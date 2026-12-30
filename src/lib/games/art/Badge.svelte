@@ -14,7 +14,8 @@
 		'timetable-tamer': 'M-14 -10H14V13H-14zM-14 -3H14M-7 -15V-10M7 -15V-10M-6 5L-1 9L7 1',
 		'cave-of-clues': 'M-16 -7L-9 -15H9L16 -7L0 15zM-16 -7H16M-5 -7L0 15L5 -7',
 		'foggy-valley': 'M-17 -12Q-13 14 0 14T17 -12M-17 -12L-9 3L-2 11M-1 14V-8L9 -4L-1 0',
-		'twenty-questions': 'M-9 -8a9 9 0 1 1 13 8q-4 2 -4 7M0 15h.1'
+		'twenty-questions': 'M-9 -8a9 9 0 1 1 13 8q-4 2 -4 7M0 15h.1',
+		'pizza-hubs': 'M0 16L-15 -9Q0 -17 15 -9zM-12 -4Q0 -10 12 -4M-3 1h.1M4 -2h.1M0 7h.1'
 	};
 </script>
 

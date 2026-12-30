@@ -1,8 +1,10 @@
 <script lang="ts">
 	/** Something that runs out, or a target that fills up: battery, time, trust or money */
 	import {
+		AlarmClock,
 		BatteryMedium,
 		Bot,
+		CalendarDays,
 		CircleQuestionMark,
 		Clock,
 		Coins,
@@ -38,7 +40,9 @@
 			| 'steps'
 			| 'height'
 			| 'questions'
-			| 'mystery';
+			| 'mystery'
+			| 'late'
+			| 'days';
 		label: string;
 		value: number;
 		max: number;
@@ -64,7 +68,9 @@
 		steps: Footprints,
 		height: Mountain,
 		questions: CircleQuestionMark,
-		mystery: Dices
+		mystery: Dices,
+		late: AlarmClock,
+		days: CalendarDays
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));

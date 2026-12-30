@@ -7,8 +7,10 @@
 	import CaveSign from './CaveSign.svelte';
 	import Explorer from './Explorer.svelte';
 	import Hiker from './Hiker.svelte';
+	import House from './House.svelte';
 	import Mango from './Mango.svelte';
 	import Office from './Office.svelte';
+	import Pizza from './Pizza.svelte';
 	import Robot from './Robot.svelte';
 	import Room from './Room.svelte';
 	import Samosa from './Samosa.svelte';
@@ -166,6 +168,16 @@
 			<rect class="ask" x="110" y="24" width="100" height="126" rx="10" />
 			<text x="160" y="124" text-anchor="middle">?</text>
 		</g>
+	{:else if game === 'pizza-hubs'}
+		<rect class="town" width="320" height="180" />
+		<path class="street" d="M-10 96H330M112 -10V190M236 -10V190" />
+		{#each [[40, 40], [84, 132], [46, 140], [150, 36], [282, 40], [276, 136], [206, 146]] as [x, y], i (i)}
+			<path class="route" d={`M${x} ${y}L160 94`} />
+		{/each}
+		{#each [[40, 40], [84, 132], [46, 140], [150, 36], [282, 40], [276, 136], [206, 146]] as [x, y], i (i)}
+			<g transform={`translate(${x},${y}) scale(1.5)`}><House hub={i % 3} /></g>
+		{/each}
+		<g transform="translate(160,94) scale(2.5)"><g class="card"><Pizza /></g></g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -252,6 +264,18 @@
 		fill: var(--on-strong);
 		font-size: 100px;
 		font-weight: 700;
+	}
+	.town {
+		fill: var(--art-ground);
+	}
+	.street {
+		stroke: var(--art-metal);
+		stroke-width: 12;
+		opacity: 0.5;
+	}
+	.route {
+		stroke: var(--ink);
+		stroke-width: 2.5;
 	}
 	.mist {
 		fill: var(--art-fog);

@@ -31,8 +31,8 @@ test('the Games page goes on with the last game, and counts the stars and badges
 	await open(page, '/games');
 	const main = page.getByRole('main');
 	const panel = page.getByRole('complementary', { name: 'Your stars and badges' });
-	await expect(panel.getByText('10 of 96')).toBeVisible();
-	await expect(panel.getByText('1 of 7')).toBeVisible();
+	await expect(panel.getByText('10 of 141')).toBeVisible();
+	await expect(panel.getByText('1 of 10')).toBeVisible();
 	await expect(panel.getByText('Agent designer')).toBeVisible();
 	await expect(main.getByText('8 of 15 stars')).toBeVisible();
 	await main.getByRole('link', { name: 'Continue Stick Detective', exact: true }).click();
@@ -43,7 +43,7 @@ test('the stars and badges stay beside the games, and are below them on a phone'
 	page
 }) => {
 	const panel = page.getByRole('complementary', { name: 'Your stars and badges' });
-	const lastGame = page.getByRole('link', { name: 'Play Cave of Clues' });
+	const lastGame = page.getByRole('link', { name: 'Play Pizza Hubs' });
 	await page.setViewportSize({ width: 1500, height: 700 });
 	await open(page, '/games');
 	await lastGame.scrollIntoViewIfNeeded();
@@ -626,3 +626,128 @@ test('How to play opens inside a level, and the level stays as it was', async ({
 	await expect(guide).toBeHidden();
 	await expect(said).toBeVisible();
 });
+
+/** Chooses radio buttons and check boxes with the keyboard, and then presses a button */
+async function pick(page: Page, options: (string | RegExp)[], button: string) {
+	for (const name of options)
+		await page
+			.getByRole(typeof name === 'string' && name.startsWith('Start ') ? 'checkbox' : 'radio', {
+				name,
+				exact: true
+			})
+			.press('Space');
+	await page.getByRole('button', { name: button, exact: true }).press('Enter');
+}
+
+test('Foggy Valley: a step that is too long loses, and a good learning rate wins', async ({
+	page
+}) => {
+	await level(page, 1, 'foggy-valley');
+	const step = 'Take the step';
+	await pick(page, [/^1\.2/], step);
+	await expect(page.getByText(/^You jump 13 m/)).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await pick(page, [/^0\.3/], step);
+	await expect(page.getByText('You moved 3.3 m, and you are 25 m lower.')).toBeVisible();
+	await pressAll(page, [step, step, 'The opposite way', 'Next puzzle', '3', 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Foggy Valley: the last level is won on the map alone, where there is no WebGL', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		HTMLCanvasElement.prototype.getContext = () => null;
+	});
+	await level(page, 5, 'foggy-valley');
+	const step = 'Take the step';
+	await pick(page, [], step);
+	await pick(page, ['0.3'], step);
+	await pressAll(page, [step, step, step, step]);
+	await expect(page.getByText(/You are at the camp, after 6 minutes/)).toBeVisible();
+	await pressAll(page, [/^Lower than the points near it/, 'Next puzzle', 'Linear regression']);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Descent guide')).toBeVisible();
+});
+
+test('Twenty Questions: a question about one animal loses, and halves win', async ({ page }) => {
+	await level(page, 1, 'twenty-questions');
+	const ask = 'Ask it';
+	for (const question of ['Is it the lion?', 'Has horns?', 'Over 100 kg?', 'Is it the lion?'])
+		await pick(page, [question], ask);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	for (const question of ['Has fur?', 'Over 100 kg?', 'Eats animals?'])
+		await pick(page, [question], ask);
+	await expect(page.getByText(/It is the lion/)).toBeVisible();
+	await pressAll(page, ['4', 'Next puzzle', '0', 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Twenty Questions: a tag says nothing about a new animal', async ({ page }) => {
+	await level(page, 4, 'twenty-questions');
+	await pick(page, ['What is its tag?'], 'Ask it');
+	await expect(page.getByText(/no animal on the cards has it/)).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+});
+
+test('Twenty Questions: the whole tree wins the last level with the badge', async ({ page }) => {
+	await level(page, 5, 'twenty-questions');
+	const ask = 'Ask it';
+	for (const question of ['Has fur?', 'How many legs?', 'Lives near water?'])
+		await pick(page, [question], ask);
+	await expect(page.getByRole('heading', { name: 'Your tree' })).toBeVisible();
+	await pick(page, ['Over 100 kg?'], ask);
+	await pressAll(page, ['Overfitting', 'Next puzzle', /^It takes the best split now/]);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Master of questions')).toBeVisible();
+});
+
+test('Pizza Hubs: k-means by hand wins, and three late pizzas lose', async ({ page }) => {
+	await level(page, 1, 'pizza-hubs');
+	await pressAll(page, ['Hub B', 'Hub B', 'Hub B']);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await pressAll(page, ['Hub A', 'Hub B', 'Place 2', 'Hub A', 'Place 3', '(4, 4)', 'Next puzzle']);
+	await pressAll(page, ['When no point changes its cluster', 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Pizza Hubs: a bad plan costs a day, and the last town is won with the badge', async ({
+	page
+}) => {
+	await level(page, 5, 'pizza-hubs');
+	const open = 'Open the hubs';
+	await pick(page, ['Start 1', 'Start 2'], open);
+	await pressAll(page, ['Assign the houses', 'Run to the end', 'Plan the next day']);
+	await expect(page.getByText('2 left')).toBeVisible();
+	// One start in each group, and start 2 is not needed any more
+	await pick(page, ['4', 'Far right', 'Start 2', 'Start 3', 'Start 5', 'Start 7'], open);
+	await page.getByRole('button', { name: 'Run to the end' }).press('Enter');
+	await pressAll(page, [/^Round, and similar/, 'Next puzzle', 'Unsupervised learning']);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '2 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Cluster chef')).toBeVisible();
+});
+
+for (const [game, picture, views] of [
+	// The last level first, because its saved stars open the others too
+	['foggy-valley', /^Map of the valley/, { 5: 'Take the step', 1: 'Take the step' }],
+	['twenty-questions', /animals (to sort now|are left)/, { 5: 'Ask it', 2: 'Ask it' }],
+	['pizza-hubs', /^Map of the town/, { 5: 'Open the hubs', 1: 'Hub B' }]
+] as const)
+	test(`on a phone, the picture and the buttons of ${game} are on the screen together`, async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 360, height: 740 });
+		for (const [number, button] of Object.entries(views).reverse()) {
+			await level(page, Number(number), game);
+			await expect(page.getByRole('img', { name: picture })).toBeInViewport({ ratio: 0.99 });
+			await expect(page.getByRole('button', { name: button })).toBeInViewport({ ratio: 0.99 });
+		}
+	});
