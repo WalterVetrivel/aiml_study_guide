@@ -16,22 +16,41 @@ test('the Games page is in the top bar and the sidebar, and links to the topics'
 	await expect(main.getByRole('heading', { name: 'Informed search', level: 1 })).toBeVisible();
 });
 
-test('the Games page goes on with the last game, and counts the stars', async ({ page }) => {
+test('the Games page goes on with the last game, and counts the stars and badges', async ({
+	page
+}) => {
 	await page.addInitScript(() =>
 		localStorage.setItem(
 			'games',
 			JSON.stringify({
-				stars: { 'dust-duty': [3, 2], 'stick-detective': [2] },
+				stars: { 'dust-duty': [3, 2, 1, 1, 1], 'stick-detective': [2] },
 				last: { game: 'stick-detective', level: 2 }
 			})
 		)
 	);
 	await open(page, '/games');
 	const main = page.getByRole('main');
-	await expect(main.getByText('7 of 81 stars')).toBeVisible();
-	await expect(main.getByText('5 of 15 stars')).toBeVisible();
+	const panel = page.getByRole('complementary', { name: 'Your stars and badges' });
+	await expect(panel.getByText('10 of 81')).toBeVisible();
+	await expect(panel.getByText('1 of 6')).toBeVisible();
+	await expect(panel.getByText('Agent designer')).toBeVisible();
+	await expect(main.getByText('8 of 15 stars')).toBeVisible();
 	await main.getByRole('link', { name: 'Continue Stick Detective', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Level 2' })).toBeVisible();
+});
+
+test('the stars and badges stay beside the games, and are below them on a phone', async ({
+	page
+}) => {
+	const panel = page.getByRole('complementary', { name: 'Your stars and badges' });
+	const lastGame = page.getByRole('link', { name: 'Play Timetable Tamer' });
+	await page.setViewportSize({ width: 1500, height: 700 });
+	await open(page, '/games');
+	await lastGame.scrollIntoViewIfNeeded();
+	await expect(panel.getByRole('heading', { name: 'Your stars' })).toBeInViewport();
+	await page.setViewportSize({ width: 360, height: 740 });
+	const [game, stars] = [await lastGame.boundingBox(), await panel.boundingBox()];
+	expect(stars!.y).toBeGreaterThan(game!.y);
 });
 
 test('the D-pad drives the van, and does nothing where there is no road', async ({ page }) => {

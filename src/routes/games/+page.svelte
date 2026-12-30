@@ -7,6 +7,7 @@
 	import Parade from '#lib/games/art/Parade.svelte';
 	import { games } from '#lib/games/games';
 	import { gameToContinue, levelToPlay, playPath } from '#lib/games/ui/continue';
+	import Rewards from '#lib/games/ui/Rewards.svelte';
 	import StarTotal from '#lib/games/ui/StarTotal.svelte';
 	import { href } from '#lib/paths';
 	import { progress } from '#lib/stores/games.svelte';
@@ -41,40 +42,42 @@
 					<Play size={18} aria-hidden="true" /> Start with {games[0].title}
 				</a>
 			{/if}
-			{#if progress.any}<StarTotal />{/if}
 		</div>
 	</header>
 
-	<ul>
-		{#each games as game (game.id)}
-			<li class={['card', { clickable: game.levels }]}>
-				<div class="cover"><Cover game={game.id} /></div>
-				<h2>{game.title}</h2>
-				{#if game.levels}
-					{@const level = levelToPlay(game.id)}
-					<div class="stars">
-						<StarTotal game={game.id} />
-						{#if progress.hasBadge(game.id)}
-							<span class="medal"><Badge game={game.id} earned /></span>
-							<span class="visually-hidden">Badge: {game.badge}</span>
-						{/if}
-					</div>
-					<p>{game.summary}</p>
-					<a
-						class="btn"
-						href={href(playPath(game.id))}
-						aria-label={level ? `Continue ${game.title} at level ${level}` : `Play ${game.title}`}
-					>
-						<Play size={18} aria-hidden="true" />
-						{level ? `Continue at level ${level}` : 'Play'}
-					</a>
-				{:else}
-					<p class="soon"><Hourglass size={16} aria-hidden="true" /> Coming soon</p>
-					<p>{game.summary}</p>
-				{/if}
-			</li>
-		{/each}
-	</ul>
+	<div class="layout">
+		<ul>
+			{#each games as game (game.id)}
+				<li class={['card', { clickable: game.levels }]}>
+					<div class="cover"><Cover game={game.id} /></div>
+					<h2>{game.title}</h2>
+					{#if game.levels}
+						{@const level = levelToPlay(game.id)}
+						<div class="stars">
+							<StarTotal game={game.id} />
+							{#if progress.hasBadge(game.id)}
+								<span class="medal"><Badge game={game.id} earned /></span>
+								<span class="visually-hidden">Badge: {game.badge}</span>
+							{/if}
+						</div>
+						<p>{game.summary}</p>
+						<a
+							class="btn"
+							href={href(playPath(game.id))}
+							aria-label={level ? `Continue ${game.title} at level ${level}` : `Play ${game.title}`}
+						>
+							<Play size={18} aria-hidden="true" />
+							{level ? `Continue at level ${level}` : 'Play'}
+						</a>
+					{:else}
+						<p class="soon"><Hourglass size={16} aria-hidden="true" /> Coming soon</p>
+						<p>{game.summary}</p>
+					{/if}
+				</li>
+			{/each}
+		</ul>
+		<aside aria-label="Your stars and badges"><Rewards /></aside>
+	</div>
 
 	<div class="saved">
 		<p>Your stars are saved in this browser only. They are not sent anywhere.</p>
@@ -151,9 +154,22 @@
 		font-size: var(--text-small);
 	}
 
-	.page > ul {
+	.layout {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+		grid-template-columns: minmax(0, 1fr) var(--rightnav-width);
+		gap: var(--space-5);
+		align-items: start;
+	}
+
+	/* Stays in view beside the games, like the menu of a topic page. It has no scroll bar of its own: the end of a tall panel shows at the end of the list. */
+	aside {
+		position: sticky;
+		top: calc(var(--topbar-height) + var(--space-4));
+	}
+
+	.layout > ul {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--space-4);
 		margin: 0;
 		padding: 0;
@@ -198,6 +214,20 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+	}
+
+	@media (max-width: 1239px) {
+		.layout {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.layout > ul {
+			grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+		}
+
+		aside {
+			position: static;
+		}
 	}
 
 	@media (max-width: 859px) {
