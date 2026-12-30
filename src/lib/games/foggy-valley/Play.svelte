@@ -223,7 +223,7 @@
 	.land {
 		position: relative;
 		overflow: hidden;
-		height: 31dvh;
+		height: 28dvh;
 		min-height: 200px;
 		max-height: 520px;
 		border-radius: var(--radius);
