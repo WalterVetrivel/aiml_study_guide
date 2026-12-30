@@ -40,8 +40,8 @@
 		<div class="hero-text">
 			<h1>
 				<span class="line">Foundations of</span>
-				<span class="line hl">Artificial Intelligence</span>
-				<span class="line">and <span class="hl alt">Machine Learning</span></span>
+				<span class="line">Artificial Intelligence</span>
+				<span class="line">and Machine Learning</span>
 			</h1>
 			{#if reading.last}
 				{@const { topic, section, path } = reading.last}
@@ -207,14 +207,6 @@
 
 	.line {
 		display: block;
-	}
-
-	.hl {
-		color: var(--first-ink);
-	}
-
-	.hl.alt {
-		color: var(--second-ink);
 	}
 
 	section {
