@@ -8,6 +8,7 @@
 	import { href } from '#lib/paths';
 	import { progress } from '#lib/stores/games.svelte';
 	import { gameById, gamePath, type GameId } from '../games';
+	import HowToPlay from './HowToPlay.svelte';
 
 	interface Props {
 		game: GameId;
@@ -43,6 +44,7 @@
 			<span class="game">{info.title}</span>
 			<span class="level">Level {level}: {info.levels?.[level - 1]}</span>
 		</h1>
+		<HowToPlay {game} small />
 		<button
 			type="button"
 			class="btn icon-only quiet"

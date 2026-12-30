@@ -12,6 +12,7 @@
 	import Badge from '../art/Badge.svelte';
 	import Cover from '../art/Cover.svelte';
 	import { gameById, gamePath, type GameId } from '../games';
+	import HowToPlay from './HowToPlay.svelte';
 	import Stars from './Stars.svelte';
 	import StarTotal from './StarTotal.svelte';
 
@@ -60,6 +61,7 @@
 				<h1>{info.title}</h1>
 				<p class="lead">{intro}</p>
 				<StarTotal {game} />
+				<HowToPlay {game} />
 			</div>
 		</header>
 		{#if exists}
