@@ -69,6 +69,18 @@ test('the last page of the guide unlocks the hidden achievement', async ({ page 
 	await expect(panel(page)).toContainText(`${sitePages.length} of ${sitePages.length} pages`);
 });
 
+test('the ring of the progress button lies on the edge of the button', async ({ page }) => {
+	await open(page, '/unit-1');
+	const button = page.locator('.topbar').getByRole('link', { name: 'Your progress' });
+	const boxes = await button.evaluate((link) =>
+		[link, link.querySelector('.ring')!].map((el) => {
+			const { x, y, width, height } = el.getBoundingClientRect();
+			return [x, y, width, height];
+		})
+	);
+	expect(boxes[1]).toEqual(boxes[0]);
+});
+
 test('the note about clearing a topic works with the mouse and the keyboard', async ({ page }) => {
 	await open(page, '/progress');
 	const help = page.getByRole('button', { name: 'How to clear a topic' }).first();
