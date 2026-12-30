@@ -160,9 +160,16 @@ test('the page background hills never catch a click or reach a screen reader', a
 	await expect(hills).toBeHidden();
 });
 
-test('the home page shows the units before how to use the guide', async ({ page }) => {
+test('the home page shows the units, then the games, before how to use the guide', async ({
+	page
+}) => {
 	await open(page, '/');
-	await expect(page.locator('main h2')).toHaveText(['Units', 'Using this guide', 'Disclaimer']);
+	await expect(page.locator('main h2')).toHaveText([
+		'Units',
+		'Games',
+		'Using this guide',
+		'Disclaimer'
+	]);
 });
 
 test.describe('colour themes', () => {
