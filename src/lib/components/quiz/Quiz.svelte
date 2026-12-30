@@ -12,6 +12,7 @@
 		ChevronUp,
 		ChevronDown,
 		History,
+		Trophy,
 		Settings2
 	} from '@lucide/svelte';
 	import type { QuizQuestion } from './types';
@@ -19,7 +20,10 @@
 	import { page } from '$app/state';
 	import { topicPath, topics } from '#lib/data/nav';
 	import { attemptDate, attempts, best, type Attempt } from '#lib/stores/attempts.svelte';
+	import { isClear, toClear } from '#lib/data/achievements';
+	import { study } from '#lib/stores/study.svelte';
 	import { settings } from '#lib/stores/settings.svelte';
+	import { href } from '#lib/paths';
 	import Mascot from '#lib/components/mascot/Mascot.svelte';
 	import type { Moves } from '#lib/components/mascot/moves';
 	import type { RobotMood } from '#lib/games/types';
@@ -171,6 +175,17 @@
 		{title}
 	</h2>
 
+	{#if topicId && study.cleared.has(topicId)}
+		<p class="past cleared">
+			<CircleCheck size={18} aria-hidden="true" /> You have cleared this topic.
+		</p>
+	{:else if topicId}
+		<p class="past">
+			<Trophy size={18} aria-hidden="true" />
+			Get {toClear(questions.length)} of {questions.length} answers right to clear this topic.
+		</p>
+	{/if}
+
 	{#if past.length && top}
 		<p class="past">
 			<History size={18} aria-hidden="true" />
@@ -209,6 +224,22 @@
 								</p>
 							</div>
 						</div>
+						{#if topicId}
+							<p class={['goal', { reached: isClear(score, questions.length) }]}>
+								<Trophy size={20} aria-hidden="true" />
+								{#if isClear(score, questions.length)}
+									Topic cleared. It now counts in <a href={href('/progress')}>your progress</a>.
+								{:else if study.cleared.has(topicId)}
+									This topic stays cleared from your earlier attempt.
+								{:else}
+									{toClear(questions.length) - score} more right {toClear(questions.length) -
+										score ===
+									1
+										? 'answer'
+										: 'answers'} would clear this topic.
+								{/if}
+							</p>
+						{/if}
 						{@render details?.(results)}
 						<ol class="review">
 							{#each questions as item, i (item.id)}
@@ -405,6 +436,25 @@
 
 	.past :global(svg) {
 		flex: none;
+	}
+
+	.cleared :global(svg) {
+		color: var(--correct);
+	}
+
+	.goal {
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius);
+		background: var(--note);
+	}
+
+	.goal.reached {
+		background: var(--correct-tint);
+	}
+
+	.goal :global(svg) {
+		margin-right: var(--space-1);
+		vertical-align: -4px;
 	}
 
 	.window {

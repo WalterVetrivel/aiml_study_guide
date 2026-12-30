@@ -110,9 +110,10 @@
 
 		<h2 id="saved" data-toc-group="page">What this site remembers</h2>
 		<p>
-			Your browser saves the last topic you read, your quiz scores and your display settings. They
-			stay in this browser and are not sent anywhere. You can delete your scores on the
-			<a href={href('/quiz')}>Quizzes</a> page.
+			Your browser saves the last topic you read, your quiz scores, the pages you have opened, your
+			achievements, your game stars and your display settings. They stay in this browser and are not
+			sent anywhere. You can delete them on the
+			<a href={href('/progress')}>Your progress</a> page.
 		</p>
 
 		<h2 id="errors" data-toc-group="page">Reporting mistakes</h2>

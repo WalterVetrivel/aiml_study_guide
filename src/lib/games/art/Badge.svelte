@@ -1,6 +1,7 @@
 <script lang="ts">
 	/** The medal for finishing a game. The name beside it says which one. */
 	import type { GameId } from '../games';
+	import Medal from './Medal.svelte';
 
 	let { game, earned = false }: { game: GameId; earned?: boolean } = $props();
 	const marks: Record<GameId, string> = {
@@ -19,50 +20,14 @@
 	};
 </script>
 
-<svg viewBox="-40 -40 80 96" class={{ earned }} aria-hidden="true" focusable="false">
-	<path class="ribbon" d="M-20 18L-28 52L-12 44L-4 56L4 26zM20 18L28 52L12 44L4 56L-4 26z" />
-	<path
-		class="medal"
-		d="M0 -36L11 -29L24 -29L29 -17L36 -6L32 7L31 20L19 25L9 33L-3 31L-15 33L-23 23L-33 16L-32 3L-37 -9L-28 -18L-23 -30L-10 -30z"
-	/>
-	<circle class="face" r="25" />
-	<path class="mark" d={marks[game]} />
-</svg>
+<Medal {earned}><path d={marks[game]} /></Medal>
 
 <style>
-	svg {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-	.ribbon,
-	.face {
-		fill: var(--surface-muted);
-	}
-	.medal {
-		fill: var(--surface);
-		stroke: var(--edge);
-		stroke-dasharray: 5 4;
-		stroke-width: 2;
-	}
-	.mark {
+	path {
 		fill: none;
-		stroke: var(--edge);
+		stroke: var(--mark);
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		stroke-width: 4;
-	}
-	.earned .ribbon {
-		fill: var(--first-strong);
-	}
-	.earned .medal {
-		fill: var(--art-lamp);
-		stroke: none;
-	}
-	.earned .face {
-		fill: var(--second-strong);
-	}
-	.earned .mark {
-		stroke: var(--on-strong);
 	}
 </style>

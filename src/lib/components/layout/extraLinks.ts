@@ -7,7 +7,8 @@ import {
 	Info,
 	ListChecks,
 	NotebookPen,
-	ScrollText
+	ScrollText,
+	Trophy
 } from '@lucide/svelte';
 
 /** Site pages that are not units or topics */
@@ -34,8 +35,10 @@ export const unitLinks = (slug: string): ExtraLink[] => [
 	{ path: `/questions/${slug}`, label: 'Question bank', icon: FileQuestionMark }
 ];
 
+/** Beside Home in the sidebar, and in the top bar */
+export const progressLink: ExtraLink = { path: '/progress', label: 'Your progress', icon: Trophy };
 export const labsLink: ExtraLink = { path: '/labs', label: 'Lab exercises', icon: FlaskConical };
 export const aboutLink: ExtraLink = { path: '/about', label: 'About this guide', icon: Info };
 
 /** All of them, in the order of the footer */
-export const extraLinks: ExtraLink[] = [...studyTools, labsLink, aboutLink];
+export const extraLinks: ExtraLink[] = [...studyTools, labsLink, progressLink, aboutLink];

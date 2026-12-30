@@ -8,6 +8,7 @@
 	import { onMount, tick } from 'svelte';
 	import type { Direction, RobotMood } from '#lib/games/types';
 	import { settings } from '#lib/stores/settings.svelte';
+	import { study } from '#lib/stores/study.svelte';
 	import Mascot from './Mascot.svelte';
 	import type { Moves } from './moves';
 
@@ -183,6 +184,7 @@
 			if (!talking) void mascot.jump();
 		};
 		const click = () => {
+			study.pat();
 			if (!say || talking || settings.reduceMotion) return void mascot.spin();
 			wanted = true;
 			halt();

@@ -17,6 +17,8 @@
 	import Scenery from '#lib/components/pages/Scenery.svelte';
 	import GamesPanel from '#lib/games/ui/GamesPanel.svelte';
 	import Splash from '#lib/components/pages/Splash.svelte';
+	import ProgressPanel from '#lib/components/progress/ProgressPanel.svelte';
+	import { study } from '#lib/stores/study.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
 	import { splash } from '#lib/stores/splash';
 	import { href } from '#lib/paths';
@@ -62,6 +64,11 @@
 			<Scenery landed play={returning} talks />
 		</div>
 	</header>
+
+	<!-- Only when there is something to show -->
+	{#if study.cleared.size || study.earnedCount}
+		<ProgressPanel link><h2>Your progress</h2></ProgressPanel>
+	{/if}
 
 	<section aria-labelledby="units">
 		<h2 id="units">Units</h2>

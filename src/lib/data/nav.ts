@@ -706,6 +706,7 @@ export const pages: Record<string, string> = {
 	'/games/foggy-valley': 'Foggy Valley',
 	'/games/twenty-questions': 'Twenty Questions',
 	'/games/pizza-hubs': 'Pizza Hubs',
+	'/progress': 'Your progress',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',
