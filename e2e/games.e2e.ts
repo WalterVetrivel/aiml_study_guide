@@ -115,7 +115,7 @@ test('level 1 of Dust Duty is won with the keyboard, and opens level 2', async (
 	await page.getByRole('link', { name: 'Level 2' }).click();
 	await expect(page.getByRole('heading', { name: 'Level 2: Save power' })).toBeVisible();
 	await page.goto('/games');
-	await expect(page.getByRole('link', { name: 'Continue Dust Duty at level 2' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Continue at level 2: Dust Duty' })).toBeVisible();
 	await page.reload();
 	await page.getByRole('button', { name: 'Delete my stars' }).click();
 	await page.getByRole('button', { name: 'Delete', exact: true }).click();

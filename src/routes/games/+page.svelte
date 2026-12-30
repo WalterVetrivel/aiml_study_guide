@@ -64,7 +64,9 @@
 						<a
 							class="btn"
 							href={href(playPath(game.id))}
-							aria-label={level ? `Continue ${game.title} at level ${level}` : `Play ${game.title}`}
+							aria-label={level
+								? `Continue at level ${level}: ${game.title}`
+								: `Play ${game.title}`}
 						>
 							<Play size={18} aria-hidden="true" />
 							{level ? `Continue at level ${level}` : 'Play'}
