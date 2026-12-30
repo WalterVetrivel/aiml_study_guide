@@ -262,11 +262,6 @@
 		text-decoration: none;
 	}
 
-	/* An odd card at the end fills its row */
-	.more:last-child:nth-child(odd) {
-		grid-column: 1 / -1;
-	}
-
 	.more:hover {
 		color: var(--ink);
 	}
