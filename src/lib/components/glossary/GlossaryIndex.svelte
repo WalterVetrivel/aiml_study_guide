@@ -102,6 +102,12 @@
 		opacity: 0.55;
 	}
 
+	/* The background of a link under the pointer goes behind the line and the marker */
+	.line::before,
+	.line > :global(.marker) {
+		z-index: 1;
+	}
+
 	/* Only its left edge shows, over the line */
 	.line > :global(.marker) {
 		margin-left: -1px;

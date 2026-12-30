@@ -5,7 +5,7 @@
 	 * He only moves while he can be seen, and stands still when motion is reduced. The bubble
 	 * is an extra for the eyes: what it says must also be on the page or not matter.
 	 */
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import type { Direction, RobotMood } from '#lib/games/types';
 	import { settings } from '#lib/stores/settings.svelte';
 	import { study } from '#lib/stores/study.svelte';
@@ -20,11 +20,13 @@
 		gap?: [number, number];
 		/** Where he starts and rests, from 0 on the left to 1 on the right */
 		home?: number;
+		/** He stands at home and keeps saying this, also when motion is reduced */
+		hold?: string;
 		/** Sends him home and keeps him there */
 		rest?: boolean;
 	}
 
-	let { say, first = 6, gap = [12, 22], home = 0.5, rest = false }: Props = $props();
+	let { say, first = 6, gap = [12, 22], home = 0.5, hold, rest = false }: Props = $props();
 
 	let track: HTMLElement;
 	let rail: HTMLElement;
@@ -40,6 +42,8 @@
 	let nudge: (() => void) | undefined;
 	let wanted = false;
 	let nextWords = 0;
+	/** He has already said something that he keeps saying */
+	let met = false;
 
 	const between = (low: number, high: number) => low + Math.random() * (high - low);
 	const pause = (ms: number) =>
@@ -165,8 +169,29 @@
 		facing = 'down';
 	}
 
+	/** Stands at home and says one thing until something else is wanted */
+	function stay(words: string) {
+		const mine = ++turn;
+		const calm = settings.reduceMotion;
+		void (async () => {
+			if (calm) put(home);
+			else await walk(home, 2);
+			await pause(met ? 350 : 1300);
+			if (mine !== turn) return;
+			met = true;
+			mood = 'happy';
+			void mascot.jump(1, 14);
+			// eslint-disable-next-line svelte/no-dom-manipulating -- Svelte puts nothing in the bubble
+			bubble.replaceChildren(words);
+			placeBubble();
+			talking = true;
+		})();
+		return stop;
+	}
+
 	$effect(() => {
 		if (rest) void walk(home, 3);
+		else if (hold) return untrack(() => stay(hold));
 		else if (seen && !settings.reduceMotion) {
 			void live();
 			return stop;
@@ -203,7 +228,9 @@
 	});
 </script>
 
-<div class="track" class:chatty={say} aria-hidden="true" bind:this={track}>
+<svelte:window onresize={() => hold && talking && placeBubble()} />
+
+<div class="track" class:chatty={say || hold} aria-hidden="true" bind:this={track}>
 	<div class="room">
 		<div class="rail" bind:this={rail}>
 			<div class="him"><Mascot {mood} {facing} bind:this={mascot} /></div>

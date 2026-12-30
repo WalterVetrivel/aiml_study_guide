@@ -105,10 +105,10 @@
 
 		<h2 id="saved" data-toc-group="page">What this site remembers</h2>
 		<p>
-			Your browser saves the last topic you read, your quiz scores, the pages you have opened, your
-			achievements, your game stars and your display settings. They stay in this browser and are not
-			sent anywhere. You can delete them on the
-			<a href={href('/progress')}>Your progress</a> page.
+			Your browser saves your name, if you give it, the last topic you read, your quiz scores, the
+			pages you have opened, your achievements, your game stars and your display settings. They stay
+			in this browser and are not sent anywhere. You can delete them on the
+			<a href={href('/progress')}>Your progress</a> page, where you can also change or remove your name.
 		</p>
 
 		<h2 id="errors" data-toc-group="page">Reporting mistakes</h2>

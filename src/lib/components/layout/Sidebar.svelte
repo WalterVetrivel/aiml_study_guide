@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { X } from '@lucide/svelte';
+	import Greeting from '#lib/components/student/Greeting.svelte';
 	import NavTree from './NavTree.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
@@ -20,17 +21,22 @@
 	class:moved={ui.sidebarMoved}
 	aria-label="Site"
 >
-	<nav aria-label="Pages">
-		<NavTree rail={ui.sidebarCollapsed} />
-	</nav>
 	{#if !ui.sidebarCollapsed}
-		<p class="credits">Built for students. Always check your textbooks and class notes.</p>
+		<div class="hello"><Greeting /></div>
 	{/if}
+	<div class="links">
+		<nav aria-label="Pages">
+			<NavTree rail={ui.sidebarCollapsed} />
+		</nav>
+		{#if !ui.sidebarCollapsed}
+			<p class="credits">Built for students. Always check your textbooks and class notes.</p>
+		{/if}
+	</div>
 </aside>
 
 <dialog class="drawer" bind:this={dialog} onclose={close} aria-label="Navigation">
 	<div class="drawer-head">
-		<strong>Menu</strong>
+		<Greeting onedit={close} />
 		<button type="button" class="btn icon-only" aria-label="Close navigation" onclick={close}>
 			<X size={20} aria-hidden="true" />
 		</button>
@@ -46,9 +52,18 @@
 		top: var(--topbar-height);
 		align-self: start;
 		height: calc(100dvh - var(--topbar-height));
+		overflow: hidden;
+		background: color-mix(in srgb, var(--surface) 70%, transparent);
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* The links scroll under the greeting, which stays */
+	.links {
+		flex: 1;
+		min-height: 0;
 		overflow: hidden auto;
 		padding: var(--space-4) var(--space-3);
-		background: color-mix(in srgb, var(--surface) 70%, transparent);
 		scrollbar-width: thin;
 		overscroll-behavior: contain;
 		display: flex;
@@ -56,18 +71,24 @@
 		gap: var(--space-5);
 	}
 
-	.sidebar.collapsed {
+	.hello {
+		padding: var(--space-2) var(--space-3);
+		border-bottom: var(--border);
+	}
+
+	.collapsed > .links {
 		padding: var(--space-4) var(--space-2);
 	}
 
 	/* The new menu fades in while the sidebar changes its width. The words keep the
 	   full width from the start, so that they do not wrap on the way. */
-	.moved > nav > :global(.tree),
-	.moved > .credits {
+	.moved > .hello > :global(*),
+	.moved > .links > nav > :global(.tree),
+	.moved > .links > .credits {
 		animation: unfold var(--dur-step) var(--ease);
 	}
 
-	.moved > nav > :global(.rail) {
+	.moved > .links > nav > :global(.rail) {
 		animation: settle var(--dur-step) var(--ease);
 	}
 
@@ -149,6 +170,7 @@
 
 	.drawer-head {
 		display: flex;
+		gap: var(--space-3);
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: var(--space-4);

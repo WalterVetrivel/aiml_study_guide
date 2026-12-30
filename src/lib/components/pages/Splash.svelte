@@ -5,8 +5,10 @@
 	 * glides into the hero, and the home page comes in around it (motion.css).
 	 */
 	import { onMount } from 'svelte';
-	import { ArrowRight, Check, ChevronsDown, Moon, Sun } from '@lucide/svelte';
+	import { ArrowRight, Check, ChevronsDown, Moon, Pencil, Sun } from '@lucide/svelte';
 	import { settings, type Palette, type Theme } from '#lib/stores/settings.svelte';
+	import NameForm from '#lib/components/student/NameForm.svelte';
+	import { student } from '#lib/stores/student.svelte';
 	import { hills } from './hills';
 	import Scenery from './Scenery.svelte';
 
@@ -29,6 +31,26 @@
 	let dialog: HTMLDialogElement;
 	let scenery: { element: () => HTMLElement; hurry: () => void };
 	let leaving = $state(false);
+	/** What is in the name box, saved or not */
+	let typed = $state('');
+	/** The name was given on this visit */
+	let met = $state(false);
+	let renaming = $state(false);
+	let goIn: HTMLButtonElement;
+	const asking = $derived(!student.name || renaming);
+	const hello = $derived(met ? 'Nice to meet you' : 'Welcome back');
+	/** The mascot wanders off some time after he has said hello */
+	let bored = $state(false);
+	$effect(() => {
+		if (asking) return void (bored = false);
+		const timer = setTimeout(() => (bored = true), 9000);
+		return () => clearTimeout(timer);
+	});
+	const robSays = $derived.by(() => {
+		if (!student.ready || bored) return undefined;
+		if (asking) return 'Hi, I’m Rob the Robot. What’s your name?';
+		return `${hello}, ${student.name}.`;
+	});
 	/** Before this time a scroll is left over from the page before */
 	let ready = 0;
 
@@ -46,6 +68,8 @@
 
 	async function enter() {
 		if (leaving) return;
+		// A name that was typed counts, also without the button beside it
+		if (asking && typed.trim()) student.rename(typed);
 		const root = document.documentElement;
 		const scene = scenery.element();
 		const hero = document.querySelector('.hero-art');
@@ -110,6 +134,7 @@
 	function onkeydown(e: KeyboardEvent) {
 		// The shortcuts of the page, such as search, wait until the reader is in
 		e.stopPropagation();
+		if ((e.target as Element).matches('input:not([type="radio"], [type="checkbox"])')) return;
 		const down =
 			['PageDown', 'End'].includes(e.key) ||
 			(['ArrowDown', ' '].includes(e.key) && e.target === dialog);
@@ -147,7 +172,7 @@
 		void enter();
 	}}
 >
-	<Scenery bind:this={scenery} play landed={leaving} flying={leaving} />
+	<Scenery bind:this={scenery} play words={robSays} landed={leaving} flying={leaving} />
 	<div class="panel">
 		<div>
 			<h1 id="welcome">
@@ -167,6 +192,35 @@
 			</div>
 		</div>
 		<div class="choices">
+			<div class="who" class:waiting={!student.ready}>
+				{#if asking}
+					<NameForm
+						label="What is your name?"
+						note="Rob the Robot would like to know. It is saved in this browser only."
+						bind:value={typed}
+						onsave={(name: string) => {
+							student.rename(name);
+							met = true;
+							renaming = false;
+							goIn.focus();
+						}}
+					/>
+				{:else}
+					<p class="hello" role="status">{hello}, {student.name}.</p>
+					<button
+						type="button"
+						class="btn quiet icon-only"
+						aria-label="Change your name"
+						title="Change your name"
+						onclick={() => {
+							typed = student.name;
+							renaming = true;
+						}}
+					>
+						<Pencil size={18} aria-hidden="true" />
+					</button>
+				{/if}
+			</div>
 			<fieldset>
 				<legend>Choose a theme</legend>
 				<div class="themes">
@@ -233,7 +287,7 @@
 				</label>
 			</div>
 			<div class="go">
-				<button type="button" class="btn primary enter" onclick={enter}>
+				<button type="button" class="btn primary enter" bind:this={goIn} onclick={enter}>
 					Enter the study guide <ArrowRight size={20} aria-hidden="true" />
 				</button>
 				<p class="later">You can change these later in the top bar and side menu.</p>
@@ -344,6 +398,28 @@
 		display: grid;
 		gap: var(--space-4);
 		padding-top: var(--space-2);
+	}
+
+	/* As tall as the name box, so that nothing below it moves */
+	.who {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 100px;
+	}
+
+	/* Until it is known if there is a saved name */
+	.waiting {
+		visibility: hidden;
+	}
+
+	.hello {
+		min-width: 0;
+		overflow-wrap: anywhere;
+		font-family: var(--font-head);
+		font-size: var(--text-section);
+		font-weight: 700;
+		line-height: 1.2;
 	}
 
 	fieldset {
@@ -687,6 +763,10 @@
 
 		.choices > :nth-child(3) {
 			animation-delay: 1340ms;
+		}
+
+		.choices > :nth-child(4) {
+			animation-delay: 1450ms;
 		}
 
 		.cue {

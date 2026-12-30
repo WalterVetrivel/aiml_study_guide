@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const MAIN_TESTS = [
 	'**/games.e2e.ts',
 	'**/interactions.e2e.ts',
+	'**/name.e2e.ts',
 	'**/navigation.e2e.ts',
 	'**/progress.e2e.ts',
 	'**/splash.e2e.ts'

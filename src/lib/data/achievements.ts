@@ -15,6 +15,7 @@ import {
 	Gamepad2,
 	GraduationCap,
 	Heart,
+	HeartHandshake,
 	Lightbulb,
 	Mountain,
 	RefreshCw,
@@ -217,10 +218,18 @@ export const achievements: Achievement[] = [
 	{
 		id: 'pats',
 		title: 'Good robot',
-		how: 'You tapped the vacuum cleaner 10 times.',
+		how: 'You tapped Rob the Robot 10 times.',
 		group: 'Hidden',
 		icon: Heart,
 		count: (f) => upTo(f.pats, 10)
+	},
+	{
+		id: 'pats-100',
+		title: 'Positive reinforcement',
+		how: 'You tapped Rob the Robot 100 times.',
+		group: 'Hidden',
+		icon: HeartHandshake,
+		count: (f) => upTo(f.pats, 100)
 	}
 ];
 
