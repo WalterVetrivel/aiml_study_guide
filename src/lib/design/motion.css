@@ -133,6 +133,11 @@ label:hover .lucide-moon {
 	translate: calc(8px * var(--move)) 0;
 }
 
+/* What is at the right end keeps its distance from the edge. An arrow still has its own small move. */
+:is(.nudge:hover, .active > .nudge) > :is(svg:not(:first-child), .status) {
+	translate: none;
+}
+
 /*
  * Cards that can be clicked get a border under the pointer. On .clickable the
  * whole card is the target, on .opens only its head. It is an outline inside the

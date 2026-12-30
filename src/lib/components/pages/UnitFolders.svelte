@@ -221,7 +221,7 @@
 		align-items: center;
 		gap: var(--space-2);
 		min-height: 44px;
-		padding: var(--space-1) var(--space-2);
+		padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
 		font-weight: 500;
 		line-height: 1.3;
 		text-decoration: none;
