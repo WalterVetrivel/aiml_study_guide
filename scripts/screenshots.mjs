@@ -23,6 +23,7 @@ const PAGES = [
 	'/games/city-courier',
 	'/games/stick-detective',
 	'/games/dont-get-fired',
+	'/games/orchard-duel',
 	'/glossary',
 	'/labs',
 	'/questions',

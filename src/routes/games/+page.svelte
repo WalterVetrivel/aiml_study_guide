@@ -153,7 +153,7 @@
 
 	.page > ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
 		gap: var(--space-4);
 		margin: 0;
 		padding: 0;

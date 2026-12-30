@@ -1,6 +1,7 @@
 <script lang="ts">
 	/** The picture of a game on its card, 320 by 180. Decorative: the card has the name. */
 	import type { GameId } from '../games';
+	import Mango from './Mango.svelte';
 	import Office from './Office.svelte';
 	import Robot from './Robot.svelte';
 	import Room from './Room.svelte';
@@ -74,6 +75,23 @@
 			<g class="detective"><StickFigure detective pose="step" /></g>
 		</g>
 		<g transform="translate(262,34) scale(0.62)"><Samosa count={1} /></g>
+	{:else if game === 'orchard-duel'}
+		<rect class="sky" width="320" height="180" /><circle class="sun" cx="40" cy="36" r="17" />
+		<path class="block-0" d="M0 128Q90 88 180 118T320 104V180H0z" />
+		<path class="trunk" d="M146 162Q156 120 150 84L118 58M152 108Q168 88 204 60M152 92V44" />
+		<g class="crown">
+			<circle cx="112" cy="52" r="36" /><circle cx="160" cy="36" r="38" />
+			<circle cx="208" cy="54" r="35" />
+		</g>
+		<path class="trunk thin" d="M152 100L118 58M152 108L204 60M152 92V38" />
+		<rect class="grass" y="156" width="320" height="24" />
+		{#each [[104, 74], [156, 66], [212, 78]] as [x, y], i (x)}
+			<g transform={`translate(${x},${y})`}><g class={`fruit p${i}`}><Mango /></g></g>
+		{/each}
+		<g transform="translate(66,170) scale(0.95)">
+			<g class="detective"><StickFigure pose="wave" /></g>
+		</g>
+		<g transform="translate(258,152) scale(0.95)"><Robot mood="thinking" facing="left" /></g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -127,6 +145,18 @@
 	.wall {
 		fill: var(--second-tint);
 	}
+	.trunk {
+		fill: none;
+		stroke: var(--art-wood-dark);
+		stroke-linecap: round;
+		stroke-width: 16;
+	}
+	.thin {
+		stroke-width: 7;
+	}
+	.crown {
+		fill: var(--art-leaf);
+	}
 	.floor {
 		fill: var(--surface-muted);
 	}
@@ -141,6 +171,10 @@
 		}
 		:global([data-motion='full']) .detective {
 			animation: look 2.4s ease-in-out infinite alternate;
+		}
+		:global([data-motion='full']) .fruit {
+			transform-origin: 0 -22px;
+			animation: swing 1.6s ease-in-out infinite alternate;
 		}
 		:global([data-motion='full']) .person {
 			animation: sway 1.8s ease-in-out infinite alternate;
@@ -183,6 +217,14 @@
 		}
 		to {
 			transform: rotate(2deg);
+		}
+	}
+	@keyframes swing {
+		from {
+			transform: rotate(-9deg);
+		}
+		to {
+			transform: rotate(9deg);
 		}
 	}
 	@keyframes tremble {

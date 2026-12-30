@@ -47,6 +47,8 @@ const pages = [
 	'/games/stick-detective?level=1',
 	'/games/dont-get-fired',
 	'/games/dont-get-fired?level=1',
+	'/games/orchard-duel',
+	'/games/orchard-duel?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

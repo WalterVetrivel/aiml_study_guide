@@ -1,5 +1,6 @@
 /** The mini-games, in order. The Games page and the badges read from this file. */
-export type GameId = 'dust-duty' | 'city-courier' | 'stick-detective' | 'dont-get-fired';
+export type GameId =
+	'dust-duty' | 'city-courier' | 'stick-detective' | 'dont-get-fired' | 'orchard-duel';
 
 export interface Game {
 	id: GameId;
@@ -47,6 +48,14 @@ export const games: Game[] = [
 		topics: ['t18', 't19', 't25', 't28', 't30', 't32', 't33', 't38'],
 		badge: 'Star analyst',
 		levels: ['New job', 'No labels', 'Costly mistakes', 'Bad models']
+	},
+	{
+		id: 'orchard-duel',
+		title: 'Orchard Duel',
+		summary: 'Pick mangoes against a clever robot, and cut the branches that cannot help you.',
+		topics: ['t06'],
+		badge: 'Game tree master',
+		levels: ['First climb', 'Think ahead', 'The saw', 'Two players', 'Best first']
 	}
 ];
 

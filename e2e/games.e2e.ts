@@ -28,7 +28,7 @@ test('the Games page goes on with the last game, and counts the stars', async ({
 	);
 	await open(page, '/games');
 	const main = page.getByRole('main');
-	await expect(main.getByText('7 of 51 stars')).toBeVisible();
+	await expect(main.getByText('7 of 66 stars')).toBeVisible();
 	await expect(main.getByText('5 of 15 stars')).toBeVisible();
 	await main.getByRole('link', { name: 'Continue Stick Detective', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Level 2' })).toBeVisible();
@@ -339,4 +339,80 @@ test('on a phone, the office and every answer are on the screen together', async
 		await page.getByRole('button', { name, exact: true }).press('Enter');
 	}
 	await expect(page.getByRole('button', { name: 'Next task' })).toBeInViewport({ ratio: 0.99 });
+});
+
+/** Presses the buttons in this order, with the keyboard */
+async function pressAll(page: Page, names: (string | RegExp)[]) {
+	for (const name of names) await page.getByRole('button', { name, exact: true }).press('Enter');
+}
+
+test('Orchard Duel: the largest numbers lose to the robot, and minimax wins', async ({ page }) => {
+	await level(page, 1, 'orchard-duel');
+	const climb = (branches: string[]) =>
+		pressAll(
+			page,
+			branches.flatMap((id, i) => [`Branch ${id}`, i < 2 ? 'Next tree' : 'Finish'])
+		);
+	await climb(['C', 'B', 'A']);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await climb(['B', 'A', 'B']);
+	await pressAll(page, ['4', 'Next puzzle', /^You are MAX, and you want the largest/]);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Orchard Duel: a branch and its end can be tapped on the tree', async ({ page }) => {
+	await level(page, 2, 'orchard-duel');
+	const tree = page.getByRole('img', { name: /^Tree/ });
+	await tree.getByText('A', { exact: true }).click();
+	await expect(page.getByText('The robot chose branch C.')).toBeVisible();
+	await tree.getByText('7', { exact: true }).click();
+	await expect(page.getByText('You get 7 mangoes, and the robot gets 3.')).toBeVisible();
+});
+
+test('Orchard Duel: wrong cuts use up the time, and the right ones win', async ({ page }) => {
+	await level(page, 3, 'orchard-duel');
+	const cut = 'Cut the rest';
+	await pressAll(
+		page,
+		Array.from({ length: 8 }, () => cut)
+	);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await pressAll(page, ['Check A2', 'Check A3', 'Check B', cut, 'Check C', 'Check C2', 'Check C3']);
+	await pressAll(page, ['Next tree', 'Check A2', 'Check A3', 'Check B', 'Check B2', cut]);
+	await pressAll(page, ['Check C', cut, 'Finish', /^B is worth 4 or less/, 'Next puzzle']);
+	await pressAll(page, [/^It gives the same answer/, 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Orchard Duel: the best branches first win the last level with the badge', async ({
+	page
+}) => {
+	await level(page, 5, 'orchard-duel');
+	const cut = 'Cut the rest';
+	await pressAll(page, ['C: about 8', 'B: about 5', 'Check C2', 'Check C3', 'Check B', cut]);
+	await pressAll(page, ['Check A', cut, 'Next tree', 'B: about 7', 'C: about 6', 'Check B2']);
+	await pressAll(page, ['Check B3', 'Check C', cut, 'Check A', cut, 'Finish']);
+	await pressAll(page, ['The best moves first', 'Next puzzle', 'Search twice as deep']);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Game tree master')).toBeVisible();
+});
+
+test('on a phone, the tree and the buttons are on the screen together', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	for (const [number, button] of [
+		// The last level first, because its saved stars open the others too
+		[5, 'C: about 8'],
+		[3, 'Cut the rest'],
+		[1, 'Branch C']
+	] as const) {
+		await level(page, number, 'orchard-duel');
+		await expect(page.getByRole('img', { name: /^Tree/ })).toBeInViewport({ ratio: 0.99 });
+		await expect(page.getByRole('button', { name: button })).toBeInViewport({ ratio: 0.99 });
+	}
 });

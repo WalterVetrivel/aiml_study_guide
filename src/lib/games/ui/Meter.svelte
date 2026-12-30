@@ -2,6 +2,7 @@
 	/** Something that runs out, or a target that fills up: battery, time, trust or money */
 	import {
 		BatteryMedium,
+		Bot,
 		Clock,
 		Coins,
 		Handshake,
@@ -11,7 +12,7 @@
 	} from '@lucide/svelte';
 
 	interface Props {
-		kind: 'battery' | 'time' | 'trust' | 'money' | 'score' | 'parcels' | 'coins';
+		kind: 'battery' | 'time' | 'trust' | 'money' | 'score' | 'parcels' | 'coins' | 'robot';
 		label: string;
 		value: number;
 		max: number;
@@ -27,11 +28,14 @@
 		money: IndianRupee,
 		score: Trophy,
 		parcels: Package,
-		coins: Coins
+		coins: Coins,
+		robot: Bot
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));
-	const low = $derived(!['score', 'money', 'parcels', 'coins'].includes(kind) && share <= 0.25);
+	const low = $derived(
+		!['score', 'money', 'parcels', 'coins', 'robot'].includes(kind) && share <= 0.25
+	);
 </script>
 
 <div class={['meter', { low }]}>
