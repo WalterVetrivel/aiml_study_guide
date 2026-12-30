@@ -1,14 +1,20 @@
 <script lang="ts">
 	/** Something that runs out, or a target that fills up: battery, time, trust or money */
 	import {
+		AlarmClock,
 		BatteryMedium,
 		Bot,
+		CalendarDays,
+		CircleQuestionMark,
 		Clock,
 		Coins,
+		Dices,
 		DoorOpen,
 		Flashlight,
+		Footprints,
 		Handshake,
 		IndianRupee,
+		Mountain,
 		MousePointerClick,
 		Package,
 		Signpost,
@@ -30,7 +36,13 @@
 			| 'clashes'
 			| 'light'
 			| 'boards'
-			| 'rooms';
+			| 'rooms'
+			| 'steps'
+			| 'height'
+			| 'questions'
+			| 'mystery'
+			| 'late'
+			| 'days';
 		label: string;
 		value: number;
 		max: number;
@@ -52,12 +64,19 @@
 		clashes: TriangleAlert,
 		light: Flashlight,
 		boards: Signpost,
-		rooms: DoorOpen
+		rooms: DoorOpen,
+		steps: Footprints,
+		height: Mountain,
+		questions: CircleQuestionMark,
+		mystery: Dices,
+		late: AlarmClock,
+		days: CalendarDays
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));
 	const low = $derived(
-		['battery', 'time', 'trust', 'moves', 'light'].includes(kind) && share <= 0.25
+		['battery', 'time', 'trust', 'moves', 'light', 'steps', 'questions'].includes(kind) &&
+			share <= 0.25
 	);
 </script>
 

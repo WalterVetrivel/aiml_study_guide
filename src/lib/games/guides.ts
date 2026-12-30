@@ -7,6 +7,9 @@ import { guide as caveOfClues } from './cave-of-clues/guide';
 import { guide as cityCourier } from './city-courier/guide';
 import { guide as dontGetFired } from './dont-get-fired/guide';
 import { guide as dustDuty } from './dust-duty/guide';
+import { guide as foggyValley } from './foggy-valley/guide';
+import { guide as twentyQuestions } from './twenty-questions/guide';
+import { guide as pizzaHubs } from './pizza-hubs/guide';
 import type { GameId } from './games';
 import { guide as orchardDuel } from './orchard-duel/guide';
 import { guide as stickDetective } from './stick-detective/guide';
@@ -44,5 +47,8 @@ export const guides: Record<GameId, Guide> = {
 	'dont-get-fired': dontGetFired,
 	'orchard-duel': orchardDuel,
 	'timetable-tamer': timetableTamer,
-	'cave-of-clues': caveOfClues
+	'cave-of-clues': caveOfClues,
+	'foggy-valley': foggyValley,
+	'twenty-questions': twentyQuestions,
+	'pizza-hubs': pizzaHubs
 };

@@ -145,6 +145,8 @@
 	--art-road-line: #f3efe2;
 	--art-ground: #cfe0b8;
 	--art-alarm: #d43d2f;
+	--art-fog: #e6ebf0;
+	--art-pink: #f0a8a4;
 
 	/* Borders, corners and shadows */
 	--border: 1px solid var(--line);
@@ -234,6 +236,7 @@
 	--art-outline: #120d16;
 	--art-road: #333a49;
 	--art-road-line: #b9b4a4;
+	--art-fog: #39424e;
 	--art-ground: #24361f;
 	--art-water: #2f6f9f;
 

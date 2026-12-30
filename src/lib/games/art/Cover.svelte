@@ -1,11 +1,16 @@
 <script lang="ts">
 	/** The picture of a game on its card, 320 by 180. Decorative: the card has the name. */
 	import type { GameId } from '../games';
+	import Animal from './Animal.svelte';
 	import Beast from './Beast.svelte';
+	import Camp from './Camp.svelte';
 	import CaveSign from './CaveSign.svelte';
 	import Explorer from './Explorer.svelte';
+	import Hiker from './Hiker.svelte';
+	import House from './House.svelte';
 	import Mango from './Mango.svelte';
 	import Office from './Office.svelte';
+	import Pizza from './Pizza.svelte';
 	import Robot from './Robot.svelte';
 	import Room from './Room.svelte';
 	import Samosa from './Samosa.svelte';
@@ -142,6 +147,37 @@
 		<g transform="translate(66,168) scale(1.05)">
 			<g class="lamplight detective"><Explorer pose="step" /></g>
 		</g>
+	{:else if game === 'foggy-valley'}
+		<rect class="sky" width="320" height="180" /><circle class="sun" cx="270" cy="36" r="17" />
+		<path class="block-1" d="M150 180L236 44L290 120L320 92V180z" />
+		<path class="grass" d="M0 58Q70 72 120 118T230 160T320 138V180H0z" />
+		<g transform="translate(250,160) scale(0.72)"><Camp /></g>
+		<g class="mist">
+			<circle cx="166" cy="152" r="26" /><circle cx="200" cy="164" r="30" />
+			<circle cx="240" cy="174" r="26" /><circle cx="296" cy="168" r="28" />
+			<circle cx="150" cy="176" r="26" />
+		</g>
+		<g transform="translate(62,80) scale(0.68)"><g class="detective"><Hiker pose="step" /></g></g>
+	{:else if game === 'twenty-questions'}
+		<rect class="wall" width="320" height="180" />
+		<g transform="translate(62,42) scale(0.72)"><Animal name="cow" /></g>
+		<g transform="translate(260,44) scale(0.72)"><Animal name="parrot" /></g>
+		<g transform="translate(50,136) scale(0.72)"><Animal name="penguin" /></g>
+		<g transform="translate(268,136) scale(0.72)"><Animal name="lion" /></g>
+		<g class="card">
+			<rect class="ask" x="110" y="24" width="100" height="126" rx="10" />
+			<text x="160" y="124" text-anchor="middle">?</text>
+		</g>
+	{:else if game === 'pizza-hubs'}
+		<rect class="town" width="320" height="180" />
+		<path class="street" d="M-10 96H330M112 -10V190M236 -10V190" />
+		{#each [[40, 40], [84, 132], [46, 140], [150, 36], [282, 40], [276, 136], [206, 146]] as [x, y], i (i)}
+			<path class="route" d={`M${x} ${y}L160 94`} />
+		{/each}
+		{#each [[40, 40], [84, 132], [46, 140], [150, 36], [282, 40], [276, 136], [206, 146]] as [x, y], i (i)}
+			<g transform={`translate(${x},${y}) scale(1.5)`}><House hub={i % 3} /></g>
+		{/each}
+		<g transform="translate(160,94) scale(2.5)"><g class="card"><Pizza /></g></g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -221,6 +257,29 @@
 		--ink: var(--art-white);
 		--surface: var(--art-outline);
 	}
+	.ask {
+		fill: var(--second-strong);
+	}
+	text {
+		fill: var(--on-strong);
+		font-size: 100px;
+		font-weight: 700;
+	}
+	.town {
+		fill: var(--art-ground);
+	}
+	.street {
+		stroke: var(--art-metal);
+		stroke-width: 12;
+		opacity: 0.5;
+	}
+	.route {
+		stroke: var(--ink);
+		stroke-width: 2.5;
+	}
+	.mist {
+		fill: var(--art-fog);
+	}
 	.hide {
 		fill: var(--second-strong);
 	}
@@ -274,6 +333,9 @@
 		:global([data-motion='full']) .card {
 			animation: bounce 900ms ease-in-out infinite alternate;
 		}
+		:global([data-motion='full']) .mist {
+			animation: drift 3.4s ease-in-out infinite alternate;
+		}
 		:global([data-motion='full']) .p1 {
 			animation-delay: -600ms;
 		}
@@ -291,6 +353,11 @@
 	@keyframes pass {
 		to {
 			transform: translateX(-32px);
+		}
+	}
+	@keyframes drift {
+		to {
+			transform: translateX(-16px);
 		}
 	}
 	@keyframes bounce {

@@ -14,6 +14,22 @@ export type BeastMood = 'grumpy' | 'angry' | 'worried' | 'happy';
 export type Sign =
 	'pit' | 'maybe' | 'board' | 'safe' | 'gem' | 'breeze' | 'smell' | 'note' | 'monster' | 'asleep';
 
+/** The animals of Twenty Questions */
+export type AnimalName =
+	| 'cow'
+	| 'goat'
+	| 'lion'
+	| 'cat'
+	| 'rabbit'
+	| 'bat'
+	| 'parrot'
+	| 'eagle'
+	| 'penguin'
+	| 'fish'
+	| 'snake'
+	| 'crocodile'
+	| 'frog';
+
 export type Mood = 'calm' | 'happy' | 'angry' | 'worried' | 'thinking';
 export type Verdict = 'approved' | 'rejected';
 
