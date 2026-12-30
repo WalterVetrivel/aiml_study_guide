@@ -39,6 +39,3 @@ export const unitLinks = (slug: string): ExtraLink[] => [
 export const progressLink: ExtraLink = { path: '/progress', label: 'Your progress', icon: Trophy };
 export const labsLink: ExtraLink = { path: '/labs', label: 'Lab exercises', icon: FlaskConical };
 export const aboutLink: ExtraLink = { path: '/about', label: 'About this guide', icon: Info };
-
-/** All of them, in the order of the footer */
-export const extraLinks: ExtraLink[] = [...studyTools, labsLink, progressLink, aboutLink];

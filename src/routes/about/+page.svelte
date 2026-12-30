@@ -3,6 +3,8 @@
 	import { ExternalLink, TriangleAlert } from '@lucide/svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import { toc } from '#lib/components/layout/toc.svelte';
+	import SocialIcon from '#lib/components/ui/SocialIcon.svelte';
+	import { profiles } from '#lib/data/author';
 	import { href } from '#lib/paths';
 	import photo from './walter-vetrivel.webp';
 	import { BOOKS, SITE_NAME } from '#lib/data/nav';
@@ -66,26 +68,19 @@
 					{@render external(
 						'https://www.linkedin.com/showcase/cse-kiot/posts/',
 						'Department of Computer Science and Engineering'
-					)},
+					)}
+				</p>
+				<p>
 					{@render external('https://kiot.ac.in', 'Knowledge Institute of Technology, Salem')}
 				</p>
 				<div class="profiles">
-					<a
-						class="btn"
-						href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						LinkedIn <ExternalLink size={18} aria-hidden="true" />
-					</a>
-					<a
-						class="btn"
-						href="https://github.com/WalterVetrivel/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						GitHub <ExternalLink size={18} aria-hidden="true" />
-					</a>
+					{#each profiles as { id, name, url } (id)}
+						<a class="btn" href={url} target="_blank" rel="noopener noreferrer">
+							<SocialIcon name={id} size={20} />
+							{name}
+							<ExternalLink size={16} aria-hidden="true" />
+						</a>
+					{/each}
 				</div>
 			</div>
 		</div>
