@@ -31,8 +31,8 @@ test('the Games page goes on with the last game, and counts the stars and badges
 	await open(page, '/games');
 	const main = page.getByRole('main');
 	const panel = page.getByRole('complementary', { name: 'Your stars and badges' });
-	await expect(panel.getByText('10 of 81')).toBeVisible();
-	await expect(panel.getByText('1 of 6')).toBeVisible();
+	await expect(panel.getByText('10 of 96')).toBeVisible();
+	await expect(panel.getByText('1 of 7')).toBeVisible();
 	await expect(panel.getByText('Agent designer')).toBeVisible();
 	await expect(main.getByText('8 of 15 stars')).toBeVisible();
 	await main.getByRole('link', { name: 'Continue Stick Detective', exact: true }).click();
@@ -43,7 +43,7 @@ test('the stars and badges stay beside the games, and are below them on a phone'
 	page
 }) => {
 	const panel = page.getByRole('complementary', { name: 'Your stars and badges' });
-	const lastGame = page.getByRole('link', { name: 'Play Timetable Tamer' });
+	const lastGame = page.getByRole('link', { name: 'Play Cave of Clues' });
 	await page.setViewportSize({ width: 1500, height: 700 });
 	await open(page, '/games');
 	await lastGame.scrollIntoViewIfNeeded();
@@ -505,6 +505,90 @@ test('on a phone, the timetable and the classes are on the screen together', asy
 		await expect(page.getByRole('table')).toBeInViewport({ ratio: 0.99 });
 		await expect(page.getByRole('button', { name: last })).toBeInViewport({ ratio: 0.99 });
 	}
+});
+
+/** Walks with the arrow keys, such as "URR" */
+async function walk(page: Page, path: string) {
+	const keys = { U: 'ArrowUp', D: 'ArrowDown', L: 'ArrowLeft', R: 'ArrowRight' };
+	for (const step of path) await page.keyboard.press(keys[step as keyof typeof keys]);
+}
+
+test('Cave of Clues: a guess ends in a pit, and the quiet rooms lead to the gem', async ({
+	page
+}) => {
+	await level(page, 1, 'cave-of-clues');
+	await walk(page, 'URR');
+	await expect(page.getByText('Nothing proved that room 7 was safe.')).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await walk(page, 'U');
+	await expect(page.getByText('Room 5 has no breeze, so ¬P1 ∧ ¬P6.')).toBeVisible();
+	await pressAll(page, ['Room 1', 'Safe']);
+	await expect(page.getByText('Proved: ¬P1.')).toBeVisible();
+	await walk(page, 'URRR');
+	await pressAll(page, ['Room 6 has no pit', 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Cave of Clues: a claim needs a proof, and every pit gets a board', async ({ page }) => {
+	await level(page, 2, 'cave-of-clues');
+	await walk(page, 'R');
+	await pressAll(page, ['Room 11', 'Pit']);
+	await expect(page.getByText('You cannot prove that yet.')).toBeVisible();
+	await expect(page.getByText('13 min')).toBeVisible();
+	await walk(page, 'U');
+	await walk(page, 'L');
+	await pressAll(page, ['Room 11', 'Pit']);
+	await expect(page.getByText('1 of 3')).toBeVisible();
+	await walk(page, 'RURR');
+	await expect(page.getByText('Now put a board at every pit.')).toBeVisible();
+	await pressAll(page, ['Room 7', 'Pit', 'Room 8', 'Pit', 'P7', 'Next puzzle']);
+	await pressAll(page, ['Both rooms have a pit', 'See your result']);
+	await expect(page.getByRole('img', { name: '2 of 3 stars' })).toBeVisible();
+});
+
+test('Cave of Clues: the notes prove what the breezes cannot', async ({ page }) => {
+	await level(page, 3, 'cave-of-clues');
+	await walk(page, 'RLUU');
+	await pressAll(page, ['Room 2', 'Pit']);
+	await walk(page, 'DR');
+	await pressAll(page, ['Room 7', 'Safe']);
+	await expect(page.getByText('Proved: ¬P7.')).toBeVisible();
+	await walk(page, 'R');
+	await expect(page.getByText('The note on the wall says P3 → ¬P2.')).toBeVisible();
+	await walk(page, 'UR');
+	await pressAll(page, ['Modus ponens', 'Next puzzle', /^Nothing, because/, 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Cave of Clues: the samosa must land in the room of the monster', async ({ page }) => {
+	await level(page, 4, 'cave-of-clues');
+	await walk(page, 'U');
+	await pressAll(page, ['Room 6', 'Samosa']);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await walk(page, 'RUL');
+	await pressAll(page, ['Room 1', 'Samosa']);
+	await expect(page.getByText('The monster in room 1 is happy')).toBeVisible();
+	await walk(page, 'URRR');
+	await pressAll(page, ['¬M6 ∧ ¬M11', 'Next puzzle', 'None of them', 'See your result']);
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Cave of Clues: the small maps show every cave that fits', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await level(page, 5, 'cave-of-clues');
+	await expect(page.getByRole('button', { name: 'Down' })).toBeInViewport({ ratio: 0.99 });
+	await walk(page, 'UDRUDRR');
+	await expect(page.getByRole('heading', { name: '2 caves fit your clues' })).toBeInViewport();
+	await expect(page.getByText('P1, P2, P15')).toBeVisible();
+	await walk(page, 'LU');
+	await expect(page.getByRole('heading', { name: '1 cave fits your clues' })).toBeVisible();
+	await walk(page, 'DRRU');
+	await pressAll(page, [/^Room 8 may/, 'Next puzzle', /every row where/, 'See your result']);
+	await expect(page.getByText('Your badge: Logic explorer')).toBeVisible();
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
 });
 
 test('How to play turns its pages, and gives the focus back when it closes', async ({ page }) => {

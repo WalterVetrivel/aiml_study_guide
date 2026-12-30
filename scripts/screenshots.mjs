@@ -25,6 +25,7 @@ const PAGES = [
 	'/games/dont-get-fired',
 	'/games/orchard-duel',
 	'/games/timetable-tamer',
+	'/games/cave-of-clues',
 	'/glossary',
 	'/labs',
 	'/questions',

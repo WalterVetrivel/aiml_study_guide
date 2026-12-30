@@ -10,6 +10,10 @@ export type Tone = 'plain' | 'match' | 'out' | 'guilty';
 /** The timetable monster of Timetable Tamer */
 export type BeastMood = 'grumpy' | 'angry' | 'worried' | 'happy';
 
+/** What a room of Cave of Clues can show */
+export type Sign =
+	'pit' | 'maybe' | 'board' | 'safe' | 'gem' | 'breeze' | 'smell' | 'note' | 'monster' | 'asleep';
+
 export type Mood = 'calm' | 'happy' | 'angry' | 'worried' | 'thinking';
 export type Verdict = 'approved' | 'rejected';
 

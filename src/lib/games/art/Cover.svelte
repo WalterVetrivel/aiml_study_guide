@@ -2,6 +2,8 @@
 	/** The picture of a game on its card, 320 by 180. Decorative: the card has the name. */
 	import type { GameId } from '../games';
 	import Beast from './Beast.svelte';
+	import CaveSign from './CaveSign.svelte';
+	import Explorer from './Explorer.svelte';
 	import Mango from './Mango.svelte';
 	import Office from './Office.svelte';
 	import Robot from './Robot.svelte';
@@ -126,6 +128,20 @@
 		<g transform="translate(74,170) scale(1.15)">
 			<g class="detective"><StickFigure pose="wave" /></g>
 		</g>
+	{:else if game === 'cave-of-clues'}
+		<rect class="rock" width="320" height="180" />
+		<path class="dark" d="M0 180V70Q20 14 90 26Q150 -8 214 20Q300 10 320 76V180z" />
+		<path class="beam" d="M92 74L320 30V168H92z" />
+		<path class="rock" d="M120 0l12 34l12 -34zM196 0l9 26l9 -26zM268 0l13 40l13 -40z" />
+		<rect class="rock" y="156" width="320" height="24" />
+		<g transform="translate(168,150) scale(0.95)"><CaveSign sign="pit" /></g>
+		<g class="card"><g transform="translate(236,104) scale(1.15)"><CaveSign sign="gem" /></g></g>
+		<g transform="translate(286,136) scale(0.8)">
+			<g class="caught"><CaveSign sign="monster" /></g>
+		</g>
+		<g transform="translate(66,168) scale(1.05)">
+			<g class="lamplight detective"><Explorer pose="step" /></g>
+		</g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -190,6 +206,20 @@
 	}
 	.crown {
 		fill: var(--art-leaf);
+	}
+	.rock {
+		fill: var(--art-metal-dark);
+	}
+	.dark {
+		fill: var(--art-outline);
+	}
+	.beam {
+		fill: var(--art-lamp);
+		opacity: 0.28;
+	}
+	.lamplight {
+		--ink: var(--art-white);
+		--surface: var(--art-outline);
 	}
 	.hide {
 		fill: var(--second-strong);

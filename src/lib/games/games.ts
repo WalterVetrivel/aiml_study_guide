@@ -5,7 +5,8 @@ export type GameId =
 	| 'stick-detective'
 	| 'dont-get-fired'
 	| 'orchard-duel'
-	| 'timetable-tamer';
+	| 'timetable-tamer'
+	| 'cave-of-clues';
 
 export interface Game {
 	id: GameId;
@@ -69,6 +70,14 @@ export const games: Game[] = [
 		topics: ['t07', 't08'],
 		badge: 'Constraint master',
 		levels: ['First timetable', 'Take it back', 'Look ahead', 'Busy day', 'Quick repair']
+	},
+	{
+		id: 'cave-of-clues',
+		title: 'Cave of Clues',
+		summary: 'Use logic to prove which rooms are safe, and find the gem before the light goes out.',
+		topics: ['t10'],
+		badge: 'Logic explorer',
+		levels: ['Quiet rooms', 'Warning boards', 'Notes on the wall', 'Hungry monster', 'Every cave']
 	}
 ];
 
