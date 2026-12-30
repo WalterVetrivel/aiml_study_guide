@@ -141,6 +141,11 @@
 		padding: var(--space-4) 0 var(--space-6);
 	}
 
+	/* As wide as the text of a topic page */
+	article {
+		max-width: none;
+	}
+
 	aside {
 		position: sticky;
 		top: calc(var(--topbar-height) + var(--space-4));

@@ -182,7 +182,6 @@
 		min-height: 44px;
 		margin: 0 -10px;
 		padding: 6px 10px;
-		border-radius: var(--radius);
 		text-decoration: none;
 	}
 

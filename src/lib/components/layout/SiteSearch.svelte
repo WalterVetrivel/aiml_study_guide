@@ -352,7 +352,6 @@
 		gap: var(--space-3);
 		padding: var(--space-2) var(--space-3);
 		border: 1px solid transparent;
-		border-radius: var(--radius);
 		color: var(--ink);
 		text-decoration: none;
 	}

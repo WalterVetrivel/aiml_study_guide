@@ -106,7 +106,6 @@
 	.line > :global(.marker) {
 		margin-left: -1px;
 		border-left: 3px solid var(--second-ink);
-		border-radius: var(--radius);
 	}
 
 	/* The letters share the height of the window, so all of them stay in view */
@@ -133,7 +132,6 @@
 		justify-content: space-between;
 		gap: var(--space-2);
 		padding: 0 10px 0 18px;
-		border-radius: 0 var(--radius) var(--radius) 0;
 		color: var(--ink-muted);
 		font-size: 0.9375rem;
 		font-weight: 500;

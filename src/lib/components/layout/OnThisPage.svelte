@@ -124,7 +124,6 @@
 	.line > :global(.marker) {
 		margin-left: -1px;
 		border-left: 3px solid var(--tone);
-		border-radius: var(--radius);
 	}
 
 	ul {
@@ -140,7 +139,6 @@
 		gap: 10px;
 		min-height: 40px;
 		padding: 7px 10px 7px 18px;
-		border-radius: 0 var(--radius) var(--radius) 0;
 		color: var(--ink-muted);
 		font-size: 0.9375rem;
 		line-height: 1.35;

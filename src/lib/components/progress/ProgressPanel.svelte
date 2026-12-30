@@ -1,7 +1,7 @@
 <script lang="ts">
-	/** Topics cleared, unit by unit, and what to study next. The head of the progress page, and on the home page. */
+	/** Topics cleared, unit by unit, and what to study next. The head of the progress page. */
 	import type { Snippet } from 'svelte';
-	import { ArrowRight, GraduationCap } from '@lucide/svelte';
+	import { GraduationCap } from '@lucide/svelte';
 	import { achievements } from '#lib/data/achievements';
 	import { topicPath, topics } from '#lib/data/nav';
 	import { sitePages } from '#lib/data/sitePages';
@@ -13,11 +13,9 @@
 	interface Props {
 		/** The heading */
 		children: Snippet;
-		/** Link to the progress page */
-		link?: boolean;
 	}
 
-	let { children, link = false }: Props = $props();
+	let { children }: Props = $props();
 </script>
 
 <div class="panel">
@@ -33,11 +31,6 @@
 				<a class="btn" href={href(topicPath(study.next))}>
 					<GraduationCap size={18} aria-hidden="true" />
 					<span><span class="up">Next:</span> {study.next.title}</span>
-				</a>
-			{/if}
-			{#if link}
-				<a class="more" href={href('/progress')}>
-					See all your progress <ArrowRight size={18} aria-hidden="true" />
 				</a>
 			{/if}
 		</div>
@@ -87,15 +80,6 @@
 		font-family: var(--font-head);
 		font-size: var(--text-page);
 		line-height: 1.15;
-	}
-
-	.more {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 44px;
-		color: inherit;
-		font-weight: 500;
 	}
 
 	.panel a:focus-visible {

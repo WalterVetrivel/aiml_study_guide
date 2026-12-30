@@ -222,7 +222,6 @@
 		gap: var(--space-2);
 		min-height: 44px;
 		padding: var(--space-1) var(--space-2);
-		border-radius: var(--radius);
 		font-weight: 500;
 		line-height: 1.3;
 		text-decoration: none;
