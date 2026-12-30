@@ -58,7 +58,7 @@
 				/>{/if}
 		</button>
 		<a class="btn quiet" href={href(gamePath(game))} data-sveltekit-noscroll>
-			<List size={20} aria-hidden="true" /> Levels
+			<List size={20} aria-hidden="true" /> <span class="levels">Levels</span>
 		</a>
 	</header>
 	<div class="picture">
@@ -120,6 +120,25 @@
 	.message {
 		min-height: 1.6em;
 		margin: 0;
+	}
+
+	/* On a phone, the title needs the room */
+	@media (max-width: 479px) {
+		header .btn {
+			padding: var(--space-2);
+		}
+		.levels {
+			position: absolute;
+			overflow: hidden;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
+		}
+		a.btn {
+			position: relative;
+			justify-content: center;
+			min-width: 44px;
+		}
 	}
 
 	@media (min-width: 900px) {

@@ -416,3 +416,39 @@ test('on a phone, the tree and the buttons are on the screen together', async ({
 		await expect(page.getByRole('button', { name: button })).toBeInViewport({ ratio: 0.99 });
 	}
 });
+
+test('How to play turns its pages, and gives the focus back when it closes', async ({ page }) => {
+	await open(page, '/games/dust-duty');
+	const button = page.getByRole('button', { name: 'How to play' });
+	const guide = page.getByRole('dialog', { name: 'How to play Dust Duty' });
+	await button.focus();
+	await page.keyboard.press('Enter');
+	await expect(guide.getByRole('heading', { name: 'Your job' })).toBeVisible();
+	await guide.getByRole('button', { name: 'Next' }).click();
+	await expect(guide.getByRole('heading', { name: 'Choose the cards' })).toBeVisible();
+	await expect(guide.getByRole('heading', { name: 'Your job' })).toBeHidden();
+	await guide.getByRole('button', { name: 'Previous' }).click();
+	await expect(guide.getByRole('heading', { name: 'Your job' })).toBeVisible();
+	for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+	await expect(guide.getByRole('heading', { name: 'You win when' })).toBeVisible();
+	await expect(guide.getByRole('heading', { name: 'You lose when' })).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(guide).toBeHidden();
+	await expect(button).toBeFocused();
+});
+
+test('How to play opens inside a level, and the level stays as it was', async ({ page }) => {
+	await level(page, 1);
+	await page.getByRole('button', { name: 'Right', exact: true }).click();
+	const said = page.getByText('The robot goes to the kitchen. −1 point.');
+	await expect(said).toBeVisible();
+	await page.getByRole('button', { name: 'How to play' }).click();
+	const guide = page.getByRole('dialog', { name: 'How to play Dust Duty' });
+	// These keys turn the pages and do not drive the robot
+	await page.keyboard.press('ArrowRight');
+	await page.keyboard.press('ArrowLeft');
+	for (let i = 0; i < 4; i++) await guide.getByRole('button', { name: 'Next' }).click();
+	await guide.getByRole('button', { name: 'Got it' }).click();
+	await expect(guide).toBeHidden();
+	await expect(said).toBeVisible();
+});

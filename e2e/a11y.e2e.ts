@@ -155,6 +155,30 @@ for (const { palette, theme } of looks) {
 	}
 }
 
+const guides = pages.filter((path) => /^\/games\/[\w-]+$/.test(path));
+for (const { palette, theme } of looks) {
+	for (const path of guides) {
+		test(`every page of How to play on ${path} has no WCAG A/AA issues (${palette}, ${theme})`, async ({
+			page
+		}) => {
+			await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+			await page.addInitScript((p) => localStorage.setItem('palette', p), palette);
+			await open(page, path);
+			await page.getByRole('button', { name: 'How to play' }).click();
+			const dots = page.getByRole('group', { name: 'Pages' }).getByRole('button');
+			for (const dot of await dots.all()) {
+				await dot.click();
+				const results = await new AxeBuilder({ page })
+					.include('dialog[open]')
+					.options({ preload: false })
+					.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+					.analyze();
+				expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+			}
+		});
+	}
+}
+
 for (const path of pages) {
 	test(`${path} has no sideways scroll on a phone`, async ({ page }) => {
 		await page.setViewportSize({ width: 320, height: 700 });

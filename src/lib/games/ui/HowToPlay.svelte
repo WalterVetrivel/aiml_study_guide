@@ -314,10 +314,12 @@
 		display: flex;
 		gap: var(--space-2);
 		align-items: center;
-		color: var(--correct);
 		font-size: var(--text-sub);
 	}
-	.lose h3 {
+	.win h3 > :global(svg) {
+		color: var(--correct);
+	}
+	.lose h3 > :global(svg) {
 		color: var(--incorrect);
 	}
 	footer .btn {
