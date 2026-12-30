@@ -48,7 +48,7 @@
 	});
 	const robSays = $derived.by(() => {
 		if (!student.ready || bored) return undefined;
-		if (asking) return 'Hi, I’m Rob the Robot Vacuum. What’s your name?';
+		if (asking) return 'Hi, I’m Rob the Robot. What’s your name?';
 		return `${hello}, ${student.name}.`;
 	});
 	/** Before this time a scroll is left over from the page before */
@@ -196,7 +196,7 @@
 				{#if asking}
 					<NameForm
 						label="What is your name?"
-						note="Rob the Robot Vacuum would like to know. It is saved in this browser only."
+						note="Rob the Robot would like to know. It is saved in this browser only."
 						bind:value={typed}
 						onsave={(name: string) => {
 							student.rename(name);

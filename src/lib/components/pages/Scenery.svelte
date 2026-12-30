@@ -68,7 +68,7 @@
 	function fact() {
 		if (greeted) return nextFact();
 		greeted = true;
-		const hello = student.name ? `Hi, ${student.name}.` : 'Hi, I’m Rob the Robot Vacuum.';
+		const hello = student.name ? `Hi, ${student.name}.` : 'Hi, I’m Rob the Robot.';
 		return `${hello} Tap me for a fact about AI.`;
 	}
 	let scene: HTMLElement;

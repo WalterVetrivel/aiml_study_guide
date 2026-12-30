@@ -14,7 +14,7 @@
 
 <div class="greeting" class:waiting={!student.ready}>
 	{#if student.name}
-		<p title={student.name}>Hi, {student.name}</p>
+		<p title={student.name}>Hi, <span>{student.name}</span></p>
 		<button
 			type="button"
 			class="btn quiet icon-only"
@@ -55,6 +55,11 @@
 		font-weight: 700;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+	}
+
+	/* The colour of the section, like the titles */
+	span {
+		color: var(--accent-ink);
 	}
 
 	.ask {

@@ -57,7 +57,7 @@
 			{#if spotless}
 				All {sitePages.length} pages are clean. There is no dust left in this guide.
 			{:else}
-				Each tile is a page. Rob the Robot Vacuum has cleaned {study.visited.size} of {sitePages.length},
+				Each tile is a page. Rob the Robot has cleaned {study.visited.size} of {sitePages.length},
 				one for each page you have opened. Choose a dusty tile to go to its page.
 			{/if}
 		</p>
