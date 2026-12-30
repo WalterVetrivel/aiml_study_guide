@@ -1,19 +1,18 @@
 <script lang="ts">
-	/** All the stars of one game, or of every game */
+	/** All the stars of one game */
 	import { Star } from '@lucide/svelte';
 	import { progress } from '#lib/stores/games.svelte';
-	import { games, type GameId } from '../games';
+	import { gameById, type GameId } from '../games';
 
-	let { game }: { game?: GameId } = $props();
-	const counted = $derived(games.filter(({ id }) => !game || id === game));
-	const won = $derived(counted.reduce((sum, { id }) => sum + progress.total(id), 0));
-	const all = $derived(counted.reduce((sum, { levels = [] }) => sum + levels.length * 3, 0));
+	let { game }: { game: GameId } = $props();
+	const won = $derived(progress.total(game));
+	const all = $derived((gameById(game).levels?.length ?? 0) * 3);
 </script>
 
 <span class={['total', { some: won }]}>
 	<Star size={18} aria-hidden="true" />
 	<span>
-		<strong>{won}</strong> of {all}<span class={{ 'visually-hidden': game }}>&nbsp;stars</span>
+		<strong>{won}</strong> of {all}<span class="visually-hidden">&nbsp;stars</span>
 	</span>
 </span>
 
