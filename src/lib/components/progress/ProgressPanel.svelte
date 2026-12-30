@@ -42,6 +42,10 @@
 			{/if}
 		</div>
 	</div>
+	<!-- For a reader who has not started yet -->
+	{#if home && study.ready && !study.cleared.size && !study.earnedCount}
+		<p>Pass the quiz at the end of a topic to clear it, and win achievements on the way.</p>
+	{/if}
 	<TopicBar />
 	<p class="also">
 		<span><strong>{study.earnedCount}</strong> of {achievements.length} achievements</span>
