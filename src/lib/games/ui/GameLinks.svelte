@@ -48,6 +48,8 @@
 		margin-top: var(--space-4);
 	}
 	a {
+		/* The border under the pointer has the colour of the title */
+		--hover-line: var(--accent-ink);
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		gap: var(--space-4);

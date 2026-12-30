@@ -1,5 +1,6 @@
 <script lang="ts" module>
 	/** Stars in the same places every time. SVG attributes, because the site's security policy blocks inline styles. */
+	let greeted = false;
 	let seed = 7;
 	const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 	const stars = Array.from({ length: 70 }, () => ({
@@ -45,6 +46,7 @@
 	import { settings } from '#lib/stores/settings.svelte';
 	import { bag } from '#lib/components/mascot/bag';
 	import { facts } from '#lib/components/mascot/facts';
+	import { student } from '#lib/stores/student.svelte';
 	import Wanderer from '#lib/components/mascot/Wanderer.svelte';
 	import { hills } from './hills';
 	import { branches, goal, nodes, trail } from './searchTree';
@@ -56,10 +58,19 @@
 		play?: boolean;
 		/** The mascot says a fact about AI now and then */
 		talks?: boolean;
+		/** The mascot stands still and keeps saying this */
+		words?: string;
 	}
 
-	let { landed = false, flying = false, play = false, talks = false }: Props = $props();
-	const fact = bag(() => facts);
+	let { landed = false, flying = false, play = false, talks = false, words }: Props = $props();
+	const nextFact = bag(() => facts);
+	/** He says hello first, once in each visit to the site */
+	function fact() {
+		if (greeted) return nextFact();
+		greeted = true;
+		const hello = student.name ? `Hi, ${student.name}.` : 'Hi, I’m Rob the Robot Vacuum.';
+		return `${hello} Tap me for a fact about AI.`;
+	}
 	let scene: HTMLElement;
 	let tree: SVGSVGElement;
 	let wheel: HTMLElement;
@@ -264,7 +275,9 @@
 	<svg class="hill front" viewBox="0 0 1100 74" preserveAspectRatio="none">
 		<path d="M0 46C180 6 360 8 560 34S920 66 1100 30V74H0z" />
 	</svg>
-	<div class="lawn"><Wanderer say={talks ? fact : undefined} rest={flying} /></div>
+	<div class="lawn">
+		<Wanderer say={talks ? fact : undefined} first={3} hold={words} rest={flying} />
+	</div>
 </div>
 
 <style>
@@ -568,6 +581,10 @@
 		.scene:not(.landed) {
 			--tree: 50%;
 			--sun-at: 16%;
+		}
+
+		.scene:not(.landed) .lawn {
+			--bubble: min(270px, 70cqw);
 		}
 
 		.front {

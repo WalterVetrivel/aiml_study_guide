@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** What the reader has done in the guide: topics cleared, achievements, and pages visited */
-	import { Trash2, X } from '@lucide/svelte';
+	import { Pencil, Trash2, X } from '@lucide/svelte';
 	import AchievementCount from '#lib/components/progress/AchievementCount.svelte';
 	import AchievementGrid from '#lib/components/progress/AchievementGrid.svelte';
 	import ClearHelp from '#lib/components/progress/ClearHelp.svelte';
@@ -9,6 +9,7 @@
 	import UnitProgress from '#lib/components/progress/UnitProgress.svelte';
 	import { SITE_NAME } from '#lib/data/nav';
 	import { sitePages } from '#lib/data/sitePages';
+	import { student } from '#lib/stores/student.svelte';
 	import { study } from '#lib/stores/study.svelte';
 
 	let asking = $state(false);
@@ -24,7 +25,17 @@
 </svelte:head>
 
 <div class="page">
-	<ProgressPanel><h1>Your progress</h1></ProgressPanel>
+	<ProgressPanel>
+		<div class="hello">
+			<h1>{student.name ? `Hi, ${student.name}` : 'Your progress'}</h1>
+			{#if student.ready}
+				<button type="button" class="edit" onclick={() => (student.editing = true)}>
+					<Pencil size={16} aria-hidden="true" />
+					{student.name ? 'Change name' : 'Add your name'}
+				</button>
+			{/if}
+		</div>
+	</ProgressPanel>
 
 	<section aria-labelledby="topics">
 		<div class="title">
@@ -46,7 +57,7 @@
 			{#if spotless}
 				All {sitePages.length} pages are clean. There is no dust left in this guide.
 			{:else}
-				Each tile is a page. The vacuum cleaner has cleaned {study.visited.size} of {sitePages.length},
+				Each tile is a page. Rob the Robot Vacuum has cleaned {study.visited.size} of {sitePages.length},
 				one for each page you have opened. Choose a dusty tile to go to its page.
 			{/if}
 		</p>
@@ -95,6 +106,43 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
+	}
+
+	.hello {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 var(--space-4);
+	}
+
+	h1 {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.edit {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--on-strong);
+		font: inherit;
+		font-size: var(--text-small);
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+
+	.edit:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	.edit:focus-visible {
+		outline-color: var(--on-strong);
 	}
 
 	.title {

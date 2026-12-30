@@ -8,6 +8,7 @@
 	import PageBar from '#lib/components/layout/PageBar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
+	import NameDialog from '#lib/components/student/NameDialog.svelte';
 	import Unlocked from '#lib/components/progress/Unlocked.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import { glideOnClick } from '#lib/components/layout/glide';
@@ -16,6 +17,7 @@
 	import { pageTurn } from '#lib/stores/pageTurn.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
 	import { splash } from '#lib/stores/splash';
+	import { student } from '#lib/stores/student.svelte';
 	import { study } from '#lib/stores/study.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { units, SITE_NAME, SITE_TAGLINE } from '#lib/data/nav';
@@ -29,6 +31,7 @@
 		attempts.load();
 		progress.load();
 		study.load();
+		student.load();
 	};
 	onMount(() => {
 		loadSaved();
@@ -78,6 +81,7 @@
 	</div>
 	<Footer />
 	<FloatingControls />
+	<NameDialog />
 	<Toaster />
 	<Unlocked />
 </div>
