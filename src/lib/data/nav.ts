@@ -702,6 +702,7 @@ export const pages: Record<string, string> = {
 	'/games/dont-get-fired': "Don't Get Fired",
 	'/games/orchard-duel': 'Orchard Duel',
 	'/games/timetable-tamer': 'Timetable Tamer',
+	'/games/cave-of-clues': 'Cave of Clues',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',

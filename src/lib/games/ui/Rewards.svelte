@@ -13,10 +13,17 @@
 </script>
 
 <div class="rewards">
+	<svg class="shapes" viewBox="0 0 248 600" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+		<path d="M196 14l12 26 29 4 -21 20 5 28 -25 -14 -25 14 5 -28 -21 -20 29 -4z" />
+		<path d="M-14 118h36v36h36v36H22v36h-36v-36h-36v-36h36z" />
+		<circle cx="222" cy="262" r="40" /><circle cx="172" cy="306" r="18" />
+		<path d="M34 398l14 30 33 4 -24 23 6 32 -29 -16 -29 16 6 -32 -24 -23 33 -4z" />
+		<path d="M176 500h34v34h34v34h-34v34h-34v-34h-34v-34h34z" />
+	</svg>
 	<section aria-labelledby="your-stars">
 		<h2 id="your-stars">Your stars</h2>
 		<p class={['count', { some: won }]}>
-			<Star size={36} aria-hidden="true" />
+			<Star size={52} aria-hidden="true" />
 			<span><strong>{won}</strong> of {all}</span>
 		</p>
 		<svg class="bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
@@ -55,14 +62,26 @@
 
 <style>
 	.rewards {
+		position: relative;
 		display: grid;
 		gap: var(--space-5);
-		padding: var(--space-4);
+		padding: var(--space-5) var(--space-4);
+		overflow: hidden;
 		border: var(--border-card);
 		border-radius: var(--radius);
-		background: var(--surface);
+		background: var(--second-strong);
+		color: var(--on-strong);
+	}
+	.shapes {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		fill: var(--on-strong);
+		opacity: 0.08;
 	}
 	section {
+		position: relative;
 		display: grid;
 		gap: var(--space-2);
 		align-content: start;
@@ -71,18 +90,17 @@
 	p,
 	ul {
 		margin: 0;
+		color: inherit;
 	}
 	h2 {
-		font-size: var(--text-sub);
+		font-size: var(--text-section);
 	}
 	.count {
 		display: flex;
-		gap: var(--space-2);
+		gap: var(--space-3);
 		align-items: center;
-		color: var(--ink-muted);
 	}
 	.count strong {
-		color: var(--ink);
 		font-family: var(--font-head);
 		font-size: var(--text-page);
 		line-height: 1;
@@ -92,11 +110,11 @@
 	}
 	.count > :global(svg) {
 		flex: none;
-		color: var(--edge);
+		transform: rotate(-8deg);
 	}
 	.some > :global(svg) {
 		fill: var(--art-lamp);
-		color: var(--art-samosa-dark);
+		color: var(--art-lamp);
 	}
 	.bar {
 		width: 100%;
@@ -104,7 +122,8 @@
 		border-radius: var(--radius);
 	}
 	.track {
-		fill: var(--line);
+		fill: var(--on-strong);
+		opacity: 0.25;
 	}
 	.fill {
 		fill: var(--art-lamp);
@@ -117,6 +136,12 @@
 		display: grid;
 		gap: var(--space-2);
 	}
+	.medal {
+		transform: rotate(-5deg);
+	}
+	.earned li:nth-child(even) .medal {
+		transform: rotate(5deg);
+	}
 	.earned li {
 		display: grid;
 		grid-template-columns: 44px minmax(0, 1fr);
@@ -126,17 +151,19 @@
 	}
 	.from {
 		display: block;
-		color: var(--ink-muted);
 		font-size: var(--text-small);
 	}
 	.hint {
-		color: var(--ink-muted);
 		font-size: var(--text-small);
 	}
 	.left {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-2);
+		/* Only the outline of a badge that is still to win */
+		--surface: transparent;
+		--surface-muted: transparent;
+		--edge: var(--on-strong);
 	}
 	.left li {
 		width: 32px;

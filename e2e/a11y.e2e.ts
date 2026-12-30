@@ -51,6 +51,8 @@ const pages = [
 	'/games/orchard-duel?level=1',
 	'/games/timetable-tamer',
 	'/games/timetable-tamer?level=1',
+	'/games/cave-of-clues',
+	'/games/cave-of-clues?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

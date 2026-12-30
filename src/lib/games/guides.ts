@@ -3,6 +3,7 @@
  * the type check until it has a guide.
  */
 import type { Component } from 'svelte';
+import { guide as caveOfClues } from './cave-of-clues/guide';
 import { guide as cityCourier } from './city-courier/guide';
 import { guide as dontGetFired } from './dont-get-fired/guide';
 import { guide as dustDuty } from './dust-duty/guide';
@@ -42,5 +43,6 @@ export const guides: Record<GameId, Guide> = {
 	'stick-detective': stickDetective,
 	'dont-get-fired': dontGetFired,
 	'orchard-duel': orchardDuel,
-	'timetable-tamer': timetableTamer
+	'timetable-tamer': timetableTamer,
+	'cave-of-clues': caveOfClues
 };

@@ -11,7 +11,8 @@
 		'dont-get-fired': 'M-16 13H16M-11 8V1M-1 8V-6M9 8V-13',
 		'orchard-duel':
 			'M0 15V6L-10 -3M0 6L10 -3M-10 -3L-15 -11M-10 -3L-5 -11M10 -3L5 -11M10 -3L15 -11',
-		'timetable-tamer': 'M-14 -10H14V13H-14zM-14 -3H14M-7 -15V-10M7 -15V-10M-6 5L-1 9L7 1'
+		'timetable-tamer': 'M-14 -10H14V13H-14zM-14 -3H14M-7 -15V-10M7 -15V-10M-6 5L-1 9L7 1',
+		'cave-of-clues': 'M-16 -7L-9 -15H9L16 -7L0 15zM-16 -7H16M-5 -7L0 15L5 -7'
 	};
 </script>
 

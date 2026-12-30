@@ -5,10 +5,13 @@
 		Bot,
 		Clock,
 		Coins,
+		DoorOpen,
+		Flashlight,
 		Handshake,
 		IndianRupee,
 		MousePointerClick,
 		Package,
+		Signpost,
 		TriangleAlert,
 		Trophy
 	} from '@lucide/svelte';
@@ -24,7 +27,10 @@
 			| 'coins'
 			| 'robot'
 			| 'moves'
-			| 'clashes';
+			| 'clashes'
+			| 'light'
+			| 'boards'
+			| 'rooms';
 		label: string;
 		value: number;
 		max: number;
@@ -43,12 +49,15 @@
 		coins: Coins,
 		robot: Bot,
 		moves: MousePointerClick,
-		clashes: TriangleAlert
+		clashes: TriangleAlert,
+		light: Flashlight,
+		boards: Signpost,
+		rooms: DoorOpen
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));
 	const low = $derived(
-		!['score', 'money', 'parcels', 'coins', 'robot', 'clashes'].includes(kind) && share <= 0.25
+		['battery', 'time', 'trust', 'moves', 'light'].includes(kind) && share <= 0.25
 	);
 </script>
 
