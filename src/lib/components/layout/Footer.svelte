@@ -20,13 +20,12 @@
 		{ name: 'Practise', links: [...tools('/problems', '/quiz', '/games'), labsLink] },
 		{
 			name: 'This guide',
-			links: [
-				progressLink,
-				aboutLink,
-				{ path: REPOSITORY, label: 'Source on GitHub' },
-				{ path: `${REPOSITORY}/issues`, label: 'Report a mistake' }
-			]
+			links: [progressLink, aboutLink, { path: `${REPOSITORY}/issues`, label: 'Report a mistake' }]
 		}
+	];
+	const profileLinks = [
+		...profiles.map(({ id, name, url }) => ({ id, url, label: `Walter Vetrivel S on ${name}` })),
+		{ id: 'source', url: REPOSITORY, label: 'Source code of this guide on GitHub' } as const
 	];
 	const outside = (path: string) => path.startsWith('https:');
 </script>
@@ -37,6 +36,10 @@
 			<div class="about">
 				<a class="brand" href={href('/')}><Logo /> {SITE_NAME}</a>
 				<p>A free study guide by Walter Vetrivel S</p>
+				<p class="card disclaimer">
+					This guide helps you study. It is not an official course resource. Always check against
+					your prescribed textbooks and class notes, which are the final word for your exams.
+				</p>
 			</div>
 			<nav aria-label="All pages">
 				{#each groups as { name, links }, i (name)}
@@ -49,7 +52,7 @@
 										href={outside(path) ? path : href(path)}
 										rel={outside(path) ? 'noopener noreferrer' : undefined}
 									>
-										{label}
+										<span>{label}</span>
 									</a>
 								</li>
 							{/each}
@@ -58,27 +61,15 @@
 				{/each}
 			</nav>
 		</div>
-		<div class="end">
-			<ul class="profiles">
-				{#each profiles as { id, name, url } (id)}
-					<li>
-						<a
-							href={url}
-							target="_blank"
-							rel="noopener noreferrer"
-							title={`Walter Vetrivel S on ${name}`}
-							aria-label={`Walter Vetrivel S on ${name}`}
-						>
-							<SocialIcon name={id} size={22} />
-						</a>
-					</li>
-				{/each}
-			</ul>
-			<p class="disclaimer">
-				This guide helps you study. It is not an official course resource. Always check against your
-				prescribed textbooks and class notes, which are the final word for your exams.
-			</p>
-		</div>
+		<ul class="profiles">
+			{#each profileLinks as { id, url, label } (id)}
+				<li>
+					<a href={url} target="_blank" rel="noopener noreferrer" title={label} aria-label={label}>
+						<SocialIcon name={id} size={22} />
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </footer>
 
@@ -152,24 +143,31 @@
 		line-height: 1.3;
 	}
 
-	nav a:hover {
-		color: var(--ink);
-		text-decoration: underline;
-		text-underline-offset: 4px;
+	/* The line comes up to the words from below as it appears, and the words move a little */
+	nav a > span {
+		text-decoration: underline transparent;
+		text-underline-offset: 9px;
+		transition:
+			color var(--dur-step) var(--ease),
+			text-decoration-color var(--dur-step) var(--ease),
+			text-underline-offset var(--dur-step) var(--ease),
+			transform var(--dur-step) var(--ease);
 	}
 
-	.end {
-		display: grid;
-		gap: var(--space-4);
-		justify-items: center;
-		margin-top: var(--space-6);
-		padding-top: var(--space-6);
-		border-top: 1px solid var(--line-control);
+	nav a:is(:hover, :focus-visible) > span {
+		color: var(--second-ink);
+		text-decoration-color: currentColor;
+		text-underline-offset: 4px;
+		transform: translateX(calc(4px * var(--move)));
 	}
 
 	.profiles {
 		display: flex;
-		gap: var(--space-3);
+		justify-content: center;
+		gap: var(--space-4);
+		margin-top: var(--space-6);
+		padding-top: var(--space-5);
+		border-top: 1px solid var(--line-control);
 	}
 
 	.profiles a {
@@ -180,9 +178,9 @@
 		border: 1px solid var(--edge);
 		border-radius: 50%;
 		transition:
-			background-color var(--dur-hover) var(--ease),
-			border-color var(--dur-hover) var(--ease),
-			color var(--dur-hover) var(--ease);
+			background-color var(--dur-step) var(--ease),
+			border-color var(--dur-step) var(--ease),
+			color var(--dur-step) var(--ease);
 	}
 
 	.profiles a:hover {
@@ -191,15 +189,13 @@
 		color: var(--on-strong);
 	}
 
-	.disclaimer {
+	.about .disclaimer {
 		max-width: var(--measure);
-		color: var(--ink-muted);
-		font-size: var(--text-small);
-		text-align: center;
-		text-wrap: balance;
+		margin-top: var(--space-4);
+		padding: var(--space-3) var(--space-4);
 	}
 
-	/* The floating buttons are wider here, and must not cover the disclaimer at the end */
+	/* The floating buttons are wider here, and must not cover the links at the end */
 	@media (max-width: 1239px) {
 		.footer {
 			padding-bottom: 88px;

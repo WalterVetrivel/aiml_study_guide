@@ -2,7 +2,7 @@
  * Small movements of the icon in a link or button under the pointer. Each one
  * says what the control does. --move is 0 when motion is reduced.
  */
-:is(a, button, label, summary) .lucide-icon {
+:is(a, button, label, summary) :is(.lucide-icon, .logo-icon) {
 	transition: transform var(--dur-play) var(--spring);
 }
 
@@ -72,6 +72,7 @@ label:hover .lucide-moon {
 		.lucide-book-a,
 		.lucide-book-marked,
 		.lucide-book-open,
+		.lucide-code-xml,
 		.lucide-file-question-mark,
 		.lucide-file-text,
 		.lucide-flask-conical,
@@ -80,6 +81,7 @@ label:hover .lucide-moon {
 		.lucide-house,
 		.lucide-info,
 		.lucide-key-round,
+		.logo-icon,
 		.lucide-list-checks,
 		.lucide-notebook-pen,
 		.lucide-scroll-text
