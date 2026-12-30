@@ -22,15 +22,13 @@ async function save(page: Page, values: Record<string, unknown>) {
 const panel = (page: Page) => page.locator('main .panel').filter({ hasText: 'pages visited' });
 const message = (page: Page) => page.getByRole('region', { name: 'Achievements', exact: true });
 
-test('a new reader has no progress, and the home page does not show the panel', async ({
-	page
-}) => {
+test('a new reader has no progress, and the home page says how it works', async ({ page }) => {
 	await open(page, '/progress');
 	await expect(panel(page)).toContainText('0 of 40 topics cleared');
 	await expect(panel(page)).toContainText(`1 of ${sitePages.length} pages visited`);
 	await open(page, '/');
-	await expect(page.getByRole('heading', { name: 'Games' })).toBeVisible();
-	await expect(page.getByRole('heading', { name: 'Your progress' })).toHaveCount(0);
+	await expect(panel(page)).toContainText('0 of 40 topics cleared');
+	await expect(panel(page)).toContainText('Pass the quiz at the end of a topic');
 });
 
 test('only a good enough quiz score clears a topic', async ({ page }) => {
@@ -41,6 +39,7 @@ test('only a good enough quiz score clears a topic', async ({ page }) => {
 	await expect(page.getByText('Best 8 of 10', { exact: true })).toBeVisible();
 	await open(page, '/');
 	await expect(panel(page)).toContainText('1 of 40 topics cleared');
+	await expect(panel(page)).not.toContainText('Pass the quiz');
 	await panel(page).getByRole('link', { name: 'See all your progress' }).click();
 	await expect(page).toHaveURL(/\/progress$/);
 });

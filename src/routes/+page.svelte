@@ -18,7 +18,6 @@
 	import GamesPanel from '#lib/games/ui/GamesPanel.svelte';
 	import Splash from '#lib/components/pages/Splash.svelte';
 	import ProgressPanel from '#lib/components/progress/ProgressPanel.svelte';
-	import { study } from '#lib/stores/study.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
 	import { splash } from '#lib/stores/splash';
 	import { href } from '#lib/paths';
@@ -108,10 +107,7 @@
 
 	<GamesPanel />
 
-	<!-- Only when there is something to show -->
-	{#if study.cleared.size || study.earnedCount}
-		<ProgressPanel home><h2>Your progress</h2></ProgressPanel>
-	{/if}
+	<ProgressPanel home><h2>Your progress</h2></ProgressPanel>
 
 	<section class="how" aria-labelledby="how">
 		<h2 id="how">Using this guide</h2>
