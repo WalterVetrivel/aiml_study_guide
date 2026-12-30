@@ -129,7 +129,7 @@
 					<progressLink.icon size={20} aria-hidden="true" />
 					<span>{progressLink.label}</span>
 					{#if study.cleared.size}
-						<span class="done">
+						<span class="tag done">
 							{study.cleared.size}<span aria-hidden="true">/</span><span class="visually-hidden">
 								&nbsp;of&nbsp;
 							</span>{topics.length}
@@ -418,9 +418,15 @@
 	}
 
 	.done {
+		gap: 0;
 		margin-left: auto;
-		font-size: var(--text-small);
+		font-weight: 600;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.item[aria-current] .done {
+		background: var(--on-strong);
+		color: var(--accent-strong);
 	}
 
 	.soon {

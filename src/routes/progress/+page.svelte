@@ -1,11 +1,12 @@
 <script lang="ts">
 	/** What the reader has done in the guide: topics cleared, achievements, and pages visited */
 	import { Trash2, X } from '@lucide/svelte';
+	import AchievementCount from '#lib/components/progress/AchievementCount.svelte';
 	import AchievementGrid from '#lib/components/progress/AchievementGrid.svelte';
+	import ClearHelp from '#lib/components/progress/ClearHelp.svelte';
 	import FloorPlan from '#lib/components/progress/FloorPlan.svelte';
 	import ProgressPanel from '#lib/components/progress/ProgressPanel.svelte';
 	import UnitProgress from '#lib/components/progress/UnitProgress.svelte';
-	import { achievements } from '#lib/data/achievements';
 	import { SITE_NAME } from '#lib/data/nav';
 	import { sitePages } from '#lib/data/sitePages';
 	import { study } from '#lib/stores/study.svelte';
@@ -26,17 +27,16 @@
 	<ProgressPanel><h1>Your progress</h1></ProgressPanel>
 
 	<section aria-labelledby="topics">
-		<h2 id="topics">Topics</h2>
-		<p>
-			A topic is cleared when you get 4 out of 5 answers right in its quiz. Try as often as you
-			like.
-		</p>
+		<div class="title">
+			<h2 id="topics">Topics</h2>
+			<ClearHelp />
+		</div>
 		<UnitProgress />
 	</section>
 
 	<section aria-labelledby="achievements">
 		<h2 id="achievements">Achievements</h2>
-		<p>You have {study.earnedCount} of {achievements.length}. Once you win one, you keep it.</p>
+		<AchievementCount />
 		<div><AchievementGrid /></div>
 	</section>
 
@@ -95,6 +95,12 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-3);
+	}
+
+	.title {
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
 	}
 
 	section > p {

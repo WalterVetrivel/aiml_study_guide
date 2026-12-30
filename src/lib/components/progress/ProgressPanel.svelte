@@ -7,6 +7,7 @@
 	import { sitePages } from '#lib/data/sitePages';
 	import { href } from '#lib/paths';
 	import { study } from '#lib/stores/study.svelte';
+	import ClearHelp from './ClearHelp.svelte';
 	import TopicBar from './TopicBar.svelte';
 
 	interface Props {
@@ -24,7 +25,7 @@
 		<div class="head">
 			{@render children()}
 			<p class="big">
-				<strong>{study.cleared.size}</strong> of {topics.length} topics cleared
+				<strong>{study.cleared.size}</strong> of {topics.length} topics cleared <ClearHelp />
 			</p>
 		</div>
 		<div class="actions">
