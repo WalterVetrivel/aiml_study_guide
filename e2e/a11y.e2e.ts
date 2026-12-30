@@ -53,6 +53,8 @@ const pages = [
 	'/games/timetable-tamer?level=1',
 	'/games/cave-of-clues',
 	'/games/cave-of-clues?level=1',
+	'/games/foggy-valley',
+	'/games/foggy-valley?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

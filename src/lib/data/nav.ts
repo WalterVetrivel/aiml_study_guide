@@ -703,6 +703,7 @@ export const pages: Record<string, string> = {
 	'/games/orchard-duel': 'Orchard Duel',
 	'/games/timetable-tamer': 'Timetable Tamer',
 	'/games/cave-of-clues': 'Cave of Clues',
+	'/games/foggy-valley': 'Foggy Valley',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',

@@ -6,7 +6,8 @@ export type GameId =
 	| 'dont-get-fired'
 	| 'orchard-duel'
 	| 'timetable-tamer'
-	| 'cave-of-clues';
+	| 'cave-of-clues'
+	| 'foggy-valley';
 
 export interface Game {
 	id: GameId;
@@ -78,6 +79,14 @@ export const games: Game[] = [
 		topics: ['t10'],
 		badge: 'Logic explorer',
 		levels: ['Quiet rooms', 'Warning boards', 'Notes on the wall', 'Hungry monster', 'Every cave']
+	},
+	{
+		id: 'foggy-valley',
+		title: 'Foggy Valley',
+		summary: 'Walk down a hill in thick fog. Choose the learning rate, and find the camp.',
+		topics: ['t23'],
+		badge: 'Descent guide',
+		levels: ['First steps', 'Narrow valley', 'Eight guides', 'Noisy guides', 'Two valleys']
 	}
 ];
 

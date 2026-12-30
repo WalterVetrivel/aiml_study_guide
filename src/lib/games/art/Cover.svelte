@@ -2,8 +2,10 @@
 	/** The picture of a game on its card, 320 by 180. Decorative: the card has the name. */
 	import type { GameId } from '../games';
 	import Beast from './Beast.svelte';
+	import Camp from './Camp.svelte';
 	import CaveSign from './CaveSign.svelte';
 	import Explorer from './Explorer.svelte';
+	import Hiker from './Hiker.svelte';
 	import Mango from './Mango.svelte';
 	import Office from './Office.svelte';
 	import Robot from './Robot.svelte';
@@ -142,6 +144,17 @@
 		<g transform="translate(66,168) scale(1.05)">
 			<g class="lamplight detective"><Explorer pose="step" /></g>
 		</g>
+	{:else if game === 'foggy-valley'}
+		<rect class="sky" width="320" height="180" /><circle class="sun" cx="270" cy="36" r="17" />
+		<path class="block-1" d="M150 180L236 44L290 120L320 92V180z" />
+		<path class="grass" d="M0 58Q70 72 120 118T230 160T320 138V180H0z" />
+		<g transform="translate(250,160) scale(0.72)"><Camp /></g>
+		<g class="mist">
+			<circle cx="166" cy="152" r="26" /><circle cx="200" cy="164" r="30" />
+			<circle cx="240" cy="174" r="26" /><circle cx="296" cy="168" r="28" />
+			<circle cx="150" cy="176" r="26" />
+		</g>
+		<g transform="translate(62,80) scale(0.68)"><g class="detective"><Hiker pose="step" /></g></g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -221,6 +234,9 @@
 		--ink: var(--art-white);
 		--surface: var(--art-outline);
 	}
+	.mist {
+		fill: var(--art-fog);
+	}
 	.hide {
 		fill: var(--second-strong);
 	}
@@ -274,6 +290,9 @@
 		:global([data-motion='full']) .card {
 			animation: bounce 900ms ease-in-out infinite alternate;
 		}
+		:global([data-motion='full']) .mist {
+			animation: drift 3.4s ease-in-out infinite alternate;
+		}
 		:global([data-motion='full']) .p1 {
 			animation-delay: -600ms;
 		}
@@ -291,6 +310,11 @@
 	@keyframes pass {
 		to {
 			transform: translateX(-32px);
+		}
+	}
+	@keyframes drift {
+		to {
+			transform: translateX(-16px);
 		}
 	}
 	@keyframes bounce {
