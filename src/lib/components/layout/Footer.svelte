@@ -34,8 +34,10 @@
 	<div class="inner">
 		<div class="top">
 			<div class="about">
-				<a class="brand" href={href('/')}><Logo /> {SITE_NAME}</a>
-				<p>A free study guide by Walter Vetrivel S</p>
+				<div class="brand">
+					<a href={href('/')}><Logo /> <span>{SITE_NAME}</span></a>
+					<p>A free study guide by Walter Vetrivel S</p>
+				</div>
 				<p class="card disclaimer">
 					This guide helps you study. It is not an official course resource. Always check against
 					your prescribed textbooks and class notes, which are the final word for your exams.
@@ -105,20 +107,34 @@
 		text-decoration: none;
 	}
 
+	.about {
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+	}
+
+	/* The line about the guide is beside the logo, under the name */
 	.brand {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		margin-bottom: var(--space-2);
+		position: relative;
+		padding-left: calc(44px + var(--space-3));
+	}
+
+	.brand a {
 		font-family: var(--font-head);
 		font-size: var(--text-sub);
 		font-weight: 700;
 		line-height: var(--leading-tight);
 	}
 
-	.about p {
+	.brand a > :global(.mark) {
+		position: absolute;
+		top: 2px;
+		left: 0;
+	}
+
+	.brand p {
 		color: var(--ink-muted);
-		font-size: var(--text-small);
+		font-size: 0.75rem;
 	}
 
 	nav {
@@ -189,10 +205,10 @@
 		color: var(--on-strong);
 	}
 
-	.about .disclaimer {
-		max-width: var(--measure);
-		margin-top: var(--space-4);
+	.disclaimer {
 		padding: var(--space-3) var(--space-4);
+		color: var(--ink-muted);
+		font-size: var(--text-small);
 	}
 
 	/* The floating buttons are wider here, and must not cover the links at the end */
@@ -206,11 +222,22 @@
 		.top {
 			grid-template-columns: minmax(0, 1fr);
 		}
+
+		.about {
+			grid-template-columns: auto minmax(0, 1fr);
+			gap: var(--space-6);
+			align-items: center;
+		}
 	}
 
 	@media (max-width: 719px) {
 		.footer {
 			padding-inline: var(--space-4);
+		}
+
+		.about {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-4);
 		}
 
 		nav {

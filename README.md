@@ -13,7 +13,7 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - [temml](https://temml.org) to turn maths into MathML at build time
 - d3-scale, d3-shape and d3-contour for chart maths; the charts themselves are plain SVG components
 - [Three.js](https://threejs.org) for the 3D town of one mini-game, loaded only when it is on screen
-- Lucide icons, stored with the site
+- Lucide icons, stored with the site; the LinkedIn and GitHub icons are from [Feather](https://feathericons.com) (MIT License, Copyright (c) 2013-2023 Cole Bemis)
 - Plein for headings and Satoshi for text, loaded from [Fontshare](https://www.fontshare.com); JetBrains Mono for code, stored with the site
 - Google Sans and Google Sans Code, stored with the site, for symbols the other fonts lack and for when Fontshare cannot be reached
 - Hosted on GitHub Pages, deployed by GitHub Actions
@@ -40,7 +40,7 @@ npm run check          # svelte-check (types)
 npm run check:content  # no course codes anywhere; every <Term> is in the glossary; every topic has an introduction
 npm run check:style    # colours and sizes come from the design tokens
 npm run test:unit      # Vitest
-npm run test:e2e       # Playwright: accessibility with axe, no sideways scroll at 320 px, navigation and quizzes
+npm run test:e2e       # Playwright: accessibility with axe, no sideways scroll at 320 px, navigation, quizzes and progress
 npm run verify         # everything above except the e2e tests, then a build
 ```
 
