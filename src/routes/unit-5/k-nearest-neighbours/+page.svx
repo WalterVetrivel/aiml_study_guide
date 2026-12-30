@@ -6,6 +6,7 @@ id: t39
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import KnnFigure from './KnnFigure.svelte';
@@ -15,6 +16,7 @@ id: t39
 	import Classify33Example from '#lib/examples/unit-5/classify-3-3.svx';
 	import KnnRegressionExample from '#lib/examples/unit-5/knn-regression.svx';
 	import Revision from '#lib/revision/unit-5/k-nearest-neighbours.svx';
+	import FormulaList from '#lib/revision/unit-5/k-nearest-neighbours.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -172,6 +174,12 @@ With many features, all the points are far from each other, so "nearest" means l
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

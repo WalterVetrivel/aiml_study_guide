@@ -5,9 +5,3 @@
 - Ridge has a closed-form solution. Lasso does not.
 - A larger λ gives more bias and less variance.
 - *Scale the features* before you use ridge or lasso.
-
-### Formulas to remember
-
-- Ridge cost: *Σ(y − ŷ)² + λ Σw²*
-- Lasso cost: *Σ(y − ŷ)² + λ Σ|w|*
-- Ridge solution: *w = (XᵀX + λI)⁻¹Xᵀy*

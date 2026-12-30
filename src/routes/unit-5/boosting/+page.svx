@@ -6,6 +6,7 @@ id: t37
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import { href } from '#lib/paths';
@@ -13,6 +14,7 @@ id: t37
 	import VoteSizesExample from '#lib/examples/unit-5/vote-sizes.svx';
 	import AdaboostThreeRoundsExample from '#lib/examples/unit-5/adaboost-three-rounds.svx';
 	import Revision from '#lib/revision/unit-5/boosting.svx';
+	import FormulaList from '#lib/revision/unit-5/boosting.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -156,6 +158,12 @@ The training error can reach 0, and the margin can still grow in the next rounds
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

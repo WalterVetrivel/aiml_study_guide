@@ -1,0 +1,7 @@
+- MAE = *total of the error sizes ÷ n*
+- MSE = *total of the squared errors ÷ n*, and RMSE = *√MSE*
+- R² = *1 − Σ(y − ŷ)² ÷ Σ(y − ȳ)²*
+- Accuracy = *(TP + TN) ÷ all predictions*
+- Precision = *TP ÷ (TP + FP)*
+- Recall = *TP ÷ (TP + FN)*
+- F1 = *2 × precision × recall ÷ (precision + recall)*

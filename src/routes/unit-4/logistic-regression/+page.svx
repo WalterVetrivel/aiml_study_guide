@@ -7,6 +7,7 @@ id: t27
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SigmoidFigure from './SigmoidFigure.svelte';
@@ -16,6 +17,7 @@ id: t27
 	import StudySigmoidExample from '#lib/examples/unit-4/study-sigmoid.svx';
 	import SoftmaxExample from '#lib/examples/unit-4/softmax.svx';
 	import Revision from '#lib/revision/unit-4/logistic-regression.svx';
+	import FormulaList from '#lib/revision/unit-4/logistic-regression.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -170,6 +172,12 @@ P(y = i \mid x) = \frac{e^{z_i}}{\sum_{k} e^{z_k}}
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

@@ -43,6 +43,9 @@
 	 */
 	import { untrack } from 'svelte';
 	import { settings } from '#lib/stores/settings.svelte';
+	import { bag } from '#lib/components/mascot/bag';
+	import { facts } from '#lib/components/mascot/facts';
+	import Wanderer from '#lib/components/mascot/Wanderer.svelte';
 	import { hills } from './hills';
 	import { branches, goal, nodes, trail } from './searchTree';
 
@@ -51,9 +54,12 @@
 		flying?: boolean;
 		/** Builds the picture up when it first shows */
 		play?: boolean;
+		/** The mascot says a fact about AI now and then */
+		talks?: boolean;
 	}
 
-	let { landed = false, flying = false, play = false }: Props = $props();
+	let { landed = false, flying = false, play = false, talks = false }: Props = $props();
+	const fact = bag(() => facts);
 	let scene: HTMLElement;
 	let tree: SVGSVGElement;
 	let wheel: HTMLElement;
@@ -196,7 +202,15 @@
 	</svg>
 {/snippet}
 
-<div class="scene" class:landed class:flying class:play aria-hidden="true" bind:this={scene}>
+<div
+	class="scene"
+	class:landed
+	class:flying
+	class:play
+	aria-hidden="true"
+	data-bounds
+	bind:this={scene}
+>
 	<div class="stars">
 		{#each sky as group, g (g)}
 			<svg class="b{g}">
@@ -250,6 +264,7 @@
 	<svg class="hill front" viewBox="0 0 1100 74" preserveAspectRatio="none">
 		<path d="M0 46C180 6 360 8 560 34S920 66 1100 30V74H0z" />
 	</svg>
+	<div class="lawn"><Wanderer say={talks ? fact : undefined} rest={flying} /></div>
 </div>
 
 <style>
@@ -278,6 +293,12 @@
 		syntax: '<number>';
 		inherits: true;
 		initial-value: 67;
+	}
+
+	@property --lawn {
+		syntax: '<length>';
+		inherits: true;
+		initial-value: 14px;
 	}
 
 	.scene {
@@ -467,6 +488,16 @@
 		overflow: visible;
 	}
 
+	/* The mascot wanders on the nearest hill, under the tree */
+	.lawn {
+		--mascot: clamp(46px, 21cqh, 84px);
+		--bubble: min(250px, 40cqw);
+		left: var(--tree);
+		bottom: var(--lawn);
+		width: min(calc(var(--tree-size) * 1.15cqh), 46cqw);
+		translate: -50% 0;
+	}
+
 	.limb,
 	.trail {
 		fill: none;
@@ -548,6 +579,7 @@
 	.landed {
 		--tree: 79%;
 		--sun-at: 54%;
+		--lawn: 4px;
 	}
 
 	.landed .front {
@@ -579,6 +611,12 @@
 			--sun-high: 29;
 		}
 
+		.landed .lawn {
+			--mascot: 44px;
+			--bubble: min(230px, 64cqw);
+			width: 46cqw;
+		}
+
 		.landed .wheel {
 			--orb: 46px;
 		}
@@ -604,7 +642,7 @@
 		position: fixed;
 		z-index: 2;
 		border-radius: var(--radius);
-		transition-property: --tree, --tree-size, --hills, --sun-at, --sun-high;
+		transition-property: --tree, --tree-size, --hills, --sun-at, --sun-high, --lawn;
 		transition-duration: var(--dur-flight);
 		transition-timing-function: var(--ease-flight);
 	}

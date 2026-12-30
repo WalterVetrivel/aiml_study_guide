@@ -20,6 +20,9 @@
 	import { topicPath, topics } from '#lib/data/nav';
 	import { attemptDate, attempts, best, type Attempt } from '#lib/stores/attempts.svelte';
 	import { settings } from '#lib/stores/settings.svelte';
+	import Mascot from '#lib/components/mascot/Mascot.svelte';
+	import type { Moves } from '#lib/components/mascot/moves';
+	import type { RobotMood } from '#lib/games/types';
 	import ScoreDial from './ScoreDial.svelte';
 	import { slidePanes } from './slidePanes';
 
@@ -63,6 +66,14 @@
 	const correct = $derived(checked ? grade(q, q.type === 'order' ? order : response) : false);
 	const score = $derived(results.filter(Boolean).length);
 
+	/** The mascot watches from the corner */
+	let mascot: Moves | undefined = $state();
+	const mood = $derived.by((): RobotMood => {
+		if (finished) return score >= questions.length / 2 ? 'cheer' : 'ready';
+		if (checked) return correct ? 'cheer' : 'sad';
+		return 'ready';
+	});
+
 	function reset() {
 		checked = false;
 		response = q.type === 'multiple' ? [] : null;
@@ -87,6 +98,8 @@
 		// The button that was pressed is gone, so keep the keyboard in the quiz
 		await tick();
 		panes.resize(before);
+		if (results[index]) void mascot?.jump(3);
+		else void mascot?.sink();
 		actions?.querySelector('button')?.focus({ preventScroll: true });
 	}
 
@@ -97,6 +110,7 @@
 		else {
 			finished = true;
 			const as = saveAs ?? (topicId ? { quiz: topicId } : undefined);
+			if (mood === 'cheer') void mascot?.jump(3);
 			if (as) attempts.add({ ...as, score, total: questions.length });
 		}
 		await arrive(leaving);
@@ -351,6 +365,7 @@
 				{/if}
 			</div>
 		</div>
+		<div class="mascot-corner"><Mascot {mood} bind:this={mascot} /></div>
 	</div>
 </section>
 
@@ -393,10 +408,20 @@
 	}
 
 	.window {
+		position: relative;
 		overflow: hidden;
 		border: var(--border-card);
 		border-radius: var(--radius);
 		background: var(--surface);
+	}
+
+	/* Outside the part that slides, so he stays when the question changes */
+	.mascot-corner {
+		--mascot: 72px;
+		position: absolute;
+		right: 18px;
+		bottom: 14px;
+		pointer-events: none;
 	}
 
 	.bar {
@@ -729,12 +754,16 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-3);
+		align-content: flex-end;
+		min-height: 58px;
+		align-items: flex-end;
+		padding-right: 92px;
 	}
 
 	.summary {
 		display: grid;
 		gap: var(--space-4);
-		justify-items: start;
+		justify-items: stretch;
 	}
 
 	legend:focus:not(:focus-visible),

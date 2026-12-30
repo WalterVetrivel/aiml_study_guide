@@ -1,0 +1,4 @@
+- Posterior covariance: $`\Sigma = (X^T X / \sigma^2 + I / \sigma_w^2)^{-1}`$
+- Posterior mean: *μ = ΣXᵀy ÷ σ²*
+- Prediction: mean *xᵀμ*, variance *xᵀΣx + σ²*
+- Link to ridge: $`\lambda = \sigma^2 / \sigma_w^2`$

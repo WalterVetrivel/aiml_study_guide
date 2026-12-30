@@ -7,6 +7,7 @@ id: t20
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
@@ -14,6 +15,7 @@ id: t20
 	import UpdateReward10Example from '#lib/examples/unit-3/update-reward-10.svx';
 	import UpdateRobotExample from '#lib/examples/unit-3/update-robot.svx';
 	import Revision from '#lib/revision/unit-3/reinforcement-learning.svx';
+	import FormulaList from '#lib/revision/unit-3/reinforcement-learning.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -189,6 +191,12 @@ If an action gave a high reward, its probability goes up. If it gave a low or ne
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

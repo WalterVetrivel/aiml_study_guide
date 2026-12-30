@@ -1,0 +1,4 @@
+- Hyperplane: *f(x) = wᵀx + b = 0*
+- Margin: *2 ÷ ‖w‖*
+- Hard margin: minimise *½‖w‖²*, with *y(wᵀx + b) ≥ 1* for every point
+- Soft margin: minimise *½‖w‖² + C Σξ*, with *y(wᵀx + b) ≥ 1 − ξ* and *ξ ≥ 0*

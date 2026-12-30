@@ -6,6 +6,7 @@ id: t03
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
@@ -16,6 +17,7 @@ id: t03
 	import WaterJug from '#lib/examples/unit-1/water-jug.svx';
 	import Missionaries from '#lib/examples/unit-1/missionaries.svx';
 	import Revision from '#lib/revision/unit-1/problem-solving-agents.svx';
+	import FormulaList from '#lib/revision/unit-1/problem-solving-agents.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -238,6 +240,12 @@ Learn these four measures and three letters. They are used for every algorithm o
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

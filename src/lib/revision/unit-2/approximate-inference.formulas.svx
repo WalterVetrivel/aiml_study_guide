@@ -1,0 +1,5 @@
+- π ≈ *4 × points inside ÷ total points*
+- Direct sampling: *samples that match ÷ all samples*
+- Rejection sampling: *samples that match ÷ samples kept*
+- Weight in likelihood weighting: *the product of P(evidence value | its parents)*
+- ELBO = *E[log p(x, z) − log q(z)]*, where the average is under q(z)

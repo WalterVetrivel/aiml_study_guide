@@ -1,0 +1,4 @@
+- Weighted sum: *y = w₁d₁ + w₂d₂ + ...*, with weights that add up to 1
+- Variance of the average of L independent learners: *Var(d) ÷ L*
+- Majority of three learners: *p³ + 3p²(1 − p)*
+- Share of examples left out of a bootstrap sample: *(1 − 1/N)ᴺ*, about 37%

@@ -1,0 +1,3 @@
+- States of a vacuum world with n squares: *n × 2ⁿ*
+- Reachable states of the 8-puzzle: *9! ÷ 2 = 181,440*
+- *b* is the branching factor, *d* is the depth of the nearest goal and *m* is the maximum depth

@@ -1,0 +1,3 @@
+- K-fold score = *total of the K scores ÷ K*
+- Training data in each round: *K − 1 folds*
+- LOOCV rounds = *number of samples*

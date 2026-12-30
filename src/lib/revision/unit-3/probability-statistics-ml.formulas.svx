@@ -1,0 +1,6 @@
+- Mean: *μ = Σx ÷ N*
+- Variance: *σ² = Σ(x − μ)² ÷ N*
+- Covariance: *Σ(x − x̄)(y − ȳ) ÷ N*
+- Correlation: *r = covariance ÷ (σₓ × σᵧ)*
+- MLE for a coin: *p = heads ÷ tosses*
+- *Error = bias² + variance + noise*

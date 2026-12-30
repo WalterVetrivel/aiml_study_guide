@@ -5,8 +5,3 @@
 - The *out-of-bag error* uses the rows that a tree did not see, about 37% of the data.
 - *Feature importance* is measured by the total reduction in impurity.
 - A forest is usually more accurate than one tree, but harder to interpret.
-
-### Formulas to remember
-
-- Features at each split: about *√d* for classification and *d ÷ 3* for regression
-- Share of rows left out by a bootstrap sample: *(1 − 1/n)ⁿ*, about 37%

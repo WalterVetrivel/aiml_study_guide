@@ -7,6 +7,7 @@ id: t12
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import TwoDiceExample from '#lib/examples/unit-2/two-dice.svx';
@@ -14,6 +15,7 @@ id: t12
 	import DiscountEmailExample from '#lib/examples/unit-2/discount-email.svx';
 	import OfferEmailExample from '#lib/examples/unit-2/offer-email.svx';
 	import Revision from '#lib/revision/unit-2/probability-bayes-rule.svx';
+	import FormulaList from '#lib/revision/unit-2/probability-bayes-rule.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -170,6 +172,12 @@ This is useful in *medical diagnosis*. Doctors usually know P(symptom | disease)
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

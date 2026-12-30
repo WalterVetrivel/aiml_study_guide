@@ -6,8 +6,3 @@
 - *Inference* reduces the search space. The techniques are *forward checking*, *arc consistency* and *constraint propagation*.
 - To solve a *letter puzzle*, go column by column from the units column. A carry from two numbers is only 0 or 1.
 - *AC-3* removes values that have no match, until nothing changes. If a domain becomes empty, there is no solution.
-
-### Formulas to remember
-
-- A CSP is *(X, D, C)*: variables, domains and constraints
-- AC-3 takes *O(c d³)* time, with c constraints and at most d values in each domain

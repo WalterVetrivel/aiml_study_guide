@@ -1,0 +1,3 @@
+- Ridge cost: *Σ(y − ŷ)² + λ Σw²*
+- Lasso cost: *Σ(y − ŷ)² + λ Σ|w|*
+- Ridge solution: *w = (XᵀX + λI)⁻¹Xᵀy*

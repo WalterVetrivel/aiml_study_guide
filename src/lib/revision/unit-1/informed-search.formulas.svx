@@ -1,0 +1,4 @@
+- Greedy best-first search: *f(n) = h(n)*
+- A\* search: *f(n) = g(n) + h(n)*
+- Admissible: *h(n) ≤ the real cost from n to the goal*
+- Consistent: *h(n) ≤ c(n, a, n') + h(n')*

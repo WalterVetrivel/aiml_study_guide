@@ -5,9 +5,3 @@
 - *Laplace smoothing* adds 1 to each count, to avoid zero probabilities.
 - The types are *Gaussian* (continuous), *multinomial* (counts) and *Bernoulli* (binary).
 - It is fast and works well for text, such as spam filtering.
-
-### Formulas to remember
-
-- Bayes' theorem: *P(y | x) = P(x | y) P(y) ÷ P(x)*
-- Prediction: the class with the largest *P(y) × P(x₁ | y) × P(x₂ | y) × ...*
-- Laplace smoothing: *(count + 1) ÷ (class total + number of values)*

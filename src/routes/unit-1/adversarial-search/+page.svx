@@ -6,6 +6,7 @@ id: t06
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
@@ -17,6 +18,7 @@ id: t06
 	import AlphaBetaShort from '#lib/examples/unit-1/alpha-beta-short.svx';
 	import AlphaBetaExample from '#lib/examples/unit-1/alpha-beta.svx';
 	import Revision from '#lib/revision/unit-1/adversarial-search.svx';
+	import FormulaList from '#lib/revision/unit-1/adversarial-search.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -192,6 +194,12 @@ Each empty square shows its minimax value.
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

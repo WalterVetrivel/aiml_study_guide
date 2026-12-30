@@ -6,9 +6,3 @@
 - *Apriori* finds frequent itemsets and then makes rules.
 - *Anomaly detection* finds outliers, such as fraud.
 - The main challenge is evaluation, because there are no labels.
-
-### Formulas to remember
-
-- Support of X → Y = *P(X, Y)*
-- Confidence of X → Y = *P(X, Y) ÷ P(X)*
-- Lift of X → Y = *confidence ÷ P(Y)*

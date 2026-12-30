@@ -1,0 +1,2 @@
+- SHAP: *average prediction + all SHAP values = this prediction*
+- SHAP value in a linear model: *weight × (value − average value)*

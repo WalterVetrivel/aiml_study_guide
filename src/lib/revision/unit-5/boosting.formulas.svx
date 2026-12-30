@@ -1,0 +1,5 @@
+- First weights: *1 ÷ N*
+- Error: *ε = total weight of the wrong examples*
+- *β = ε ÷ (1 − ε)*
+- New weight of a correct example: *old weight × β*, and then normalise
+- Vote of a learner: *ln(1 ÷ β)*

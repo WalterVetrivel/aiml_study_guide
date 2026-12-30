@@ -4,10 +4,12 @@
 		BookOpen,
 		FilePenLine,
 		FileQuestionMark,
+		Gamepad2,
 		GraduationCap,
 		KeyRound,
 		Lightbulb,
-		ListChecks
+		ListChecks,
+		Sigma
 	} from '@lucide/svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
 	import { toc, type TocGroup } from './toc.svelte';
@@ -27,9 +29,11 @@
 
 	const icons: Record<string, typeof BookOpen> = {
 		'key-points': KeyRound,
+		formulas: Sigma,
 		'part-a-questions': FileQuestionMark,
 		'part-b-questions': FilePenLine,
 		quiz: ListChecks,
+		games: Gamepad2,
 		'further-reading': BookMarked
 	};
 </script>

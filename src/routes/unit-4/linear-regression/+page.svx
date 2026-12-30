@@ -7,6 +7,7 @@ id: t24
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
@@ -17,6 +18,7 @@ id: t24
 	import SalaryNormalEquationExample from '#lib/examples/unit-4/salary-normal-equation.svx';
 	import HoursGradientDescentExample from '#lib/examples/unit-4/hours-gradient-descent.svx';
 	import Revision from '#lib/revision/unit-4/linear-regression.svx';
+	import FormulaList from '#lib/revision/unit-4/linear-regression.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -188,6 +190,12 @@ w \leftarrow w - \alpha \, \frac{\partial J(w)}{\partial w}
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

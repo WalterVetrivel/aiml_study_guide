@@ -5,8 +5,3 @@
 - *SARSA* is *on-policy* and uses the Q-value of the next action taken.
 - *Actor-critic*: the actor updates the policy and the critic evaluates it.
 - RL is used in games, robotics and self-driving cars.
-
-### Formulas to remember
-
-- Q-learning: *Q(s, a) ← Q(s, a) + α [R + γ max Q(s′, a′) − Q(s, a)]*
-- SARSA: *Q(s, a) ← Q(s, a) + α [R + γ Q(s′, a′) − Q(s, a)]*

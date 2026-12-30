@@ -6,6 +6,7 @@ id: t38
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import PaletteFigure from './PaletteFigure.svelte';
@@ -17,6 +18,7 @@ id: t38
 	import ElbowSixExample from '#lib/examples/unit-5/elbow-six.svx';
 	import SilhouetteExample from '#lib/examples/unit-5/silhouette.svx';
 	import Revision from '#lib/revision/unit-5/k-means.svx';
+	import FormulaList from '#lib/revision/unit-5/k-means.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -174,6 +176,12 @@ The two steps of K-means are a simple form of the *expectation-maximisation (EM)
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

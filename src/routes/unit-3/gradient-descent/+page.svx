@@ -7,6 +7,7 @@ id: t23
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
@@ -20,6 +21,7 @@ id: t23
 	import UpdatesPerEpochExample from '#lib/examples/unit-3/updates-per-epoch.svx';
 	import SgdEpochExample from '#lib/examples/unit-3/sgd-epoch.svx';
 	import Revision from '#lib/revision/unit-3/gradient-descent.svx';
+	import FormulaList from '#lib/revision/unit-3/gradient-descent.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -212,6 +214,12 @@ These problems occur in *deep neural networks*. *Backpropagation* finds the grad
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

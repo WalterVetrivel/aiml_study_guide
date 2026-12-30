@@ -7,12 +7,14 @@ id: t26
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import UncertaintyFigure from './UncertaintyFigure.svelte';
 	import { href } from '#lib/paths';
 	import BayesOneWeightExample from '#lib/examples/unit-4/bayes-one-weight.svx';
 	import Revision from '#lib/revision/unit-4/bayesian-linear-regression.svx';
+	import FormulaList from '#lib/revision/unit-4/bayesian-linear-regression.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -137,6 +139,12 @@ In the example, λ = 1 ÷ 1 = 1, and the ridge formula gives 8 ÷ (5 + 1) = 1.33
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

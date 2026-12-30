@@ -1,0 +1,3 @@
+- Centroid = *the mean of the points in the cluster*
+- WCSS (reconstruction error) = *Σ ‖x − centroid of x‖²*
+- Silhouette score = *(b − a) ÷ the larger of a and b*

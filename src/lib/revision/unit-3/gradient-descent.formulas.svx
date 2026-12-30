@@ -1,0 +1,4 @@
+- Update rule: *w ← w − α × gradient*
+- Gradient of (w − a)²: *2(w − a)*
+- Updates in one epoch: *examples ÷ batch size*
+- SGD for ŷ = wx with loss ½(ŷ − y)²: gradient = *(ŷ − y) × x*

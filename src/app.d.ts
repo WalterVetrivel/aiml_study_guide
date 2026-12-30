@@ -17,6 +17,7 @@ declare global {
 		/** The ## headings of the page */
 		sections: { id: string; text: string }[];
 		keyPoints: boolean;
+		formulas: boolean;
 		quiz: boolean;
 	}
 }

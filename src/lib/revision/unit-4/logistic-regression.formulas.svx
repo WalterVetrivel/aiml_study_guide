@@ -1,0 +1,5 @@
+- Discriminant: *g(x) = wᵀx + b*
+- Distance from the boundary: *|g(x)| ÷ ‖w‖*
+- Sigmoid: *σ(z) = 1 ÷ (1 + e⁻ᶻ)*
+- Loss of one example: *−ln(P)* for class 1, and *−ln(1 − P)* for class 0
+- Softmax: *eᶻ of the class ÷ the total of eᶻ over all classes*

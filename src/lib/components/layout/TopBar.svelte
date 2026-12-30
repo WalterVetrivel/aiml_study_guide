@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { Gamepad2, Menu, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
+	import Logo from '#lib/components/mascot/Logo.svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { SITE_NAME } from '#lib/data/nav';
@@ -56,7 +57,7 @@
 			{/if}
 		</button>
 		<a class="brand" href={href('/')}>
-			<span class="mark" aria-hidden="true">AI</span>
+			<Logo />
 			<span class="name">{SITE_NAME}</span>
 		</a>
 	</div>
@@ -121,26 +122,6 @@
 
 	.brand:hover {
 		color: var(--ink);
-	}
-
-	.mark {
-		display: grid;
-		place-items: center;
-		width: 36px;
-		height: 36px;
-		flex: none;
-		border-radius: var(--radius);
-		background: var(--button-main);
-		color: var(--on-strong);
-		font-size: 0.95rem;
-		transition:
-			transform var(--dur-play) var(--spring),
-			background-color var(--dur-hover) var(--ease);
-	}
-
-	.brand:hover .mark {
-		background: var(--second-strong);
-		transform: rotate(calc(-8deg * var(--move))) scale(calc(1 + 0.06 * var(--move)));
 	}
 
 	.name {

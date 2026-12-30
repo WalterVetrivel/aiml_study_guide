@@ -6,6 +6,7 @@ id: t05
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
@@ -20,6 +21,7 @@ id: t05
 	import EightPuzzle from '#lib/examples/unit-1/eight-puzzle.svx';
 	import PuzzleHeuristics from '#lib/examples/unit-1/puzzle-heuristics.svx';
 	import Revision from '#lib/revision/unit-1/informed-search.svx';
+	import FormulaList from '#lib/revision/unit-1/informed-search.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -247,6 +249,12 @@ The 8-puzzle has two well-known heuristics. Both are admissible.
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

@@ -7,9 +7,3 @@
 - *Unification* finds a substitution that makes two expressions the same.
 - *Resolution* proves a goal by showing that its negation gives a contradiction.
 - FOL is *semi-decidable*: a true conclusion can be proved, but a false one cannot always be detected. It cannot handle uncertainty.
-
-### Formulas to remember
-
-- "All A are B": *`∀x (A(x) → B(x))`*
-- "Some A are B": *`∃x (A(x) ∧ B(x))`*
-- *`¬∀x P(x)`* is the same as *`∃x ¬P(x)`*

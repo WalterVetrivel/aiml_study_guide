@@ -1,0 +1,3 @@
+- Joint probability: *multiply P(value | values of the parents) for every node*
+- Full joint distribution: *2ⁿ − 1* numbers
+- Network with n nodes and at most k parents each: at most *n × 2ᵏ* numbers

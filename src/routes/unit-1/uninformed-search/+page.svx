@@ -6,6 +6,7 @@ id: t04
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
@@ -22,6 +23,7 @@ id: t04
 	import IterativeDeepening from '#lib/examples/unit-1/iterative-deepening.svx';
 	import IterativeDeepeningCost from '#lib/examples/unit-1/iterative-deepening-cost.svx';
 	import Revision from '#lib/revision/unit-1/uninformed-search.svx';
+	import FormulaList from '#lib/revision/unit-1/uninformed-search.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -322,6 +324,12 @@ Click cells in the grid to add walls. Then compare the algorithms.
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

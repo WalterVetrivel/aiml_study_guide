@@ -1,0 +1,2 @@
+- Grid search combinations = *product of the number of values of each hyperparameter*
+- Training runs = *combinations × folds*
