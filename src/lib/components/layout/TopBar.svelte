@@ -55,7 +55,7 @@
 				<PanelLeftClose size={20} aria-hidden="true" />
 			{/if}
 		</button>
-		<a class="brand" href={href('/')}>
+		<a class="brand" href={href('/')} aria-label={SITE_NAME}>
 			<span class="mark" aria-hidden="true">AI</span>
 			<span class="name">{SITE_NAME}</span>
 		</a>
