@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Menu, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
+	import { Gamepad2, Menu, PanelLeftClose, PanelLeftOpen } from '@lucide/svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { SITE_NAME } from '#lib/data/nav';
@@ -16,10 +16,10 @@
 		{ path: '/revision', label: 'Revision' },
 		{ path: '/problems', label: 'Problems' },
 		{ path: '/quiz', label: 'Quizzes' },
-		{ path: '/games', label: 'Games' },
 		{ path: '/labs', label: 'Labs' },
 		{ path: '/questions', label: 'Question bank' },
-		{ path: '/glossary', label: 'Glossary' }
+		{ path: '/glossary', label: 'Glossary' },
+		{ path: '/games', label: 'Games', icon: Gamepad2 }
 	];
 
 	/** On long pages: those with an "On this page" list, and the revision sheets */
@@ -65,7 +65,12 @@
 		<ul>
 			{#each links as link (link.path)}
 				<li>
-					<a href={href(link.path)} aria-current={isCurrent(link.path) ? 'page' : undefined}>
+					<a
+						class={{ special: link.icon }}
+						href={href(link.path)}
+						aria-current={isCurrent(link.path) ? 'page' : undefined}
+					>
+						{#if link.icon}<link.icon size={20} aria-hidden="true" />{/if}
 						{link.label}
 					</a>
 				</li>
@@ -184,6 +189,31 @@
 
 	.pages a:hover::after {
 		transform: scaleX(1);
+	}
+
+	/* The games are for fun, so their link looks different from the study pages */
+	.pages .special {
+		display: flex;
+		gap: var(--space-2);
+		margin-left: var(--space-2);
+		font-weight: 700;
+	}
+
+	.pages .special:not([aria-current]) {
+		background: var(--first-tint);
+		color: var(--first-ink);
+	}
+
+	.pages .special::after {
+		display: none;
+	}
+
+	.special > :global(svg) {
+		transition: transform var(--dur-play) var(--spring);
+	}
+
+	.special:hover > :global(svg) {
+		transform: rotate(calc(-14deg * var(--move))) scale(calc(1 + 0.15 * var(--move)));
 	}
 
 	.pages a[aria-current] {

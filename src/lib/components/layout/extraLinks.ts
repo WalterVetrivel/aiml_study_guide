@@ -22,9 +22,9 @@ export const studyTools: ExtraLink[] = [
 	{ path: '/revision', label: 'Revision sheets', icon: ScrollText },
 	{ path: '/problems', label: 'Worked problems', icon: NotebookPen },
 	{ path: '/quiz', label: 'Quizzes', icon: ListChecks },
-	{ path: '/games', label: 'Games', icon: Gamepad2 },
 	{ path: '/questions', label: 'Question bank', icon: FileQuestionMark },
-	{ path: '/glossary', label: 'Glossary', icon: BookA }
+	{ path: '/glossary', label: 'Glossary', icon: BookA },
+	{ path: '/games', label: 'Games', icon: Gamepad2 }
 ];
 
 /** What each unit has besides its topics, in the sidebar and on the home page */

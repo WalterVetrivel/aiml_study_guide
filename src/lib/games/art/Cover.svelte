@@ -42,14 +42,16 @@
 			y="138"
 			width="320"
 			height="42"
-		/><path class="lines" d="M0 159H320" />
-		<g transform="translate(120,158) scale(1.05)"><Van /></g>
-		<path class="pin" d="M254 142q-24 -30 -24 -48a24 24 0 0 1 48 0q0 18 -24 48z" /><circle
-			class="hole"
-			cx="254"
-			cy="94"
-			r="9"
-		/>
+		/><path class="lines" d="M0 159H352" />
+		<g transform="translate(120,158) scale(1.05)"><Van driving /></g>
+		<g class="place">
+			<path class="pin" d="M254 142q-24 -30 -24 -48a24 24 0 0 1 48 0q0 18 -24 48z" /><circle
+				class="hole"
+				cx="254"
+				cy="94"
+				r="9"
+			/>
+		</g>
 	{:else if game === 'stick-detective'}
 		<rect class="wall" width="320" height="180" /><rect
 			class="floor"
@@ -59,17 +61,23 @@
 		/>
 		{#each [112, 152, 192, 232, 272] as x, i (x)}
 			<g transform={`translate(${x},${i === 2 ? 166 : 150}) scale(${i === 2 ? 1.05 : 0.9})`}>
-				<StickFigure
-					pose={(['stand', 'shrug', 'caught', 'think', 'wave'] as const)[i]}
-					tone={i === 2 ? 'guilty' : 'plain'}
-					clues={i === 2 ? ['crumbs'] : []}
-				/>
+				<g class={i === 2 ? 'caught' : `person p${i}`}>
+					<StickFigure
+						pose={(['stand', 'shrug', 'caught', 'think', 'wave'] as const)[i]}
+						tone={i === 2 ? 'guilty' : 'plain'}
+						clues={i === 2 ? ['crumbs'] : []}
+					/>
+				</g>
 			</g>
 		{/each}
-		<g transform="translate(50,170) scale(1.25)"><StickFigure detective pose="step" /></g>
+		<g transform="translate(50,170) scale(1.25)">
+			<g class="detective"><StickFigure detective pose="step" /></g>
+		</g>
 		<g transform="translate(262,34) scale(0.62)"><Samosa count={1} /></g>
 	{:else}
-		<g transform="translate(-22,-8) scale(0.74)"><Office boss="angry" analyst="worried" /></g>
+		<g transform="translate(-22,-8) scale(0.74)">
+			<Office boss="angry" analyst="worried" lively />
+		</g>
 	{/if}
 </svg>
 
@@ -121,5 +129,68 @@
 	}
 	.floor {
 		fill: var(--surface-muted);
+	}
+
+	/* A little life in every picture. The robot has its own in Robot.svelte. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global([data-motion='full']) .lines {
+			animation: pass 900ms linear infinite;
+		}
+		:global([data-motion='full']) .place {
+			animation: bounce 900ms ease-in-out infinite alternate;
+		}
+		:global([data-motion='full']) .detective {
+			animation: look 2.4s ease-in-out infinite alternate;
+		}
+		:global([data-motion='full']) .person {
+			animation: sway 1.8s ease-in-out infinite alternate;
+		}
+		:global([data-motion='full']) .p1 {
+			animation-delay: -600ms;
+		}
+		:global([data-motion='full']) .p3 {
+			animation-delay: -1.2s;
+		}
+		:global([data-motion='full']) .p4 {
+			animation-delay: -1.6s;
+		}
+		:global([data-motion='full']) .caught {
+			animation: tremble 140ms linear infinite alternate;
+		}
+	}
+
+	@keyframes pass {
+		to {
+			transform: translateX(-32px);
+		}
+	}
+	@keyframes bounce {
+		to {
+			transform: translateY(-7px);
+		}
+	}
+	@keyframes look {
+		from {
+			transform: rotate(-3deg);
+		}
+		to {
+			transform: translateX(7px) rotate(5deg);
+		}
+	}
+	@keyframes sway {
+		from {
+			transform: rotate(-2deg);
+		}
+		to {
+			transform: rotate(2deg);
+		}
+	}
+	@keyframes tremble {
+		from {
+			transform: translateX(-0.8px);
+		}
+		to {
+			transform: translateX(0.8px);
+		}
 	}
 </style>

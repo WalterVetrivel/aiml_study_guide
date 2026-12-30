@@ -11,12 +11,14 @@
 		analyst?: Mood;
 		verdict?: Verdict;
 		fired?: boolean;
+		/** The clock runs, the boss fumes and the analyst sweats, for the picture on the card */
+		lively?: boolean;
 	}
 
-	let { boss = 'calm', analyst = 'calm', verdict, fired = false }: Props = $props();
+	let { boss = 'calm', analyst = 'calm', verdict, fired = false, lively = false }: Props = $props();
 </script>
 
-<g>
+<g class={{ lively }}>
 	<!-- The wall and floor go on past the sides, for a picture that is wider than the office -->
 	<rect class="wall" x="-200" width="880" height="200" /><rect
 		class="floor"
@@ -41,10 +43,9 @@
 		class="axis"
 		d="M38 36V84H124"
 	/><path class="up" d="M44 76L62 64L80 70L98 50L118 40" />
-	<circle class="clock" cx="426" cy="46" r="21" /><path
-		class="hands"
-		d="M426 46V33M426 46L435 52"
-	/>
+	<circle class="clock" cx="426" cy="46" r="21" /><g transform="translate(426,46)">
+		<path class="hands hour" d="M0 0L9 6" /><path class="hands minute" d="M0 0V-13" />
+	</g>
 	<g class="chair"><rect x="286" y="82" width="92" height="104" rx="14" /></g>
 	<g transform="translate(332,206)"><Person who="boss" mood={boss} /></g>
 	<path class="desk-top" d="M206 178H462V192H206z" /><path
@@ -154,5 +155,61 @@
 	}
 	.leaf {
 		fill: var(--art-leaf);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global([data-motion='full']) .lively .minute {
+			animation: turn 12s linear infinite;
+		}
+		:global([data-motion='full']) .lively :global(.boss) {
+			animation: fume 1.6s ease-in-out infinite;
+		}
+		:global([data-motion='full']) .lively :global(.anger) {
+			transform-box: fill-box;
+			transform-origin: 0 100%;
+			animation: flare 800ms ease-in-out infinite alternate;
+		}
+		:global([data-motion='full']) .lively :global(.sweat) {
+			animation: drip 2.4s ease-in infinite;
+		}
+	}
+
+	@keyframes turn {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@keyframes fume {
+		0%,
+		50%,
+		100% {
+			transform: none;
+		}
+		60%,
+		80% {
+			transform: translateX(-2px);
+		}
+		70%,
+		90% {
+			transform: translateX(2px);
+		}
+	}
+	@keyframes flare {
+		from {
+			opacity: 0.45;
+			transform: scale(0.8);
+		}
+	}
+	@keyframes drip {
+		0%,
+		30% {
+			opacity: 1;
+			transform: none;
+		}
+		80%,
+		100% {
+			opacity: 0;
+			transform: translateY(26px);
+		}
 	}
 </style>

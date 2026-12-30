@@ -1,28 +1,17 @@
 <script lang="ts">
 	/** Every game, with the reader's stars. A game without levels is still coming. */
-	import { FileText, Hourglass, Play, Trash2, X } from '@lucide/svelte';
-	import { SITE_NAME, topicById, topicPath } from '#lib/data/nav';
-	import Cover from '#lib/games/art/Cover.svelte';
+	import { Hourglass, Play, Trash2, X } from '@lucide/svelte';
+	import { SITE_NAME } from '#lib/data/nav';
 	import Badge from '#lib/games/art/Badge.svelte';
-	import { games, gamePath } from '#lib/games/games';
-	import Stars from '#lib/games/ui/Stars.svelte';
+	import Cover from '#lib/games/art/Cover.svelte';
+	import Parade from '#lib/games/art/Parade.svelte';
+	import { games } from '#lib/games/games';
+	import { gameToContinue, levelToPlay, playPath } from '#lib/games/ui/continue';
+	import StarTotal from '#lib/games/ui/StarTotal.svelte';
 	import { href } from '#lib/paths';
 	import { progress } from '#lib/stores/games.svelte';
 
-	const cards = games.map((game) => ({
-		...game,
-		links: game.topics.map((id) => topicById(id)).filter((topic) => topic !== undefined)
-	}));
-
-	/** Where the Play button goes: the level the reader was on, or the first one that is not won */
-	function target(id: (typeof games)[number]['id']) {
-		const { last } = progress;
-		const next = progress.next(id);
-		if (last?.game === id && progress.isOpen(id, last.level) && !progress.stars(id, last.level))
-			return last.level;
-		return progress.total(id) ? next : undefined;
-	}
-
+	const onward = $derived(gameToContinue());
 	let asking = $state(false);
 </script>
 
@@ -35,54 +24,54 @@
 </svelte:head>
 
 <div class="page">
-	<h1>Games</h1>
-	<p class="lead">
-		Learn by playing. In each game you make choices, solve small puzzles and see an algorithm at
-		work. Read the topics of a game first, and you will be ready to win.
-	</p>
+	<header class="hero">
+		<div class="art"><Parade /></div>
+		<div class="text">
+			<h1>Games</h1>
+			<p>Make choices, solve small puzzles and see an algorithm at work.</p>
+			{#if onward}
+				<a class="btn primary" href={href(playPath(onward.game.id))}>
+					<Play size={18} aria-hidden="true" /> Continue {onward.game.title}
+				</a>
+				<p class="where">
+					Level {onward.level}, {onward.game.levels?.[onward.level - 1]}
+				</p>
+			{:else if !progress.any}
+				<a class="btn primary" href={href(playPath(games[0].id))}>
+					<Play size={18} aria-hidden="true" /> Start with {games[0].title}
+				</a>
+			{/if}
+			{#if progress.any}<StarTotal />{/if}
+		</div>
+	</header>
 
 	<ul>
-		{#each cards as game (game.id)}
-			<li>
-				<Cover game={game.id} />
+		{#each games as game (game.id)}
+			<li class={['card', { clickable: game.levels }]}>
+				<div class="cover"><Cover game={game.id} /></div>
 				<h2>{game.title}</h2>
 				{#if game.levels}
-					{@const level = target(game.id)}
-					<div class="play">
-						<a
-							class="btn primary"
-							href={href(gamePath(game.id)) + (level ? `?level=${level}` : '')}
-							aria-label={level ? `Continue ${game.title} at level ${level}` : `Play ${game.title}`}
-						>
-							<Play size={18} aria-hidden="true" />
-							{level ? `Continue at level ${level}` : 'Play'}
-						</a>
-						<ol aria-label="Your stars">
-							{#each game.levels as name, i (name)}
-								<li><span>{i + 1}</span><Stars count={progress.stars(game.id, i + 1)} /></li>
-							{/each}
-						</ol>
+					{@const level = levelToPlay(game.id)}
+					<div class="stars">
+						<StarTotal game={game.id} />
 						{#if progress.hasBadge(game.id)}
-							<p class="badge">
-								<span class="medal"><Badge game={game.id} earned /></span>{game.badge}
-							</p>
+							<span class="medal"><Badge game={game.id} earned /></span>
+							<span class="visually-hidden">Badge: {game.badge}</span>
 						{/if}
 					</div>
+					<p>{game.summary}</p>
+					<a
+						class="btn"
+						href={href(playPath(game.id))}
+						aria-label={level ? `Continue ${game.title} at level ${level}` : `Play ${game.title}`}
+					>
+						<Play size={18} aria-hidden="true" />
+						{level ? `Continue at level ${level}` : 'Play'}
+					</a>
 				{:else}
 					<p class="soon"><Hourglass size={16} aria-hidden="true" /> Coming soon</p>
+					<p>{game.summary}</p>
 				{/if}
-				<p>{game.summary}</p>
-				<div class="topics">
-					<h3>Topics in this game</h3>
-					<div class="links">
-						{#each game.links as topic (topic.id)}
-							<a href={href(topicPath(topic))}>
-								<FileText size={16} aria-hidden="true" />
-								{topic.title}
-							</a>
-						{/each}
-					</div>
-				</div>
 			</li>
 		{/each}
 	</ul>
@@ -121,80 +110,138 @@
 		padding: var(--space-4) 0 var(--space-6);
 	}
 
+	.hero {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 280px;
+		padding: var(--space-4) var(--space-6);
+		overflow: hidden;
+		border: var(--border-card);
+		border-radius: var(--radius);
+		background: var(--sky);
+	}
+
+	.art {
+		position: absolute;
+		inset: 0;
+	}
+
+	.text {
+		position: relative;
+		display: grid;
+		gap: var(--space-2);
+		justify-items: start;
+		width: min(100%, 340px);
+		padding: var(--space-4) var(--space-5);
+		border: var(--border-card);
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--surface) 88%, transparent);
+		backdrop-filter: blur(6px);
+	}
+
+	h1,
+	h2,
+	p {
+		margin: 0;
+	}
+
+	.where {
+		color: var(--ink-muted);
+		font-size: var(--text-small);
+	}
+
 	.page > ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-		gap: var(--space-5);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+		gap: var(--space-4);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.page > ul > li {
+	.card {
+		position: relative;
 		display: grid;
 		grid-row: span 5;
 		grid-template-rows: subgrid;
-		gap: var(--space-3);
-		margin: 0;
-		padding: var(--space-4);
-		border: var(--border-card);
-		border-radius: var(--radius);
-		background: var(--surface);
-	}
-
-	h2,
-	h3,
-	li p {
-		margin: 0;
-	}
-
-	h3 {
-		font-size: var(--text-body);
-	}
-
-	.play {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-3) var(--space-4);
-		align-items: center;
-	}
-
-	.play ol {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-1) var(--space-3);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.play ol li {
-		display: flex;
-		gap: var(--space-1);
-		align-items: center;
-		margin: 0;
-	}
-
-	.play ol span {
-		color: var(--ink-muted);
-		font-size: var(--text-small);
-		font-weight: 700;
-	}
-
-	.play ol :global(svg) {
-		width: 54px;
-		height: 18px;
-	}
-
-	.badge {
-		display: flex;
 		gap: var(--space-2);
+		margin: 0;
+		padding: var(--space-3);
+	}
+
+	h2 {
+		font-size: var(--text-sub);
+	}
+
+	.card p {
+		color: var(--ink-muted);
+	}
+
+	.stars {
+		display: flex;
+		gap: var(--space-3);
 		align-items: center;
-		font-weight: 500;
+		min-height: 32px;
 	}
 
 	.medal {
-		width: 36px;
+		width: 26px;
+	}
+
+	.card .btn {
+		justify-content: center;
+	}
+
+	/* The whole card opens the game */
+	.card .btn::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	@media (max-width: 859px) {
+		.hero {
+			display: block;
+			min-height: 0;
+			padding: var(--space-4) var(--space-4) 170px;
+		}
+
+		.art {
+			inset: auto 0 0;
+			height: 210px;
+		}
+
+		.text {
+			width: auto;
+		}
+	}
+
+	/* The picture goes beside the name */
+	@media (max-width: 559px) {
+		.card {
+			grid-template-rows: none;
+			grid-template-columns: 128px minmax(0, 1fr);
+			gap: var(--space-1) var(--space-3);
+		}
+
+		.cover {
+			grid-row: span 2;
+			align-self: center;
+		}
+
+		h2 {
+			align-self: end;
+		}
+
+		.card p,
+		.card .btn {
+			grid-column: 1 / -1;
+		}
+
+		.card .btn {
+			margin-top: var(--space-2);
+		}
 	}
 
 	.saved,
@@ -222,24 +269,5 @@
 		background: var(--note);
 		font-size: var(--text-small);
 		font-weight: 500;
-	}
-
-	.topics {
-		display: grid;
-		gap: var(--space-2);
-		align-content: start;
-	}
-
-	.links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-4);
-	}
-
-	.links a {
-		display: inline-flex;
-		gap: var(--space-1);
-		align-items: center;
-		min-height: 24px;
 	}
 </style>

@@ -4,14 +4,16 @@
 	 * The built page always has the list, because only the browser knows what is open.
 	 */
 	import { untrack, type Snippet } from 'svelte';
-	import { ArrowRight, Lock, Play } from '@lucide/svelte';
+	import { ArrowRight, FileText, Lock, Play } from '@lucide/svelte';
 	import { page } from '$app/state';
-	import { SITE_NAME } from '#lib/data/nav';
+	import { SITE_NAME, topicById, topicPath } from '#lib/data/nav';
 	import { href } from '#lib/paths';
 	import { progress } from '#lib/stores/games.svelte';
 	import Badge from '../art/Badge.svelte';
+	import Cover from '../art/Cover.svelte';
 	import { gameById, gamePath, type GameId } from '../games';
 	import Stars from './Stars.svelte';
+	import StarTotal from './StarTotal.svelte';
 
 	interface Props {
 		game: GameId;
@@ -24,6 +26,9 @@
 	let { game, intro, lessons, play }: Props = $props();
 	const info = $derived(gameById(game));
 	const names = $derived(info.levels ?? []);
+	const topics = $derived(
+		info.topics.map((id) => topicById(id)).filter((topic) => topic !== undefined)
+	);
 	const asked = $derived(progress.ready ? Number(page.url.searchParams.get('level')) : 0);
 	const exists = $derived(!!names[asked - 1]);
 	const next = $derived(progress.next(game) ?? 1);
@@ -49,8 +54,14 @@
 	</div>
 {:else}
 	<div class="page">
-		<h1>{info.title}</h1>
-		<p class="lead">{intro}</p>
+		<header>
+			<div class="cover"><Cover {game} /></div>
+			<div class="about">
+				<h1>{info.title}</h1>
+				<p class="lead">{intro}</p>
+				<StarTotal {game} />
+			</div>
+		</header>
 		{#if exists}
 			<p class="locked" role="status">
 				Level {asked} is locked. Win level {next} first.
@@ -93,6 +104,19 @@
 				<strong>{info.badge}</strong>.
 			</span>
 		</p>
+		<div class="topics">
+			<h2>Topics in this game</h2>
+			<ul>
+				{#each topics as topic (topic.id)}
+					<li>
+						<a href={href(topicPath(topic))}>
+							<FileText size={16} aria-hidden="true" />
+							{topic.title}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</div>
 		<p class="note">
 			Your stars are saved in this browser only. They are not sent anywhere.
 			<a href={href('/games')}>All games <ArrowRight size={14} aria-hidden="true" /></a>
@@ -115,6 +139,38 @@
 	p {
 		margin: 0;
 	}
+	header {
+		display: grid;
+		grid-template-columns: 320px minmax(0, 1fr);
+		gap: var(--space-4) var(--space-5);
+		align-items: center;
+	}
+	.about {
+		display: grid;
+		gap: var(--space-3);
+		justify-items: start;
+	}
+	.topics {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.topics ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.topics li {
+		margin: 0;
+	}
+	.topics a {
+		display: inline-flex;
+		gap: var(--space-1);
+		align-items: center;
+		min-height: 24px;
+	}
 	.lead {
 		max-width: var(--measure);
 	}
@@ -128,7 +184,7 @@
 		padding: 0;
 		list-style: none;
 	}
-	li {
+	ol li {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto 176px;
 		gap: var(--space-3) var(--space-4);
@@ -190,7 +246,10 @@
 	}
 
 	@media (max-width: 699px) {
-		li {
+		header {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		ol li {
 			grid-template-columns: auto minmax(0, 1fr);
 		}
 		li > :global(svg) {
