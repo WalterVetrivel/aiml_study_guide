@@ -49,6 +49,8 @@ const pages = [
 	'/games/dont-get-fired?level=1',
 	'/games/orchard-duel',
 	'/games/orchard-duel?level=1',
+	'/games/timetable-tamer',
+	'/games/timetable-tamer?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',
@@ -192,6 +194,14 @@ for (const path of pages) {
 		expect(overflow).toBeLessThanOrEqual(0);
 	});
 }
+
+test('the logo link has a name on a phone, where its text is hidden', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.goto('/glossary');
+	await expect(
+		page.getByRole('banner').getByRole('link', { name: 'Foundations of AI and ML' })
+	).toBeVisible();
+});
 
 test('search finds a topic section and opens it', async ({ page }) => {
 	// The shortcut is added when the page hydrates

@@ -1,6 +1,7 @@
 <script lang="ts">
 	/** The picture of a game on its card, 320 by 180. Decorative: the card has the name. */
 	import type { GameId } from '../games';
+	import Beast from './Beast.svelte';
 	import Mango from './Mango.svelte';
 	import Office from './Office.svelte';
 	import Robot from './Robot.svelte';
@@ -18,6 +19,15 @@
 		[184, 82, 38],
 		[226, 56, 44],
 		[274, 30, 46]
+	];
+	/** The timetable of the monster: a column, a row and a colour */
+	const tiles: [number, number, string][] = [
+		[0, 0, 'lecture-1'],
+		[1, 0, 'empty'],
+		[2, 0, 'lecture-2'],
+		[0, 1, 'empty'],
+		[1, 1, 'lecture-1'],
+		[2, 1, 'empty']
 	];
 </script>
 
@@ -92,6 +102,30 @@
 			<g class="detective"><StickFigure pose="wave" /></g>
 		</g>
 		<g transform="translate(258,152) scale(0.95)"><Robot mood="thinking" facing="left" /></g>
+	{:else if game === 'timetable-tamer'}
+		<rect class="wall" width="320" height="180" /><rect
+			class="floor"
+			y="142"
+			width="320"
+			height="38"
+		/>
+		<g class="beast">
+			<path class="hide" d="M146 164v10h26v-10zM248 164v10h26v-10z" />
+			<path class="tail" d="M286 150q30 2 24 -30" />
+			<rect class="hide" x="128" y="72" width="164" height="94" rx="10" />
+			{#each tiles as [x, y, kind], i (i)}
+				<rect class={kind} x={138 + x * 49} y={82 + y * 38} width="46" height="34" rx="4" />
+			{/each}
+			<path class="note" d="M146 94h22M146 103h30M244 94h22M244 103h30M195 132h22M195 141h30" />
+			<g transform="translate(210,76) scale(0.92)"><Beast mood="angry" /></g>
+		</g>
+		<g class="card">
+			<rect class="lecture-3" x="82" y="44" width="42" height="30" rx="4" />
+			<path class="note" d="M89 55h18M89 64h26" />
+		</g>
+		<g transform="translate(74,170) scale(1.15)">
+			<g class="detective"><StickFigure pose="wave" /></g>
+		</g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -157,6 +191,31 @@
 	.crown {
 		fill: var(--art-leaf);
 	}
+	.hide {
+		fill: var(--second-strong);
+	}
+	.tail {
+		fill: none;
+		stroke: var(--second-strong);
+		stroke-linecap: round;
+		stroke-width: 10;
+	}
+	.empty {
+		fill: var(--surface);
+	}
+	.lecture-1 {
+		fill: var(--first-strong);
+	}
+	.lecture-2 {
+		fill: var(--art-leaf-dark);
+	}
+	.lecture-3 {
+		fill: var(--first-strong);
+	}
+	.note {
+		stroke: var(--art-white);
+		stroke-width: 4;
+	}
 	.floor {
 		fill: var(--surface-muted);
 	}
@@ -178,6 +237,12 @@
 		}
 		:global([data-motion='full']) .person {
 			animation: sway 1.8s ease-in-out infinite alternate;
+		}
+		:global([data-motion='full']) .beast {
+			animation: tremble 160ms linear infinite alternate;
+		}
+		:global([data-motion='full']) .card {
+			animation: bounce 900ms ease-in-out infinite alternate;
 		}
 		:global([data-motion='full']) .p1 {
 			animation-delay: -600ms;

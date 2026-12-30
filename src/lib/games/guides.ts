@@ -9,6 +9,7 @@ import { guide as dustDuty } from './dust-duty/guide';
 import type { GameId } from './games';
 import { guide as orchardDuel } from './orchard-duel/guide';
 import { guide as stickDetective } from './stick-detective/guide';
+import { guide as timetableTamer } from './timetable-tamer/guide';
 
 export interface Step {
 	title: string;
@@ -40,5 +41,6 @@ export const guides: Record<GameId, Guide> = {
 	'city-courier': cityCourier,
 	'stick-detective': stickDetective,
 	'dont-get-fired': dontGetFired,
-	'orchard-duel': orchardDuel
+	'orchard-duel': orchardDuel,
+	'timetable-tamer': timetableTamer
 };

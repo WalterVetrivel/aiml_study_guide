@@ -91,8 +91,12 @@
 		fill: var(--folder-second-front);
 	}
 	.window {
-		stroke: var(--art-lamp);
+		stroke: var(--sky);
 		stroke-width: 10;
+	}
+	/* The lights are on and the stars are out only at night */
+	:global(:root[data-theme='dark']) .window {
+		stroke: var(--art-lamp);
 	}
 	.grass {
 		fill: var(--art-leaf);
@@ -106,10 +110,14 @@
 		stroke-width: 3;
 	}
 	.star {
+		display: none;
 		fill: var(--art-lamp);
 		stroke: var(--art-samosa-dark);
 		stroke-linejoin: round;
 		stroke-width: 3;
+	}
+	:global(:root[data-theme='dark']) .star {
+		display: inline;
 	}
 	.desk-top {
 		fill: var(--art-wood);

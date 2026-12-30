@@ -24,6 +24,7 @@ const PAGES = [
 	'/games/stick-detective',
 	'/games/dont-get-fired',
 	'/games/orchard-duel',
+	'/games/timetable-tamer',
 	'/glossary',
 	'/labs',
 	'/questions',

@@ -106,6 +106,7 @@
 	}
 
 	.brand {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
@@ -270,8 +271,12 @@
 	}
 
 	@media (max-width: 479px) {
+		/* Screen readers still need the name of the link */
 		.name {
-			display: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
 		}
 	}
 </style>
