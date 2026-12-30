@@ -1,0 +1,5 @@
+- Rows in a truth table with n propositions: *2ⁿ*
+- P → Q ≡ *¬P ∨ Q*
+- P ↔ Q ≡ *(P → Q) ∧ (Q → P)*
+- Modus ponens: from *P → Q* and *P*, conclude *Q*
+- Modus tollens: from *P → Q* and *¬Q*, conclude *¬P*

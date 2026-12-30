@@ -1,0 +1,5 @@
+- P(¬A) = *1 − P(A)*
+- Conditional probability: P(A | B) = *P(A ∩ B) ÷ P(B)*
+- Product rule: P(A ∩ B) = *P(A | B) P(B)*
+- Bayes' rule: P(A | B) = *P(B | A) P(A) ÷ P(B)*
+- Evidence: P(B) = *P(B | A) P(A) + P(B | ¬A) P(¬A)*

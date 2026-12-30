@@ -1,0 +1,6 @@
+- Accuracy = *(TP + TN) ÷ all*
+- Precision = *TP ÷ (TP + FP)*
+- Recall = *TP ÷ (TP + FN)*
+- Specificity = *TN ÷ (TN + FP)*
+- F1 = *2 × precision × recall ÷ (precision + recall)*
+- MAE = *Σ|y − ŷ| ÷ n*, MSE = *Σ(y − ŷ)² ÷ n*, RMSE = *√MSE*

@@ -6,6 +6,7 @@ id: t18
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import TwoTasksFigure from './TwoTasksFigure.svelte';
@@ -15,6 +16,7 @@ id: t18
 	import SpamConfusionExample from '#lib/examples/unit-3/spam-confusion.svx';
 	import FraudAccuracyExample from '#lib/examples/unit-3/fraud-accuracy.svx';
 	import Revision from '#lib/revision/unit-3/regression-and-classification.svx';
+	import FormulaList from '#lib/revision/unit-3/regression-and-classification.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -169,6 +171,12 @@ Decision trees, random forests and KNN can do *both* tasks.
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

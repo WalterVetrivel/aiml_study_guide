@@ -5,8 +5,3 @@
 - *Random search* tries random combinations and is good for large search spaces.
 - *Bayesian optimisation* uses earlier results to choose the next trial.
 - *Early stopping* stops the training when the validation error starts to rise.
-
-### Formulas to remember
-
-- Grid search combinations = *product of the number of values of each hyperparameter*
-- Training runs = *combinations × folds*

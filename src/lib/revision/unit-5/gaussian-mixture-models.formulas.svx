@@ -1,0 +1,4 @@
+- Mixture: *p(x) = π₁N(x | μ₁, Σ₁) + π₂N(x | μ₂, Σ₂) + ...*
+- Responsibility: *π × N for the component ÷ the total of π × N*
+- New mean: *Σγx ÷ Nₖ*, where Nₖ is the sum of the responsibilities
+- New mixing coefficient: *Nₖ ÷ N*

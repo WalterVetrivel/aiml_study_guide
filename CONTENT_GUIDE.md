@@ -89,9 +89,10 @@ Svelte blocks such as `{#snippet}` do not work inside Markdown. Put that markup 
 1. Sections with `##` headings, in teaching order. Each idea gets a definition, an everyday example and a topic example.
 2. An **In short** callout at the end of long sections.
 3. `<KeyPoints>` near the end.
-4. `<ExamQuestions />` after the key points, if `src/lib/questions/bank.ts` has a question for the topic.
-5. `<Quiz>` last in the Markdown.
-6. Further reading appears after the quiz by itself.
+4. `<Formulas>` after the key points, if the topic has formulas.
+5. `<ExamQuestions />` after them, if `src/lib/questions/bank.ts` has a question for the topic.
+6. `<Quiz>` last in the Markdown.
+7. The games of the topic and Further reading appear after the quiz by themselves.
 
 The page starts with its introduction, so do not repeat it at the top of the Markdown.
 
@@ -158,7 +159,7 @@ The questions of a topic are in `quiz.ts` next to its page. The master quiz at `
 
 ## Key points
 
-The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Write it as a plain Markdown list; the style adds a tick to each point. Add a "Formulas to remember" part when the topic has formulas. The topic page shows this file inside `<KeyPoints>`, and the unit's revision sheet shows it with the other topics. The PDF is made from the sheet, so there is nothing else to edit. Keep tables to four short columns, so that they fit the printed page.
+The key points of a topic are in `src/lib/revision/unit-N/<slug>.svx`, as a short list. Write it as a plain Markdown list; the style adds a tick to each point. When the topic has formulas, put them in `<slug>.formulas.svx` in the same folder, also as a list. The topic page shows them in their own section, inside `<Formulas>`. The topic page shows this file inside `<KeyPoints>`, and the unit's revision sheet shows it with the other topics. The PDF is made from the sheet, so there is nothing else to edit. Keep tables to four short columns, so that they fit the printed page.
 
 ## Lab pages
 

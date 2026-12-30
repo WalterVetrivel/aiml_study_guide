@@ -20,6 +20,7 @@
 	import { outlines } from 'virtual:outlines';
 	import { prevNext, topicById, unitByNumber, SITE_NAME, type TextbookRef } from '#lib/data/nav';
 	import { labBySlug, labsForTopic, labTopics, prevNextLab, topicLink } from '#lib/data/labs';
+	import { gamesForTopic } from '#lib/games/games';
 	import GameLinks from '#lib/games/ui/GameLinks.svelte';
 	import LabNote from '#lib/components/labs/LabNote.svelte';
 	import LabSource from '#lib/components/labs/LabSource.svelte';
@@ -91,6 +92,7 @@
 		outcomes={introduction?.outcomes}
 		outline={outlines[page.route.id ?? '']}
 		reading={!lab}
+		games={!!id && gamesForTopic(id).length > 0}
 		tag={lab && `Exercise ${lab.no}`}
 	>
 		{#if lab}
@@ -103,11 +105,11 @@
 		<div class="main-col">
 			<article class="prose" bind:this={article}>
 				{@render children()}
+				{#if id}<GameLinks topic={id} />{/if}
 				{#if !lab}
 					<FurtherReading refs={pageRefs} labs={relatedLabs} {reading} {videos} />
 				{/if}
 			</article>
-			{#if id}<GameLinks topic={id} />{/if}
 			<PrevNext {...links} kind={lab ? 'exercises' : 'topics'} />
 		</div>
 		<aside class="rightnav">

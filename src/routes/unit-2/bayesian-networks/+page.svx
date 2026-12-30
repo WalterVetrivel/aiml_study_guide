@@ -7,6 +7,7 @@ id: t13
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import BayesNetFigure from '#lib/engines/bayes/BayesNetFigure.svelte';
@@ -15,6 +16,7 @@ id: t13
 	import NetworkSizeExample from '#lib/examples/unit-2/network-size.svx';
 	import AlarmReasoningExample from '#lib/examples/unit-2/alarm-reasoning.svx';
 	import Revision from '#lib/revision/unit-2/bayesian-networks.svx';
+	import FormulaList from '#lib/revision/unit-2/bayesian-networks.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -136,6 +138,12 @@ The <Term id="markov-blanket">Markov blanket</Term> of a node is its *parents*, 
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

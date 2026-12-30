@@ -8,9 +8,3 @@
 - The *Markov blanket* of a node is its parents, its children and its children's other parents.
 - *Explaining away*: when one cause of an effect is known, the other causes become less likely.
 - The four steps are: construct the DAG, define the CPTs, perform inference and learn the parameters.
-
-### Formulas to remember
-
-- Joint probability: *multiply P(value | values of the parents) for every node*
-- Full joint distribution: *2ⁿ − 1* numbers
-- Network with n nodes and at most k parents each: at most *n × 2ᵏ* numbers

@@ -1,0 +1,2 @@
+- P(X | e) = *α × the sum, over the hidden variables, of the product of the CPT values*
+- α is the number that makes the probabilities *add up to 1*

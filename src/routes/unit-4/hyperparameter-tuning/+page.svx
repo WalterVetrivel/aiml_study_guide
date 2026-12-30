@@ -6,11 +6,13 @@ id: t34
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SearchFigure from './SearchFigure.svelte';
 	import GridSearchCountExample from '#lib/examples/unit-4/grid-search-count.svx';
 	import Revision from '#lib/revision/unit-4/hyperparameter-tuning.svx';
+	import FormulaList from '#lib/revision/unit-4/hyperparameter-tuning.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -129,6 +131,12 @@ It usually needs *fewer trials* than grid or random search. It is useful when ea
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

@@ -45,7 +45,15 @@
 	} from '#lib/games/types';
 	import Phone from './Phone.svelte';
 
-	const robotMoods: RobotMood[] = ['ready', 'cleaning', 'happy', 'thinking', 'flat'];
+	const robotMoods: RobotMood[] = [
+		'ready',
+		'cleaning',
+		'happy',
+		'thinking',
+		'flat',
+		'cheer',
+		'grimace'
+	];
 	const moods: Mood[] = ['calm', 'happy', 'angry', 'worried', 'thinking'];
 	const poses: Pose[] = ['stand', 'step', 'wave', 'shrug', 'think', 'caught', 'cheer'];
 	const clues: { clue: Clue; name: string }[] = [

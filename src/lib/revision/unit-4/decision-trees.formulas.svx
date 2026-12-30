@@ -1,0 +1,4 @@
+- Entropy = *−Σ p log₂ p*
+- Information gain = *entropy before − weighted average entropy after*
+- Gini index = *1 − Σp²*
+- Gain ratio = *information gain ÷ split information*

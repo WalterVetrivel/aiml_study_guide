@@ -6,6 +6,7 @@ id: t10
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
@@ -15,6 +16,7 @@ id: t10
 	import EquivalenceExample from '#lib/examples/unit-2/equivalence.svx';
 	import ModusPonensProofExample from '#lib/examples/unit-2/modus-ponens-proof.svx';
 	import Revision from '#lib/revision/unit-2/propositional-logic.svx';
+	import FormulaList from '#lib/revision/unit-2/propositional-logic.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -195,6 +197,12 @@ First-order logic solves the first two problems. Probability solves the last one
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

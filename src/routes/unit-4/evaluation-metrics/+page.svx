@@ -7,11 +7,13 @@ id: t33
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import ThresholdFigure from './ThresholdFigure.svelte';
 	import { href } from '#lib/paths';
 	import Spam200Example from '#lib/examples/unit-4/spam-200.svx';
 	import Revision from '#lib/revision/unit-4/evaluation-metrics.svx';
+	import FormulaList from '#lib/revision/unit-4/evaluation-metrics.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -124,5 +126,11 @@ The <a href={href('/unit-3/regression-and-classification')}>regression and class
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <Quiz questions={quiz} />

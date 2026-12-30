@@ -1,0 +1,2 @@
+- A CSP is *(X, D, C)*: variables, domains and constraints
+- AC-3 takes *O(c d³)* time, with c constraints and at most d values in each domain

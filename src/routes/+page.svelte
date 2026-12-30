@@ -59,7 +59,7 @@
 			{/if}
 		</div>
 		<div class="hero-art">
-			<Scenery landed play={returning} />
+			<Scenery landed play={returning} talks />
 		</div>
 	</header>
 

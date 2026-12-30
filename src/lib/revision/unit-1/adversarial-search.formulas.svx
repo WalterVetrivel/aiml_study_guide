@@ -1,0 +1,4 @@
+- MAX node: *the maximum of its children*. MIN node: *the minimum of its children*.
+- Prune when *α ≥ β*
+- Minimax: time *O(b<sup>m</sup>)*, space *O(bm)*
+- Alpha-beta with the best order: time *O(b<sup>m/2</sup>)*

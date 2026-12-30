@@ -7,9 +7,3 @@
 - The *silhouette score* shows how well a point fits its cluster. A value close to +1 is good.
 - The *elbow method* helps to choose K.
 - *Colour quantisation* uses the centroids as a small palette of colours.
-
-### Formulas to remember
-
-- Centroid = *the mean of the points in the cluster*
-- WCSS (reconstruction error) = *Σ ‖x − centroid of x‖²*
-- Silhouette score = *(b − a) ÷ the larger of a and b*

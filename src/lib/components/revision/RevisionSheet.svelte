@@ -22,7 +22,8 @@
 	const topics = $derived(
 		topicsForUnit(number).map((topic) => ({
 			...topic,
-			Body: points[`/src/lib/revision/${unit.slug}/${topic.slug}.svx`]
+			Body: points[`/src/lib/revision/${unit.slug}/${topic.slug}.svx`],
+			Formulas: points[`/src/lib/revision/${unit.slug}/${topic.slug}.formulas.svx`]
 		}))
 	);
 </script>
@@ -55,10 +56,10 @@
 	</header>
 
 	<div class="sheet">
-		{#each topics as { id, title, slug, Body, ...topic } (id)}
+		{#each topics as { id, title, slug, Body, Formulas, ...topic } (id)}
 			<section aria-labelledby={slug}>
 				<h2 id={slug}><a href={href(topicPath({ id, title, slug, ...topic }))}>{title}</a></h2>
-				<div class="points"><TopicPoints id={slug} {Body} /></div>
+				<div class="points"><TopicPoints id={slug} {Body} {Formulas} /></div>
 			</section>
 		{/each}
 	</div>

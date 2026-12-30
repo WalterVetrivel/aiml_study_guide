@@ -7,11 +7,13 @@ id: t29
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import SvmFigure from './SvmFigure.svelte';
 	import SvmTwoPointsExample from '#lib/examples/unit-4/svm-two-points.svx';
 	import Revision from '#lib/revision/unit-4/support-vector-machines.svx';
+	import FormulaList from '#lib/revision/unit-4/support-vector-machines.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -171,6 +173,12 @@ An SVM works well in a *high-dimensional space* (many features), for these reaso
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

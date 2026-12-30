@@ -1,0 +1,3 @@
+- Support of X → Y = *P(X, Y)*
+- Confidence of X → Y = *P(X, Y) ÷ P(X)*
+- Lift of X → Y = *confidence ÷ P(Y)*

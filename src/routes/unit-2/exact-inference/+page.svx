@@ -7,6 +7,7 @@ id: t14
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
@@ -16,6 +17,7 @@ id: t14
 	import EliminationOrderExample from '#lib/examples/unit-2/elimination-order.svx';
 	import PropagationFeverExample from '#lib/examples/unit-2/propagation-fever.svx';
 	import Revision from '#lib/revision/unit-2/exact-inference.svx';
+	import FormulaList from '#lib/revision/unit-2/exact-inference.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -160,6 +162,12 @@ For such networks, we use *approximate inference*.
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

@@ -7,6 +7,7 @@ id: t15
 	import Term from '#lib/components/content/Term.svelte';
 	import Formula from '#lib/components/content/Formula.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import EstimatePiExample from '#lib/examples/unit-2/estimate-pi.svx';
@@ -16,6 +17,7 @@ id: t15
 	import LikelihoodWeightingExample from '#lib/examples/unit-2/likelihood-weighting.svx';
 	import GibbsExample from '#lib/examples/unit-2/gibbs.svx';
 	import Revision from '#lib/revision/unit-2/approximate-inference.svx';
+	import FormulaList from '#lib/revision/unit-2/approximate-inference.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -220,6 +222,12 @@ LBP *does not always converge*. This means that the messages may never settle to
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

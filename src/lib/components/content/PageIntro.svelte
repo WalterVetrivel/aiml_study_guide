@@ -10,8 +10,10 @@
 		FilePenLine,
 		FileQuestionMark,
 		GraduationCap,
+		Gamepad2,
 		KeyRound,
 		ListChecks,
+		Sigma,
 		Target
 	} from '@lucide/svelte';
 	import { isLong } from '#lib/questions/bank';
@@ -23,17 +25,29 @@
 		outline?: PageOutline;
 		/** The page ends with Further reading */
 		reading?: boolean;
+		/** The page has games */
+		games?: boolean;
 		tag?: string;
 		/** Links under the introduction, for labs */
 		children?: Snippet;
 	}
 
-	let { title, intro, outcomes = [], outline, reading = false, tag, children }: Props = $props();
+	let {
+		title,
+		intro,
+		outcomes = [],
+		outline,
+		reading = false,
+		games = false,
+		tag,
+		children
+	}: Props = $props();
 
 	const questions = $derived(page.data.examQuestions ?? []);
 	const tools = $derived(
 		[
 			{ id: 'key-points', label: 'Key points', icon: KeyRound, on: outline?.keyPoints },
+			{ id: 'formulas', label: 'Formulas', icon: Sigma, on: outline?.formulas },
 			{
 				id: 'part-a-questions',
 				label: 'Part A questions',
@@ -47,6 +61,7 @@
 				on: questions.some((q) => isLong(q.id))
 			},
 			{ id: 'quiz', label: 'Quick quiz', icon: ListChecks, on: outline?.quiz },
+			{ id: 'games', label: 'Games', icon: Gamepad2, on: games },
 			{ id: 'further-reading', label: 'Further reading', icon: BookMarked, on: reading }
 		].filter((tool) => tool.on)
 	);

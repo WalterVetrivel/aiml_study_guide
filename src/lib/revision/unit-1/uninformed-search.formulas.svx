@@ -1,0 +1,8 @@
+| Search | Time | Space |
+| --- | --- | --- |
+| *BFS* | O(b<sup>d</sup>) | O(b<sup>d</sup>) |
+| *DFS* | O(b<sup>m</sup>) | O(bm) |
+| *Depth-limited* | O(b<sup>l</sup>) | O(bl) |
+| *Uniform-cost* | O(b<sup>1+⌊C*/ε⌋</sup>) | O(b<sup>1+⌊C*/ε⌋</sup>) |
+| *Iterative deepening* | O(b<sup>d</sup>) | O(bd) |
+| *Bidirectional* | O(b<sup>d/2</sup>) | O(b<sup>d/2</sup>) |

@@ -1,0 +1,5 @@
+- Euclidean distance: *√(Σ(xᵢ − yᵢ)²)*
+- Manhattan distance: *Σ|xᵢ − yᵢ|*
+- Hamming distance: *the number of features that differ*
+- Classification: *the most common class of the K neighbours*
+- Regression: *the average value of the K neighbours*

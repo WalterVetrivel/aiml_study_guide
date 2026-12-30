@@ -7,9 +7,3 @@
 - *Feature engineering* selects, transforms and creates features.
 - Feature selection methods are *filter, wrapper* and *embedded*.
 - Find the scaling values from the *training set only*.
-
-### Formulas to remember
-
-- Normalisation: *x′ = (x − min) ÷ (max − min)*
-- Standardisation: *z = (x − μ) ÷ σ*
-- *IQR = Q3 − Q1*

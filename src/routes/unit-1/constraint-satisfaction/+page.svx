@@ -6,6 +6,7 @@ id: t07
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import Expandable from '#lib/components/content/Expandable.svelte';
 	import Pseudocode from '#lib/components/content/Pseudocode.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
@@ -23,6 +24,7 @@ id: t07
 	import ArcGreater from '#lib/examples/unit-1/arc-greater.svx';
 	import Ac3Chain from '#lib/examples/unit-1/ac3-chain.svx';
 	import Revision from '#lib/revision/unit-1/constraint-satisfaction.svx';
+	import FormulaList from '#lib/revision/unit-1/constraint-satisfaction.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -238,6 +240,12 @@ AC-3 does not always solve the problem. Often we must also use [backtracking sea
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

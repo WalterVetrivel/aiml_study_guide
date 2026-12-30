@@ -1,0 +1,3 @@
+- Normalisation: *x′ = (x − min) ÷ (max − min)*
+- Standardisation: *z = (x − μ) ÷ σ*
+- *IQR = Q3 − Q1*

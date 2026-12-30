@@ -6,6 +6,7 @@ id: t31
 	import Callout from '#lib/components/content/Callout.svelte';
 	import Term from '#lib/components/content/Term.svelte';
 	import KeyPoints from '#lib/components/content/KeyPoints.svelte';
+	import Formulas from '#lib/components/content/Formulas.svelte';
 	import ExamQuestions from '#lib/components/questions/ExamQuestions.svelte';
 	import Quiz from '#lib/components/quiz/Quiz.svelte';
 	import ForestFigure from './ForestFigure.svelte';
@@ -15,6 +16,7 @@ id: t31
 	import SpamVotesExample from '#lib/examples/unit-4/spam-votes.svx';
 	import OobShareExample from '#lib/examples/unit-4/oob-share.svx';
 	import Revision from '#lib/revision/unit-4/random-forests.svx';
+	import FormulaList from '#lib/revision/unit-4/random-forests.formulas.svx';
 	import { quiz } from './quiz';
 </script>
 
@@ -135,6 +137,12 @@ A forest can tell which features are useful. Each time a feature splits a node, 
 <Revision />
 
 </KeyPoints>
+
+<Formulas>
+
+<FormulaList />
+
+</Formulas>
 
 <ExamQuestions />
 

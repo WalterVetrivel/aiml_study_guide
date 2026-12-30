@@ -1,0 +1,2 @@
+- Features at each split: about *√d* for classification and *d ÷ 3* for regression
+- Share of rows left out by a bootstrap sample: *(1 − 1/n)ⁿ*, about 37%
