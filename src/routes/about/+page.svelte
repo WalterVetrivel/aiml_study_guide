@@ -85,8 +85,9 @@
 			</div>
 		</div>
 		<p>
-			I teach <strong>Computer Science and Engineering</strong> at Knowledge Institute of
-			Technology, Salem. My subjects include <strong>Foundations of AI and ML</strong>,
+			I teach <strong>Computer Science and Engineering</strong> at
+			<strong>Knowledge Institute of Technology, Salem</strong>. My subjects include
+			<strong>Foundations of AI and ML</strong>,
 			<strong>Database Management System</strong>, and
 			<strong>Object-oriented Programming using C++</strong>.
 		</p>
@@ -96,14 +97,18 @@
 			courses from IIT Madras, in the <strong>top 1%</strong> of candidates.
 		</p>
 		<p>
-			Before joining KIOT, I taught IT and management subjects at the <strong>
-				University of Canberra
-			</strong>, Australia. There I earned a <strong>Master of IT and Systems</strong> and won the
+			Before joining <strong>KIOT</strong>, I taught <strong>IT</strong> and
+			<strong>management</strong>
+			subjects at the <strong> University of Canberra </strong>, Australia. There I earned a
+			<strong>Master of IT and Systems</strong>
+			and won the
 			<strong>WIPRO Outstanding Graduate award</strong>.
 		</p>
 		<p>
-			I am interested in AI and cybersecurity, and I enjoy UI design and building web applications.
-			My main passions are <strong>theology, technology, and teaching</strong>.
+			I'm interested in <strong>AI</strong> and <strong>cybersecurity</strong>, and I also enjoy
+			<strong>UI design</strong>
+			and building <strong>web apps</strong>. My main passions are
+			<strong>theology, technology, and teaching</strong>.
 		</p>
 		<p>
 			I hope you find this site both useful and fun, and that it inspires you to build your own
