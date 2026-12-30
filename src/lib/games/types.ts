@@ -1,5 +1,5 @@
 /** The poses, moods and states that the drawings of the games can show */
-export type RobotMood = 'ready' | 'cleaning' | 'happy' | 'thinking' | 'flat' | 'cheer' | 'grimace';
+export type RobotMood = 'ready' | 'cleaning' | 'happy' | 'thinking' | 'flat' | 'cheer' | 'sad';
 export type Direction = 'up' | 'left' | 'right' | 'down';
 
 export type Pose = 'stand' | 'step' | 'wave' | 'shrug' | 'think' | 'caught' | 'cheer';

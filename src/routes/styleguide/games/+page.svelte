@@ -52,7 +52,7 @@
 		'thinking',
 		'flat',
 		'cheer',
-		'grimace'
+		'sad'
 	];
 	const moods: Mood[] = ['calm', 'happy', 'angry', 'worried', 'thinking'];
 	const poses: Pose[] = ['stand', 'step', 'wave', 'shrug', 'think', 'caught', 'cheer'];

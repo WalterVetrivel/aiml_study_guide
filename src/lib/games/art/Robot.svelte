@@ -38,8 +38,13 @@
 		<path class="bumper" d="M-37 4a37 15 0 0 0 74 0v5a37 15 0 0 1 -74 0z" />
 		<ellipse class="top" cy="-2" rx="37" ry="15" />
 		<g class="head">
-			<path class="stalk" d="M0 -34V-44" />
-			<circle class="lamp" cy="-46" r="4.5" />
+			{#if mood === 'sad'}
+				<path class="stalk" d="M0 -34q1 -8 9 -8" />
+				<circle class="lamp" cx="12" cy="-40" r="4.5" />
+			{:else}
+				<path class="stalk" d="M0 -34V-44" />
+				<circle class="lamp" cy="-46" r="4.5" />
+			{/if}
 			<path class="dome" d="M-25 -4V-14a25 22 0 0 1 50 0V-4a25 9 0 0 1 -50 0z" />
 			{#if facing === 'up'}
 				<path class="vent" d="M-10 -18H10M-10 -12H10M-10 -6H10" />
@@ -50,8 +55,15 @@
 						<path class="eye-line" d="M-12 -14q4 -6 8 0M4 -14q4 -6 8 0" />
 					{:else if mood === 'flat'}
 						<path class="eye-line" d="M-11 -19l6 6m0 -6l-6 6M5 -19l6 6m0 -6l-6 6" />
-					{:else if mood === 'grimace'}
-						<path class="eye-line" d="M-13 -21l7 4 -7 4M13 -21l-7 4 7 4" />
+					{:else if mood === 'sad'}
+						<!-- Round eyes that look down, under lids that hang at the outer ends -->
+						<circle class="eye" cx="-8" cy="-14" r="4.5" /><circle
+							class="eye"
+							cx="8"
+							cy="-14"
+							r="4.5"
+						/>
+						<path class="lid" d="M-14 -20H-2V-18.5L-14 -13zM14 -20H2V-18.5L14 -13z" />
 					{:else if mood === 'cleaning'}
 						<path class="eye-line" d="M-12 -16H-4M4 -16H12" />
 					{:else}
@@ -69,9 +81,8 @@
 						/>
 					{/if}
 				</g>
-				{#if mood === 'grimace'}
-					<rect class="mouth" x="-11" y="-5" width="22" height="8" rx="3" />
-					<path class="teeth" d="M-11 -1H11M-5.5 -5V3M0 -5V3M5.5 -5V3" />
+				{#if mood === 'sad'}
+					<path class="frown" d="M-6 1.5q6 -5 12 0" />
 				{:else if mood === 'cheer'}
 					<path class="mouth" d="M-7 -4H7a7 7 0 0 1 -14 0z" />
 				{/if}
@@ -88,8 +99,6 @@
 			class="spark"
 			d="M-36 -40l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3zM38 -46l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"
 		/>
-	{:else if mood === 'grimace'}
-		<path class="sweat" d="M33 -36q7 9 0 12q-7 -3 0 -12z" />
 	{:else if mood === 'thinking'}
 		<g class="thought">
 			<circle cx="22" cy="-46" r="3" /><circle cx="31" cy="-54" r="4.5" /><circle
@@ -124,18 +133,17 @@
 	.mouth {
 		fill: var(--art-visor);
 	}
-	.grimace .mouth {
-		fill: var(--art-white);
-		stroke: var(--art-visor);
-		stroke-width: 2;
+	.lid {
+		fill: var(--art-visor);
 	}
-	.teeth {
+	.frown {
 		fill: none;
 		stroke: var(--art-visor);
-		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-width: 2.5;
 	}
-	.sweat {
-		fill: var(--art-water);
+	.sad .head {
+		transform: rotate(-4deg) translateY(2px);
 	}
 	.visor {
 		fill: var(--art-visor);

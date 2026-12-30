@@ -2,5 +2,5 @@
 export interface Moves {
 	jump: (times?: number, height?: number) => Promise<void>;
 	spin: () => Promise<void>;
-	shake: () => Promise<void>;
+	sink: () => Promise<void>;
 }

@@ -70,7 +70,7 @@
 	let mascot: Moves | undefined = $state();
 	const mood = $derived.by((): RobotMood => {
 		if (finished) return score >= questions.length / 2 ? 'cheer' : 'ready';
-		if (checked) return correct ? 'cheer' : 'grimace';
+		if (checked) return correct ? 'cheer' : 'sad';
 		return 'ready';
 	});
 
@@ -99,7 +99,7 @@
 		await tick();
 		panes.resize(before);
 		if (results[index]) void mascot?.jump(3);
-		else void mascot?.shake();
+		else void mascot?.sink();
 		actions?.querySelector('button')?.focus({ preventScroll: true });
 	}
 

@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * The mascot of the site: the robot vacuum cleaner of Dust Duty. He is decoration, so screen
-	 * readers skip him. He jumps, spins and shakes when a parent calls these, and keeps still
+	 * readers skip him. He jumps, spins and sinks when a parent calls these, and keeps still
 	 * when motion is reduced. The parent sets his width with --mascot.
 	 */
 	import Robot from '#lib/games/art/Robot.svelte';
@@ -64,15 +64,13 @@
 			}
 		});
 
-	/** A small shiver, for a wrong answer */
-	export const shake = () =>
+	/** A slow sigh, for a wrong answer */
+	export const sink = () =>
 		move(
 			(lifts) =>
 				lifts.animate(
-					{
-						transform: ['none', 'translateX(-5px)', 'translateX(5px)', 'translateX(-3px)', 'none']
-					},
-					{ duration: 420 }
+					{ transform: ['none', 'scale(0.97, 1.05)', 'scale(1.06, 0.88)', 'none'] },
+					{ duration: 1300, easing: 'ease-in-out' }
 				).finished
 		);
 </script>
