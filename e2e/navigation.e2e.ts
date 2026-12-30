@@ -188,3 +188,39 @@ test('the sidebar opens the unit of a new page, and a closed unit has no highlig
 	await expect(block).toHaveCSS('opacity', '1');
 	await expect.poll(onItem).toBe(true);
 });
+
+test('what is at the right end of a row keeps its distance under the pointer', async ({ page }) => {
+	await page.goto('/robots.txt');
+	await page.evaluate(() =>
+		localStorage.setItem(
+			'study',
+			JSON.stringify({
+				version: 1,
+				topics: {},
+				visited: ['/unit-1/informed-search'],
+				earned: {},
+				pats: 0,
+				quizzes: []
+			})
+		)
+	);
+	for (const [path, end] of [
+		['/', '.status'],
+		['/revision', '.lucide-arrow-right'],
+		['/labs', '.lucide-arrow-right'],
+		['/unit-1/informed-search', '.lucide-arrow-right']
+	]) {
+		await open(page, path);
+		const row = page
+			.locator('main a.nudge')
+			.filter({ has: page.locator(end) })
+			.first();
+		await row.hover();
+		await expect(row).toHaveCSS('box-shadow', /5px 0px 0px 0px inset/);
+		const space = await row.evaluate((el) => {
+			const last = el.querySelector(':scope > :is(.status, .lucide-arrow-right)')!;
+			return el.getBoundingClientRect().right - last.getBoundingClientRect().right;
+		});
+		expect(space, path).toBeGreaterThan(8);
+	}
+});

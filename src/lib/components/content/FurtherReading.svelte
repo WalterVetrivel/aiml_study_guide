@@ -181,7 +181,7 @@
 		gap: var(--space-3);
 		min-height: 44px;
 		margin: 0 -10px;
-		padding: 6px 10px;
+		padding: 6px var(--space-4) 6px 10px;
 		text-decoration: none;
 	}
 

@@ -158,21 +158,20 @@
 		transition: color var(--dur-hover) var(--ease);
 	}
 
-	/* A line grows under the link */
+	/* A line grows under the link. It changes its width and not its scale, because a scaled line
+	   can have another thickness while it moves, on a screen at 125% or 150%. */
 	.pages a:not([aria-current])::after {
 		content: '';
 		position: absolute;
-		inset: auto var(--space-3) 5px;
+		inset: auto calc(100% - var(--space-3)) 5px var(--space-3);
 		height: 2px;
 		border-radius: var(--radius);
 		background: var(--second-ink);
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform var(--dur-step) var(--ease);
+		transition: right var(--dur-step) var(--ease);
 	}
 
 	.pages a:hover::after {
-		transform: scaleX(1);
+		right: var(--space-3);
 	}
 
 	/* The games are for fun, so their link looks different from the study pages */

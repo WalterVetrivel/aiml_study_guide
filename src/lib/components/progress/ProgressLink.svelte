@@ -21,13 +21,13 @@
 	aria-current={page.route.id === '/progress' ? 'page' : undefined}
 >
 	<svg class="ring" viewBox="0 0 44 44" aria-hidden="true">
-		<circle cx="22" cy="22" r="19" />
+		<circle cx="22" cy="22" r="20.5" />
 		{#if study.cleared.size}
 			<circle
 				class="done"
 				cx="22"
 				cy="22"
-				r="19"
+				r="20.5"
 				pathLength={topics.length}
 				stroke-dasharray={`${study.cleared.size} ${topics.length}`}
 			/>
@@ -43,11 +43,18 @@
 		border-radius: 50%;
 	}
 
+	/* The ring is the edge of the button, so the button has no border of its own */
+	a.icon-only:hover:not([disabled]) {
+		border-color: transparent;
+	}
+
 	.ring {
 		position: absolute;
 		inset: -1px;
 		width: 44px;
 		height: 44px;
+		/* Other pictures are never wider than their box, which would move the ring off the middle */
+		max-width: none;
 		transform: rotate(-90deg);
 	}
 
