@@ -55,7 +55,7 @@
 				<PanelLeftClose size={20} aria-hidden="true" />
 			{/if}
 		</button>
-		<a class="brand" href={href('/')} aria-label={SITE_NAME}>
+		<a class="brand" href={href('/')}>
 			<span class="mark" aria-hidden="true">AI</span>
 			<span class="name">{SITE_NAME}</span>
 		</a>
@@ -106,6 +106,7 @@
 	}
 
 	.brand {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
@@ -270,8 +271,12 @@
 	}
 
 	@media (max-width: 479px) {
+		/* Screen readers still need the name of the link */
 		.name {
-			display: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
 		}
 	}
 </style>
