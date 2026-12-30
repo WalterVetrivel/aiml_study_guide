@@ -36,7 +36,7 @@
 			<div class="about">
 				<div class="brand">
 					<a href={href('/')}><Logo /> <span>{SITE_NAME}</span></a>
-					<p>A free study guide by Walter Vetrivel S</p>
+					<p>A free study guide by <a href={`${href('/about')}#author`}>Walter Vetrivel S</a></p>
 				</div>
 				<p class="card disclaimer">
 					This guide helps you study. It is not an official course resource. Always check against
@@ -119,14 +119,14 @@
 		padding-left: calc(44px + var(--space-3));
 	}
 
-	.brand a {
+	.brand > a {
 		font-family: var(--font-head);
 		font-size: var(--text-sub);
 		font-weight: 700;
 		line-height: var(--leading-tight);
 	}
 
-	.brand a > :global(.mark) {
+	.brand > a > :global(.mark) {
 		position: absolute;
 		top: 2px;
 		left: 0;
@@ -135,6 +135,16 @@
 	.brand p {
 		color: var(--ink-muted);
 		font-size: 0.75rem;
+	}
+
+	.brand p a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.brand p a:hover {
+		color: var(--second-ink);
 	}
 
 	nav {

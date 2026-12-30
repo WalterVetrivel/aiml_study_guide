@@ -36,8 +36,8 @@
 		</h2>
 		<div class="card disclaimer">
 			<p>
-				<strong>Walter Vetrivel S made this guide using Claude,</strong> an AI assistant. The source materials
-				are the prescribed textbooks and the unit notes.
+				<strong>I made this guide using Claude,</strong> an AI assistant. The source materials are the
+				prescribed textbooks and the unit notes.
 			</p>
 			<p>
 				This guide helps you study. It is <strong>not an official course resource</strong>. It can
@@ -58,7 +58,7 @@
 			editions of the textbooks.
 		</p>
 
-		<h2 id="author" data-toc-group="page">Site author</h2>
+		<h2 id="author" data-toc-group="page">About me</h2>
 		<div class="card author">
 			<img src={photo} alt="Walter Vetrivel S" width="440" height="440" />
 			<div>
@@ -85,22 +85,29 @@
 			</div>
 		</div>
 		<p>
-			Walter teaches Computer Science and Engineering at Knowledge Institute of Technology, Salem.
-			His subjects include Foundations of AI and ML, Database Management System, and Object-oriented
-			Programming using C++.
+			I teach <strong>Computer Science and Engineering</strong> at Knowledge Institute of
+			Technology, Salem. My subjects include <strong>Foundations of AI and ML</strong>,
+			<strong>Database Management System</strong>, and
+			<strong>Object-oriented Programming using C++</strong>.
 		</p>
 		<p>
-			He has completed NPTEL's Cybersecurity and Privacy and Introduction to Machine Learning
-			courses from IIT Madras, in the top 1% of candidates.
+			I have completed NPTEL's <strong>Cybersecurity and Privacy</strong> and
+			<strong>Introduction to Machine Learning</strong>
+			courses from IIT Madras, in the <strong>top 1%</strong> of candidates.
 		</p>
 		<p>
-			Before joining KIOT, he taught IT and management subjects at the University of Canberra,
-			Australia. There he earned a Master of IT and Systems and the WIPRO Outstanding Graduate
-			award.
+			Before joining KIOT, I taught IT and management subjects at the <strong>
+				University of Canberra
+			</strong>, Australia. There I earned a <strong>Master of IT and Systems</strong> and won the
+			<strong>WIPRO Outstanding Graduate award</strong>.
 		</p>
 		<p>
-			He is interested in AI and cybersecurity, and he enjoys UI design and building web
-			applications. His main passions are theology, technology and teaching.
+			I am interested in AI and cybersecurity, and I enjoy UI design and building web applications.
+			My main passions are <strong>theology, technology, and teaching</strong>.
+		</p>
+		<p>
+			I hope you find this site both useful and fun, and that it inspires you to build your own
+			sites and apps.
 		</p>
 
 		<h2 id="saved" data-toc-group="page">What this site remembers</h2>

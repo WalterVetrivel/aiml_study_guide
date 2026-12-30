@@ -157,6 +157,16 @@ test('a revision sheet has the reading bar, and the About page has its own conte
 	await expect(contents.locator('[aria-current]')).toHaveText('Sources');
 });
 
+test("the author's name in the footer goes to About me", async ({ page }) => {
+	await page.goto('/glossary');
+	await page
+		.locator('.footer')
+		.getByRole('link', { name: 'Walter Vetrivel S', exact: true })
+		.click();
+	await expect(page).toHaveURL(/\/about#author$/);
+	await expect(page.getByRole('heading', { name: 'About me' })).toBeInViewport();
+});
+
 test('the sidebar opens the unit of a new page, and a closed unit has no highlight', async ({
 	page
 }) => {
