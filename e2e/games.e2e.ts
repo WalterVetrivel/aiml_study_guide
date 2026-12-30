@@ -11,8 +11,27 @@ test('the Games page is in the top bar and the sidebar, and links to the topics'
 	const main = page.getByRole('main');
 	await expect(main.getByRole('heading', { name: 'Games', level: 1 })).toBeVisible();
 	await expect(main.getByText('Coming soon', { exact: true })).toHaveCount(0);
+	await main.getByRole('link', { name: 'Play City Courier' }).click();
 	await main.getByRole('link', { name: 'Informed search', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Informed search', level: 1 })).toBeVisible();
+});
+
+test('the Games page goes on with the last game, and counts the stars', async ({ page }) => {
+	await page.addInitScript(() =>
+		localStorage.setItem(
+			'games',
+			JSON.stringify({
+				stars: { 'dust-duty': [3, 2], 'stick-detective': [2] },
+				last: { game: 'stick-detective', level: 2 }
+			})
+		)
+	);
+	await open(page, '/games');
+	const main = page.getByRole('main');
+	await expect(main.getByText('7 of 51 stars')).toBeVisible();
+	await expect(main.getByText('5 of 15 stars')).toBeVisible();
+	await main.getByRole('link', { name: 'Continue Stick Detective', exact: true }).click();
+	await expect(main.getByRole('heading', { name: 'Level 2' })).toBeVisible();
 });
 
 test('the D-pad drives the van, and does nothing where there is no road', async ({ page }) => {
@@ -316,7 +335,8 @@ test('on a phone, the office and every answer are on the screen together', async
 		const answers = page.getByRole('group').getByRole('button');
 		await expect(answers.last()).toBeInViewport({ ratio: 0.99 });
 		await expect(page.getByRole('heading', { name: 'Level 4' })).toBeInViewport({ ratio: 0.99 });
-		await page.getByRole('button', { name, exact: true }).click();
+		// Not click(): when a button is still moving, Playwright scrolls the page before it tries again
+		await page.getByRole('button', { name, exact: true }).press('Enter');
 	}
 	await expect(page.getByRole('button', { name: 'Next task' })).toBeInViewport({ ratio: 0.99 });
 });

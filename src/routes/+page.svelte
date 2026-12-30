@@ -4,7 +4,6 @@
 		BookOpen,
 		FileQuestionMark,
 		FlaskConical,
-		Gamepad2,
 		Lightbulb,
 		ListChecks,
 		Hand,
@@ -16,6 +15,7 @@
 	import { partB, partA } from '#lib/questions/bank';
 	import UnitFolders from '#lib/components/pages/UnitFolders.svelte';
 	import Scenery from '#lib/components/pages/Scenery.svelte';
+	import GamesPanel from '#lib/games/ui/GamesPanel.svelte';
 	import Splash from '#lib/components/pages/Splash.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
 	import { splash } from '#lib/stores/splash';
@@ -87,12 +87,6 @@
 				<span class="tag">{data.questions} questions</span>
 				<span class="desc">A quiz for each unit, or a custom quiz from the units you choose.</span>
 			</a>
-			<a class="card clickable more" href={href('/games')}>
-				<span class="icon" aria-hidden="true"><Gamepad2 size={22} /></span>
-				<span class="title">Games</span>
-				<span class="tag">New</span>
-				<span class="desc">Play with the ideas: program a robot, win stars and earn badges.</span>
-			</a>
 			<a class="card clickable more" href={href('/questions')}>
 				<span class="icon" aria-hidden="true"><FileQuestionMark size={22} /></span>
 				<span class="title">Question bank</span>
@@ -109,6 +103,8 @@
 			</a>
 		</div>
 	</section>
+
+	<GamesPanel />
 
 	<section class="how" aria-labelledby="how">
 		<h2 id="how">Using this guide</h2>
@@ -272,6 +268,11 @@
 		padding: var(--space-3) var(--space-4);
 		color: var(--ink);
 		text-decoration: none;
+	}
+
+	/* An odd card at the end fills its row */
+	.more:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 
 	.more:hover {
