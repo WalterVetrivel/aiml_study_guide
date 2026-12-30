@@ -85,8 +85,9 @@
 			</div>
 		</div>
 		<p>
-			I teach <strong>Computer Science and Engineering</strong> at
-			<strong>Knowledge Institute of Technology, Salem</strong>. My subjects include
+			Hi, I'm Walter. I teach <strong>Computer Science and Engineering</strong> at
+			<strong>Knowledge Institute of Technology, Salem</strong>. If you're reading this, I'm also
+			probably your AI &amp; ML teacher for this semester. My subjects include
 			<strong>Foundations of AI and ML</strong>,
 			<strong>Database Management System</strong>, and
 			<strong>Object-oriented Programming using C++</strong>.
@@ -111,8 +112,8 @@
 			<strong>theology, technology, and teaching</strong>.
 		</p>
 		<p>
-			I hope you find this site both useful and fun, and that it inspires you to build your own
-			sites and apps.
+			I hope you find this site both <strong>useful</strong> and <strong>fun</strong>, and that it
+			inspires you to build your own sites and apps.
 		</p>
 
 		<h2 id="saved" data-toc-group="page">What this site remembers</h2>
