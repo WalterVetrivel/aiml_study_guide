@@ -3,6 +3,8 @@
 	import { ExternalLink, TriangleAlert } from '@lucide/svelte';
 	import OnThisPage from '#lib/components/layout/OnThisPage.svelte';
 	import { toc } from '#lib/components/layout/toc.svelte';
+	import SocialIcon from '#lib/components/ui/SocialIcon.svelte';
+	import { profiles } from '#lib/data/author';
 	import { href } from '#lib/paths';
 	import photo from './walter-vetrivel.webp';
 	import { BOOKS, SITE_NAME } from '#lib/data/nav';
@@ -66,26 +68,19 @@
 					{@render external(
 						'https://www.linkedin.com/showcase/cse-kiot/posts/',
 						'Department of Computer Science and Engineering'
-					)},
+					)}
+				</p>
+				<p>
 					{@render external('https://kiot.ac.in', 'Knowledge Institute of Technology, Salem')}
 				</p>
 				<div class="profiles">
-					<a
-						class="btn"
-						href="https://www.linkedin.com/in/walter-vetrivel-selvakumar/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						LinkedIn <ExternalLink size={18} aria-hidden="true" />
-					</a>
-					<a
-						class="btn"
-						href="https://github.com/WalterVetrivel/"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						GitHub <ExternalLink size={18} aria-hidden="true" />
-					</a>
+					{#each profiles as { id, name, url } (id)}
+						<a class="btn" href={url} target="_blank" rel="noopener noreferrer">
+							<SocialIcon name={id} size={20} />
+							{name}
+							<ExternalLink size={16} aria-hidden="true" />
+						</a>
+					{/each}
 				</div>
 			</div>
 		</div>
@@ -110,9 +105,10 @@
 
 		<h2 id="saved" data-toc-group="page">What this site remembers</h2>
 		<p>
-			Your browser saves the last topic you read, your quiz scores and your display settings. They
-			stay in this browser and are not sent anywhere. You can delete your scores on the
-			<a href={href('/quiz')}>Quizzes</a> page.
+			Your browser saves the last topic you read, your quiz scores, the pages you have opened, your
+			achievements, your game stars and your display settings. They stay in this browser and are not
+			sent anywhere. You can delete them on the
+			<a href={href('/progress')}>Your progress</a> page.
 		</p>
 
 		<h2 id="errors" data-toc-group="page">Reporting mistakes</h2>
@@ -138,6 +134,11 @@
 		gap: var(--space-7);
 		align-items: start;
 		padding: var(--space-4) 0 var(--space-6);
+	}
+
+	/* As wide as the text of a topic page */
+	article {
+		max-width: none;
 	}
 
 	aside {

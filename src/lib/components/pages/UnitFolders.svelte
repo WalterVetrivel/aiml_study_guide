@@ -9,6 +9,8 @@
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
 	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { unitLinks } from '#lib/components/layout/extraLinks';
+	import TopicStatus from '#lib/components/progress/TopicStatus.svelte';
+	import { study } from '#lib/stores/study.svelte';
 	import { settings } from '#lib/stores/settings.svelte';
 	import { href } from '#lib/paths';
 
@@ -70,6 +72,7 @@
 
 	{#each units as unit, i (unit.id)}
 		{@const topics = topicsForUnit(unit.number)}
+		{@const done = topics.filter(({ id }) => study.cleared.has(id)).length}
 		<div
 			class="panel {unit.accent}"
 			role="tabpanel"
@@ -85,7 +88,9 @@
 						<ArrowRight size={18} aria-hidden="true" />
 					</a>
 				</h3>
-				<span class="tag filled">{topics.length} topics</span>
+				<span class="tag filled">
+					{done ? `${done} of ${topics.length} topics cleared` : `${topics.length} topics`}
+				</span>
 			</div>
 			<p class="summary">{unit.summary}</p>
 			<ul>
@@ -95,6 +100,7 @@
 							<a class="topic nudge" href={href(topicPath(topic))}>
 								<FileText size={18} aria-hidden="true" />
 								<span>{topic.title}</span>
+								<TopicStatus {topic} />
 							</a>
 						{:else}
 							<span class="topic soon">
@@ -216,7 +222,6 @@
 		gap: var(--space-2);
 		min-height: 44px;
 		padding: var(--space-1) var(--space-2);
-		border-radius: var(--radius);
 		font-weight: 500;
 		line-height: 1.3;
 		text-decoration: none;

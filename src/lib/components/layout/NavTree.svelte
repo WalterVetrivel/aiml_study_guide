@@ -6,8 +6,17 @@
 	import { marker } from '#lib/components/ui/marker.svelte';
 	import DisplaySettings from './DisplaySettings.svelte';
 	import ThemeChoice from './ThemeChoice.svelte';
-	import { aboutLink, labsLink, studyTools, unitLinks, type ExtraLink } from './extraLinks';
-	import { units, topicsForUnit, topicPath } from '#lib/data/nav';
+	import TopicStatus from '#lib/components/progress/TopicStatus.svelte';
+	import { study } from '#lib/stores/study.svelte';
+	import {
+		aboutLink,
+		labsLink,
+		progressLink,
+		studyTools,
+		unitLinks,
+		type ExtraLink
+	} from './extraLinks';
+	import { topics, units, topicsForUnit, topicPath } from '#lib/data/nav';
 	import { labPath, labs } from '#lib/data/labs';
 	import { href } from '#lib/paths';
 
@@ -70,6 +79,7 @@
 					<House size={20} aria-hidden="true" />
 				</a>
 			</li>
+			{@render icon(progressLink)}
 		</ul>
 		<ul>
 			{#each studyTools as link (link.path)}{@render icon(link)}{/each}
@@ -107,6 +117,24 @@
 				>
 					<House size={20} aria-hidden="true" />
 					<span>Home</span>
+				</a>
+			</li>
+			<li>
+				<a
+					class="item"
+					href={href(progressLink.path)}
+					aria-current={current(progressLink.path)}
+					onclick={onnavigate}
+				>
+					<progressLink.icon size={20} aria-hidden="true" />
+					<span>{progressLink.label}</span>
+					{#if study.cleared.size}
+						<span class="tag done">
+							{study.cleared.size}<span aria-hidden="true">/</span><span class="visually-hidden">
+								&nbsp;of&nbsp;
+							</span>{topics.length}
+						</span>
+					{/if}
 				</a>
 			</li>
 		</ul>
@@ -158,6 +186,7 @@
 												onclick={onnavigate}
 											>
 												<span>{topic.title}</span>
+												<TopicStatus {topic} size={16} />
 											</a>
 										{:else}
 											<span class="item sub soon" title="Coming soon">
@@ -386,6 +415,18 @@
 
 	.sub[aria-current] {
 		font-weight: 500;
+	}
+
+	.done {
+		gap: 0;
+		margin-left: auto;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.item[aria-current] .done {
+		background: var(--on-strong);
+		color: var(--accent-strong);
 	}
 
 	.soon {

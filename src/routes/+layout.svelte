@@ -8,6 +8,7 @@
 	import PageBar from '#lib/components/layout/PageBar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
+	import Unlocked from '#lib/components/progress/Unlocked.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import { glideOnClick } from '#lib/components/layout/glide';
 	import { attempts } from '#lib/stores/attempts.svelte';
@@ -15,6 +16,7 @@
 	import { pageTurn } from '#lib/stores/pageTurn.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
 	import { splash } from '#lib/stores/splash';
+	import { study } from '#lib/stores/study.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 	import { units, SITE_NAME, SITE_TAGLINE } from '#lib/data/nav';
 
@@ -26,10 +28,19 @@
 		reading.load();
 		attempts.load();
 		progress.load();
+		study.load();
 	};
 	onMount(() => {
 		loadSaved();
 		splash.entered = true;
+	});
+
+	// The guide counts each page once, and then looks for new achievements
+	$effect(() => {
+		if (study.ready) study.visit(page.route.id);
+	});
+	$effect(() => {
+		if (study.ready) study.update(attempts.list);
 	});
 
 	const accent = $derived(
@@ -68,6 +79,7 @@
 	<Footer />
 	<FloatingControls />
 	<Toaster />
+	<Unlocked />
 </div>
 
 <style>

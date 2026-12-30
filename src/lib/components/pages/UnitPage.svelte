@@ -11,6 +11,7 @@
 	import type { Section } from '#lib/search/sections';
 	import { href } from '#lib/paths';
 	import FolderIcon from '#lib/components/ui/FolderIcon.svelte';
+	import TopicStatus from '#lib/components/progress/TopicStatus.svelte';
 	import DisclaimerNote from '#lib/components/content/DisclaimerNote.svelte';
 
 	interface Props {
@@ -93,6 +94,7 @@
 									<span class="title">{topic.title}</span>
 									<span class="desc">{topic.summary}</span>
 								</span>
+								<TopicStatus {topic} size={22} />
 							</summary>
 							<div class="panel">
 								<a class="btn" href={path}>
@@ -196,7 +198,7 @@
 
 	.row {
 		display: grid;
-		grid-template-columns: 20px 36px minmax(0, 1fr);
+		grid-template-columns: 20px 36px minmax(0, 1fr) auto;
 		gap: var(--space-3);
 		align-items: center;
 		padding: var(--space-3) var(--space-4);
