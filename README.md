@@ -83,3 +83,11 @@ The look is flat: cards have no border and no shadow, and stand out from the pag
 - A new page opens at its top. For a moment it is a skeleton (`skeleton.css` and `stores/pageTurn.svelte.ts`), so nobody sees it scroll.
 
 See [CONTENT_GUIDE.md](CONTENT_GUIDE.md) for how to write a topic page, and `/styleguide` on the running site for every component. `/styleguide/games` has the artwork of the games. It uses the `--art-` colours for real things, such as wood and leaves, and the theme colours for the rest.
+
+## How to play a game
+
+Every game has a How to play guide, which opens from the page of the game and from each level (`games/ui/HowToPlay.svelte`). `games/guides.ts` needs an entry for every game, so `npm run check` fails until a new game has one. To add it:
+
+1. Write `guide.ts` in the folder of the game: two to four steps, the ways to win, the ways to lose, and what the second and third star are for. Name the levels when a rule is not the same in all of them, and take numbers from `rules.ts`.
+2. Draw `GuidePicture.svelte` next to it: one picture of 400 by 250 for each step, and two of 400 by 150 for winning and losing. Use the drawings in `games/art/`, and hide the pictures from screen readers, because the text says the same.
+3. Add the guide to `games/guides.ts`. The button, the pages, and the Win or lose and Stars pages come by themselves.
