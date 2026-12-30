@@ -28,7 +28,7 @@ test('the Games page goes on with the last game, and counts the stars', async ({
 	);
 	await open(page, '/games');
 	const main = page.getByRole('main');
-	await expect(main.getByText('7 of 66 stars')).toBeVisible();
+	await expect(main.getByText('7 of 81 stars')).toBeVisible();
 	await expect(main.getByText('5 of 15 stars')).toBeVisible();
 	await main.getByRole('link', { name: 'Continue Stick Detective', exact: true }).click();
 	await expect(main.getByRole('heading', { name: 'Level 2' })).toBeVisible();
@@ -414,5 +414,76 @@ test('on a phone, the tree and the buttons are on the screen together', async ({
 		await level(page, number, 'orchard-duel');
 		await expect(page.getByRole('img', { name: /^Tree/ })).toBeInViewport({ ratio: 0.99 });
 		await expect(page.getByRole('button', { name: button })).toBeInViewport({ ratio: 0.99 });
+	}
+});
+
+test('Timetable Tamer: broken rules use up the moves, and a good timetable wins', async ({
+	page
+}) => {
+	await level(page, 1, 'timetable-tamer');
+	await pressAll(page, [/^AI/, 'R1 at 9: empty', /^OS/]);
+	// Arun teaches both classes
+	await pressAll(page, ['R2 at 9: empty', 'R2 at 9: empty', 'R2 at 9: empty']);
+	await expect(page.getByRole('heading', { name: 'Not this time' })).toBeVisible();
+	await page.getByRole('button', { name: 'Try again' }).press('Enter');
+
+	await pressAll(page, [/^ML/, 'R1 at 9: empty', /^DB/, 'R1 at 10: empty', /^AI/]);
+	await pressAll(page, ['R2 at 9: empty', /^OS/, 'R2 at 10: empty', /^CN/, 'R1 at 11: empty']);
+	await expect(page.getByText('the monster is calm')).toBeVisible();
+	await pressAll(page, ['The classes', 'Next puzzle', 'Partial and consistent']);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+});
+
+test('Timetable Tamer: a class can be taken back when the next one has no place', async ({
+	page
+}) => {
+	await level(page, 2, 'timetable-tamer');
+	await pressAll(page, ['R1 at 9: empty', 'R1 at 10: empty', 'R1 at 11: empty']);
+	await pressAll(page, ['R2 at 10: empty', 'R2 at 9: empty']);
+	await expect(page.getByText('No place fits CN now, so take back a class.')).toBeVisible();
+	await page.getByRole('button', { name: 'Take back' }).press('Enter');
+	await expect(page.getByText('You took OS back from R2 at 10.')).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Choose a place for OS' })).toBeVisible();
+});
+
+test('Timetable Tamer: the numbers show when a class has no place left', async ({ page }) => {
+	await level(page, 4, 'timetable-tamer');
+	await expect(page.getByRole('button', { name: /^ML.*2 places left/ })).toBeVisible();
+	await pressAll(page, [/^ML/, 'R1 at 9: empty, does not fit']);
+	await expect(page.getByText('ML needs the lab.')).toBeVisible();
+	await expect(page.getByText('10 left')).toBeVisible();
+	await pressAll(page, [
+		'Lab at 10: empty',
+		/^Stats/,
+		'Lab at 9: empty',
+		/^DB/,
+		'Lab at 11: empty'
+	]);
+	await expect(page.getByText('7 left')).toBeVisible();
+});
+
+test('Timetable Tamer: three moves repair the last timetable and win the badge', async ({
+	page
+}) => {
+	await level(page, 5, 'timetable-tamer');
+	await pressAll(page, [/^Lab at 9:/, /^Lab at 11:/, /^R2 at 10:/, /^Lab at 9:/, /^R1 at 9:/]);
+	await pressAll(page, [/^R2 at 10:/, 'At 11', 'Next puzzle', /^It starts with a full/]);
+	await page.getByRole('button', { name: 'See your result' }).press('Enter');
+	await expect(page.getByRole('img', { name: '3 of 3 stars' })).toBeVisible();
+	await expect(page.getByText('Your badge: Constraint master')).toBeVisible();
+});
+
+test('on a phone, the timetable and the classes are on the screen together', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	for (const [number, last] of [
+		// The last level first, because its saved stars open the others too
+		[4, /^Stats/],
+		[3, /^Maths/],
+		[1, /^CN/]
+	] as const) {
+		await level(page, number, 'timetable-tamer');
+		await expect(page.getByRole('table')).toBeInViewport({ ratio: 0.99 });
+		await expect(page.getByRole('button', { name: last })).toBeInViewport({ ratio: 0.99 });
 	}
 });

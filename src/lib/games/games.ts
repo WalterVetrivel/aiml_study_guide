@@ -1,6 +1,11 @@
 /** The mini-games, in order. The Games page and the badges read from this file. */
 export type GameId =
-	'dust-duty' | 'city-courier' | 'stick-detective' | 'dont-get-fired' | 'orchard-duel';
+	| 'dust-duty'
+	| 'city-courier'
+	| 'stick-detective'
+	| 'dont-get-fired'
+	| 'orchard-duel'
+	| 'timetable-tamer';
 
 export interface Game {
 	id: GameId;
@@ -56,6 +61,14 @@ export const games: Game[] = [
 		topics: ['t06'],
 		badge: 'Game tree master',
 		levels: ['First climb', 'Think ahead', 'The saw', 'Two players', 'Best first']
+	},
+	{
+		id: 'timetable-tamer',
+		title: 'Timetable Tamer',
+		summary: 'Calm a wild timetable: give each class a time and a room without a clash.',
+		topics: ['t07', 't08'],
+		badge: 'Constraint master',
+		levels: ['First timetable', 'Take it back', 'Look ahead', 'Busy day', 'Quick repair']
 	}
 ];
 

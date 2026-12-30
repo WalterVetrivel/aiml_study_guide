@@ -7,12 +7,24 @@
 		Coins,
 		Handshake,
 		IndianRupee,
+		MousePointerClick,
 		Package,
+		TriangleAlert,
 		Trophy
 	} from '@lucide/svelte';
 
 	interface Props {
-		kind: 'battery' | 'time' | 'trust' | 'money' | 'score' | 'parcels' | 'coins' | 'robot';
+		kind:
+			| 'battery'
+			| 'time'
+			| 'trust'
+			| 'money'
+			| 'score'
+			| 'parcels'
+			| 'coins'
+			| 'robot'
+			| 'moves'
+			| 'clashes';
 		label: string;
 		value: number;
 		max: number;
@@ -29,12 +41,14 @@
 		score: Trophy,
 		parcels: Package,
 		coins: Coins,
-		robot: Bot
+		robot: Bot,
+		moves: MousePointerClick,
+		clashes: TriangleAlert
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));
 	const low = $derived(
-		!['score', 'money', 'parcels', 'coins', 'robot'].includes(kind) && share <= 0.25
+		!['score', 'money', 'parcels', 'coins', 'robot', 'clashes'].includes(kind) && share <= 0.25
 	);
 </script>
 

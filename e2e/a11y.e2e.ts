@@ -49,6 +49,8 @@ const pages = [
 	'/games/dont-get-fired?level=1',
 	'/games/orchard-duel',
 	'/games/orchard-duel?level=1',
+	'/games/timetable-tamer',
+	'/games/timetable-tamer?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

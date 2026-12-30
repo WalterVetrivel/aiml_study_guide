@@ -7,6 +7,9 @@ export type Clue = 'crumbs' | 'oil' | 'fever' | 'samosa';
 /** Not checked, matches the clue, is out of the case, or is found guilty */
 export type Tone = 'plain' | 'match' | 'out' | 'guilty';
 
+/** The timetable monster of Timetable Tamer */
+export type BeastMood = 'grumpy' | 'angry' | 'worried' | 'happy';
+
 export type Mood = 'calm' | 'happy' | 'angry' | 'worried' | 'thinking';
 export type Verdict = 'approved' | 'rejected';
 

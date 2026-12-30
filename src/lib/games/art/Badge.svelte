@@ -9,7 +9,9 @@
 		'city-courier': 'M-15 10L-4 -2L6 6L15 -10M7 -11H16V-2',
 		'stick-detective': 'M7 7L15 15M10 -3a11 11 0 1 1 -22 0a11 11 0 1 1 22 0',
 		'dont-get-fired': 'M-16 13H16M-11 8V1M-1 8V-6M9 8V-13',
-		'orchard-duel': 'M0 15V6L-10 -3M0 6L10 -3M-10 -3L-15 -11M-10 -3L-5 -11M10 -3L5 -11M10 -3L15 -11'
+		'orchard-duel':
+			'M0 15V6L-10 -3M0 6L10 -3M-10 -3L-15 -11M-10 -3L-5 -11M10 -3L5 -11M10 -3L15 -11',
+		'timetable-tamer': 'M-14 -10H14V13H-14zM-14 -3H14M-7 -15V-10M7 -15V-10M-6 5L-1 9L7 1'
 	};
 </script>
 
