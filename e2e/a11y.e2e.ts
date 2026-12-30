@@ -55,6 +55,8 @@ const pages = [
 	'/games/cave-of-clues?level=1',
 	'/games/foggy-valley',
 	'/games/foggy-valley?level=1',
+	'/games/twenty-questions',
+	'/games/twenty-questions?level=1',
 	'/quiz',
 	'/quiz/unit-2',
 	'/quiz/custom',

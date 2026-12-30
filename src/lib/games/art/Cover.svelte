@@ -1,6 +1,7 @@
 <script lang="ts">
 	/** The picture of a game on its card, 320 by 180. Decorative: the card has the name. */
 	import type { GameId } from '../games';
+	import Animal from './Animal.svelte';
 	import Beast from './Beast.svelte';
 	import Camp from './Camp.svelte';
 	import CaveSign from './CaveSign.svelte';
@@ -155,6 +156,16 @@
 			<circle cx="150" cy="176" r="26" />
 		</g>
 		<g transform="translate(62,80) scale(0.68)"><g class="detective"><Hiker pose="step" /></g></g>
+	{:else if game === 'twenty-questions'}
+		<rect class="wall" width="320" height="180" />
+		<g transform="translate(62,42) scale(0.72)"><Animal name="cow" /></g>
+		<g transform="translate(260,44) scale(0.72)"><Animal name="parrot" /></g>
+		<g transform="translate(50,136) scale(0.72)"><Animal name="penguin" /></g>
+		<g transform="translate(268,136) scale(0.72)"><Animal name="lion" /></g>
+		<g class="card">
+			<rect class="ask" x="110" y="24" width="100" height="126" rx="10" />
+			<text x="160" y="124" text-anchor="middle">?</text>
+		</g>
 	{:else}
 		<g transform="translate(-22,-8) scale(0.74)">
 			<Office boss="angry" analyst="worried" lively />
@@ -233,6 +244,14 @@
 	.lamplight {
 		--ink: var(--art-white);
 		--surface: var(--art-outline);
+	}
+	.ask {
+		fill: var(--second-strong);
+	}
+	text {
+		fill: var(--on-strong);
+		font-size: 100px;
+		font-weight: 700;
 	}
 	.mist {
 		fill: var(--art-fog);

@@ -27,6 +27,7 @@ const PAGES = [
 	'/games/timetable-tamer',
 	'/games/cave-of-clues',
 	'/games/foggy-valley',
+	'/games/twenty-questions',
 	'/glossary',
 	'/labs',
 	'/questions',

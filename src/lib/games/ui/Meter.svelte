@@ -3,8 +3,10 @@
 	import {
 		BatteryMedium,
 		Bot,
+		CircleQuestionMark,
 		Clock,
 		Coins,
+		Dices,
 		DoorOpen,
 		Flashlight,
 		Footprints,
@@ -34,7 +36,9 @@
 			| 'boards'
 			| 'rooms'
 			| 'steps'
-			| 'height';
+			| 'height'
+			| 'questions'
+			| 'mystery';
 		label: string;
 		value: number;
 		max: number;
@@ -58,12 +62,15 @@
 		boards: Signpost,
 		rooms: DoorOpen,
 		steps: Footprints,
-		height: Mountain
+		height: Mountain,
+		questions: CircleQuestionMark,
+		mystery: Dices
 	};
 	const Icon = $derived(icons[kind]);
 	const share = $derived(Math.max(0, Math.min(1, value / max)));
 	const low = $derived(
-		['battery', 'time', 'trust', 'moves', 'light', 'steps'].includes(kind) && share <= 0.25
+		['battery', 'time', 'trust', 'moves', 'light', 'steps', 'questions'].includes(kind) &&
+			share <= 0.25
 	);
 </script>
 

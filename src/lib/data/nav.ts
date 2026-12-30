@@ -704,6 +704,7 @@ export const pages: Record<string, string> = {
 	'/games/timetable-tamer': 'Timetable Tamer',
 	'/games/cave-of-clues': 'Cave of Clues',
 	'/games/foggy-valley': 'Foggy Valley',
+	'/games/twenty-questions': 'Twenty Questions',
 	'/glossary': 'Glossary',
 	'/labs': 'Labs',
 	'/questions': 'Question bank',

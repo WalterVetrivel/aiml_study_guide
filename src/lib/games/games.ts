@@ -7,7 +7,8 @@ export type GameId =
 	| 'orchard-duel'
 	| 'timetable-tamer'
 	| 'cave-of-clues'
-	| 'foggy-valley';
+	| 'foggy-valley'
+	| 'twenty-questions';
 
 export interface Game {
 	id: GameId;
@@ -87,6 +88,14 @@ export const games: Game[] = [
 		topics: ['t23'],
 		badge: 'Descent guide',
 		levels: ['First steps', 'Narrow valley', 'Eight guides', 'Noisy guides', 'Two valleys']
+	},
+	{
+		id: 'twenty-questions',
+		title: 'Twenty Questions',
+		summary: 'Find the mystery animal. Ask the question that tells you the most, not a lucky one.',
+		topics: ['t30'],
+		badge: 'Master of questions',
+		levels: ['Cut in half', 'Three answers', 'Lunch time', 'New animal', 'The whole tree']
 	}
 ];
 

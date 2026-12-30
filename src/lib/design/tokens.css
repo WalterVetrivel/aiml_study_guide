@@ -146,6 +146,7 @@
 	--art-ground: #cfe0b8;
 	--art-alarm: #d43d2f;
 	--art-fog: #e6ebf0;
+	--art-pink: #f0a8a4;
 
 	/* Borders, corners and shadows */
 	--border: 1px solid var(--line);
