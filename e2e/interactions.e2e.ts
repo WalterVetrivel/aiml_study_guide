@@ -174,6 +174,12 @@ test('the home page shows the units, then the games, before how to use the guide
 
 test.describe('colour themes', () => {
 	const root = (page: Page) => page.locator('html');
+	/**
+	 * On GitHub, WebKit sometimes stands still for about 5 seconds when the view transition
+	 * of the home page starts. No timer of the page runs in that time.
+	 */
+	const expectPalette = (page: Page, palette: string) =>
+		expect(root(page)).toHaveAttribute('data-palette', palette, { timeout: 15_000 });
 	const paper = (page: Page) =>
 		page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper'));
 
@@ -188,25 +194,25 @@ test.describe('colour themes', () => {
 	}) => {
 		await open(page, '/');
 		const sky = await paper(page);
-		await expect(root(page)).toHaveAttribute('data-palette', 'sky');
+		await expectPalette(page, 'sky');
 		const meadow = page.getByRole('radio', { name: 'Summer' });
 		await expect(page.getByRole('radio', { name: 'Winter' })).toBeChecked();
 		await choose(page, 'Summer');
 		await expect(meadow).toBeChecked();
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 		// The colours change a moment after the choice, in a view transition
 		await expect.poll(() => paper(page)).not.toBe(sky);
 
 		await open(page, '/unit-1');
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 		await expect(meadow).toBeChecked();
 		await meadow.focus();
 		await page.keyboard.press('ArrowLeft');
 		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
-		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
+		await expectPalette(page, 'sunset');
 
 		await open(page, '/');
-		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
+		await expectPalette(page, 'sunset');
 		await expect(page.getByRole('radio', { name: 'Autumn' })).toBeChecked();
 	});
 
@@ -218,7 +224,7 @@ test.describe('colour themes', () => {
 		});
 		await open(page, '/');
 		await choose(page, 'Summer');
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 	});
 
 	test('the tab icon has the colour of the theme', async ({ page }) => {
@@ -245,9 +251,9 @@ test.describe('colour themes', () => {
 	test('dark mode is a separate choice', async ({ page }) => {
 		await open(page, '/');
 		await choose(page, 'Summer');
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 		await choose(page, 'Dark');
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 	});
 
@@ -265,9 +271,9 @@ test.describe('colour themes', () => {
 		await expect(topbar.getByRole('button', { name: 'Reduce motion' })).toBeVisible();
 		await page.getByRole('button', { name: 'Collapse sidebar' }).click();
 		await sidebar.getByRole('button', { name: 'Use the Autumn theme' }).click();
-		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
+		await expectPalette(page, 'sunset');
 		await sidebar.getByRole('button', { name: 'Use the Summer theme' }).click();
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 		await expect(sidebar.getByRole('button', { name: 'Use the Winter theme' })).toBeVisible();
 	});
 
@@ -287,7 +293,7 @@ test.describe('colour themes', () => {
 		expect(box.y).toBeGreaterThan(await top('Lab'));
 		expect(box.y + box.height).toBeLessThan(await top('About'));
 		await choose(page, 'Summer');
-		await expect(root(page)).toHaveAttribute('data-palette', 'meadow');
+		await expectPalette(page, 'meadow');
 	});
 });
 
