@@ -7,6 +7,7 @@
 	import DisplaySettings from './DisplaySettings.svelte';
 	import ThemeChoice from './ThemeChoice.svelte';
 	import TopicStatus from '#lib/components/progress/TopicStatus.svelte';
+	import { session } from '#lib/stores/session.svelte';
 	import { study } from '#lib/stores/study.svelte';
 	import {
 		aboutLink,
@@ -260,7 +261,7 @@
 			<p>Display</p>
 			<div class="display">
 				<ThemeChoice />
-				<div class="phone"><DisplaySettings inMenu /></div>
+				<div class:phone={!session.enabled}><DisplaySettings inMenu /></div>
 			</div>
 		</div>
 
@@ -504,7 +505,7 @@
 		gap: var(--space-3);
 	}
 
-	/* Wider screens have these in the top bar */
+	/* Wider screens have these in the top bar, unless the account is there */
 	@media (min-width: 700px) {
 		.phone {
 			display: none;

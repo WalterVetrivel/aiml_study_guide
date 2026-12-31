@@ -10,6 +10,7 @@
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
 	import BringProgress from '#lib/components/student/BringProgress.svelte';
 	import NameDialog from '#lib/components/student/NameDialog.svelte';
+	import SignIn from '#lib/components/student/SignIn.svelte';
 	import Unlocked from '#lib/components/progress/Unlocked.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import { glideOnClick } from '#lib/components/layout/glide';
@@ -17,6 +18,7 @@
 	import { progress } from '#lib/stores/games.svelte';
 	import { pageTurn } from '#lib/stores/pageTurn.svelte';
 	import { reading } from '#lib/stores/reading.svelte';
+	import { session } from '#lib/stores/session.svelte';
 	import { splash } from '#lib/stores/splash';
 	import { student } from '#lib/stores/student.svelte';
 	import { study } from '#lib/stores/study.svelte';
@@ -33,6 +35,7 @@
 		progress.load();
 		study.load();
 		student.load();
+		session.load();
 	};
 	onMount(() => {
 		loadSaved();
@@ -83,6 +86,7 @@
 	<Footer />
 	<FloatingControls />
 	<NameDialog />
+	{#if session.enabled}<SignIn />{/if}
 	<BringProgress onadded={loadSaved} />
 	<Toaster />
 	<Unlocked />

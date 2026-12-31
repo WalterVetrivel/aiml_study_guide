@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SignInPrompt from '#lib/components/student/SignInPrompt.svelte';
 	import { ArrowRight, Settings2, Trash2, X } from '@lucide/svelte';
 	import { SITE_NAME, type Unit } from '#lib/data/nav';
 	import { attempts, best } from '#lib/stores/attempts.svelte';
@@ -32,6 +33,8 @@
 		Take the quiz of one unit, or make a custom quiz from several units. Each topic page also has a
 		short quiz of its own.
 	</p>
+
+	<SignInPrompt />
 
 	<section aria-labelledby="unit-quizzes">
 		<h2 id="unit-quizzes">Unit quizzes</h2>

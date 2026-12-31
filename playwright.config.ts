@@ -10,6 +10,8 @@ const MAIN_TESTS = [
 ];
 
 export default defineConfig({
+	// So that GitHub can divide the tests of one file between computers
+	fullyParallel: true,
 	webServer: { command: 'npm run build && npm run preview', port: 4173, reuseExistingServer: true },
 	use: {
 		baseURL: 'http://localhost:4173'
@@ -33,5 +35,7 @@ export default defineConfig({
 				]
 			: [])
 	],
-	testMatch: '**/*.e2e.{ts,js}'
+	testMatch: '**/*.e2e.{ts,js}',
+	// playwright.account.config.ts has these
+	testIgnore: '**/account/**'
 });

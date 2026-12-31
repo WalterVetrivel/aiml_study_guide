@@ -4,6 +4,7 @@
 	import { SITE_NAME, unitByNumber } from '#lib/data/nav';
 	import { attempts } from '#lib/stores/attempts.svelte';
 	import { href } from '#lib/paths';
+	import SignInPrompt from '#lib/components/student/SignInPrompt.svelte';
 	import PastAttempts from './PastAttempts.svelte';
 	import QuizMaker from './QuizMaker.svelte';
 
@@ -37,6 +38,8 @@
 			and the sections to read again.
 		</p>
 	{/if}
+
+	<SignInPrompt />
 
 	<QuizMaker {counts} unit={number} />
 

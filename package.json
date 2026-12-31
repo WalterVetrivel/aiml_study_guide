@@ -19,6 +19,7 @@
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test",
+		"test:account": "npm --prefix firebase run account",
 		"check:content": "node scripts/check-content.mjs",
 		"verify": "npm run check:secrets && npm run lint && npm run check && npm run check:content && npm run check:style && npm run test:unit -- --run && npm run build",
 		"check:style": "node scripts/check-style.mjs",
@@ -60,6 +61,7 @@
 		"d3-contour": "^4.0.3",
 		"d3-scale": "^4.0.3",
 		"d3-shape": "^3.2.1",
+		"firebase": "13.5.1",
 		"mdsvex": "^1.2.0",
 		"temml": "^0.14.0",
 		"three": "^0.188.0"

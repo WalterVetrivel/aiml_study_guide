@@ -5,9 +5,11 @@
 	 * glides into the hero, and the home page comes in around it (motion.css).
 	 */
 	import { onMount } from 'svelte';
-	import { ArrowRight, Check, ChevronsDown, Moon, Pencil, Sun } from '@lucide/svelte';
+	import { ArrowRight, Check, ChevronsDown, LogIn, Moon, Pencil, Sun } from '@lucide/svelte';
 	import { settings, type Palette, type Theme } from '#lib/stores/settings.svelte';
 	import NameForm from '#lib/components/student/NameForm.svelte';
+	import { signIn } from '#lib/account/config';
+	import { session } from '#lib/stores/session.svelte';
 	import { student } from '#lib/stores/student.svelte';
 	import { hills } from './hills';
 	import Scenery from './Scenery.svelte';
@@ -36,9 +38,12 @@
 	/** The name was given on this visit */
 	let met = $state(false);
 	let renaming = $state(false);
-	let goIn: HTMLButtonElement;
-	const asking = $derived(!student.name || renaming);
-	const hello = $derived(met ? 'Nice to meet you' : 'Welcome back');
+	let goIn: HTMLButtonElement | undefined = $state();
+	/** With an account, the name comes from the college. Guests can still give one in the side menu. */
+	const asking = $derived(!session.enabled && (!student.name || renaming));
+	/** The built page cannot know if the reader can sign in here */
+	const unsure = $derived(signIn === 'on' && !session.ready);
+	const hello = $derived(session.user ? 'Welcome' : met ? 'Nice to meet you' : 'Welcome back');
 	/** The mascot wanders off some time after he has said hello */
 	let bored = $state(false);
 	$effect(() => {
@@ -48,6 +53,7 @@
 	});
 	const robSays = $derived.by(() => {
 		if (!student.ready || bored) return undefined;
+		if (session.enabled && !student.name) return 'Hi, I’m Rob the Robot. Come on in!';
 		if (asking) return 'Hi, I’m Rob the Robot. What’s your name?';
 		return `${hello}, ${student.name}.`;
 	});
@@ -66,7 +72,12 @@
 		return () => delete root.dataset.splash;
 	});
 
-	async function enter() {
+	/** A guest is told once what signing in is for */
+	function enter() {
+		if (!leaving) session.asGuest(() => void go());
+	}
+
+	async function go() {
 		if (leaving) return;
 		// A name that was typed counts, also without the button beside it
 		if (asking && typed.trim()) student.rename(typed);
@@ -192,7 +203,11 @@
 			</div>
 		</div>
 		<div class="choices">
-			<div class="who" class:waiting={!student.ready}>
+			<div
+				class="who"
+				class:waiting={!student.ready || unsure}
+				hidden={session.enabled && !student.name}
+			>
 				{#if asking}
 					<NameForm
 						label="What is your name?"
@@ -202,23 +217,27 @@
 							student.rename(name);
 							met = true;
 							renaming = false;
-							goIn.focus();
+							goIn?.focus();
 						}}
 					/>
 				{:else}
 					<p class="hello" role="status">{hello}, {student.name}.</p>
-					<button
-						type="button"
-						class="btn quiet icon-only"
-						aria-label="Change your name"
-						title="Change your name"
-						onclick={() => {
-							typed = student.name;
-							renaming = true;
-						}}
-					>
-						<Pencil size={18} aria-hidden="true" />
-					</button>
+					{#if session.user}
+						<button type="button" class="btn quiet" onclick={() => session.signOut()}>
+							Not you? Sign out
+						</button>
+					{:else if !session.enabled}<button
+							type="button"
+							class="btn quiet icon-only"
+							aria-label="Change your name"
+							title="Change your name"
+							onclick={() => {
+								typed = student.name;
+								renaming = true;
+							}}
+						>
+							<Pencil size={18} aria-hidden="true" />
+						</button>{/if}
 				{/if}
 			</div>
 			<fieldset>
@@ -286,11 +305,26 @@
 					Reduce motion
 				</label>
 			</div>
-			<div class="go">
-				<button type="button" class="btn primary enter" bind:this={goIn} onclick={enter}>
-					Enter the study guide <ArrowRight size={20} aria-hidden="true" />
-				</button>
-				<p class="later">You can change these later in the top bar and side menu.</p>
+			<div class="go" class:waiting={unsure}>
+				{#if session.enabled && !session.user}
+					<div class="ways">
+						<button type="button" class="btn primary enter" onclick={() => session.open()}>
+							<LogIn size={20} aria-hidden="true" /> Sign in with your college email
+						</button>
+						<button type="button" class="btn enter plain" onclick={enter}>
+							Continue without signing in
+						</button>
+					</div>
+				{:else}
+					<button type="button" class="btn primary enter" bind:this={goIn} onclick={enter}>
+						Enter the study guide <ArrowRight size={20} aria-hidden="true" />
+					</button>
+				{/if}
+				<p class="later">
+					{session.enabled
+						? 'You can change these later in the side menu, under Display.'
+						: 'You can change these later in the top bar and side menu.'}
+				</p>
 			</div>
 		</div>
 	</div>
@@ -406,6 +440,30 @@
 		align-items: center;
 		gap: var(--space-2);
 		min-height: 100px;
+	}
+
+	.who[hidden] {
+		display: none;
+	}
+
+	.ways {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-3);
+	}
+
+	.who .btn {
+		white-space: nowrap;
+	}
+
+	.plain {
+		font-weight: 500;
+	}
+
+	@media (max-width: 860px) {
+		.ways {
+			width: 100%;
+		}
 	}
 
 	/* Until it is known if there is a saved name */

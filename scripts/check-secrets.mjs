@@ -19,8 +19,9 @@ const KINDS = [
 	{ name: 'a service account file', test: /"type"\s*:\s*"service_account"/ },
 	{ name: 'a GitHub token', test: /\b(gh[pousr]_\w{30,}|github_pat_\w{30,})/ },
 	{
+		// Firebase keeps names that begin with demo- for its emulators
 		name: 'a value for a secret setting',
-		test: /\b(CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID|PUBLIC_FIREBASE_\w+)["']?\s*[=:]\s*["']?(?!\$)[\w-]{8,}/
+		test: /\b(CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID|PUBLIC_FIREBASE_\w+)["']?\s*[=:]\s*["']?(?!\$|demo-)[\w-]{8,}/
 	}
 ];
 
