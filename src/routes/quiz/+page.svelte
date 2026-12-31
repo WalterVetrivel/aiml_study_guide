@@ -1,7 +1,4 @@
 <script lang="ts">
-	import SavedNote from '#lib/components/student/SavedNote.svelte';
-	import SignInPrompt from '#lib/components/student/SignInPrompt.svelte';
-	import { session } from '#lib/stores/session.svelte';
 	import { ArrowRight, Settings2, Trash2, X } from '@lucide/svelte';
 	import { SITE_NAME, type Unit } from '#lib/data/nav';
 	import { attempts, best } from '#lib/stores/attempts.svelte';
@@ -36,8 +33,6 @@
 		short quiz of its own.
 	</p>
 
-	<SignInPrompt />
-
 	<section aria-labelledby="unit-quizzes">
 		<h2 id="unit-quizzes">Unit quizzes</h2>
 		<UnitList base="/quiz" {note} />
@@ -61,9 +56,7 @@
 		<h2 id="attempts">Your attempts</h2>
 		{#if attempts.list.length}
 			<PastAttempts list={attempts.list} named />
-			{#if session.user}
-				<!-- Teachers follow these scores, so they cannot be deleted from here -->
-			{:else if asking}
+			{#if asking}
 				<div class="sure" role="group" aria-label="Delete all attempts?">
 					<p>Delete all {attempts.list.length} attempts? You cannot get them back.</p>
 					<button
@@ -88,7 +81,7 @@
 		{:else}
 			<p>Your scores will show here when you finish a quiz.</p>
 		{/if}
-		<p class="note"><SavedNote /></p>
+		<p class="note">Your scores are saved in this browser only. They are not sent anywhere.</p>
 	</section>
 </div>
 

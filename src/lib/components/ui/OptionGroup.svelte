@@ -28,8 +28,6 @@
 		large?: boolean;
 		/** The dot or icon above the label, and all options of the same width */
 		stacked?: boolean;
-		/** As wide as its place, with all options of the same width */
-		even?: boolean;
 	}
 
 	let {
@@ -39,8 +37,7 @@
 		onchange,
 		compact = false,
 		large = false,
-		stacked = false,
-		even = false
+		stacked = false
 	}: Props = $props();
 	const uid = $props.id();
 </script>
@@ -49,7 +46,6 @@
 	class:compact
 	class:large
 	class:stacked
-	class:even
 	{@attach marker('label:has(input:checked)', () => value)}
 >
 	<legend>{legend}</legend>
@@ -118,8 +114,7 @@
 		font-size: var(--text-body);
 	}
 
-	.stacked,
-	.even {
+	.stacked {
 		display: grid;
 		grid-auto-columns: minmax(0, 1fr);
 		grid-auto-flow: column;

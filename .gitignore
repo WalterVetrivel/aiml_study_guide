@@ -28,3 +28,11 @@ test-results
 # Fontshare downloads: their licence does not allow sharing them in a repository
 /fonts/
 /website/fonts/
+
+# Firebase emulator, and keys that must never be in this public repository
+firebase-debug.log
+firestore-debug.log
+.firebase/
+*-firebase-adminsdk-*.json
+service-account*.json
+.dev.vars*

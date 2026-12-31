@@ -8,12 +8,10 @@
 	import ThemeChoice from './ThemeChoice.svelte';
 	import TopicStatus from '#lib/components/progress/TopicStatus.svelte';
 	import { study } from '#lib/stores/study.svelte';
-	import { session } from '#lib/stores/session.svelte';
 	import {
 		aboutLink,
 		labsLink,
 		progressLink,
-		teacherLink,
 		studyTools,
 		unitLinks,
 		type ExtraLink
@@ -82,7 +80,6 @@
 				</a>
 			</li>
 			{@render icon(progressLink)}
-			{#if session.user?.teacher}{@render icon(teacherLink)}{/if}
 		</ul>
 		<ul>
 			{#each studyTools as link (link.path)}{@render icon(link)}{/each}
@@ -105,7 +102,6 @@
 		<ul>{@render icon(labsLink)}</ul>
 		<ul>
 			<li><ThemeChoice rail /></li>
-			<li class="both"><DisplaySettings rail /></li>
 		</ul>
 		<ul>{@render icon(aboutLink)}</ul>
 	</div>
@@ -141,7 +137,6 @@
 					{/if}
 				</a>
 			</li>
-			{#if session.user?.teacher}<li>{@render item(teacherLink)}</li>{/if}
 		</ul>
 
 		<div class="section">
@@ -265,7 +260,7 @@
 			<p>Display</p>
 			<div class="display">
 				<ThemeChoice />
-				<DisplaySettings />
+				<div class="phone"><DisplaySettings inMenu /></div>
 			</div>
 		</div>
 
@@ -509,6 +504,13 @@
 		gap: var(--space-3);
 	}
 
+	/* Wider screens have these in the top bar */
+	@media (min-width: 700px) {
+		.phone {
+			display: none;
+		}
+	}
+
 	@media (forced-colors: active) {
 		.item[aria-current] {
 			outline: 2px solid Highlight;
@@ -526,11 +528,6 @@
 		margin-top: var(--space-3);
 		padding-top: var(--space-3);
 		border-top: var(--border);
-	}
-
-	.both {
-		display: grid;
-		gap: var(--space-1);
 	}
 
 	.rail a {

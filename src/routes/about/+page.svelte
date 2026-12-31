@@ -118,38 +118,10 @@
 
 		<h2 id="saved" data-toc-group="page">What this site remembers</h2>
 		<p>
-			You can use the whole guide with or without signing in. What it remembers, and where, depends
-			on which you choose. None of it counts towards your marks.
-		</p>
-		<h3>Without signing in</h3>
-		<p>
 			Your browser saves your name, if you give it, the last topic you read, your quiz scores, the
 			pages you have opened, your achievements, your game stars and your display settings. They stay
 			in this browser and are not sent anywhere. You can delete them on the
 			<a href={href('/progress')}>Your progress</a> page, where you can also change or remove your name.
-		</p>
-		<h3>When you sign in</h3>
-		<p>
-			These are saved in your account, in an online database (Google Firebase), so that you find them
-			on all your devices:
-		</p>
-		<ul>
-			<li>your name and email address, from your college account</li>
-			<li>your batch, department and section</li>
-			<li>your quiz scores and the topics you have cleared</li>
-			<li>your achievements, your game stars and which games you have played</li>
-			<li>the pages you have opened, for the floor plan on your progress page.</li>
-		</ul>
-		<p>
-			The guide never sees your Google password. When you sign out, your progress is removed from that
-			browser and stays in your account, so you can safely use a shared computer. Your display
-			settings always stay in the browser.
-		</p>
-		<h3>What your teachers can see</h3>
-		<p>
-			Your teachers can see everything in that list except the pages you have opened. They use it to
-			find the topics that need more time in class. Other students cannot see any of it. You cannot
-			delete the progress in your account yourself, so ask your teacher if you want it removed.
 		</p>
 
 		<h2 id="errors" data-toc-group="page">Reporting mistakes</h2>

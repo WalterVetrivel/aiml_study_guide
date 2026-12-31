@@ -715,7 +715,6 @@ export const pages: Record<string, string> = {
 	'/questions/unit-3': 'Unit 3 question bank',
 	'/questions/unit-4': 'Unit 4 question bank',
 	'/questions/unit-5': 'Unit 5 question bank',
-	'/teacher': 'Teacher dashboard',
 	'/styleguide': 'Style guide'
 };
 

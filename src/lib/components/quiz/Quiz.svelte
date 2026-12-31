@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { readSaved, writeSaved } from '#lib/stores/saved';
-	import { session } from '#lib/stores/session.svelte';
 	import { tick, type Snippet } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import {
@@ -14,7 +12,6 @@
 		ChevronUp,
 		ChevronDown,
 		History,
-		LogIn,
 		Trophy,
 		Settings2
 	} from '@lucide/svelte';
@@ -63,7 +60,6 @@
 	let index = $state(0);
 	let checked = $state(false);
 	let finished = $state(false);
-	let nudged = $state(readSaved('proto-nudged') === true);
 	let results = $state<boolean[]>([]);
 	let response = $state<Response>(null);
 	let order = $state<number[]>([]);
@@ -190,13 +186,6 @@
 		</p>
 	{/if}
 
-	{#if topicId && session.ready && !session.user}
-		<p class="past">
-			<LogIn size={18} aria-hidden="true" />
-			<span><button type="button" class="signin" onclick={() => session.open()}>Sign in</button> to track your progress and keep it on all your devices.</span>
-		</p>
-	{/if}
-
 	{#if past.length && top}
 		<p class="past">
 			<History size={18} aria-hidden="true" />
@@ -250,13 +239,6 @@
 										: 'answers'} would clear this topic.
 								{/if}
 							</p>
-						{/if}
-						{#if !session.user && !nudged}
-							<div class="keep">
-								<p>Sign in to keep this score on all your devices.</p>
-								<button type="button" class="btn" onclick={() => session.open()}>Sign in</button>
-								<button type="button" class="btn quiet" onclick={() => { nudged = true; writeSaved('proto-nudged', true); }}>Don’t ask again</button>
-							</div>
 						{/if}
 						{@render details?.(results)}
 						<ol class="review">
@@ -885,7 +867,4 @@
 	.review .bad :global(svg) {
 		color: var(--incorrect);
 	}
-	.keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--second-tint); }
-	.signin { padding: 0; border: 0; background: none; color: var(--second-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-	.keep p { flex: 1 1 14em; font-weight: 500; }
 </style>

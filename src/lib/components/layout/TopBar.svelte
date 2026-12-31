@@ -7,7 +7,7 @@
 	import { SITE_NAME } from '#lib/data/nav';
 	import { href } from '#lib/paths';
 	import ProgressLink from '#lib/components/progress/ProgressLink.svelte';
-	import AccountButton from '#lib/components/student/AccountButton.svelte';
+	import DisplaySettings from './DisplaySettings.svelte';
 	import ReadingBar from './ReadingBar.svelte';
 	import SiteSearch from './SiteSearch.svelte';
 	import { toc } from './toc.svelte';
@@ -83,7 +83,7 @@
 	<SiteSearch />
 	<ProgressLink />
 
-	<AccountButton />
+	<div class="settings"><DisplaySettings /></div>
 
 	{#if hasReadingBar}<ReadingBar />{/if}
 </header>
@@ -242,6 +242,13 @@
 		.topbar {
 			padding: 0 var(--space-2);
 			gap: var(--space-2);
+		}
+	}
+
+	/* On phones these are in the menu */
+	@media (max-width: 699px) {
+		.settings {
+			display: none;
 		}
 	}
 

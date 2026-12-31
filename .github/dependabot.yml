@@ -1,0 +1,22 @@
+# New versions wait a week, so that a harmful release is likely to be found first.
+# Fixes for known security problems do not wait.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ['/', '/firebase']
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      packages:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

@@ -25,10 +25,10 @@ describe('the pages that count', () => {
 		expect(sitePages.every(({ label }) => label)).toBe(true);
 	});
 
-	it('are every page except the style guide and the teacher dashboard', () => {
+	it('are every page except the style guide', () => {
 		const routes = Object.keys(import.meta.glob('/src/routes/**/+page.{svelte,svx}'))
 			.map((file) => file.replace(/^\/src\/routes|\/\+page\.\w+$/g, '') || '/')
-			.filter((path) => !path.startsWith('/styleguide') && path !== '/teacher');
+			.filter((path) => !path.startsWith('/styleguide'));
 		expect(sitePages.map(({ path }) => path).sort()).toEqual(routes.sort());
 	});
 });
