@@ -42,6 +42,11 @@ export default defineConfig(
 		...ts.configs.disableTypeChecked
 	},
 	{
+		// The checks of the database rules have their own packages, outside the TypeScript project
+		files: ['firebase/**/*.mjs'],
+		...ts.configs.disableTypeChecked
+	},
+	{
 		rules: {
 			// Every internal link goes through href() in src/lib/paths.ts, which calls
 			// resolve() from $app/paths. The rule cannot see through the wrapper.

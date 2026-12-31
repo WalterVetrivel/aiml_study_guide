@@ -35,6 +35,7 @@ npm run pdfs       # make the PDF of each revision sheet in build/pdf, after a b
 ## Checks
 
 ```sh
+npm run check:secrets  # no keys, private files or college email addresses in the repository
 npm run lint           # Prettier and ESLint
 npm run check          # svelte-check (types)
 npm run check:content  # no course codes anywhere; every <Term> is in the glossary; every topic has an introduction
@@ -45,6 +46,22 @@ npm run verify         # everything above except the e2e tests, then a build
 ```
 
 Pull requests run all of these in the **Checks** workflow. There, the navigation and quiz tests also run in Firefox and in WebKit, the engine of Safari.
+
+## Database rules
+
+The [`firebase`](firebase) folder holds the rules for student sign-in and progress sync, which is being built. `firestore.rules` decides who can read and change what. To check the rules in Google's emulator, use Node.js 24 and Java 21. No Firebase project or login is needed:
+
+```sh
+cd firebase
+npm install
+npm test
+```
+
+## Keys and packages
+
+This repository is public, so no key, password or real email address goes in a file. Settings go in the repository's Actions variables, and the publishing token in its `cloudflare` environment. `.env.example` lists the settings for trying sign-in on your own computer.
+
+Packages cannot run scripts when they are installed, and npm waits until a version is a week old (`.npmrc`, with npm 11.10 or later for the wait). GitHub Actions are pinned to exact commits, and Dependabot proposes updates once a month.
 
 ## Deploying
 

@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything that is not allowed below is refused.
+
+    function email() { return request.auth.token.email.lower(); }
+    function college() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && email().matches('^[^@]+@kiot[.]ac[.]in$');
+    }
+    function teacher() {
+      return college() && exists(/databases/$(database)/documents/teachers/$(email()));
+    }
+    function place(d) {
+      return d.batch is int && d.batch >= 2020 && d.batch <= 2100
+        && d.dept in ['CSE', 'IT', 'CSBS']
+        && d.section is string && d.section.matches('^[A-Z]$');
+    }
+    // The shape of a student's record. Firestore cannot check every score, so the
+    // dashboard also cleans what it reads.
+    function shape(d) {
+      return d.keys().hasOnly(['name', 'email', 'batch', 'dept', 'section', 'topics',
+          'attempts', 'quizzes', 'earned', 'stars', 'version', 'joinedAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'email', 'batch', 'dept', 'section', 'topics',
+          'attempts', 'quizzes', 'earned', 'stars', 'version', 'joinedAt', 'updatedAt'])
+        && place(d)
+        && d.version == 1
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.topics is map && d.topics.size() <= 100
+        && d.attempts is list && d.attempts.size() <= 200
+        && d.quizzes is list && d.quizzes.size() <= 10
+        && d.earned is map && d.earned.size() <= 60
+        && d.stars is map && d.stars.size() <= 30;
+    }
+
+    match /teachers/{id} {
+      // A teacher can read their own entry. Only the project owner adds teachers, in the console.
+      allow get: if college() && id == email();
+    }
+
+    match /students/{uid} {
+      allow get: if college() && (request.auth.uid == uid || teacher());
+      allow list: if teacher();
+      allow create: if college() && request.auth.uid == uid && !teacher()
+        && shape(request.resource.data)
+        && request.resource.data.email == email()
+        && request.resource.data.name == request.auth.token.name
+        && request.resource.data.joinedAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if
+        // The student saves progress, but cannot change who or where they are
+        (college() && request.auth.uid == uid
+          && shape(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['topics', 'attempts', 'quizzes', 'earned', 'stars', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time)
+        // A teacher can correct the batch, department and section, and nothing else
+        || (teacher()
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['batch', 'dept', 'section'])
+          && place(request.resource.data));
+
+      // Pages opened: for the student alone
+      match /private/pages {
+        allow get: if college() && request.auth.uid == uid;
+        allow create, update: if college() && request.auth.uid == uid && !teacher()
+          && request.resource.data.keys().hasOnly(['visited', 'pats', 'updatedAt'])
+          && request.resource.data.visited is list && request.resource.data.visited.size() <= 300
+          && request.resource.data.pats is int && request.resource.data.pats >= 0
+          && request.resource.data.updatedAt == request.time;
+      }
+    }
+  }
+}

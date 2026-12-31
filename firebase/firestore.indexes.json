@@ -1,0 +1,9 @@
+{
+	"indexes": [],
+	"fieldOverrides": [
+		{ "collectionGroup": "students", "fieldPath": "topics", "indexes": [] },
+		{ "collectionGroup": "students", "fieldPath": "attempts", "indexes": [] },
+		{ "collectionGroup": "students", "fieldPath": "earned", "indexes": [] },
+		{ "collectionGroup": "students", "fieldPath": "stars", "indexes": [] }
+	]
+}
