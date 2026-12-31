@@ -42,8 +42,8 @@ export default defineConfig(
 		...ts.configs.disableTypeChecked
 	},
 	{
-		// The checks of the database rules have their own packages, outside the TypeScript project
-		files: ['firebase/**/*.mjs'],
+		// The checks of the database rules and the publishing script have their own packages, outside the TypeScript project
+		files: ['firebase/**/*.mjs', 'cloudflare/**/*.mjs'],
 		...ts.configs.disableTypeChecked
 	},
 	{

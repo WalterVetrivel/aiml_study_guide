@@ -36,4 +36,15 @@
 			if (!document.querySelector('.splash[open]')) delete root.dataset.splash;
 		}, 8000);
 	}
+
+	// Progress from the old address of the site. It leaves the address bar and the history at once,
+	// and waits in this tab until the reader answers (see src/lib/stores/moved.ts).
+	if (location.hash.startsWith('#bring=')) {
+		try {
+			sessionStorage.setItem('moved', location.hash.slice(7));
+		} catch {
+			// Nothing is brought
+		}
+		history.replaceState(null, '', location.pathname + location.search);
+	}
 })();
