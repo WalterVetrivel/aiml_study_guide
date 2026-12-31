@@ -67,7 +67,7 @@ for (const file of files.filter((f) => /\.(svelte|svx)$/.test(f))) {
 	}
 }
 
-// 3. Links that would miss the base path on GitHub Pages
+// 3. Links that would break if the site is in a sub-folder
 for (const file of files.filter((f) => /\.(svelte|svx)$/.test(f))) {
 	const lines = readFileSync(file, 'utf8').split('\n');
 	lines.forEach((line, i) => {

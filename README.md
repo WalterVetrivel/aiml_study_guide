@@ -16,7 +16,7 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - Lucide icons, stored with the site; the LinkedIn and GitHub icons are from [Feather](https://feathericons.com) (MIT License, Copyright (c) 2013-2023 Cole Bemis)
 - Plein for headings and Satoshi for text, loaded from [Fontshare](https://www.fontshare.com); JetBrains Mono for code, stored with the site
 - Google Sans and Google Sans Code, stored with the site, for symbols the other fonts lack and for when Fontshare cannot be reached
-- Hosted on GitHub Pages, deployed by GitHub Actions
+- Hosted on Cloudflare Pages, published by GitHub Actions
 
 There are no third-party scripts or analytics. Fontshare is the only outside service: a visitor's browser asks it for the two fonts, so it sees their IP address. Do not add the Plein or Satoshi files to this repository, because their licence does not allow sharing them. The site ships a strict Content Security Policy with Trusted Types, which allows Fontshare for fonts only.
 
@@ -65,7 +65,13 @@ Packages cannot run scripts when they are installed, and npm waits until a versi
 
 ## Deploying
 
-Every push to `main` runs the **Deploy to GitHub Pages** workflow. It builds the site and then makes the revision sheet PDFs with Chromium. The PDFs are not in the repository, so the download links work on the published site only. One-time setup: in the repository go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+Every push to `main` runs the **Publish** workflow:
+
+1. It builds the site and makes the revision sheet PDFs with Chromium. The PDFs are not in the repository, so the download links work on the published site only.
+2. It publishes the site to Cloudflare Pages (`cloudflare/publish.mjs`), and checks that the new address works. Only this job can read the Cloudflare token. `static/_headers` has the security headers.
+3. It replaces the old address on GitHub Pages with pages that open the same page at the new one (`scripts/make-redirects.mjs`). They also offer to bring the progress that the browser saved there.
+
+One-time setup: add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` to an environment called `cloudflare` that only `main` can use, and in **Settings > Pages** set **Source** to **GitHub Actions**.
 
 ## Project layout
 

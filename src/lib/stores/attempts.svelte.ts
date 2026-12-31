@@ -4,7 +4,7 @@ import { readSaved, writeSaved } from './saved';
 
 const KEY = 'quiz-attempts';
 /** Older attempts are dropped */
-const LIMIT = 200;
+export const LIMIT = 200;
 
 export interface Attempt {
 	/** A topic id such as "t05", "unit-1" to "unit-5", or "custom" */

@@ -3,7 +3,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories: ['/', '/firebase']
+    directories: ['/', '/firebase', '/cloudflare']
     schedule:
       interval: monthly
     cooldown:

@@ -38,7 +38,7 @@ export default defineConfig({
 			},
 			adapter: adapter({ strict: true, fallback: '404.html' }),
 			paths: {
-				// Set to /aiml_study_guide by the GitHub Pages workflow
+				// Only for hosting the site in a sub-folder
 				base: (process.env.BASE_PATH ?? '') as '' | `/${string}`
 			},
 			prerender: {

@@ -1,0 +1,7 @@
+{
+	"name": "aiml-study-guide-publishing",
+	"private": true,
+	"devDependencies": {
+		"wrangler": "4.177.0"
+	}
+}

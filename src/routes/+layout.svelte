@@ -8,6 +8,7 @@
 	import PageBar from '#lib/components/layout/PageBar.svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
+	import BringProgress from '#lib/components/student/BringProgress.svelte';
 	import NameDialog from '#lib/components/student/NameDialog.svelte';
 	import Unlocked from '#lib/components/progress/Unlocked.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
@@ -82,6 +83,7 @@
 	<Footer />
 	<FloatingControls />
 	<NameDialog />
+	<BringProgress onadded={loadSaved} />
 	<Toaster />
 	<Unlocked />
 </div>
