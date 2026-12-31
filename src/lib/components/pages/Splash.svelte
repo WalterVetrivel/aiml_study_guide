@@ -23,8 +23,8 @@
 		{ value: 'sky', label: 'Winter' }
 	];
 	const modes: { value: Theme; label: string; icon: typeof Sun }[] = [
-		{ value: 'light', label: 'Light', icon: Sun },
-		{ value: 'dark', label: 'Dark', icon: Moon }
+		{ value: 'light', label: 'Day', icon: Sun },
+		{ value: 'dark', label: 'Night', icon: Moon }
 	];
 
 	let dialog: HTMLDialogElement;
@@ -229,7 +229,7 @@
 			</fieldset>
 			<div class="row">
 				<fieldset>
-					<legend>Choose light or dark</legend>
+					<legend>Choose day or night</legend>
 					<div class="modes">
 						{#each modes as { value, label, icon: Icon } (value)}
 							<label class={value}>
@@ -249,11 +249,11 @@
 				<label class="calm">
 					<input
 						type="checkbox"
-						checked={settings.reduceMotion}
+						checked={!settings.reduceMotion}
 						onchange={() => settings.toggleMotion()}
 					/>
 					<span class="box"><Check size={16} aria-hidden="true" /></span>
-					Reduce motion
+					Animations
 				</label>
 			</div>
 			<div class="go">
@@ -271,7 +271,7 @@
 						</button>
 					</div>
 				{/if}
-				<p class="later">You can change the theme later in the side menu.</p>
+				<p class="later">You can change these later in the side menu, under Display.</p>
 			</div>
 		</div>
 	</div>

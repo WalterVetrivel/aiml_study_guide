@@ -6,21 +6,22 @@
 	import { toasts } from '#lib/components/ui/toast.svelte';
 	import { achievements } from '#lib/data/achievements';
 	import { SITE_NAME, topicPath, topics, units } from '#lib/data/nav';
-	import { sitePages } from '#lib/data/sitePages';
+	import { labPath, labs } from '#lib/data/labs';
 	import { gamePath, games } from '#lib/games/games';
 	import { session, type Dept } from '#lib/stores/session.svelte';
-	import { ago, averageBest, clearedCount, earnedCount, fromProgress, groupOf, guests, isClear, isQuiet, lastSeen, madeUp, mean, pct, strengths, teacherSections, weekly, type Student } from '#lib/teacher/data';
+	import { ago, averageBest, clearedCount, earnedCount, fromProgress, averageAll, groupOf, isClear, isQuiet, isStruggling, isTop, labsOpened, lastSeen, madeUp, mean, pct, strengths, stuckOn, topicsOpened, teacherSections, weekly, type Student } from '#lib/teacher/data';
 	import Bars from '#lib/teacher/Bars.svelte';
 	import StudentPage from '#lib/teacher/StudentPage.svelte';
+	import UnitQuiz from '#lib/teacher/UnitQuiz.svelte';
 	import WeekChart from '#lib/teacher/WeekChart.svelte';
 
-	type Tab = 'overview' | 'students' | 'quizzes' | 'pages' | 'guests';
+	type Tab = 'overview' | 'students' | 'quizzes' | 'opened' | 'games';
 	const tabs: { value: Tab; label: string }[] = [
 		{ value: 'overview', label: 'Overview' },
 		{ value: 'students', label: 'Students' },
 		{ value: 'quizzes', label: 'Quizzes' },
-		{ value: 'pages', label: 'Pages and games' },
-		{ value: 'guests', label: 'Not signed in' }
+		{ value: 'opened', label: 'Topics and labs' },
+		{ value: 'games', label: 'Games and achievements' }
 	];
 	let tab = $state<Tab>('overview');
 	let scope = $state<'mine' | 'all'>('mine');
@@ -48,6 +49,13 @@
 	const strength = $derived(groups.reduce((n, g) => n + (size[g] || 0), 0));
 	const active = $derived(list.filter((s) => lastSeen(s) < 7).length);
 	const quiet = $derived(list.filter(isQuiet).sort((a, b) => lastSeen(a) - lastSeen(b)));
+	const top = $derived.by(() => {
+		const usual = mean(list.map(clearedCount));
+		return list.filter((s) => isTop(s, usual)).sort((a, b) => clearedCount(b) - clearedCount(a) || averageBest(b)! - averageBest(a)!);
+	});
+	const struggling = $derived(list.filter(isStruggling).sort((a, b) => averageAll(a) - averageAll(b)));
+	let level = $state<'' | 'top' | 'struggling' | 'quiet'>('');
+	const levels = $derived({ '': list, top, struggling, quiet });
 	const student = $derived(everyone.find((s) => s.id === chosen));
 	const where = $derived(groups.length === 1 ? groups[0] : scope === 'mine' && !dept && !section ? 'your sections' : !dept && !section ? 'all sections' : groups.join(', '));
 
@@ -62,28 +70,28 @@
 	const hardest = $derived(quizzes.filter((q) => q.took >= 5).sort((a, b) => a.first - b.first));
 	const unitQuizzes = $derived(units.map((u) => {
 		const took = list.filter((s) => s.attempts.some((a) => a.quiz === u.slug));
-		return { label: `Unit ${u.number}`, took: took.length, tries: took.reduce((n, s) => n + s.attempts.filter((a) => a.quiz === u.slug).length, 0), cleared: took.filter((s) => s.attempts.some((a) => a.quiz === u.slug && isClear(a.score, a.total))).length };
+		const best = took.map((s) => Math.max(...s.attempts.filter((a) => a.quiz === u.slug).map((a) => a.score / a.total)));
+		return { label: `Unit ${u.number}: ${u.title}`, average: mean(best), took: took.length, tries: took.reduce((n, s) => n + s.attempts.filter((a) => a.quiz === u.slug).length, 0), cleared: took.filter((s) => s.attempts.some((a) => a.quiz === u.slug && isClear(a.score, a.total))).length };
 	}));
 
-	const opened = $derived.by(() => {
-		const count = new Map(sitePages.map((p) => [p.path, 0]));
-		for (const s of list) for (const p of s.study.visited) count.set(p, (count.get(p) ?? 0) + 1);
-		return sitePages.map((p) => ({ label: p.label, path: p.path, value: count.get(p.path) ?? 0 })).sort((a, b) => b.value - a.value);
-	});
+	/** How many students opened each topic and each lab. It is saved once for each student. */
+	const count = (what: { label: string; path: string }[]) => what.map((p) => ({ ...p, value: list.filter((s) => s.study.visited.includes(p.path)).length })).sort((a, b) => b.value - a.value);
+	const openedTopics = $derived(count(topics.map((t) => ({ label: t.title, path: topicPath(t) }))));
+	const openedLabs = $derived(count(labs.map((l) => ({ label: `${l.no} ${l.title}`, path: labPath(l) }))));
 	const played = $derived(games.map((g) => {
 		const who = list.filter((s) => s.plays[g.id]);
 		return { label: g.title, path: gamePath(g.id), value: who.length, plays: who.reduce((n, s) => n + s.plays[g.id]!, 0), badges: list.filter((s) => s.stars[g.id]?.at(-1)).length };
 	}).sort((a, b) => b.value - a.value));
 	const won = $derived(achievements.map((a) => ({ a, n: list.filter((s) => s.study.earned[a.id]).length })).sort((x, y) => y.n - x.n));
 
-	type Key = 'name' | 'group' | 'pages' | 'topics' | 'tries' | 'score' | 'medals' | 'last';
+	type Key = 'name' | 'group' | 'labs' | 'topics' | 'tries' | 'score' | 'medals' | 'last';
 	const columns: { key: Key; label: string; num?: boolean; of: (s: Student) => string | number }[] = [
 		{ key: 'name', label: 'Name', of: (s) => s.name },
 		{ key: 'group', label: 'Section', of: groupOf },
 		{ key: 'topics', label: 'Topics cleared', num: true, of: clearedCount },
 		{ key: 'tries', label: 'Quiz attempts', num: true, of: (s) => s.attempts.length },
 		{ key: 'score', label: 'Average best', num: true, of: (s) => averageBest(s) ?? -1 },
-		{ key: 'pages', label: 'Pages opened', num: true, of: (s) => s.study.visited.length },
+		{ key: 'labs', label: 'Labs opened', num: true, of: labsOpened },
 		{ key: 'medals', label: 'Achievements', num: true, of: earnedCount },
 		{ key: 'last', label: 'Last visit', num: true, of: lastSeen }
 	];
@@ -91,7 +99,7 @@
 	const table = $derived.by(() => {
 		const of = columns.find((c) => c.key === sort.key)!.of;
 		const words = find.trim().toLowerCase();
-		return list.filter((s) => !words || `${s.name} ${s.email}`.toLowerCase().includes(words)).sort((a, b) => {
+		return levels[level].filter((s) => !words || `${s.name} ${s.email}`.toLowerCase().includes(words)).sort((a, b) => {
 			const x = of(a), y = of(b);
 			const d = typeof x === 'string' ? x.localeCompare(y as string) : x - (y as number);
 			return (sort.down ? -d : d) || a.name.localeCompare(b.name);
@@ -99,15 +107,39 @@
 	});
 
 	async function copy() {
-		const rows = [['Name', 'Email', 'Department', 'Section', 'Topics cleared', 'Quiz attempts', 'Average best score', 'Pages opened', 'Achievements', 'Days since last visit'], ...table.map((s) => [s.name, s.email, s.dept, s.section, clearedCount(s), s.attempts.length, averageBest(s) === undefined ? '' : pct(averageBest(s)), s.study.visited.length, earnedCount(s), lastSeen(s)])];
+		const rows = [['Name', 'Email', 'Department', 'Section', 'Topics cleared', 'Quiz attempts', 'Average best score', 'Topics opened', 'Labs opened', 'Achievements', 'Days since last visit'], ...table.map((s) => [s.name, s.email, s.dept, s.section, clearedCount(s), s.attempts.length, averageBest(s) === undefined ? '' : pct(averageBest(s)), topicsOpened(s), labsOpened(s), earnedCount(s), lastSeen(s)])];
 		try {
 			await navigator.clipboard.writeText(rows.map((r) => r.join('\t')).join('\n'));
 			toasts.show(`${table.length} students copied. Paste them into a spreadsheet.`);
 		} catch { toasts.show('The browser did not allow copying.'); }
 	}
-	function show(id: string) { chosen = id; scrollTo(0, 0); }
-	function open(to: Tab) { tab = to; chosen = ''; }
-	const pageName = (path: string) => sitePages.find((p) => p.path === path)?.label ?? path;
+
+	/** What was chosen is in place at once, as the skeleton that new pages have, and then fades in */
+	let phase = $state<'still' | 'skeleton' | 'enter'>('still');
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	function turn(change: () => void) {
+		change();
+		clearTimeout(timer);
+		// 0 when animations are off
+		const wait = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-skeleton')) || 0;
+		phase = wait ? 'skeleton' : 'still';
+		if (!wait) return;
+		timer = setTimeout(() => {
+			phase = 'enter';
+			timer = setTimeout(() => (phase = 'still'), 700);
+		}, wait * 0.8);
+	}
+	$effect(() => () => clearTimeout(timer));
+
+	const show = (id: string) => turn(() => { chosen = id; scrollTo(0, 0); });
+	const open = (to: Tab) => { if (to !== tab) turn(() => { tab = to; }); };
+	/** Opens the student list at one of the groups */
+	function seeAll(which: typeof level) {
+		level = which; find = ''; shown = 25;
+		sort = which === 'top' ? { key: 'topics', down: true } : which === 'struggling' ? { key: 'score', down: false } : { key: 'last', down: true };
+		open('students');
+		scrollTo(0, 0);
+	}
 </script>
 
 <svelte:head><title>Teacher dashboard | {SITE_NAME}</title></svelte:head>
@@ -123,11 +155,13 @@
 	<div class="page">
 		<h1>Teacher dashboard</h1>
 		{#if student}
+			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'}>
 			<StudentPage {student} onback={() => show('')} onmove={(d: Dept, s: string) => {
 				if (session.live.some((l) => l.user.name === student.id)) session.move(student.email, d, s);
 				else moved = { ...moved, [student.id]: `${d} ${s}` };
 				toasts.show(`${student.name} is now in ${d} ${s}.`);
 			}} />
+			</div>
 		{:else}
 			<div class="tabs" role="tablist" aria-label="Dashboard">
 				{#each tabs as t, i (t.value)}
@@ -142,7 +176,6 @@
 				{/each}
 			</div>
 
-			{#if tab !== 'guests'}
 				<div class="filters">
 					<OptionGroup legend="Show" options={[{ value: 'mine', label: 'My sections' }, { value: 'all', label: 'All sections' }]} value={scope} onchange={(v: 'mine' | 'all') => { scope = v; dept = section = ''; shown = 25; }} />
 					<label>Department
@@ -153,9 +186,8 @@
 					</label>
 					<p role="status">{list.length} students in {where}</p>
 				</div>
-			{/if}
 
-			<div class="panel" role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabindex="-1">
+			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'} role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabindex="-1">
 			{#if tab === 'overview'}
 				<dl class="tiles">
 					<div><dt>Signed in</dt><dd>{list.length} <small>of {strength}</small></dd></div>
@@ -174,10 +206,14 @@
 						<Bars max={1} rows={hardest.slice(0, 6).map((q) => ({ label: q.label, path: q.path, value: q.first, text: pct(q.first) }))} />
 					</section>
 				</div>
+				<div class="two">
+					{@render people('Top-performing students', 'An average best score of 85% or more, with at least as many topics cleared as the class average.', top, 'top')}
+					{@render people('Struggling students', 'Took 3 or more topic quizzes, and gets under 55% of answers right or is stuck on 3 or more topics after repeated tries.', struggling, 'struggling')}
+				</div>
 				<section class="card">
 					<h2>Sections</h2>
 					<p class="hint">Type the size of each class, to see how many students have not signed in. They may still be reading without an account.</p>
-					<div class="scroll">
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Sections" tabindex="0">
 						<table>
 							<thead><tr><th scope="col">Section</th><th scope="col" class="n">Class size</th><th scope="col" class="n">Signed in</th><th scope="col" class="n">Not signed in</th><th scope="col" class="n">Active in 7 days</th><th scope="col" class="n">Average topics cleared</th></tr></thead>
 							<tbody>
@@ -200,17 +236,25 @@
 								<li><button type="button" class="link" onclick={() => show(s.id)}>{s.name}</button><span>{groupOf(s)}</span><span>{ago(lastSeen(s))}</span></li>
 							{/each}
 						</ul>
-						{#if quiet.length > 8}<button type="button" class="btn" onclick={() => { sort = { key: 'last', down: true }; open('students'); }}>See all {quiet.length} in the student list</button>{/if}
+						{#if quiet.length > 8}<button type="button" class="btn" onclick={() => seeAll('quiet')}>See all {quiet.length} in the student list</button>{/if}
 					{:else}<p>Nobody. Every student here has visited in the last 14 days.</p>{/if}
 				</section>
 			{:else if tab === 'students'}
 				<section class="card">
 					<div class="bar">
 						<label class="find"><Search size={18} aria-hidden="true" /><input type="search" placeholder="Find a student" aria-label="Find a student" bind:value={find} /></label>
+						<label class="level">Show
+							<select bind:value={level} onchange={() => (shown = 25)}>
+								<option value="">Everyone ({list.length})</option>
+								<option value="top">Top-performing ({top.length})</option>
+								<option value="struggling">Struggling ({struggling.length})</option>
+								<option value="quiet">Gone quiet ({quiet.length})</option>
+							</select>
+						</label>
 						<button type="button" class="btn" onclick={copy}><Copy size={18} aria-hidden="true" /> Copy for a spreadsheet</button>
 					</div>
 					{#if table.length}
-						<div class="scroll">
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="All students" tabindex="0">
 							<table class="students">
 								<thead><tr>{#each columns as c (c.key)}
 									<th scope="col" class:n={c.num} aria-sort={sort.key === c.key ? (sort.down ? 'descending' : 'ascending') : undefined}>
@@ -224,7 +268,7 @@
 											<td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(clearedCount(s) / topics.length) * 100}%`}></span></span>{clearedCount(s)}</td>
 											<td class="n">{s.attempts.length}</td>
 											<td class="n">{pct(averageBest(s))}</td>
-											<td class="n">{s.study.visited.length}</td>
+											<td class="n">{labsOpened(s)}</td>
 											<td class="n">{earnedCount(s)}</td>
 											<td class="n" class:quiet={isQuiet(s)}>{ago(lastSeen(s))}</td>
 										</tr>
@@ -233,32 +277,35 @@
 							</table>
 						</div>
 						{#if table.length > shown}<button type="button" class="btn" onclick={() => (shown += 50)}>Show more ({table.length - shown} left)</button>{/if}
-					{:else}<p>No student matches “{find}”. Try another part of the name, or choose All sections.</p>{/if}
+					{:else}<p>No student matches. Try another part of the name, show Everyone, or choose All sections.</p>{/if}
 				</section>
 			{:else if tab === 'quizzes'}
 				<section class="card">
-					<h2>Unit quizzes</h2>
-					<div class="scroll"><table>
-						<thead><tr><th scope="col">Quiz</th><th scope="col" class="n">Students</th><th scope="col" class="n">Attempts</th><th scope="col" class="n">Cleared it</th></tr></thead>
-						<tbody>{#each unitQuizzes as q (q.label)}<tr><th scope="row">{q.label}</th><td class="n">{q.took}</td><td class="n">{q.tries}</td><td class="n">{q.cleared}</td></tr>{/each}</tbody>
+					<h2>Unit quizzes compared</h2>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Unit quizzes" tabindex="0"><table>
+						<thead><tr><th scope="col">Quiz</th><th scope="col" class="n">Students</th><th scope="col" class="n">Attempts</th><th scope="col" class="n">Cleared it</th><th scope="col" class="n">Average best score</th></tr></thead>
+						<tbody>{#each unitQuizzes as q (q.label)}<tr><th scope="row">{q.label}</th><td class="n">{q.took}</td><td class="n">{q.tries}</td><td class="n">{q.cleared}</td><td class="n">{q.took ? pct(q.average) : '–'}</td></tr>{/each}</tbody>
 					</table></div>
 				</section>
+				<UnitQuiz {list} onstudent={show} />
 				<section class="card">
 					<h2>Topic quizzes, hardest first</h2>
 					<p class="hint">A topic is listed once 5 students have taken its quiz.</p>
-					<div class="scroll"><table>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Topic quizzes" tabindex="0"><table>
 						<thead><tr><th scope="col">Topic</th><th scope="col">Unit</th><th scope="col" class="n">Average first score</th><th scope="col" class="n">Students</th><th scope="col" class="n">Attempts</th><th scope="col" class="n">Cleared it</th></tr></thead>
 						<tbody>{#each hardest as q (q.id)}<tr><th scope="row">{q.label}</th><td>{q.unit}</td><td class="n"><span class="meter" aria-hidden="true"><span style:width={pct(q.first)}></span></span>{pct(q.first)}</td><td class="n">{q.took}</td><td class="n">{q.tries}</td><td class="n">{pct(q.cleared / q.took)}</td></tr>{/each}</tbody>
 					</table></div>
 				</section>
-			{:else if tab === 'pages'}
+			{:else if tab === 'opened'}
 				<div class="two">
-					<section class="card"><h2>Most opened pages</h2><p class="hint">How many students opened each page.</p><Bars max={list.length} rows={opened.slice(0, 8)} /></section>
-					<section class="card"><h2>Least opened pages</h2><p class="hint">Of the {sitePages.length} pages in the guide.</p><Bars max={list.length} rows={opened.slice(-8).reverse()} /></section>
+					<section class="card"><h2>Most opened topics</h2><p class="hint">How many students opened each topic.</p><Bars max={list.length} rows={openedTopics.slice(0, 8)} /></section>
+					<section class="card"><h2>Least opened topics</h2><p class="hint">Of the {topics.length} topics in the guide.</p><Bars max={list.length} rows={openedTopics.slice(-8).reverse()} /></section>
 				</div>
+				<section class="card"><h2>Labs, most opened first</h2><p class="hint">How many students opened each lab exercise.</p><Bars max={list.length} rows={openedLabs} /></section>
+			{:else}
 				<section class="card">
 					<h2>Games, most played first</h2>
-					<div class="scroll"><table>
+					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Games" tabindex="0"><table>
 						<thead><tr><th scope="col">Game</th><th scope="col" class="n">Players</th><th scope="col" class="n">Times played</th><th scope="col" class="n">Won the badge</th></tr></thead>
 						<tbody>{#each played as g (g.label)}<tr><th scope="row">{g.label}</th><td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(g.value / Math.max(1, played[0].value)) * 100}%`}></span></span>{g.value}</td><td class="n">{g.plays}</td><td class="n">{g.badges}</td></tr>{/each}</tbody>
 					</table></div>
@@ -267,17 +314,31 @@
 					<h2>Achievements, most earned first</h2>
 					<ul class="medals">{#each won as { a, n } (a.id)}<li><AchievementMedal achievement={a} earned={n > 0} /><span><strong>{a.title}</strong><small>{a.how}</small></span><b>{n}</b></li>{/each}</ul>
 				</section>
-			{:else}
-				<p class="lead">These visits come from people who did not sign in. They are counted without names, so the department and section filters do not apply, and one person on two devices counts twice.</p>
-				<div class="two">
-					<section class="card"><h2>Visits each week</h2><WeekChart values={guests.weeks} label="Visits each week without signing in" unit="visits" /></section>
-					<section class="card"><h2>Most opened pages</h2><p class="hint">Visits in the last 12 weeks.</p><Bars max={guests.pages[0][1]} rows={guests.pages.map(([path, value]) => ({ label: pageName(path), path, value }))} /></section>
-				</div>
 			{/if}
 			</div>
 		{/if}
 	</div>
 {/if}
+
+{#snippet people(title: string, rule: string, who: Student[], which: 'top' | 'struggling')}
+	<section class="card">
+		<h2>{title}</h2>
+		<p class="hint">{rule}</p>
+		{#if who.length}
+			<ul class="people">
+				{#each who.slice(0, 6) as s (s.id)}
+					{@const stuck = stuckOn(s)}
+					<li>
+						<button type="button" class="link" onclick={() => show(s.id)}>{s.name}</button>
+						<span>{groupOf(s)}</span>
+						<span class="facts">{#if which === 'top'}{clearedCount(s)} topics, {pct(averageBest(s))}{:else}{pct(averageAll(s))} right{#if stuck.length}, stuck on {stuck.length}{/if}{/if}</span>
+					</li>
+				{/each}
+			</ul>
+			{#if who.length > 6}<button type="button" class="btn" onclick={() => seeAll(which)}>See all {who.length}</button>{/if}
+		{:else}<p>Nobody at the moment.</p>{/if}
+	</section>
+{/snippet}
 
 <style>
 	.page, .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
@@ -298,7 +359,9 @@
 	section > .btn { justify-self: start; }
 	.page :global(.two) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
 	.hint { color: var(--ink-muted); font-size: 0.9375rem; }
-	.lead { max-width: var(--measure); }
+	.people li > :last-child { text-align: right; }
+	.level { margin-right: auto; }
+	.page :global(label.level) { display: flex; align-items: center; gap: var(--space-2); }
 	h2 { font-size: 1.25rem; }
 	.page :global(.tiles) { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin: 0; }
 	.page :global(.tiles > div) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius); background: var(--surface); }
@@ -324,7 +387,7 @@
 	.find input { width: 100%; padding-left: 40px; }
 	.find :global(svg) { position: absolute; left: 12px; top: 13px; color: var(--ink-muted); }
 	.people { display: grid; margin: 0; padding: 0; list-style: none; }
-	.people li { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr auto; gap: var(--space-3); align-items: center; min-height: 40px; border-top: var(--border-small); }
+	.people li { display: grid; grid-template-columns: minmax(0, 1.2fr) 4.5em minmax(0, 1.4fr); gap: var(--space-3); align-items: center; min-height: 40px; border-top: var(--border-small); }
 	.medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
 	.medals li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; line-height: 1.3; }
 	.medals small { display: block; color: var(--ink-muted); font-size: 0.8125rem; }

@@ -1,6 +1,7 @@
 /** PROTOTYPE ONLY. Made-up students, with progress in the same shape that the site saves. */
 import { achievements, isClear } from '#lib/data/achievements';
 import { topicPath, topics, topicsForUnit, units } from '#lib/data/nav';
+import { labPath, labs } from '#lib/data/labs';
 import { sitePages } from '#lib/data/sitePages';
 import { games, type GameId } from '#lib/games/games';
 import type { Attempt } from '#lib/stores/attempts.svelte';
@@ -85,7 +86,11 @@ export function simulate(seed: number, keen: number, able: number, quits = 0): O
 				const t = topics[place++];
 				visited.add(`/unit-${t.unit}`); visited.add(topicPath(t));
 			} else if (r() < 0.5) visited.add(sitePages[Math.floor(r() ** 1.6 * sitePages.length)].path);
-			else visited.add(['/quiz', '/revision', '/games', '/labs', '/progress', '/questions'][Math.floor(r() * 6)]);
+			else if (r() < 0.5) {
+				// A lab comes after its topics, and some are more popular
+				const open = labs.filter((l) => l.topics.every((id) => topics.findIndex((t) => t.id === id) < place));
+				if (open.length) visited.add(labPath(open[Math.floor(r() ** 1.7 * open.length)]));
+			} else visited.add(['/quiz', '/revision', '/games', '/labs', '/progress', '/questions'][Math.floor(r() * 6)]);
 		}
 		for (let k = 0; k < 2; k++) {
 			const open = topics.slice(0, place).filter((t) => !study.topics[t.id]?.cleared);
@@ -168,12 +173,22 @@ export const averageBest = (s: Student) => {
 	const t = Object.values(s.study.topics);
 	return t.length ? mean(t.map((x) => x.score / x.total)) : undefined;
 };
-/** Every attempt counts here, so a topic that took five tries is weaker than one that took one */
-export const topicStrength = (s: Student) =>
-	topics.flatMap((topic) => {
-		const tries = s.attempts.filter((a) => a.quiz === topic.id);
-		return tries.length ? [{ topic, tries: tries.length, share: tries.reduce((n, a) => n + a.score, 0) / tries.reduce((n, a) => n + a.total, 0) }] : [];
-	}).sort((a, b) => b.share - a.share || a.tries - b.tries);
+export { ENOUGH_TOPICS, topicStrength } from '#lib/data/strength';
+export const topicsOpened = (s: Student) => topics.filter((t) => s.study.visited.includes(topicPath(t))).length;
+export const labsOpened = (s: Student) => labs.filter((l) => s.study.visited.includes(labPath(l))).length;
+
+/** The share of right answers in every topic quiz, from 0 to 1 */
+export const averageAll = (s: Student) => {
+	const tries = s.attempts.filter((a) => s.study.topics[a.quiz]);
+	return tries.length ? tries.reduce((n, a) => n + a.score, 0) / tries.reduce((n, a) => n + a.total, 0) : 0;
+};
+/** Topics that two or more attempts have not cleared */
+export const stuckOn = (s: Student) =>
+	topics.filter((t) => s.study.topics[t.id] && !s.study.topics[t.id].cleared && s.attempts.filter((a) => a.quiz === t.id).length > 1);
+/** Took a few quizzes, and about half of the answers are wrong, or three topics do not clear */
+export const isStruggling = (s: Student) => Object.keys(s.study.topics).length >= 3 && (averageAll(s) < 0.55 || stuckOn(s).length >= 3);
+/** An average best score of 85% or more, on more topics than most of the group */
+export const isTop = (s: Student, usual: number) => clearedCount(s) >= Math.max(3, usual) && (averageBest(s) ?? 0) >= 0.85;
 export const ago = (days: number) => (days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days > 900 ? 'Not yet' : `${days} days ago`);
 export const pct = (x: number | undefined) => (x === undefined ? '–' : `${Math.round(x * 100)}%`);
 export const weekly = (list: Student[]) =>
@@ -183,8 +198,3 @@ export const weekly = (list: Student[]) =>
 	});
 export { isClear };
 
-/** Counted without names, by a separate analytics tool */
-export const guests = {
-	weeks: [38, 61, 74, 70, 122, 141, 96, 83, 90, 104, 168, 187],
-	pages: [['/', 512], ['/unit-1/uninformed-search', 231], ['/revision/unit-1', 204], ['/games', 176], ['/unit-1/informed-search', 160], ['/quiz', 143], ['/revision/unit-3', 121], ['/games/dust-duty', 98]] as [string, number][]
-};

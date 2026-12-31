@@ -1,6 +1,7 @@
 <script lang="ts">
 	/** “Hi” and the name of the reader, at the top of the side menu, with a button to change it */
 	import { Pencil } from '@lucide/svelte';
+	import { session } from '#lib/stores/session.svelte';
 	import { student } from '#lib/stores/student.svelte';
 
 	/** `onedit` runs before the dialog for the name opens */
@@ -15,7 +16,8 @@
 <div class="greeting" class:waiting={!student.ready}>
 	{#if student.name}
 		<p title={student.name}>Hi, <span>{student.name}</span></p>
-		<button
+		<!-- The name of an account comes from the college -->
+		{#if !session.user}<button
 			type="button"
 			class="btn quiet icon-only"
 			aria-label="Change your name"
@@ -23,7 +25,7 @@
 			onclick={edit}
 		>
 			<Pencil size={16} aria-hidden="true" />
-		</button>
+		</button>{/if}
 	{:else}
 		<button type="button" class="btn quiet ask" onclick={edit}>
 			<Pencil size={16} aria-hidden="true" /> Tell Rob your name

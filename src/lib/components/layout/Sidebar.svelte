@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { X } from '@lucide/svelte';
 	import Greeting from '#lib/components/student/Greeting.svelte';
-	import DisplaySettings from './DisplaySettings.svelte';
 	import NavTree from './NavTree.svelte';
+	import { session } from '#lib/stores/session.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
 	let dialog: HTMLDialogElement | undefined = $state();
@@ -13,25 +13,28 @@
 		if (!ui.drawerOpen && dialog.open) dialog.close();
 	});
 
+	/** The top bar greets those who are signed in, so the sidebar greets the others */
+	const greets = $derived(!ui.sidebarCollapsed && !session.user);
 	const close = () => (ui.drawerOpen = false);
 </script>
 
 <aside
 	class="sidebar"
 	class:collapsed={ui.sidebarCollapsed}
+	class:known={!!session.user}
 	class:moved={ui.sidebarMoved}
 	aria-label="Site"
 >
+	{#if greets}
+		<div class="hello"><Greeting /></div>
+	{/if}
 	<div class="links">
-		<div class="scroller">
 		<nav aria-label="Pages">
 			<NavTree rail={ui.sidebarCollapsed} />
 		</nav>
 		{#if !ui.sidebarCollapsed}
 			<p class="credits">Built for students. Always check your textbooks and class notes.</p>
 		{/if}
-		</div>
-		<div class="foot"><DisplaySettings rail={ui.sidebarCollapsed} /></div>
 	</div>
 </aside>
 
@@ -50,13 +53,14 @@
 <style>
 	/* As tall as the page, so that the greeting stays in place to the end of it */
 	.sidebar {
-		--hello-height: 0px;
+		--hello-height: 61px;
 
 		overflow: clip;
 		background: color-mix(in srgb, var(--surface) 70%, transparent);
 	}
 
-	.collapsed {
+	.collapsed,
+	.known {
 		--hello-height: 0px;
 	}
 
@@ -65,22 +69,6 @@
 		position: sticky;
 		top: calc(var(--topbar-height) + var(--hello-height));
 		height: calc(100dvh - var(--topbar-height) - var(--hello-height));
-		display: flex;
-		flex-direction: column;
-	}
-
-	/* Light or dark, and reduced motion: always in reach */
-	.foot {
-		flex: none;
-		display: grid;
-		justify-items: center;
-		padding: var(--space-2) var(--space-3);
-		border-top: var(--border);
-	}
-
-	.scroller {
-		flex: 1;
-		min-height: 0;
 		overflow: hidden auto;
 		padding: var(--space-4) var(--space-3);
 		scrollbar-width: thin;
@@ -101,19 +89,19 @@
 		background: color-mix(in srgb, var(--surface) 70%, var(--paper));
 	}
 
-	.collapsed .scroller {
+	.collapsed > .links {
 		padding: var(--space-4) var(--space-2);
 	}
 
 	/* The new menu fades in while the sidebar changes its width. The words keep the
 	   full width from the start, so that they do not wrap on the way. */
 	.moved > .hello > :global(*),
-	.moved .scroller > nav > :global(.tree),
-	.moved .scroller > .credits {
+	.moved > .links > nav > :global(.tree),
+	.moved > .links > .credits {
 		animation: unfold var(--dur-step) var(--ease);
 	}
 
-	.moved .scroller > nav > :global(.rail) {
+	.moved > .links > nav > :global(.rail) {
 		animation: settle var(--dur-step) var(--ease);
 	}
 

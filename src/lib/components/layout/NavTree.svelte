@@ -105,6 +105,7 @@
 		<ul>{@render icon(labsLink)}</ul>
 		<ul>
 			<li><ThemeChoice rail /></li>
+			<li class="both"><DisplaySettings rail /></li>
 		</ul>
 		<ul>{@render icon(aboutLink)}</ul>
 	</div>
@@ -264,7 +265,7 @@
 			<p>Display</p>
 			<div class="display">
 				<ThemeChoice />
-				<div class="phone"><DisplaySettings inMenu /></div>
+				<DisplaySettings />
 			</div>
 		</div>
 
@@ -508,13 +509,6 @@
 		gap: var(--space-3);
 	}
 
-	/* The sidebar of wider screens has these at its foot */
-	@media (min-width: 900px) {
-		.phone {
-			display: none;
-		}
-	}
-
 	@media (forced-colors: active) {
 		.item[aria-current] {
 			outline: 2px solid Highlight;
@@ -532,6 +526,11 @@
 		margin-top: var(--space-3);
 		padding-top: var(--space-3);
 		border-top: var(--border);
+	}
+
+	.both {
+		display: grid;
+		gap: var(--space-1);
 	}
 
 	.rail a {

@@ -6,10 +6,12 @@
 	import ClearHelp from '#lib/components/progress/ClearHelp.svelte';
 	import FloorPlan from '#lib/components/progress/FloorPlan.svelte';
 	import ProgressPanel from '#lib/components/progress/ProgressPanel.svelte';
+	import StudyInsights from '#lib/components/progress/StudyInsights.svelte';
 	import UnitProgress from '#lib/components/progress/UnitProgress.svelte';
 	import SavedNote from '#lib/components/student/SavedNote.svelte';
 	import { SITE_NAME } from '#lib/data/nav';
 	import { sitePages } from '#lib/data/sitePages';
+	import { session } from '#lib/stores/session.svelte';
 	import { student } from '#lib/stores/student.svelte';
 	import { study } from '#lib/stores/study.svelte';
 
@@ -29,7 +31,7 @@
 	<ProgressPanel>
 		<div class="hello">
 			<h1>{student.name ? `Hi, ${student.name}` : 'Your progress'}</h1>
-			{#if student.ready}
+			{#if student.ready && !session.user}
 				<button type="button" class="edit" onclick={() => (student.editing = true)}>
 					<Pencil size={16} aria-hidden="true" />
 					{student.name ? 'Change name' : 'Add your name'}
@@ -37,6 +39,11 @@
 			{/if}
 		</div>
 	</ProgressPanel>
+
+	<section aria-labelledby="insights">
+		<h2 id="insights">How you are doing</h2>
+		<StudyInsights />
+	</section>
 
 	<section aria-labelledby="topics">
 		<div class="title">
@@ -62,6 +69,9 @@
 				one for each page you have opened. Choose a dusty tile to go to its page.
 			{/if}
 		</p>
+		{#if session.user && !session.user.teacher}
+			<p>Only you can see this. Your teachers see just the topics and labs you have opened.</p>
+		{/if}
 		<FloorPlan />
 	</section>
 

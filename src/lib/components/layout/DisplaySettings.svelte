@@ -1,64 +1,86 @@
 <script lang="ts">
-	/** Light or dark, and reduced motion. In the top bar, and in the menu on phones. */
-	import { Footprints, Moon, Sun } from '@lucide/svelte';
+	/** Day or night, and animations. In the Display part of the side menu. */
+	import { Moon, Sparkles, Sun } from '@lucide/svelte';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
 	import { recolour } from '#lib/stores/recolour';
 	import { settings, type Theme } from '#lib/stores/settings.svelte';
 
-	/** In the menu there is room for every label */
-	let { inMenu = false, rail = false }: { inMenu?: boolean; rail?: boolean } = $props();
+	let { rail = false }: { rail?: boolean } = $props();
 	const other = $derived<Theme>(settings.theme === 'dark' ? 'light' : 'dark');
+	const otherLabel = $derived(`Use ${other === 'dark' ? 'night' : 'day'} mode`);
+	const animated = $derived(!settings.reduceMotion);
+	const animationLabel = $derived(`Turn animations ${animated ? 'off' : 'on'}`);
 </script>
 
 {#if rail}
 	<!-- The narrow sidebar has one button for each -->
-	<button type="button" class="btn quiet icon-only" title={`Use ${other} mode`} aria-label={`Use ${other} mode`} onclick={(e) => recolour(() => settings.setTheme(other), e.currentTarget)}>
+	<button
+		type="button"
+		class="btn quiet icon-only"
+		title={otherLabel}
+		aria-label={otherLabel}
+		onclick={(e) => recolour(() => settings.setTheme(other), e.currentTarget)}
+	>
 		{#if other === 'dark'}<Moon size={20} aria-hidden="true" />{:else}<Sun size={20} aria-hidden="true" />{/if}
 	</button>
-	<button type="button" class="btn icon-only motion" class:quiet={!settings.reduceMotion} aria-pressed={settings.reduceMotion} title="Reduce motion" aria-label="Reduce motion" onclick={() => settings.toggleMotion()}>
-		<Footprints size={20} aria-hidden="true" />
+	<button
+		type="button"
+		class="btn quiet icon-only"
+		class:off={!animated}
+		title={animationLabel}
+		aria-label={animationLabel}
+		onclick={() => settings.toggleMotion()}
+	>
+		<Sparkles size={20} aria-hidden="true" />
 	</button>
 {:else}
-<div class="settings" class:in-menu={inMenu}>
 	<OptionGroup
-		legend="Light or dark"
-		compact={!inMenu}
+		legend="Day or night"
 		options={[
-			{ value: 'light', label: 'Light', icon: Sun },
-			{ value: 'dark', label: 'Dark', icon: Moon }
+			{ value: 'light', label: 'Day', icon: Sun },
+			{ value: 'dark', label: 'Night', icon: Moon }
 		]}
 		value={settings.theme}
 		onchange={(theme: Theme, from: Element) => recolour(() => settings.setTheme(theme), from)}
+		even
 	/>
-	<button
-		type="button"
-		class="btn motion"
-		class:icon-only={!inMenu}
-		aria-pressed={settings.reduceMotion}
-		title={inMenu ? undefined : 'Reduce motion'}
-		onclick={() => settings.toggleMotion()}
-	>
-		<Footprints size={18} aria-hidden="true" />
-		<span class:visually-hidden={!inMenu}>Reduce motion</span>
-	</button>
-</div>
+	<div class="row">
+		<span aria-hidden="true">Animations</span>
+		<OptionGroup
+			legend="Animations"
+			options={[
+				{ value: 'full', label: 'On' },
+				{ value: 'reduce', label: 'Off' }
+			]}
+			value={settings.motion}
+			onchange={(motion: 'full' | 'reduce') => settings.setMotion(motion)}
+		/>
+	</div>
 {/if}
 
 <style>
-	.settings {
+	.row {
 		display: flex;
 		align-items: center;
-		gap: var(--space-2);
-	}
-
-	.in-menu {
-		display: grid;
-		justify-items: start;
+		justify-content: space-between;
 		gap: var(--space-3);
+		width: 100%;
+		padding-left: 10px;
+		font-size: var(--text-small);
+		font-weight: 500;
 	}
 
-	.motion {
-		min-width: 42px;
-		min-height: 42px;
+	.off {
+		position: relative;
+		color: var(--ink-muted);
+	}
+
+	/* A line through the icon */
+	.off::after {
+		content: '';
+		position: absolute;
+		width: 26px;
+		border-top: 2px solid;
+		rotate: -45deg;
 	}
 </style>
