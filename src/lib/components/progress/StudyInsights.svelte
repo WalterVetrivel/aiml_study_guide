@@ -47,7 +47,6 @@
 		{#each [['Strongest topics', strongest, TrendingUp], ['Weakest topics', weakest, TrendingDown]] as const as [title, list, Icon] (title)}
 			<div class="card lively lift" class:weak={list === weakest}>
 				<h3><Icon size={20} aria-hidden="true" /> {title}</h3>
-				<p class="hint">Your share of right answers in all attempts.</p>
 				{#if list.length}
 					<ul>
 						{#each list as { topic, share, tries } (topic.id)}
@@ -139,7 +138,7 @@
 	.wide { grid-column: 1 / -1; }
 	.card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); padding: var(--space-4) var(--space-5); }
 	h3 { display: flex; align-items: center; gap: var(--space-2); font-size: 1.125rem; }
-	.hint, small { color: var(--ink-muted); font-size: var(--text-small); }
+	small { color: var(--ink-muted); font-size: var(--text-small); }
 	ul { margin: 0; padding: 0; list-style: none; }
 	li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; margin: 0; padding: var(--space-2) 0; line-height: 1.35; }
 	li + li { border-top: var(--border-small); }
