@@ -19,22 +19,28 @@ export const sectionsOf: Record<Dept, string[]> = {
 	CSBS: ['A']
 };
 
+export type Year = 1 | 2 | 3 | 4;
+export const years: Record<Year, string> = { 1: 'First', 2: 'Second', 3: 'Third', 4: 'Final' };
+/** The subject is taught in this year */
+export const COURSE_YEAR: Year = 2;
+
 export interface User {
 	name: string;
 	email: string;
 	teacher?: boolean;
 	dept?: Dept;
 	section?: string;
+	year?: Year;
 }
 
 export const samples: (User & { about: string })[] = [
 	{ name: 'Anitha R', email: 'anitha.r@kiot.ac.in', about: 'A student signing in for the first time' },
-	{ name: 'Karthik S', email: 'karthik.s@kiot.ac.in', dept: 'CSE', section: 'A', about: 'A student who has signed in before' },
+	{ name: 'Karthik S', email: 'karthik.s@kiot.ac.in', dept: 'CSE', section: 'A', year: 2, about: 'A student who has signed in before' },
 	{ name: 'Walter Vetrivel S', email: 'teacher@kiot.ac.in', teacher: true, about: 'On the teacher list, for CSE A' },
 	{ name: 'Priya M', email: 'priya.m@gmail.com', about: 'Not a college account' }
 ];
 
-interface Account { dept?: Dept; section?: string; saved?: Progress }
+interface Account { year?: Year; dept?: Dept; section?: string; saved?: Progress }
 type Step = 'accounts' | 'details' | 'guest' | null;
 
 const local = (): Progress => fold({ study: readSaved('study'), attempts: readSaved('quiz-attempts'), games: readSaved('games') });
@@ -72,7 +78,7 @@ class Session {
 
 	#place = (u: User) => {
 		const a = this.accounts[u.email];
-		return { dept: a?.dept ?? u.dept, section: a?.section ?? u.section };
+		return { dept: a?.dept ?? u.dept, section: a?.section ?? u.section, year: a?.year ?? u.year };
 	};
 	#keep(email: string, change: Account) {
 		this.accounts = { ...this.accounts, [email]: { ...this.accounts[email], ...change } };
@@ -100,11 +106,11 @@ class Session {
 		this.error = '';
 		this.pending = { ...user, ...this.#place(user) };
 		this.found = !user.teacher && (attempts.list.length > 0 || study.cleared.size > 0 || progress.any);
-		if (user.teacher || (this.pending.dept && !this.found)) this.finish(false);
+		if (user.teacher || (this.pending.dept && this.pending.year && !this.found)) this.finish(false);
 		else this.step = 'details';
 	}
 
-	finish(add: boolean, dept = this.pending?.dept, section = this.pending?.section) {
+	finish(add: boolean, dept = this.pending?.dept, section = this.pending?.section, year = this.pending?.year) {
 		const user = this.pending;
 		if (!user) return;
 		if (!user.teacher) {
@@ -112,17 +118,17 @@ class Session {
 			// The pages opened a moment ago are not worth a question
 			const mine = local();
 			store(add && cloud ? merge(cloud, mine) : add ? mine : (cloud ?? fold({})));
-			this.#keep(user.email, { dept, section });
+			this.#keep(user.email, { dept, section, year });
 		}
-		this.user = { ...user, dept, section };
+		this.user = { ...user, dept, section, year };
 		writeSaved('proto-user', user.email);
 		student.rename(user.name.replace(/ \w$/, '').split(' ')[0]);
 		this.close();
 	}
 
-	move(email: string, dept: Dept, section: string) {
-		this.#keep(email, { dept, section });
-		if (this.user?.email === email) this.user = { ...this.user, dept, section };
+	move(email: string, dept: Dept, section: string, year: Year) {
+		this.#keep(email, { dept, section, year });
+		if (this.user?.email === email) this.user = { ...this.user, dept, section, year };
 	}
 
 	/** Progress goes with the account, so that the next student on a lab computer starts clean */

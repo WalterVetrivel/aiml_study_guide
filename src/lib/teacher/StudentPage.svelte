@@ -5,10 +5,10 @@
 	import { achievements } from '#lib/data/achievements';
 	import { topics, topicsForUnit, units } from '#lib/data/nav';
 	import { games } from '#lib/games/games';
-	import { sectionsOf, type Dept } from '#lib/stores/session.svelte';
+	import { sectionsOf, years, type Dept, type Year } from '#lib/stores/session.svelte';
 	import { ago, averageBest, clearedCount, earnedCount, ENOUGH_TOPICS, groupOf, isQuiet, lastQuiz, pct, topicStrength, type Student } from './data';
 
-	let { student, onback, onmove }: { student: Student; onback: () => void; onmove: (dept: Dept, section: string) => void } = $props();
+	let { student, onback, onmove }: { student: Student; onback: () => void; onmove: (dept: Dept, section: string, year: Year) => void } = $props();
 	const strength = $derived(topicStrength(student));
 	const enough = $derived(strength.length >= ENOUGH_TOPICS);
 	const triesOf = (id: string) => student.attempts.filter((a) => a.quiz === id);
@@ -28,11 +28,18 @@
 		<p><Mail size={16} aria-hidden="true" /> {student.email}</p>
 		<p class:quiet={isQuiet(student)}>{student.attempts.length ? `Last quiz: ${ago(lastQuiz(student)).replace(/^[TY]/, (c) => c.toLowerCase())}` : 'No quiz yet'}</p>
 	</div>
+	<div class="place">
+	<label>Year
+		<select value={String(student.year)} onchange={(e) => onmove(student.dept as Dept, student.section, Number(e.currentTarget.value) as Year)}>
+			{#each Object.entries(years) as [y, label] (y)}<option value={y}>{label}</option>{/each}
+		</select>
+	</label>
 	<label>Section
-		<select value={groupOf(student)} onchange={(e) => { const [d, s] = e.currentTarget.value.split(' '); onmove(d as Dept, s); }}>
+		<select value={groupOf(student)} onchange={(e) => { const [d, s] = e.currentTarget.value.split(' '); onmove(d as Dept, s, student.year); }}>
 			{#each groups as g (g)}<option>{g}</option>{/each}
 		</select>
 	</label>
+	</div>
 </header>
 
 <dl class="tiles">
@@ -127,6 +134,7 @@
 <style>
 	.back { justify-self: start; }
 	header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3); }
+	.place { display: flex; gap: var(--space-3); }
 	header p { display: flex; align-items: center; gap: 6px; color: var(--ink-muted); overflow-wrap: anywhere; }
 	h2:focus { outline: none; }
 	h4 { margin-bottom: var(--space-1); }

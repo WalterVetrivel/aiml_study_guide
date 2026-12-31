@@ -7,7 +7,7 @@
 	import { achievements } from '#lib/data/achievements';
 	import { SITE_NAME, topicPath, topics, units } from '#lib/data/nav';
 	import { gamePath, games } from '#lib/games/games';
-	import { sectionsOf, session, type Dept } from '#lib/stores/session.svelte';
+	import { COURSE_YEAR, sectionsOf, session, years, type Dept, type Year } from '#lib/stores/session.svelte';
 	import { ago, averageBest, clearedCount, earnedCount, fromProgress, averageAll, groupOf, isClear, isQuiet, isStruggling, isTop, lastQuiz, madeUp, mean, pct, stuckOn, teacherSection, type Student } from '#lib/teacher/data';
 	import Bars from '#lib/teacher/Bars.svelte';
 	import SectionPicker from '#lib/teacher/SectionPicker.svelte';
@@ -23,6 +23,7 @@
 	];
 	let tab = $state<Tab>('overview');
 	/** The dashboard opens at the section of the teacher. Every tab follows this choice. */
+	let year = $state<Year>(COURSE_YEAR);
 	let dept = $state(teacherSection.dept);
 	let sections = $state([teacherSection.section]);
 	let find = $state('');
@@ -30,19 +31,16 @@
 	let shown = $state(25);
 	/** The column names stop under the controls */
 	let barHeight = $state(0);
-	/** Students that the teacher moved to another section */
-	let moved = $state<Record<string, string>>({});
+	/** Students that the teacher moved to another year or section */
+	let moved = $state<Record<string, { dept: string; section: string; year: Year }>>({});
 
 	const everyone = $derived.by((): Student[] => {
 		if (!session.user?.teacher) return [];
 		const live = session.live.map(({ user, saved }) => fromProgress(user, saved));
-		return [...live, ...madeUp()].map((s) => {
-			const to = moved[s.id]?.split(' ');
-			return to ? { ...s, dept: to[0], section: to[1] } : s;
-		});
+		return [...live, ...madeUp()].map((s) => ({ ...s, ...moved[s.id] }));
 	});
 	const groups = $derived(sections.map((x) => `${dept} ${x}`));
-	const list = $derived(everyone.filter((s) => groups.includes(groupOf(s))));
+	const list = $derived(everyone.filter((s) => s.year === year && groups.includes(groupOf(s))));
 	const active = $derived(list.filter((s) => lastQuiz(s) < 7).length);
 	const quiet = $derived(list.filter(isQuiet).sort((a, b) => lastQuiz(a) - lastQuiz(b)));
 	const top = $derived.by(() => {
@@ -54,6 +52,7 @@
 	const levels = $derived({ '': list, top, struggling, quiet });
 	const student = $derived(everyone.find((s) => s.id === chosen));
 	const where = $derived(groups.length > 1 && groups.length === sectionsOf[dept as Dept].length ? `all ${dept} sections` : groups.join(' and '));
+	const count = $derived(`${list.length} ${years[year].toLowerCase()}-year ${list.length === 1 ? 'student' : 'students'} in ${where}`);
 
 	const quizzes = $derived([
 		...topics.map((t) => ({ id: t.id, label: t.title, path: topicPath(t), unit: t.unit })),
@@ -99,7 +98,7 @@
 	});
 
 	async function copy() {
-		const rows = [['Name', 'Email', 'Department', 'Section', 'Topics cleared', 'Quiz attempts', 'Average best score', 'Achievements', 'Days since last quiz'], ...table.map((s) => [s.name, s.email, s.dept, s.section, clearedCount(s), s.attempts.length, averageBest(s) === undefined ? '' : pct(averageBest(s)), earnedCount(s), s.attempts.length ? lastQuiz(s) : ''])];
+		const rows = [['Name', 'Email', 'Year', 'Department', 'Section', 'Topics cleared', 'Quiz attempts', 'Average best score', 'Achievements', 'Days since last quiz'], ...table.map((s) => [s.name, s.email, s.year, s.dept, s.section, clearedCount(s), s.attempts.length, averageBest(s) === undefined ? '' : pct(averageBest(s)), earnedCount(s), s.attempts.length ? lastQuiz(s) : ''])];
 		try {
 			await navigator.clipboard.writeText(rows.map((r) => r.join('\t')).join('\n'));
 			toasts.show(`${table.length} students copied. Paste them into a spreadsheet.`);
@@ -148,10 +147,10 @@
 		<h1>Teacher dashboard</h1>
 		{#if student}
 			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'}>
-			<StudentPage {student} onback={() => show('')} onmove={(d: Dept, s: string) => {
-				if (session.live.some((l) => l.user.name === student.id)) session.move(student.email, d, s);
-				else moved = { ...moved, [student.id]: `${d} ${s}` };
-				toasts.show(`${student.name} is now in ${d} ${s}.`);
+			<StudentPage {student} onback={() => show('')} onmove={(d: Dept, s: string, y: Year) => {
+				if (session.live.some((l) => l.user.name === student.id)) session.move(student.email, d, s, y);
+				else moved = { ...moved, [student.id]: { dept: d, section: s, year: y } };
+				toasts.show(`${student.name} is now in ${d} ${s}, ${years[y].toLowerCase()} year.`);
 			}} />
 			</div>
 		{:else}
@@ -169,7 +168,7 @@
 			</div>
 
 			{#if tab !== 'students'}
-				<div class="filters">{@render picker()}<p role="status">{list.length} students in {where}</p></div>
+				<div class="filters">{@render picker()}<p role="status">{count}</p></div>
 			{/if}
 
 			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'} role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabindex="-1">
@@ -221,7 +220,7 @@
 						</label>
 						<button type="button" class="btn" onclick={copy}><Copy size={18} aria-hidden="true" /> Copy for a spreadsheet</button>
 					</div>
-					<p class="hint" role="status">{table.length === list.length ? `${list.length} students` : `${table.length} of ${list.length} students`} in {where}</p>
+					<p class="hint" role="status">{table.length === list.length ? count : `${table.length} of ${count}`}</p>
 					{#if table.length}
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll wide" style:--under={`${barHeight}px`} role="region" aria-label="All students" tabindex="0">
 							<table class="students">
@@ -284,7 +283,7 @@
 {/if}
 
 {#snippet picker()}
-	<SectionPicker depts={sectionsOf} {dept} {sections} onchange={(d, s) => { dept = d; sections = s; shown = 25; }} />
+	<SectionPicker {year} onyear={(y) => { year = y; shown = 25; }} depts={sectionsOf} {dept} {sections} onchange={(d, s) => { dept = d; sections = s; shown = 25; }} />
 {/snippet}
 
 {#snippet people(title: string, rule: string, who: Student[], which: 'top' | 'struggling')}

@@ -135,7 +135,7 @@
 		</p>
 		<ul>
 			<li>your name and email address, from your college account</li>
-			<li>your department and section</li>
+			<li>your year, department and section</li>
 			<li>your quiz scores and the topics you have cleared</li>
 			<li>your achievements, your game stars and which games you have played</li>
 			<li>the pages you have opened, for the floor plan on your progress page.</li>

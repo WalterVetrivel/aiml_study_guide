@@ -1,14 +1,17 @@
 <script lang="ts">
-	/** One department, and one or more of its sections */
+	/** One year and department, and one or more sections */
 	import { ChevronDown } from '@lucide/svelte';
+	import { years, type Year } from '#lib/stores/session.svelte';
 
 	interface Props {
 		depts: Record<string, string[]>;
+		year: Year;
+		onyear: (year: Year) => void;
 		dept: string;
 		sections: string[];
 		onchange: (dept: string, sections: string[]) => void;
 	}
-	let { depts, dept, sections, onchange }: Props = $props();
+	let { depts, year, onyear, dept, sections, onchange }: Props = $props();
 	const uid = $props.id();
 	const all = $derived(depts[dept]);
 	const every = $derived(sections.length === all.length && all.length > 1);
@@ -26,6 +29,11 @@
 	onkeydown={(e) => { if (open && e.key === 'Escape') { open = false; button?.focus(); } }}
 />
 
+<label>Year
+	<select value={String(year)} onchange={(e) => onyear(Number(e.currentTarget.value) as Year)}>
+		{#each Object.entries(years) as [y, label] (y)}<option value={y}>{label}</option>{/each}
+	</select>
+</label>
 <label>Department
 	<select value={dept} onchange={(e) => onchange(e.currentTarget.value, depts[e.currentTarget.value])}>
 		{#each Object.keys(depts) as d (d)}<option>{d}</option>{/each}

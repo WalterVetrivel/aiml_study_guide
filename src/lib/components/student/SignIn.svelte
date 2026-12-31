@@ -2,16 +2,17 @@
 	/** The steps of signing in: a stand-in for Google's window, the one-time form, and the note for guests */
 	import { ArrowRight, BarChart3, LogIn, MonitorSmartphone, X } from '@lucide/svelte';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
-	import { DOMAIN, samples, sectionsOf, session, type Dept } from '#lib/stores/session.svelte';
+	import { DOMAIN, samples, sectionsOf, session, years, type Dept, type Year } from '#lib/stores/session.svelte';
 	import { study } from '#lib/stores/study.svelte';
 	import { attempts } from '#lib/stores/attempts.svelte';
 
 	let box: HTMLDialogElement | undefined = $state();
 	let dept = $state<Dept | ''>('');
 	let section = $state('');
+	let year = $state<Year | 0>(0);
 	let mine = $state<'yes' | 'no' | ''>('');
 	let tried = $state(false);
-	const first = $derived(!session.pending?.dept);
+	const first = $derived(!session.pending?.dept || !session.pending.year);
 
 	$effect(() => {
 		if (!box) return;
@@ -22,16 +23,17 @@
 		if (session.step !== 'details') return;
 		dept = session.pending?.dept ?? '';
 		section = session.pending?.section ?? '';
+		year = session.pending?.year ?? 0;
 		mine = '';
 		tried = false;
 	});
 
-	const missing = $derived(!dept || !section || (session.found && !mine));
+	const missing = $derived(!year || !dept || !section || (session.found && !mine));
 	function save(e: Event) {
 		e.preventDefault();
 		tried = true;
 		if (missing) return;
-		session.finish(mine !== 'no', dept as Dept, section);
+		session.finish(mine !== 'no', dept as Dept, section, year as Year);
 	}
 </script>
 
@@ -66,6 +68,16 @@
 			{#if first}
 				<p>We ask this only once. It puts you in your teacher’s class list.</p>
 				<div>
+					<p class="label" aria-hidden="true">Year</p>
+					<OptionGroup
+						legend="Year"
+						options={Object.entries(years).map(([y, label]) => ({ value: Number(y) as Year | 0, label }))}
+						value={year}
+						onchange={(y: Year | 0) => (year = y)}
+					/>
+					{#if tried && !year}<p class="error">Choose your year.</p>{/if}
+				</div>
+				<div>
 					<p class="label" aria-hidden="true">Department</p>
 					<OptionGroup
 						legend="Department"
@@ -99,7 +111,7 @@
 			{/if}
 			<p class="sees">
 				<BarChart3 size={20} aria-hidden="true" />
-				<span>Your teachers can see your name, section, quiz scores, achievements and the games you have played. They cannot see which pages you open. None of it counts towards your marks.</span>
+				<span>Your teachers can see your name, year, department, section, quiz scores, achievements and the games you have played. They cannot see which pages you open. None of it counts towards your marks.</span>
 			</p>
 			<div class="actions">
 				<button type="submit" class="btn primary">Save and continue <ArrowRight size={18} aria-hidden="true" /></button>
