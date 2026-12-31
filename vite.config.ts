@@ -39,7 +39,8 @@ const google = {
 				...emulators
 			] as Source[])
 		: [],
-	trustedTypes: signIn ? ['firebase-js-sdk-policy'] : []
+	// The names that Firebase and Google's script for the window use
+	trustedTypes: signIn ? ['firebase-js-sdk-policy', 'gapi#gapi'] : []
 };
 
 export default defineConfig({

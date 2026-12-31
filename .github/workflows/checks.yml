@@ -32,12 +32,29 @@ jobs:
         run: npm run test:unit -- --run
       - name: Build
         run: npm run build
+
+  # Four computers share the browser tests, so that they take about a quarter of the time
+  browsers:
+    name: Browser tests (${{ matrix.part }} of 4)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - name: Install the browsers for the tests
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Make the revision sheet PDFs
         run: npm run pdfs
       - name: Accessibility, layout and navigation tests
-        run: npm run test:e2e
+        run: npm run test:e2e -- --trace off --shard ${{ matrix.part }}/4
 
   database:
     name: Database rules

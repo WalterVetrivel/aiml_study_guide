@@ -20,7 +20,7 @@ test('the real window signs a student in', async ({ page }) => {
 	await popup.getByText('Add new account').click();
 	await popup.locator('#email-input').fill(student.email);
 	await popup.locator('#display-name-input').fill(student.name);
-	await popup.getByRole('button', { name: /Sign in with Google/ }).click();
+	await popup.locator('#sign-in').click();
 	await fillForm(page);
 	await expect(accountButton(page)).toHaveText(/Asha/);
 	expect(refused).toEqual([]);
