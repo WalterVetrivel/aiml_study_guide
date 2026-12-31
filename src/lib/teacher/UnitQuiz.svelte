@@ -73,15 +73,17 @@
 			<h4>Where students struggle</h4>
 			<p class="hint">From the quiz of each topic, hardest first. The number is the share who needed more than one try or have not cleared it.</p>
 			<ul class="key" aria-hidden="true">{#each parts as p (p.key)}<li><i class={p.key}></i>{p.label}</li>{/each}</ul>
-			<ul class="topics">
+			<ul class={['topics', unit.accent]}>
 				{#each hard as h (h.topic.id)}
 					<li>
-						<a href={href(topicPath(h.topic))}>{h.topic.title}</a>
+						<a class="nudge" href={href(topicPath(h.topic))}>
+						<span class="name">{h.topic.title}</span>
 						<span class="track stack" aria-hidden="true">
 							{#each parts as p (p.key)}{#if h[p.key]}<span class={p.key} style:flex-grow={h[p.key]} title={`${p.label}: ${h[p.key]}`}></span>{/if}{/each}
 						</span>
 						<strong>{h.all ? pct(h.share) : '–'}</strong>
 						<small>{h.all ? `${h.first} at the first try, ${h.later} after more, ${h.stuck} not yet` : 'Nobody has taken this quiz yet'}</small>
+						</a>
 					</li>
 				{/each}
 			</ul>
@@ -123,19 +125,28 @@
 	h2 { font-size: 1.25rem; }
 	h4 { font-size: 1.0625rem; }
 	.card > :global(fieldset), .part > :global(fieldset), .btn { justify-self: start; }
-	/* Inside a card there is no edge between the two sides, so they need more room */
-	section.card .two { gap: var(--space-5) var(--space-6); }
+	section.card .two { row-gap: var(--space-6); margin-block: var(--space-4); }
+	/* The right side starts under the third number, and the graph leaves room before it */
+	@media (min-width: 1100px) {
+		section.card .inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.two > :first-child { padding-right: var(--space-8); }
+	}
 	.part { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); }
 	section.card .inner > div { padding: 0; }
 	.hint, small { color: var(--ink-muted); font-size: 0.875rem; }
 	ul { margin: 0; padding: 0; list-style: none; }
-	.spread li, .topics li { display: grid; align-items: center; gap: 2px var(--space-3); margin: 0; padding: var(--space-2) 0; line-height: 1.3; }
+	.spread li, .topics a { display: grid; align-items: center; gap: var(--space-1) var(--space-3); margin: 0; padding: calc(var(--space-2) + 3px) 0; line-height: 1.3; }
+	.topics li { margin: 0; }
+	/* The colour of the row goes a little past the text on both sides */
+	.topics a { margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); text-decoration: none; }
+	.topics a:focus-visible { outline-offset: -3px; }
 	.spread li { grid-template-columns: 6em minmax(0, 1fr) 2.5em; }
-	.topics li { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 3em; }
+	.topics a { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 3em; }
 	.topics small { grid-column: 1 / -1; }
 	li + li { border-top: var(--border-small); }
 	strong { text-align: right; font-variant-numeric: tabular-nums; }
-	a { color: var(--ink); text-decoration-color: var(--line-control); }
+	a { color: var(--ink); }
+	.name { text-decoration: underline; text-decoration-color: var(--line-control); text-underline-offset: 3px; }
 	.track { display: flex; height: 14px; }
 	.fill { border-radius: 0 4px 4px 0; background: var(--series-1); }
 	.fill.below { background: var(--series-2); }

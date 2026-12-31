@@ -77,7 +77,7 @@
 			{#each units as unit (unit.id)}
 				{@const top = best(attempts.of(unit.slug))}
 				<li>
-					<a href={href(`/quiz/${unit.slug}`)}><ListChecks size={16} aria-hidden="true" /> Unit {unit.number}</a>
+					<a href={href(`/quiz/${unit.slug}`)}>Unit {unit.number}</a>
 					{#if top}
 						<strong>{top.score} of {top.total}</strong>
 						<small>{study.facts.unitQuizzes.has(unit.slug) ? 'Cleared' : `Needs ${toClear(top.total)}`}</small>
@@ -167,7 +167,7 @@
 	.whole ul + h3 { margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border); }
 	.units { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
 	.units li, .units li + li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; border: 0; }
-	.units a { display: inline-flex; align-items: center; gap: 6px; }
+	.units a { justify-self: start; }
 	.units strong { font-family: var(--font-head); font-size: 1.25rem; }
 	@media (max-width: 1099px) { .three { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 699px) {

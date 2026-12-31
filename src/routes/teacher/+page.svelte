@@ -207,7 +207,7 @@
 					{:else}<p>Nobody. Every student here has taken a quiz in the last 14 days.</p>{/if}
 				</section>
 			{:else if tab === 'students'}
-				<section class="card lively">
+				<section class="card lively framed">
 					<div class="bar" bind:clientHeight={barHeight}>
 						<label class="find"><Search size={18} aria-hidden="true" /><input type="search" placeholder="Find a student" aria-label="Find a student" bind:value={find} /></label>
 						{@render picker()}
@@ -351,6 +351,10 @@
 	thead button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 	thead button:hover { color: var(--ink); text-decoration: underline; }
 	.link { min-height: 28px; padding: 0; border: 0; background: none; color: var(--second-ink); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
+	/* The bar that stays at the top would cover the border of the card, so this one lies over it */
+	.framed { position: relative; outline: none; }
+	.framed::after { content: ''; position: absolute; inset: 0; z-index: 9; border: var(--hover-width) solid var(--hover-line); border-radius: var(--radius); opacity: 0; pointer-events: none; transition: opacity var(--dur-step) ease-in-out; }
+	@media (hover: hover) { .framed:hover::after { opacity: 1; } }
 	.weak .link { color: var(--first-ink); }
 	.weak .link:hover { color: var(--second-ink); }
 	td.quiet { color: var(--incorrect); font-weight: 600; }

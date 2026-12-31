@@ -2,7 +2,6 @@
 	import { X } from '@lucide/svelte';
 	import Greeting from '#lib/components/student/Greeting.svelte';
 	import NavTree from './NavTree.svelte';
-	import { session } from '#lib/stores/session.svelte';
 	import { ui } from '#lib/stores/ui.svelte';
 
 	let dialog: HTMLDialogElement | undefined = $state();
@@ -13,19 +12,16 @@
 		if (!ui.drawerOpen && dialog.open) dialog.close();
 	});
 
-	/** The top bar greets those who are signed in, so the sidebar greets the others */
-	const greets = $derived(!ui.sidebarCollapsed && !session.user);
 	const close = () => (ui.drawerOpen = false);
 </script>
 
 <aside
 	class="sidebar"
 	class:collapsed={ui.sidebarCollapsed}
-	class:known={!!session.user}
 	class:moved={ui.sidebarMoved}
 	aria-label="Site"
 >
-	{#if greets}
+	{#if !ui.sidebarCollapsed}
 		<div class="hello"><Greeting /></div>
 	{/if}
 	<div class="links">
@@ -59,8 +55,7 @@
 		background: color-mix(in srgb, var(--surface) 70%, transparent);
 	}
 
-	.collapsed,
-	.known {
+	.collapsed {
 		--hello-height: 0px;
 	}
 

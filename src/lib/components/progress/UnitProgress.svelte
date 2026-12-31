@@ -10,7 +10,7 @@
 	const current = $derived(study.next?.unit);
 </script>
 
-<div class="card list lively">
+<div class="card list">
 	{#each units as unit (unit.id)}
 		{@const topics = topicsForUnit(unit.number)}
 		{@const done = topics.filter(({ id }) => study.cleared.has(id)).length}
