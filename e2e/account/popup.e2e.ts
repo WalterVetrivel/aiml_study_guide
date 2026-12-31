@@ -22,8 +22,13 @@ test('the real window signs a student in', async ({ page }) => {
 	await expect.soft(page.getByRole('alert')).toHaveText('');
 	expect(popup, 'the window opened').toBeDefined();
 	if (!popup) return;
-	await popup.getByText('Add new account').click();
-	await popup.locator('#email-input').fill(student.email);
+	// The test page of the emulator shows its button before the button works
+	const email = popup.locator('#email-input');
+	await expect(async () => {
+		if (!(await email.isVisible())) await popup.getByText('Add new account').click();
+		await expect(email).toBeVisible({ timeout: 1000 });
+	}).toPass();
+	await email.fill(student.email);
 	await popup.locator('#display-name-input').fill(student.name);
 	await popup.locator('#sign-in').click();
 	await fillForm(page);
