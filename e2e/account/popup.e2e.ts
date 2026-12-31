@@ -14,7 +14,7 @@ test('the real window signs a student in', async ({ page }) => {
 	const opened = page.waitForEvent('popup', { timeout: 20_000 }).catch(() => undefined);
 	await page.getByRole('button', { name: 'Continue with Google' }).click();
 	const popup = await opened;
-	expect(refused).toEqual([]);
+	expect.soft(refused).toEqual([]);
 	expect(popup).toBeDefined();
 	if (!popup) return;
 	await popup.getByText('Add new account').click();
@@ -23,5 +23,5 @@ test('the real window signs a student in', async ({ page }) => {
 	await popup.locator('#sign-in').click();
 	await fillForm(page);
 	await expect(accountButton(page)).toHaveText(/Asha/);
-	expect(refused).toEqual([]);
+	expect.soft(refused).toEqual([]);
 });

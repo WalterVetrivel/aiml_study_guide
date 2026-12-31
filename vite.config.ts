@@ -40,7 +40,7 @@ const google = {
 			] as Source[])
 		: [],
 	// The names that Firebase and Google's script for the window use
-	trustedTypes: signIn ? ['firebase-js-sdk-policy', 'gapi#gapi'] : []
+	trustedTypes: signIn ? ['firebase-js-sdk-policy', 'gapi#gapi', 'goog#html'] : []
 };
 
 export default defineConfig({
