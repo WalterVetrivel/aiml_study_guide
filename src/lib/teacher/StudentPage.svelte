@@ -4,19 +4,13 @@
 	import AchievementMedal from '#lib/components/progress/AchievementMedal.svelte';
 	import { achievements } from '#lib/data/achievements';
 	import { topics, topicsForUnit, units } from '#lib/data/nav';
-	import { labs } from '#lib/data/labs';
 	import { games } from '#lib/games/games';
 	import { sectionsOf, type Dept } from '#lib/stores/session.svelte';
-	import { ago, averageBest, clearedCount, earnedCount, ENOUGH_TOPICS, groupOf, isQuiet, labsOpened, lastSeen, pct, topicsOpened, topicStrength, weekly, type Student } from './data';
-	import WeekChart from './WeekChart.svelte';
+	import { ago, averageBest, clearedCount, earnedCount, ENOUGH_TOPICS, groupOf, isQuiet, lastQuiz, pct, topicStrength, type Student } from './data';
 
 	let { student, onback, onmove }: { student: Student; onback: () => void; onmove: (dept: Dept, section: string) => void } = $props();
 	const strength = $derived(topicStrength(student));
 	const enough = $derived(strength.length >= ENOUGH_TOPICS);
-	const weeks = $derived(weekly([student]).map((_, i, all) => {
-		const from = (all.length - 1 - i) * 7;
-		return student.days.filter((d) => d >= from && d < from + 7).length;
-	}));
 	const triesOf = (id: string) => student.attempts.filter((a) => a.quiz === id);
 	const date = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' });
 	const earned = $derived(achievements.filter((a) => student.study.earned[a.id]).sort((a, b) => student.study.earned[b.id] - student.study.earned[a.id]));
@@ -32,7 +26,7 @@
 	<div>
 		<h2 tabindex="-1" bind:this={heading}>{student.name}</h2>
 		<p><Mail size={16} aria-hidden="true" /> {student.email}</p>
-		<p class:quiet={isQuiet(student)}>Last visit: {ago(lastSeen(student)).replace(/^[TY]/, (c) => c.toLowerCase())}</p>
+		<p class:quiet={isQuiet(student)}>{student.attempts.length ? `Last quiz: ${ago(lastQuiz(student)).replace(/^[TY]/, (c) => c.toLowerCase())}` : 'No quiz yet'}</p>
 	</div>
 	<label>Section
 		<select value={groupOf(student)} onchange={(e) => { const [d, s] = e.currentTarget.value.split(' '); onmove(d as Dept, s); }}>
@@ -45,13 +39,10 @@
 	<div><dt>Topics cleared</dt><dd>{clearedCount(student)} <small>of {topics.length}</small></dd></div>
 	<div><dt>Average best score</dt><dd>{pct(averageBest(student))}</dd></div>
 	<div><dt>Quiz attempts</dt><dd>{student.attempts.length}</dd></div>
-	<div><dt>Topics opened</dt><dd>{topicsOpened(student)} <small>of {topics.length}</small></dd></div>
-	<div><dt>Labs opened</dt><dd>{labsOpened(student)} <small>of {labs.length}</small></dd></div>
 	<div><dt>Achievements</dt><dd>{earnedCount(student)} <small>of {achievements.length}</small></dd></div>
 </dl>
 
-<div class="two">
-	<section class="card">
+<section class="card">
 		<h3>Strongest and weakest topics</h3>
 		<p class="hint">The share of right answers in all attempts.</p>
 		{#if enough}
@@ -71,11 +62,6 @@
 			<p>These show after quizzes on {ENOUGH_TOPICS} different topics. {student.name.split(' ')[0]} has taken {strength.length}.</p>
 		{/if}
 	</section>
-	<section class="card">
-		<h3>Days active each week</h3>
-		<WeekChart values={weeks} label="Days active each week" unit="days" small />
-	</section>
-</div>
 
 <section class="card">
 	<h3>Quizzes by topic</h3>
@@ -125,7 +111,7 @@
 	<section class="card">
 		<h3>Games</h3>
 		{#if played.length}
-			<table>
+			<div class="scroll plain"><table>
 				<thead><tr><th scope="col">Game</th><th scope="col" class="n">Levels won</th><th scope="col" class="n">Stars</th><th scope="col">Badge</th></tr></thead>
 				<tbody>
 					{#each played as g (g.id)}
@@ -133,7 +119,7 @@
 						<tr><th scope="row">{g.title}</th><td class="n">{stars.filter(Boolean).length} of {g.levels?.length}</td><td class="n">{stars.reduce((a, b) => a + b, 0)}</td><td>{stars.at(-1) ? g.badge : 'Not yet'}</td></tr>
 					{/each}
 				</tbody>
-			</table>
+			</table></div>
 		{:else}<p>No games played yet.</p>{/if}
 	</section>
 </div>

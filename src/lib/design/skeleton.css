@@ -83,13 +83,8 @@ main.enter .rightnav {
 	visibility: hidden;
 }
 
-/* Bars and columns of a dashboard */
-:is(main, div).skeleton .plot {
-	border-radius: var(--radius);
-	background: var(--bone);
-}
-
-:is(main, div).skeleton :is(.plot *, .track, .meter, .key) {
+/* The bars of a dashboard */
+:is(main, div).skeleton :is(.track, .meter, .key) {
 	visibility: hidden;
 }
 

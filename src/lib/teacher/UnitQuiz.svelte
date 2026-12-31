@@ -122,8 +122,10 @@
 	h2 { font-size: 1.25rem; }
 	h4 { font-size: 1.0625rem; }
 	.card > :global(fieldset), .part > :global(fieldset), .btn { justify-self: start; }
+	/* Inside a card there is no edge between the two sides, so they need more room */
+	section.card .two { gap: var(--space-5) var(--space-6); }
 	.part { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); }
-	.card .inner > div { padding: 0; }
+	section.card .inner > div { padding: 0; }
 	.hint, small { color: var(--ink-muted); font-size: 0.875rem; }
 	ul { margin: 0; padding: 0; list-style: none; }
 	.spread li, .topics li { display: grid; align-items: center; gap: 2px var(--space-3); margin: 0; padding: var(--space-2) 0; line-height: 1.3; }

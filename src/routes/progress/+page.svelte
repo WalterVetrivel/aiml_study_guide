@@ -70,7 +70,7 @@
 			{/if}
 		</p>
 		{#if session.user && !session.user.teacher}
-			<p>Only you can see this. Your teachers see just the topics and labs you have opened.</p>
+			<p>Only you can see this. Your teachers cannot see which pages you open.</p>
 		{/if}
 		<FloorPlan />
 	</section>

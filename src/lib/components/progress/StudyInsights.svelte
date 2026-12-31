@@ -109,7 +109,7 @@
 </div>
 
 <style>
-	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+	.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 	.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.wide { grid-column: 1 / -1; }
 	.card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-2); padding: var(--space-4) var(--space-5); }

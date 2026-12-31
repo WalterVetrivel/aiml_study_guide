@@ -99,7 +99,7 @@
 			{/if}
 			<p class="sees">
 				<BarChart3 size={20} aria-hidden="true" />
-				<span>Your teachers can see your name, section, quiz scores, achievements, games, and the topics and labs you open. None of it counts towards your marks.</span>
+				<span>Your teachers can see your name, section, quiz scores, achievements and games. They cannot see which pages you open. None of it counts towards your marks.</span>
 			</p>
 			<div class="actions">
 				<button type="submit" class="btn primary">Save and continue <ArrowRight size={18} aria-hidden="true" /></button>

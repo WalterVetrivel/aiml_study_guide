@@ -17,8 +17,6 @@ export interface Student {
 	attempts: Attempt[]; study: Saved; stars: Partial<Record<GameId, number[]>>;
 	/** Times that each game was opened */
 	plays: Partial<Record<GameId, number>>;
-	/** How many days ago the student was here */
-	days: number[];
 }
 
 export const strengths: Record<string, number> = { 'CSE A': 62, 'CSE B': 60, 'CSE C': 58, 'IT A': 61, 'IT B': 57, 'CSBS A': 44 };
@@ -70,7 +68,7 @@ export function simulate(seed: number, keen: number, able: number, quits = 0): O
 	const r = random(seed);
 	let study = toStudy(null);
 	const visited = new Set<string>(['/']);
-	const attempts: Attempt[] = [], stars: Student['stars'] = {}, plays: Student['plays'] = {}, days: number[] = [];
+	const attempts: Attempt[] = [], stars: Student['stars'] = {}, plays: Student['plays'] = {};
 	const tries: Record<string, number> = {};
 	let place = 0;
 	const begin = WEEKS * 7 - 1 - Math.floor(r() * 21);
@@ -78,7 +76,6 @@ export function simulate(seed: number, keen: number, able: number, quits = 0): O
 		const day = new Date(now - ago * DAY).getDay();
 		const busy = ago < 8 || (ago > 38 && ago < 46) ? 1.5 : 1; // before the internal tests
 		if (r() > keen * (day === 0 ? 0.25 : 0.42) * busy) continue;
-		days.push(ago);
 		const at = now - ago * DAY - Math.floor(r() * 5 * 36e5) - 6e5;
 		const taught = Math.ceil(((WEEKS * 7 - ago) / (WEEKS * 7)) * topics.length * 0.95);
 		for (let k = 0; k < 1 + r() * 2.5; k++) {
@@ -120,7 +117,7 @@ export function simulate(seed: number, keen: number, able: number, quits = 0): O
 		study = withAttempts({ ...study, visited: [...visited] }, attempts.filter((a) => a.at >= at));
 		award(study, stars, at + 3e6);
 	}
-	return { study, attempts, stars, plays, days };
+	return { study, attempts, stars, plays };
 }
 
 let made: Student[] | undefined;
@@ -157,14 +154,14 @@ export const sampleProgress = (): Progress => {
 export const fromProgress = (u: { name: string; email: string; dept?: string; section?: string }, p: Progress): Student => ({
 	id: u.name, name: u.name, email: u.email, dept: u.dept!, section: u.section!,
 	attempts: p.attempts, study: p.study, stars: p.games.stars,
-	plays: Object.fromEntries(Object.entries(p.games.stars).filter(([, l]) => l!.some(Boolean)).map(([id, l]) => [id, l!.filter(Boolean).length])),
-	days: [...new Set([0, ...p.attempts.map((a) => Math.floor((now - a.at) / DAY))])].filter((d) => d >= 0)
+	plays: Object.fromEntries(Object.entries(p.games.stars).filter(([, l]) => l!.some(Boolean)).map(([id, l]) => [id, l!.filter(Boolean).length]))
 });
 
 // ---- What the dashboard works out ----
 export const groupOf = (s: Student) => `${s.dept} ${s.section}`;
-export const lastSeen = (s: Student) => (s.days.length ? Math.min(...s.days) : 999);
-export const isQuiet = (s: Student) => lastSeen(s) >= 14;
+/** Days since the last quiz. Visits are not tracked. The attempts are newest first. */
+export const lastQuiz = (s: Student) => (s.attempts.length ? Math.max(0, Math.floor((now - s.attempts[0].at) / DAY)) : 999);
+export const isQuiet = (s: Student) => lastQuiz(s) >= 14;
 export const clearedCount = (s: Student) => Object.values(s.study.topics).filter((t) => t.cleared).length;
 export const earnedCount = (s: Student) => Object.keys(s.study.earned).length;
 export const mean = (list: number[]) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
@@ -174,8 +171,6 @@ export const averageBest = (s: Student) => {
 	return t.length ? mean(t.map((x) => x.score / x.total)) : undefined;
 };
 export { ENOUGH_TOPICS, topicStrength } from '#lib/data/strength';
-export const topicsOpened = (s: Student) => topics.filter((t) => s.study.visited.includes(topicPath(t))).length;
-export const labsOpened = (s: Student) => labs.filter((l) => s.study.visited.includes(labPath(l))).length;
 
 /** The share of right answers in every topic quiz, from 0 to 1 */
 export const averageAll = (s: Student) => {
@@ -189,12 +184,7 @@ export const stuckOn = (s: Student) =>
 export const isStruggling = (s: Student) => Object.keys(s.study.topics).length >= 3 && (averageAll(s) < 0.55 || stuckOn(s).length >= 3);
 /** An average best score of 85% or more, on more topics than most of the group */
 export const isTop = (s: Student, usual: number) => clearedCount(s) >= Math.max(3, usual) && (averageBest(s) ?? 0) >= 0.85;
-export const ago = (days: number) => (days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days > 900 ? 'Not yet' : `${days} days ago`);
+export const ago = (days: number) => (days <= 0 ? 'Today' : days === 1 ? 'Yesterday' : days > 900 ? 'No quiz yet' : `${days} days ago`);
 export const pct = (x: number | undefined) => (x === undefined ? '–' : `${Math.round(x * 100)}%`);
-export const weekly = (list: Student[]) =>
-	Array.from({ length: WEEKS }, (_, i) => {
-		const from = (WEEKS - 1 - i) * 7;
-		return list.filter((s) => s.days.some((d) => d >= from && d < from + 7)).length;
-	});
 export { isClear };
 
