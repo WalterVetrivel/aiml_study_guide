@@ -1,5 +1,7 @@
 <script lang="ts">
 	/** Every game, with the reader's stars. A game without levels is still coming. */
+	import { session } from '#lib/stores/session.svelte';
+	import SavedNote from '#lib/components/student/SavedNote.svelte';
 	import { Hourglass, Play, Trash2, X } from '@lucide/svelte';
 	import { SITE_NAME } from '#lib/data/nav';
 	import Badge from '#lib/games/art/Badge.svelte';
@@ -82,8 +84,10 @@
 	</div>
 
 	<div class="saved">
-		<p>Your stars are saved in this browser only. They are not sent anywhere.</p>
-		{#if asking}
+		<p><SavedNote /></p>
+		{#if session.user}
+			<!-- Teachers follow the games too, so stars cannot be deleted from here -->
+		{:else if asking}
 			<div class="sure" role="group" aria-label="Delete your stars?">
 				<p>Delete all your stars and badges? You cannot get them back.</p>
 				<button

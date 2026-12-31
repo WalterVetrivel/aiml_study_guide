@@ -9,9 +9,7 @@ async function start(page: Page, path: string) {
 	await page.addInitScript(() => localStorage.setItem('guest', 'true'));
 	await page.goto(path, { waitUntil: 'networkidle' });
 	// Added by a script in the top bar when the page starts (see marker.svelte.ts)
-	await page
-		.locator('.topbar :is(fieldset[data-marker], .account:not(.waiting))')
-		.waitFor({ state: 'attached' });
+	await page.locator('.topbar nav[data-marker]').waitFor({ state: 'attached' });
 }
 
 /** Opens a page as `start` does. On the home page it also goes past the splash screen. */

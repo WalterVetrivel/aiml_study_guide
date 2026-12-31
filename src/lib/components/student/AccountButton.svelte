@@ -1,9 +1,10 @@
 <script lang="ts">
 	/** At the end of the top bar: a sign-in button, or the name of the reader with a small menu */
-	import { ChevronDown, LogIn, LogOut, Trophy } from '@lucide/svelte';
+	import { Check, ChevronDown, CloudOff, CloudUpload, LogIn, LogOut, Trophy } from '@lucide/svelte';
 	import { href } from '#lib/paths';
 	import { batchName } from '#lib/account/college';
 	import { session } from '#lib/stores/session.svelte';
+	import { sync } from '#lib/stores/sync.svelte';
 	import { toasts } from '#lib/components/ui/toast.svelte';
 
 	let open = $state(false);
@@ -12,10 +13,15 @@
 	const user = $derived(session.user);
 	const first = $derived(user?.name.split(' ')[0]);
 
-	function out() {
+	async function out() {
+		if (session.leaving) return;
+		const student = !session.user?.teacher;
+		const done = await session.signOut();
 		open = false;
-		session.signOut();
-		toasts.show('You are signed out.');
+		if (!done) return;
+		toasts.show(
+			student ? 'You are signed out. Your progress is in your account.' : 'You are signed out.'
+		);
 	}
 </script>
 
@@ -55,11 +61,24 @@
 							: 'Teacher'}
 					</span>
 				</p>
+				{#if session.isStudent}
+					<p class="state" role="status">
+						{#if sync.waiting !== 'scores'}
+							<Check size={16} aria-hidden="true" /> Your progress is saved in your account.
+						{:else if sync.failed}
+							<CloudOff size={16} aria-hidden="true" /> Saved in this browser. We will send it when we
+							can.
+						{:else}
+							<CloudUpload size={16} aria-hidden="true" /> Saving your progress…
+						{/if}
+					</p>
+				{/if}
 				<a href={href('/progress')} onclick={() => (open = false)}>
 					<Trophy size={18} aria-hidden="true" /> Your progress
 				</a>
 				<button type="button" onclick={out}>
-					<LogOut size={18} aria-hidden="true" /> Sign out
+					<LogOut size={18} aria-hidden="true" />
+					{session.leaving ? 'Saving your progress…' : 'Sign out'}
 				</button>
 			</div>
 		{/if}
@@ -122,6 +141,14 @@
 	.menu p span {
 		color: var(--ink-muted);
 		font-size: var(--text-small);
+	}
+	.menu .state {
+		grid-template-columns: 16px 1fr;
+		gap: var(--space-2);
+		align-items: start;
+		color: var(--ink-muted);
+		font-size: var(--text-small);
+		line-height: 1.35;
 	}
 	.menu a,
 	.menu button {

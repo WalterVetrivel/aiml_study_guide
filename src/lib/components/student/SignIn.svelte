@@ -4,6 +4,8 @@
 	import { ArrowRight, BarChart3, LogIn, MonitorSmartphone, X } from '@lucide/svelte';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
 	import { batchesOn, batchName, depts, DOMAIN, sectionsOf, type Dept } from '#lib/account/college';
+	import { everything } from '#lib/stores/everything';
+	import { contents } from '#lib/stores/moved';
 	import { session } from '#lib/stores/session.svelte';
 
 	const batches = batchesOn(new Date());
@@ -18,13 +20,15 @@
 	let batch = $state(0);
 	let dept = $state<Dept | ''>('');
 	let section = $state('');
+	let mine = $state<'yes' | 'no' | ''>('');
 	let tried = $state(false);
+	const held = $derived(session.found ? contents(everything()) : []);
 
 	$effect(() => {
 		if (!session.step) return box?.close();
 		if (session.step === 'details') {
-			batch = 0;
-			dept = section = '';
+			({ batch = 0, dept = '', section = '' } = session.pending?.place ?? {});
+			mine = '';
 			tried = false;
 		}
 		if (!box?.open) box?.showModal();
@@ -35,7 +39,8 @@
 	function save(e: SubmitEvent) {
 		e.preventDefault();
 		tried = true;
-		if (batch && dept && section) void session.register({ batch, dept, section });
+		if (!batch || !dept || !section || (session.found && !mine)) return;
+		void session.finish({ batch, dept, section }, mine === 'yes');
 	}
 </script>
 
@@ -94,7 +99,11 @@
 			</div>
 		</div>
 	{:else if session.step === 'details' && session.pending}
-		<div class="head"><h2 id="signin-title" tabindex="-1" bind:this={title}>One last step</h2></div>
+		<div class="head">
+			<h2 id="signin-title" tabindex="-1" bind:this={title}>
+				{session.pending.place ? 'Is this your progress?' : 'One last step'}
+			</h2>
+		</div>
 		<form class="body" onsubmit={save}>
 			<div class="signed">
 				<span class="face" aria-hidden="true">{session.pending.name[0]}</span>
@@ -102,41 +111,58 @@
 					<strong>{session.pending.name}</strong><span>{session.pending.email}</span>
 				</span>
 			</div>
-			<p>We ask this only once. It puts you in your teacher’s class list.</p>
-			<div class="batch">
-				<p class="label" aria-hidden="true">Batch</p>
-				<OptionGroup
-					legend="Batch"
-					options={batches.map((b) => ({ value: b, label: batchName(b) }))}
-					value={batch}
-					onchange={(b: number) => (batch = b)}
-				/>
-				{#if tried && !batch}<p class="error">Choose your batch.</p>{/if}
-			</div>
-			<div>
-				<p class="label" aria-hidden="true">Department</p>
-				<OptionGroup
-					legend="Department"
-					options={depts.map((d) => ({ value: d, label: d }))}
-					value={dept}
-					onchange={(d: Dept | '') => {
-						dept = d;
-						section = '';
-					}}
-				/>
-				{#if tried && !dept}<p class="error">Choose your department.</p>{/if}
-			</div>
-			{#if dept}
-				<div>
-					<p class="label" aria-hidden="true">Section</p>
+			{#if !session.pending.place}<p>
+					We ask this only once. It puts you in your teacher’s class list.
+				</p>
+				<div class="batch">
+					<p class="label" aria-hidden="true">Batch</p>
 					<OptionGroup
-						legend="Section"
-						options={sectionsOf[dept].map((s) => ({ value: s, label: s }))}
-						value={section}
-						onchange={(s: string) => (section = s)}
+						legend="Batch"
+						options={batches.map((b) => ({ value: b, label: batchName(b) }))}
+						value={batch}
+						onchange={(b: number) => (batch = b)}
 					/>
-					{#if tried && !section}<p class="error">Choose your section.</p>{/if}
+					{#if tried && !batch}<p class="error">Choose your batch.</p>{/if}
 				</div>
+				<div>
+					<p class="label" aria-hidden="true">Department</p>
+					<OptionGroup
+						legend="Department"
+						options={depts.map((d) => ({ value: d, label: d }))}
+						value={dept}
+						onchange={(d: Dept | '') => {
+							dept = d;
+							section = '';
+						}}
+					/>
+					{#if tried && !dept}<p class="error">Choose your department.</p>{/if}
+				</div>
+				{#if dept}
+					<div>
+						<p class="label" aria-hidden="true">Section</p>
+						<OptionGroup
+							legend="Section"
+							options={sectionsOf[dept].map((s) => ({ value: s, label: s }))}
+							value={section}
+							onchange={(s: string) => (section = s)}
+						/>
+						{#if tried && !section}<p class="error">Choose your section.</p>{/if}
+					</div>
+				{/if}
+			{/if}
+			{#if session.found}
+				<fieldset class="found">
+					<legend>This browser already has progress. Is it yours?</legend>
+					<p>{held.join(', ')}</p>
+					<label>
+						<input type="radio" name="mine" value="yes" bind:group={mine} /> Yes, add it to my account
+					</label>
+					<label>
+						<input type="radio" name="mine" value="no" bind:group={mine} /> No, it is someone else’s.
+						Remove it from this browser
+					</label>
+					{#if tried && !mine}<p class="error">Choose one of the two.</p>{/if}
+				</fieldset>
 			{/if}
 			<p class="sees">
 				<BarChart3 size={20} aria-hidden="true" />
@@ -157,6 +183,24 @@
 				</button>
 			</div>
 		</form>
+	{:else if session.step === 'leave'}
+		<div class="head">
+			<h2 id="signin-title" tabindex="-1" bind:this={title}>Some progress is not saved yet</h2>
+		</div>
+		<div class="body">
+			<p>
+				We could not send your latest scores to your account. If you sign out now, this browser
+				forgets them, and you lose them.
+			</p>
+			<div class="actions">
+				<button type="button" class="btn primary" onclick={() => session.close()}>
+					Stay signed in
+				</button>
+				<button type="button" class="btn" onclick={() => session.signOut(true)}>
+					Sign out and lose them
+				</button>
+			</div>
+		</div>
 	{:else if session.step === 'guest'}
 		<div class="head">
 			<h2 id="signin-title" tabindex="-1" bind:this={title}>Continue without signing in?</h2>
@@ -281,6 +325,40 @@
 		color: var(--ink-muted);
 		font-size: var(--text-small);
 	}
+	.found {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		padding: var(--space-3);
+		border: var(--border-control);
+		border-radius: var(--radius);
+	}
+
+	.found input {
+		flex: none;
+		margin: 0;
+	}
+
+	.found legend {
+		padding: 0 var(--space-1);
+		font-weight: 700;
+	}
+
+	.found label {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 40px;
+		cursor: pointer;
+	}
+
+	.found input {
+		flex: none;
+		width: 20px;
+		height: 20px;
+		accent-color: var(--second-strong);
+	}
+
 	.gains {
 		gap: var(--space-3);
 	}

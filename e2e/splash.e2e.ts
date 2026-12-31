@@ -84,6 +84,7 @@ test.describe('the splash screen', () => {
 		await openSplash(page);
 		const cue = page.getByRole('button', { name: 'Scroll down' });
 		await expect(cue).toBeInViewport();
+		expect(await splash(page).evaluate((s) => s.scrollTop)).toBe(0);
 		await cue.click();
 		await expect
 			.poll(() => splash(page).evaluate((s) => s.scrollHeight - s.clientHeight - s.scrollTop))
@@ -96,15 +97,15 @@ test.describe('the splash screen', () => {
 		await openSplash(page);
 		await expect(splash(page).getByRole('radio', { name: 'Winter' })).toBeChecked();
 		await splash(page).getByRole('radio', { name: 'Autumn' }).check();
-		await splash(page).getByRole('radio', { name: 'Dark' }).check();
+		await splash(page).getByRole('radio', { name: 'Night' }).check();
 		await expect(root(page)).toHaveAttribute('data-palette', 'sunset');
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 		await enter(page);
-		await expect(page.locator('.topbar').getByRole('radio', { name: 'Dark' })).toBeChecked();
+		await expect(page.locator('.sidebar').getByRole('radio', { name: 'Night' })).toBeChecked();
 
 		await openSplash(page);
 		await expect(splash(page).getByRole('radio', { name: 'Autumn' })).toBeChecked();
-		await expect(splash(page).getByRole('radio', { name: 'Dark' })).toBeChecked();
+		await expect(splash(page).getByRole('radio', { name: 'Night' })).toBeChecked();
 	});
 
 	test('opens before the home page shows, and only on the way in', async ({ page }) => {

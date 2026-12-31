@@ -2,6 +2,8 @@ export type QuestionType = 'single' | 'multiple' | 'numeric' | 'order';
 
 export interface QuizQuestion {
 	id: string;
+	/** The id of its topic, in unit and custom quizzes */
+	topic?: string;
 	type: QuestionType;
 	prompt: string;
 	/** Options for single and multiple choice; the items to put in order for 'order' */

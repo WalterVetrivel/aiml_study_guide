@@ -1,7 +1,7 @@
 /** What a failed sign-in tells the reader */
 import { DOMAIN } from './college';
 
-export type Problem = 'account' | 'blocked' | 'closed' | 'disabled' | 'network';
+export type Problem = 'account' | 'blocked' | 'closed' | 'disabled' | 'gone' | 'network';
 
 export class SignInError extends Error {
 	constructor(
@@ -25,6 +25,10 @@ export function problemOf(error: unknown): Problem {
 			return 'closed';
 		case 'auth/user-disabled':
 			return 'disabled';
+		// The account was removed
+		case 'auth/user-not-found':
+		case 'auth/user-token-expired':
+			return 'gone';
 		case 'auth/admin-restricted-operation':
 		case 'permission-denied':
 			return 'account';
@@ -45,7 +49,20 @@ export function messageFor(error: unknown): string {
 		}
 		case 'disabled':
 			return 'This account has been switched off. Ask your teacher about it.';
+		case 'gone':
+			return 'You are signed out. Sign in again.';
 		case 'network':
 			return 'We could not reach the sign-in service. Try again, or continue without signing in. The rest of the guide works as usual.';
 	}
+}
+
+export const TIME_LIMIT = 15_000;
+
+/** Fails when the work takes too long. The work itself cannot be stopped. */
+export function inTime<T>(work: Promise<T>, limit = TIME_LIMIT): Promise<T> {
+	let timer: ReturnType<typeof setTimeout>;
+	const late = new Promise<never>((_, reject) => {
+		timer = setTimeout(() => reject(new SignInError('network')), limit);
+	});
+	return Promise.race([work, late]).finally(() => clearTimeout(timer));
 }

@@ -184,8 +184,7 @@ test('inside another page there is no sign-in', async ({ page }) => {
 	);
 	await page.goto('/frame');
 	const inside = page.frameLocator('iframe');
-	await expect(inside.locator('.topbar > .settings')).toBeAttached();
-	await expect(inside.locator('.topbar .settings.waiting')).toHaveCount(0);
+	await expect(inside.locator('.topbar nav[data-marker]')).toBeAttached();
 	await expect(inside.locator('.topbar .account')).toHaveCount(0);
 });
 

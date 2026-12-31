@@ -35,7 +35,7 @@ test('only a good enough quiz score clears a topic', async ({ page }) => {
 	await save(page, { 'quiz-attempts': [attempt('t02', 7), attempt('t01', 8)] });
 	await open(page, '/progress');
 	await expect(panel(page)).toContainText('1 of 40 topics cleared');
-	await expect(page.getByText('Best 7 of 10, needs 8')).toBeVisible();
+	await expect(page.locator('.score', { hasText: 'Best 7 of 10, needs 8' })).toBeVisible();
 	await expect(page.getByText('Best 8 of 10', { exact: true })).toBeVisible();
 	await open(page, '/');
 	await expect(panel(page)).toContainText('1 of 40 topics cleared');
