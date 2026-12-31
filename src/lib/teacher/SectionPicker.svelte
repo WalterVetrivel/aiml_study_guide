@@ -16,6 +16,8 @@
 	const all = $derived(sectionsOf[dept]);
 	const every = $derived(sections.length === all.length && all.length > 1);
 
+	const chosen = $derived(every ? 'All' : sections.join(', '));
+
 	let open = $state(false);
 	let root: HTMLElement | undefined = $state();
 	let button: HTMLButtonElement | undefined = $state();
@@ -67,18 +69,17 @@
 		if (e.relatedTarget && !root?.contains(e.relatedTarget as Node)) open = false;
 	}}
 >
-	<span id={`${uid}-name`}>Section</span>
+	<span aria-hidden="true">Section</span>
 	<button
 		type="button"
 		class="box"
 		bind:this={button}
-		id={`${uid}-value`}
-		aria-labelledby={`${uid}-name ${uid}-value`}
+		aria-label={`Section ${chosen}`}
 		aria-expanded={open}
 		aria-controls={`${uid}-list`}
 		onclick={() => (open = !open)}
 	>
-		{every ? 'All' : sections.join(', ')}
+		{chosen}
 		<ChevronDown size={16} aria-hidden="true" />
 	</button>
 	{#if open}

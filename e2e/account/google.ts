@@ -78,6 +78,12 @@ const script = `
 `;
 
 export async function standIn(page: Page) {
+	// Firefox (159 to 162) crashes when a page changes after a script has read this property. Only
+	// the accessibility checker reads it, and without it the checker uses the attribute instead.
+	if (page.context().browser()?.browserType().name().includes('firefox'))
+		await page.addInitScript(() => {
+			delete (Element.prototype as Partial<Element>).ariaLabelledByElements;
+		});
 	await page.route('https://apis.google.com/**', (route) =>
 		route.fulfill({ contentType: 'text/javascript', body: script })
 	);

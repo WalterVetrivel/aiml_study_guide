@@ -84,6 +84,7 @@ test.describe('the splash screen', () => {
 		await openSplash(page);
 		const cue = page.getByRole('button', { name: 'Scroll down' });
 		await expect(cue).toBeInViewport();
+		expect(await splash(page).evaluate((s) => s.scrollTop)).toBe(0);
 		await cue.click();
 		await expect
 			.poll(() => splash(page).evaluate((s) => s.scrollHeight - s.clientHeight - s.scrollTop))

@@ -68,6 +68,8 @@
 		dialog.showModal();
 		// A screen reader starts with the welcome, not with the first setting
 		dialog.focus({ preventScroll: true });
+		// On a small screen the browser has scrolled down to that setting
+		dialog.scrollTop = 0;
 		ready = performance.now() + 500;
 		return () => delete root.dataset.splash;
 	});
