@@ -25,6 +25,7 @@ describe('findSecrets', () => {
 	it('allows empty settings, references to GitHub settings and made-up people', () => {
 		const text = [
 			'PUBLIC_FIREBASE_API_KEY=',
+			"PUBLIC_FIREBASE_PROJECT_ID: 'demo-study-guide'",
 			'PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}',
 			'apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}',
 			`student${college}`,
