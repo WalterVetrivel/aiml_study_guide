@@ -169,7 +169,8 @@
 	.units li, .units li + li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; border: 0; }
 	.units a { justify-self: start; }
 	.units strong { font-family: var(--font-head); font-size: 1.25rem; }
-	@media (max-width: 1099px) { .three { grid-template-columns: minmax(0, 1fr); } }
+	/* The width of the column, because the list of sections takes some of the page */
+	@container sections (max-width: 760px) { .three { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 699px) {
 		.grid { grid-template-columns: minmax(0, 1fr); }
 		.card { --pad: var(--space-4); padding: var(--space-4); }
