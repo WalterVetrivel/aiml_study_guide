@@ -2,7 +2,7 @@
 
 **Read it online: [aiml-study-guide.pages.dev](https://aiml-study-guide.pages.dev)**
 
-A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic. It also has a printable revision sheet and worked problems for each unit, a bank of exam questions with sample answers for Part A and sample outlines for Part B, a quiz for each unit, and a custom quiz on the units a student chooses. The browser remembers the last topic and the quiz scores, and sends them nowhere.
+A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic. It also has a printable revision sheet and worked problems for each unit, a bank of exam questions with sample answers for Part A and sample outlines for Part B, a quiz for each unit, and a custom quiz on the units a student chooses. The browser remembers the last topic, the quiz scores and the progress of a student. Students can sign in with their college account to have their progress on all their devices, and then their teachers can see it.
 
 This guide helps students study. It does not replace the prescribed textbooks and class notes, which are the final word for exams.
 
@@ -18,7 +18,7 @@ This guide helps students study. It does not replace the prescribed textbooks an
 - Google Sans and Google Sans Code, stored with the site, for symbols the other fonts lack and for when Fontshare cannot be reached
 - Hosted on Cloudflare Pages, published by GitHub Actions
 
-There are no third-party scripts or analytics. Fontshare is the only outside service: a visitor's browser asks it for the two fonts, so it sees their IP address. Do not add the Plein or Satoshi files to this repository, because their licence does not allow sharing them. The site ships a strict Content Security Policy with Trusted Types, which allows Fontshare for fonts only.
+There are no analytics. For a reader who does not sign in, Fontshare is the only outside service: a visitor's browser asks it for the two fonts, so it sees their IP address. Signing in uses Google Firebase, and one script of Google's opens its window. Do not add the Plein or Satoshi files to this repository, because their licence does not allow sharing them. The site ships a strict Content Security Policy with Trusted Types, which allows Fontshare for fonts only.
 
 ## Run it locally
 
@@ -49,7 +49,7 @@ Pull requests run all of these in the **Checks** workflow. There, the navigation
 
 ## Database rules
 
-The [`firebase`](firebase) folder holds the rules for student sign-in and progress sync, which is being built. `firestore.rules` decides who can read and change what. To check the rules in Google's emulator, use Node.js 24 and Java 21. No Firebase project or login is needed:
+The [`firebase`](firebase) folder holds the rules for student sign-in and progress sync. `firestore.rules` decides who can read and change what. To check the rules in Google's emulator, use Node.js 24 and Java 21. No Firebase project or login is needed:
 
 ```sh
 cd firebase
@@ -62,6 +62,8 @@ npm test
 Sign-in is optional, and nothing in the guide depends on it. The code is in `src/lib/account` and `src/lib/stores/session.svelte.ts`. The Firebase code is a separate file, which a browser downloads only when a reader signs in or is signed in already.
 
 `PUBLIC_SIGN_IN` decides who sees it: `off` for nobody, `pilot` for browsers that opened the site once with `#pilot` at the end of the address, and `on` for everyone. If it is `off`, or a Firebase setting is missing, the site is built without sign-in and its security policy allows no address of Google's.
+
+The browser always has its own copy of the progress, and `src/lib/stores/sync.svelte.ts` keeps the copy in the account the same. The teacher dashboard is in `src/routes/teacher` and `src/lib/teacher`. [MAINTENANCE.md](MAINTENANCE.md) says how to turn sign-in on and off, publish the rules, add teachers and remove data.
 
 The tests of signing in use Google's emulators, so they need no Firebase project. Run `npm install` in the `firebase` folder first:
 

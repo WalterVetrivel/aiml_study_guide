@@ -24,7 +24,7 @@ export default defineConfig({
 			PUBLIC_FIREBASE_APP_ID: 'demo-app'
 		}
 	},
-	use: { baseURL: 'http://localhost:4174' },
+	use: { baseURL: 'http://localhost:4174', actionTimeout: 10_000 },
 	projects: [
 		{
 			name: 'chromium',

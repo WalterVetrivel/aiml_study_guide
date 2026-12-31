@@ -45,7 +45,7 @@ for (const file of readdirSync(src, { recursive: true, withFileTypes: true })
 	.filter((f) => f.isFile() && /\.(svelte|css|ts)$/.test(f.name))
 	.map((f) => join(f.parentPath, f.name))) {
 	const text = readFileSync(file, 'utf8');
-	for (const m of text.matchAll(/(--[\w-]+):|setProperty\('(--[\w-]+)'/g))
+	for (const m of text.matchAll(/(--[\w-]+)(?::|=\{)|setProperty\('(--[\w-]+)'/g))
 		defined.add(m[1] ?? m[2]);
 }
 

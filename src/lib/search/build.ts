@@ -20,7 +20,7 @@ export function buildIndex(sources: Record<string, string>): SearchEntry[] {
 		});
 	}
 	for (const [path, title] of Object.entries(pages)) {
-		if (path === '/styleguide') continue;
+		if (['/styleguide', '/teacher'].includes(path)) continue;
 		entries.push({ kind: 'page', title, context: 'Page', path });
 	}
 

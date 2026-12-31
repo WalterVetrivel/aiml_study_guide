@@ -25,14 +25,29 @@ export async function startEmpty() {
 	if (!cleared.every((r) => r.ok)) throw new Error('The emulators are not running');
 }
 
-export async function addTeacher({ email }: Person) {
-	const made = await fetch(`${DOCUMENTS}/teachers?documentId=${email}`, {
+/** A value, as the database writes it */
+function toValue(x: unknown): object {
+	if (typeof x === 'string') return { stringValue: x };
+	if (typeof x === 'number') return { integerValue: String(x) };
+	if (typeof x === 'boolean') return { booleanValue: x };
+	if (Array.isArray(x)) return { arrayValue: { values: x.map(toValue) } };
+	return { mapValue: toFields(x as object) };
+}
+const toFields = (x: object) => ({
+	fields: Object.fromEntries(Object.entries(x).map(([key, value]) => [key, toValue(value)]))
+});
+
+async function add(collection: string, id: string, data: object) {
+	const made = await fetch(`${DOCUMENTS}/${collection}?documentId=${id}`, {
 		method: 'POST',
 		headers: owner,
-		body: JSON.stringify({ fields: {} })
+		body: JSON.stringify(toFields(data))
 	});
 	if (!made.ok) throw new Error(await made.text());
 }
+
+export const addTeacher = ({ email }: Person, teaches = {}) => add('teachers', email, teaches);
+export const addStudent = (id: string, record: object) => add('students', id, record);
 
 /** The records of the students, as the database keeps them */
 export async function records() {

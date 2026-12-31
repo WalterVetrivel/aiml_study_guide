@@ -253,29 +253,31 @@ test.describe('colour themes', () => {
 		await open(page, '/');
 		await choose(page, 'Summer');
 		await expectPalette(page, 'meadow');
-		await choose(page, 'Dark');
+		await choose(page, 'Night');
 		await expectPalette(page, 'meadow');
 		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
 	});
 
-	test('on a computer the theme is in the sidebar and the rest is in the top bar', async ({
-		page
-	}) => {
+	test('on a computer the options are in the sidebar', async ({ page }) => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await open(page, '/');
 		const sidebar = page.locator('.sidebar');
-		const topbar = page.locator('.topbar');
-		await expect(sidebar.getByRole('radio')).toHaveCount(3);
 		await expect(sidebar.getByRole('radio', { name: 'Summer' })).toHaveCount(1);
-		await expect(topbar.getByRole('radio', { name: 'Summer' })).toHaveCount(0);
-		await expect(topbar.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
-		await expect(topbar.getByRole('button', { name: 'Reduce motion' })).toBeVisible();
+		await expect(sidebar.getByRole('radio', { name: 'Night' })).toHaveCount(1);
+		const animations = sidebar.getByRole('group', { name: 'Animations' });
+		await expect(animations.getByRole('radio')).toHaveCount(2);
+		await expect(page.locator('.topbar').getByRole('radio')).toHaveCount(0);
 		await page.getByRole('button', { name: 'Collapse sidebar' }).click();
 		await sidebar.getByRole('button', { name: 'Use the Autumn theme' }).click();
 		await expectPalette(page, 'sunset');
 		await sidebar.getByRole('button', { name: 'Use the Summer theme' }).click();
 		await expectPalette(page, 'meadow');
 		await expect(sidebar.getByRole('button', { name: 'Use the Winter theme' })).toBeVisible();
+		await sidebar.getByRole('button', { name: 'Use night mode' }).click();
+		await expect(root(page)).toHaveAttribute('data-theme', 'dark');
+		await sidebar.getByRole('button', { name: 'Turn animations off' }).click();
+		await expect(root(page)).toHaveAttribute('data-motion', 'reduce');
+		await expect(sidebar.getByRole('button', { name: 'Turn animations on' })).toBeVisible();
 	});
 
 	test('on a phone the options are in the menu', async ({ page }) => {
@@ -285,8 +287,8 @@ test.describe('colour themes', () => {
 		await expect(meadow).toHaveCount(0);
 		await page.getByRole('button', { name: 'Open navigation' }).click();
 		await expect(meadow).toHaveCount(1);
-		await expect(page.getByRole('radio', { name: 'Dark' })).toHaveCount(1);
-		await expect(page.getByRole('button', { name: 'Reduce motion' })).toHaveCount(1);
+		await expect(page.getByRole('radio', { name: 'Night' })).toHaveCount(1);
+		await expect(page.getByRole('group', { name: 'Animations' })).toHaveCount(1);
 		// Under the labs, and above the link to the About page
 		const top = async (name: string) =>
 			(await page.locator('.drawer .item').filter({ hasText: name }).last().boundingBox())!.y;

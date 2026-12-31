@@ -70,6 +70,7 @@ const pages = [
 	'/questions/unit-5',
 	'/about',
 	'/progress',
+	'/teacher',
 	'/styleguide',
 	'/styleguide/engines',
 	'/styleguide/games',

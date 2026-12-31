@@ -6,13 +6,12 @@
  * Anyone can write such a link, so everything in it is checked, and it is added only
  * when the reader agrees.
  */
-import { toAttempts } from './attempts.svelte';
-import { toProgress } from './games.svelte';
+import { changed } from './changes';
+import { everything } from './everything';
 import { merge, type Everything } from './merge';
 import { toPlace } from './reading.svelte';
 import { readSaved, writeSaved } from './saved';
 import { toName } from './student.svelte';
-import { toStudy } from './study.svelte';
 
 const KEY = 'moved';
 
@@ -21,12 +20,6 @@ interface Moved extends Everything {
 	/** The topic to continue, as it was saved */
 	place: unknown;
 }
-
-const everything = (get: (key: string) => unknown): Everything => ({
-	study: toStudy(get('study')),
-	attempts: toAttempts(get('quiz-attempts')),
-	games: toProgress(get('games'))
-});
 
 /** Checks what came with the link. Nothing if there is no progress in it. */
 export function toMoved(text: string | null): Moved | undefined {
@@ -82,11 +75,12 @@ export function forgetMoved() {
 
 /** Adds it to what this browser has. The stores must load again after this. */
 export function addMoved(moved: Moved) {
-	const { study, attempts, games } = merge(everything(readSaved), moved);
+	const { study, attempts, games } = merge(everything(), moved);
 	writeSaved('study', study);
 	writeSaved('quiz-attempts', attempts);
 	writeSaved('games', games);
 	if (moved.name && !toName(readSaved('name'))) writeSaved('name', moved.name);
 	if (moved.place && !readSaved('last-topic')) writeSaved('last-topic', moved.place);
 	forgetMoved();
+	changed('scores');
 }

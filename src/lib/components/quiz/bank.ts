@@ -17,6 +17,7 @@ async function unitQuestions(unit: number): Promise<BankQuestion[]> {
 			return quiz.map((q) => ({
 				...q,
 				unit,
+				topic: topic.id,
 				// A topic page links to a section on itself; here the link needs the whole address
 				section: q.section && `${href(path)}${q.section}`
 			}));

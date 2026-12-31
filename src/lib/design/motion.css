@@ -179,6 +179,53 @@ label:hover .lucide-moon {
 	transform: scale(calc(1 - 0.015 * var(--move)));
 }
 
+/*
+ * Cards that only show something answer the pointer too: the same border as on cards
+ * that can be clicked, a soft shadow, and the icon of the heading. With .lift, a small
+ * card also grows a little. The pointer stays an arrow, because there is nothing to click.
+ */
+.lively {
+	--hover-line: color-mix(in srgb, var(--second-ink) 70%, var(--surface));
+	outline: var(--hover-width) solid transparent;
+	outline-offset: calc(-1 * var(--hover-width));
+	transition:
+		outline-color var(--dur-step) ease-in-out,
+		box-shadow var(--dur-step) var(--ease),
+		scale var(--dur-step) var(--ease);
+}
+
+.lively.weak {
+	--hover-line: color-mix(in srgb, var(--first-ink) 70%, var(--surface));
+	--icon: var(--first-ink);
+}
+
+.lively > :is(h2, h3):has(> .lucide-icon) {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.lively > :is(h2, h3) > .lucide-icon {
+	flex: none;
+	color: var(--icon, var(--second-ink));
+	transition: transform var(--dur-play) var(--spring);
+}
+
+@media (hover: hover) {
+	.lively:hover {
+		outline-color: var(--hover-line);
+		box-shadow: var(--shadow-lift);
+	}
+
+	.lively.lift:hover {
+		scale: calc(1 + 0.008 * var(--move));
+	}
+
+	.lively:hover > :is(h2, h3) > .lucide-icon {
+		transform: rotate(calc(-10deg * var(--move))) scale(calc(1 + 0.2 * var(--move)));
+	}
+}
+
 /* Dialogs come up from below and go back the same way */
 dialog {
 	--dialog-from: translateY(calc(18px * var(--move))) scale(calc(1 - 0.03 * var(--move)));

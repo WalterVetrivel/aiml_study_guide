@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SavedNote from '#lib/components/student/SavedNote.svelte';
 	/**
 	 * The page of a game. It lists the levels, and ?level=2 in the address opens one.
 	 * The built page always has the list, because only the browser knows what is open.
@@ -120,7 +121,7 @@
 			</ul>
 		</div>
 		<p class="note">
-			Your stars are saved in this browser only. They are not sent anywhere.
+			<SavedNote />
 			<a href={href('/games')}>All games <ArrowRight size={14} aria-hidden="true" /></a>
 		</p>
 	</div>

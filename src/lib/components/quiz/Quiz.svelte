@@ -111,6 +111,17 @@
 		actions?.querySelector('button')?.focus({ preventScroll: true });
 	}
 
+	/** Right answers and questions for each topic */
+	function parts() {
+		const found: NonNullable<Attempt['parts']> = {};
+		questions.forEach(({ topic }, i) => {
+			if (!topic) return;
+			const [right, all] = found[topic] ?? [0, 0];
+			found[topic] = [right + Number(results[i]), all + 1];
+		});
+		return found;
+	}
+
 	async function next() {
 		direction = 1;
 		const leaving = panes.leave();
@@ -119,7 +130,8 @@
 			finished = true;
 			const as = saveAs ?? (topicId ? { quiz: topicId } : undefined);
 			if (mood === 'cheer') void mascot?.jump(3);
-			if (as) attempts.add({ ...as, score, total: questions.length });
+			if (as)
+				attempts.add({ ...as, ...(saveAs && { parts: parts() }), score, total: questions.length });
 		}
 		await arrive(leaving);
 	}

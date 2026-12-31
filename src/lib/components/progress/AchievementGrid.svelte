@@ -24,7 +24,7 @@
 				{@const at = study.earned(achievement.id)}
 				{@const secret = name === 'Hidden' && !at}
 				{@const [done, needed] = achievement.count(study.facts)}
-				<li class={['card', { won: at }]}>
+				<li class={['card lively lift', { won: at }]}>
 					<div class="medal"><AchievementMedal {achievement} earned={!!at} /></div>
 					<div class="text">
 						<h4>{secret ? 'Hidden achievement' : achievement.title}</h4>
@@ -79,7 +79,7 @@
 		opacity: 0.75;
 	}
 
-	.won:hover .medal {
+	li:hover .medal {
 		transform: rotate(calc(-8deg * var(--move))) scale(calc(1 + 0.08 * var(--move)));
 	}
 

@@ -13,7 +13,7 @@ export interface PageGroup {
 }
 
 /** Pages made for whoever builds the site, not for students */
-const NOT_COUNTED = ['/styleguide'];
+const NOT_COUNTED = ['/styleguide', '/teacher'];
 
 const page = (path: string): SitePage => ({ path, label: pages[path] });
 /** A page and the pages in its folder */

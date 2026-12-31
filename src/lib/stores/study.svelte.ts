@@ -14,6 +14,7 @@ import { topicById, topics } from '#lib/data/nav';
 import { isSitePage } from '#lib/data/sitePages';
 import { games } from '#lib/games/games';
 import { attempts, type Attempt } from './attempts.svelte';
+import { changed } from './changes';
 import { progress } from './games.svelte';
 import { readSaved, writeSaved } from './saved';
 
@@ -61,7 +62,8 @@ export function toStudy(saved: unknown): Saved {
 		for (const [id, record] of Object.entries(s.topics)) {
 			if (!topicById(id) || !isObject(record)) continue;
 			const { score, total, cleared, improved } = record;
-			if (!Number.isFinite(score) || !Number.isFinite(total) || !((total as number) > 0)) continue;
+			if (!Number.isFinite(score) || !Number.isFinite(total)) continue;
+			if ((total as number) <= 0 || (score as number) < 0 || score! > total!) continue;
 			clean.topics[id] = { score: score as number, total: total as number };
 			if (Number.isFinite(cleared)) clean.topics[id].cleared = cleared as number;
 			if (improved === true) clean.topics[id].improved = true;
@@ -116,6 +118,9 @@ class Study {
 		if (stored && JSON.stringify(next) === JSON.stringify(now)) return;
 		this.#saved = next;
 		writeSaved(KEY, next);
+		const scores = ({ topics, earned, quizzes }: Saved) =>
+			JSON.stringify([topics, earned, quizzes]);
+		changed(scores(next) === scores(now) ? 'pages' : 'scores');
 	}
 
 	visit(path: string | null) {

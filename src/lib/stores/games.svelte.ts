@@ -1,6 +1,7 @@
 /** The stars that the reader has won in the mini-games. They stay in this browser. */
 import { games, gameById, type GameId } from '#lib/games/games';
 import { play, type Sound } from '#lib/games/ui/sounds';
+import { changed } from './changes';
 import { readSaved, writeSaved } from './saved';
 
 const KEY = 'games';
@@ -101,6 +102,7 @@ class Progress {
 		const list = (gameById(game).levels ?? []).map((_, i) => this.stars(game, i + 1));
 		list[level - 1] = Math.max(list[level - 1], stars) as StarCount;
 		this.#save({ stars: { ...this.#saved.stars, [game]: list } });
+		changed('scores');
 	}
 
 	clear() {

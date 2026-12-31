@@ -1,12 +1,12 @@
 /** The batches, departments and sections that a student chooses from */
 export const DOMAIN = '@kiot.ac.in';
 
-export const sectionsOf = {
+export type Dept = 'CSE' | 'IT' | 'CSBS';
+export const sectionsOf: Record<Dept, string[]> = {
 	CSE: ['A', 'B', 'C', 'D'],
 	IT: ['A', 'B'],
 	CSBS: ['A', 'B']
 };
-export type Dept = keyof typeof sectionsOf;
 export const depts = Object.keys(sectionsOf) as Dept[];
 
 /** Where a student belongs. The batch is the year of joining, so it never goes out of date. */
@@ -31,4 +31,12 @@ export function toPlace(x: unknown): Place | undefined {
 	if (!Number.isInteger(batch) || !depts.includes(dept as Dept)) return;
 	if (typeof section !== 'string' || !/^[A-Z]$/.test(section)) return;
 	return { batch: batch as number, dept: dept as Dept, section };
+}
+
+/** What a teacher teaches, as it is in the list of teachers. Values that do not fit are left out. */
+export function toTeaches(x: unknown): { dept: Dept; sections: string[] } | undefined {
+	const { dept, sections } = (x ?? {}) as { dept?: unknown; sections?: unknown };
+	if (!depts.includes(dept as Dept) || !Array.isArray(sections)) return;
+	const known = sectionsOf[dept as Dept].filter((s) => sections.includes(s));
+	return known.length ? { dept: dept as Dept, sections: known } : undefined;
 }

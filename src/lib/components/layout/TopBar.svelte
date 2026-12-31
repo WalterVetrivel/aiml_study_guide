@@ -10,7 +10,6 @@
 	import AccountButton from '#lib/components/student/AccountButton.svelte';
 	import { signIn } from '#lib/account/config';
 	import { session } from '#lib/stores/session.svelte';
-	import DisplaySettings from './DisplaySettings.svelte';
 	import ReadingBar from './ReadingBar.svelte';
 	import SiteSearch from './SiteSearch.svelte';
 	import { toc } from './toc.svelte';
@@ -86,13 +85,8 @@
 	<SiteSearch />
 	<ProgressLink />
 
-	{#if session.enabled}
-		<AccountButton />
-	{:else}
-		<div class="settings" class:waiting={signIn === 'on' && !session.ready}>
-			<DisplaySettings />
-		</div>
-	{/if}
+	<!-- It keeps its place until it is known if the reader can sign in here -->
+	{#if session.enabled || (signIn === 'on' && !session.ready)}<AccountButton />{/if}
 
 	{#if hasReadingBar}<ReadingBar />{/if}
 </header>
@@ -251,18 +245,6 @@
 		.topbar {
 			padding: 0 var(--space-2);
 			gap: var(--space-2);
-		}
-	}
-
-	/* Until it is known if the reader can sign in here */
-	.waiting {
-		visibility: hidden;
-	}
-
-	/* On phones these are in the menu */
-	@media (max-width: 699px) {
-		.settings {
-			display: none;
 		}
 	}
 
