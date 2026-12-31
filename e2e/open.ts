@@ -5,9 +5,13 @@ import type { Page } from '@playwright/test';
  * slow computer the scripts can still be starting, and a click before that is lost.
  */
 async function start(page: Page, path: string) {
+	// On a site with sign-in, a guest who has seen what it is for (e2e/account has those tests)
+	await page.addInitScript(() => localStorage.setItem('guest', 'true'));
 	await page.goto(path, { waitUntil: 'networkidle' });
 	// Added by a script in the top bar when the page starts (see marker.svelte.ts)
-	await page.locator('.topbar fieldset[data-marker]').waitFor({ state: 'attached' });
+	await page
+		.locator('.topbar :is(fieldset[data-marker], .account:not(.waiting))')
+		.waitFor({ state: 'attached' });
 }
 
 /** Opens a page as `start` does. On the home page it also goes past the splash screen. */

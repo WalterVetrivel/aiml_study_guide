@@ -1,6 +1,6 @@
 # Foundations of AI and ML: study guide
 
-**Read it online: [waltervetrivel.github.io/aiml_study_guide](https://waltervetrivel.github.io/aiml_study_guide/)**
+**Read it online: [aiml-study-guide.pages.dev](https://aiml-study-guide.pages.dev)**
 
 A free study guide for the undergraduate Foundations of AI and Machine Learning course. It covers the five units of the syllabus in simple English, with interactive diagrams, key points and a short quiz on every topic. It also has a printable revision sheet and worked problems for each unit, a bank of exam questions with sample answers for Part A and sample outlines for Part B, a quiz for each unit, and a custom quiz on the units a student chooses. The browser remembers the last topic and the quiz scores, and sends them nowhere.
 
@@ -55,6 +55,18 @@ The [`firebase`](firebase) folder holds the rules for student sign-in and progre
 cd firebase
 npm install
 npm test
+```
+
+## Sign-in
+
+Sign-in is optional, and nothing in the guide depends on it. The code is in `src/lib/account` and `src/lib/stores/session.svelte.ts`. The Firebase code is a separate file, which a browser downloads only when a reader signs in or is signed in already.
+
+`PUBLIC_SIGN_IN` decides who sees it: `off` for nobody, `pilot` for browsers that opened the site once with `#pilot` at the end of the address, and `on` for everyone. If it is `off`, or a Firebase setting is missing, the site is built without sign-in and its security policy allows no address of Google's.
+
+The tests of signing in use Google's emulators, so they need no Firebase project. Run `npm install` in the `firebase` folder first:
+
+```sh
+npm run test:account
 ```
 
 ## Keys and packages

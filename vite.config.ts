@@ -1,3 +1,4 @@
+import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -15,7 +16,34 @@ const renderMath = temml_math(temml);
 const math = (latex: string, info: Parameters<typeof renderMath>[1]) =>
 	renderMath(latex, info).replace(/\sstyle="[^"]*"/g, '');
 
+/**
+ * What signing in with Google needs, and nothing more. A site that is built without
+ * sign-in keeps the stricter policy.
+ */
+const env = loadEnv('', process.cwd(), 'PUBLIC_');
+const signIn = ['on', 'pilot'].includes(env.PUBLIC_SIGN_IN) && !!env.PUBLIC_FIREBASE_AUTH_DOMAIN;
+type Source = `https://${string}.${string}` | `http://${string}.${string}:${number}`;
+// Only the tests use the emulators on this computer
+const emulators: Source[] =
+	env.PUBLIC_FIREBASE_EMULATOR === 'on' ? ['http://127.0.0.1:9099', 'http://127.0.0.1:8085'] : [];
+const google = {
+	script: signIn ? (['https://apis.google.com'] as const) : [],
+	frame: signIn
+		? [`https://${env.PUBLIC_FIREBASE_AUTH_DOMAIN}` as Source, ...emulators.slice(0, 1)]
+		: [],
+	connect: signIn
+		? ([
+				'https://identitytoolkit.googleapis.com',
+				'https://securetoken.googleapis.com',
+				'https://firestore.googleapis.com',
+				...emulators
+			] as Source[])
+		: [],
+	trustedTypes: signIn ? ['firebase-js-sdk-policy'] : []
+};
+
 export default defineConfig({
+	envPrefix: ['VITE_', 'PUBLIC_'],
 	plugins: [
 		outlines(),
 		mdsvex({
@@ -48,7 +76,7 @@ export default defineConfig({
 				mode: 'hash',
 				directives: {
 					'default-src': ['self'],
-					'script-src': ['self'],
+					'script-src': ['self', ...google.script],
 					// Plein and Satoshi: Fontshare's list of font files, then the files
 					'style-src': ['self', 'https://api.fontshare.com'],
 					// Only SvelteKit's screen-reader route announcer, by exact hash.
@@ -59,12 +87,13 @@ export default defineConfig({
 					],
 					'img-src': ['self', 'data:'],
 					'font-src': ['self', 'https://cdn.fontshare.com'],
-					'connect-src': ['self'],
+					'connect-src': ['self', ...google.connect],
+					'frame-src': google.frame.length ? google.frame : ['none'],
 					'object-src': ['none'],
 					'base-uri': ['self'],
 					'form-action': ['self'],
 					'require-trusted-types-for': ['script'],
-					'trusted-types': ['svelte-trusted-html']
+					'trusted-types': ['svelte-trusted-html', ...google.trustedTypes]
 				}
 			}
 		})

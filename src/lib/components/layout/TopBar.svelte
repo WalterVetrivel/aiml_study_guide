@@ -7,6 +7,9 @@
 	import { SITE_NAME } from '#lib/data/nav';
 	import { href } from '#lib/paths';
 	import ProgressLink from '#lib/components/progress/ProgressLink.svelte';
+	import AccountButton from '#lib/components/student/AccountButton.svelte';
+	import { signIn } from '#lib/account/config';
+	import { session } from '#lib/stores/session.svelte';
 	import DisplaySettings from './DisplaySettings.svelte';
 	import ReadingBar from './ReadingBar.svelte';
 	import SiteSearch from './SiteSearch.svelte';
@@ -83,7 +86,13 @@
 	<SiteSearch />
 	<ProgressLink />
 
-	<div class="settings"><DisplaySettings /></div>
+	{#if session.enabled}
+		<AccountButton />
+	{:else}
+		<div class="settings" class:waiting={signIn === 'on' && !session.ready}>
+			<DisplaySettings />
+		</div>
+	{/if}
 
 	{#if hasReadingBar}<ReadingBar />{/if}
 </header>
@@ -243,6 +252,11 @@
 			padding: 0 var(--space-2);
 			gap: var(--space-2);
 		}
+	}
+
+	/* Until it is known if the reader can sign in here */
+	.waiting {
+		visibility: hidden;
 	}
 
 	/* On phones these are in the menu */

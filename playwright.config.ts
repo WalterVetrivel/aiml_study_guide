@@ -33,5 +33,7 @@ export default defineConfig({
 				]
 			: [])
 	],
-	testMatch: '**/*.e2e.{ts,js}'
+	testMatch: '**/*.e2e.{ts,js}',
+	// playwright.account.config.ts has these
+	testIgnore: '**/account/**'
 });
