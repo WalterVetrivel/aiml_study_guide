@@ -77,7 +77,9 @@
 
 	<div class="saved">
 		<p><SavedNote /></p>
-		{#if asking}
+		{#if session.user}
+			<!-- Teachers follow the progress of the class, so it cannot be deleted from here -->
+		{:else if asking}
 			<div class="sure" role="group" aria-label="Delete your progress?">
 				<p>
 					Delete your cleared topics, achievements, visited pages, quiz scores and game stars? You

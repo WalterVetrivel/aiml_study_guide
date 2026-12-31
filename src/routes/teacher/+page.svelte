@@ -1,16 +1,16 @@
 <script lang="ts">
 	/** PROTOTYPE ONLY, with made-up students. What teachers see. */
-	import { ArrowDown, ArrowUp, Copy, LogIn, Search, UserRoundX } from '@lucide/svelte';
-	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
+	import { ArrowDown, ArrowUp, Copy, LifeBuoy, LogIn, Search, Trophy, UserRoundX } from '@lucide/svelte';
 	import AchievementMedal from '#lib/components/progress/AchievementMedal.svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
 	import { toasts } from '#lib/components/ui/toast.svelte';
 	import { achievements } from '#lib/data/achievements';
 	import { SITE_NAME, topicPath, topics, units } from '#lib/data/nav';
 	import { gamePath, games } from '#lib/games/games';
-	import { session, type Dept } from '#lib/stores/session.svelte';
-	import { ago, averageBest, clearedCount, earnedCount, fromProgress, averageAll, groupOf, isClear, isQuiet, isStruggling, isTop, lastQuiz, madeUp, mean, pct, strengths, stuckOn, teacherSections, type Student } from '#lib/teacher/data';
+	import { sectionsOf, session, type Dept } from '#lib/stores/session.svelte';
+	import { ago, averageBest, clearedCount, earnedCount, fromProgress, averageAll, groupOf, isClear, isQuiet, isStruggling, isTop, lastQuiz, madeUp, mean, pct, stuckOn, teacherSection, type Student } from '#lib/teacher/data';
 	import Bars from '#lib/teacher/Bars.svelte';
+	import SectionPicker from '#lib/teacher/SectionPicker.svelte';
 	import StudentPage from '#lib/teacher/StudentPage.svelte';
 	import UnitQuiz from '#lib/teacher/UnitQuiz.svelte';
 
@@ -22,12 +22,14 @@
 		{ value: 'games', label: 'Games and achievements' }
 	];
 	let tab = $state<Tab>('overview');
-	let scope = $state<'mine' | 'all'>('mine');
-	let dept = $state('');
-	let section = $state('');
+	/** The dashboard opens at the section of the teacher. Every tab follows this choice. */
+	let dept = $state(teacherSection.dept);
+	let sections = $state([teacherSection.section]);
 	let find = $state('');
 	let chosen = $state('');
 	let shown = $state(25);
+	/** The column names stop under the controls */
+	let barHeight = $state(0);
 	/** Students that the teacher moved to another section */
 	let moved = $state<Record<string, string>>({});
 
@@ -39,9 +41,7 @@
 			return to ? { ...s, dept: to[0], section: to[1] } : s;
 		});
 	});
-	const groups = $derived((scope === 'mine' ? teacherSections : Object.keys(strengths)).filter((g) => (!dept || g.startsWith(`${dept} `)) && (!section || g.endsWith(` ${section}`))));
-	const depts = $derived([...new Set((scope === 'mine' ? teacherSections : Object.keys(strengths)).map((g) => g.split(' ')[0]))]);
-	const sections = $derived([...new Set((scope === 'mine' ? teacherSections : Object.keys(strengths)).filter((g) => !dept || g.startsWith(`${dept} `)).map((g) => g.split(' ')[1]))].sort());
+	const groups = $derived(sections.map((x) => `${dept} ${x}`));
 	const list = $derived(everyone.filter((s) => groups.includes(groupOf(s))));
 	const active = $derived(list.filter((s) => lastQuiz(s) < 7).length);
 	const quiet = $derived(list.filter(isQuiet).sort((a, b) => lastQuiz(a) - lastQuiz(b)));
@@ -53,7 +53,7 @@
 	let level = $state<'' | 'top' | 'struggling' | 'quiet'>('');
 	const levels = $derived({ '': list, top, struggling, quiet });
 	const student = $derived(everyone.find((s) => s.id === chosen));
-	const where = $derived(groups.length === 1 ? groups[0] : scope === 'mine' && !dept && !section ? 'your sections' : !dept && !section ? 'all sections' : groups.join(', '));
+	const where = $derived(groups.length > 1 && groups.length === sectionsOf[dept as Dept].length ? `all ${dept} sections` : groups.join(' and '));
 
 	const quizzes = $derived([
 		...topics.map((t) => ({ id: t.id, label: t.title, path: topicPath(t), unit: t.unit })),
@@ -73,7 +73,7 @@
 
 	const played = $derived(games.map((g) => {
 		const who = list.filter((s) => s.plays[g.id]);
-		return { label: g.title, path: gamePath(g.id), value: who.length, plays: who.reduce((n, s) => n + s.plays[g.id]!, 0), badges: list.filter((s) => s.stars[g.id]?.at(-1)).length };
+		return { label: g.title, path: gamePath(g.id), value: who.length, badges: list.filter((s) => s.stars[g.id]?.at(-1)).length };
 	}).sort((a, b) => b.value - a.value));
 	const won = $derived(achievements.map((a) => ({ a, n: list.filter((s) => s.study.earned[a.id]).length })).sort((x, y) => y.n - x.n));
 
@@ -168,16 +168,9 @@
 				{/each}
 			</div>
 
-				<div class="filters">
-					<OptionGroup legend="Show" options={[{ value: 'mine', label: 'My sections' }, { value: 'all', label: 'All sections' }]} value={scope} onchange={(v: 'mine' | 'all') => { scope = v; dept = section = ''; shown = 25; }} />
-					<label>Department
-						<select bind:value={dept} onchange={() => (section = '')}><option value="">All</option>{#each depts as d (d)}<option>{d}</option>{/each}</select>
-					</label>
-					<label>Section
-						<select bind:value={section}><option value="">All</option>{#each sections as s (s)}<option>{s}</option>{/each}</select>
-					</label>
-					<p role="status">{list.length} students in {where}</p>
-				</div>
+			{#if tab !== 'students'}
+				<div class="filters">{@render picker()}<p role="status">{list.length} students in {where}</p></div>
+			{/if}
 
 			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'} role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabindex="-1">
 			{#if tab === 'overview'}
@@ -215,9 +208,10 @@
 				</section>
 			{:else if tab === 'students'}
 				<section class="card">
-					<div class="bar">
+					<div class="bar" bind:clientHeight={barHeight}>
 						<label class="find"><Search size={18} aria-hidden="true" /><input type="search" placeholder="Find a student" aria-label="Find a student" bind:value={find} /></label>
-						<label class="level">Show
+						{@render picker()}
+						<label>Show
 							<select bind:value={level} onchange={() => (shown = 25)}>
 								<option value="">Everyone ({list.length})</option>
 								<option value="top">Top-performing ({top.length})</option>
@@ -227,8 +221,9 @@
 						</label>
 						<button type="button" class="btn" onclick={copy}><Copy size={18} aria-hidden="true" /> Copy for a spreadsheet</button>
 					</div>
+					<p class="hint" role="status">{table.length === list.length ? `${list.length} students` : `${table.length} of ${list.length} students`} in {where}</p>
 					{#if table.length}
-						<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="All students" tabindex="0">
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll wide" style:--under={`${barHeight}px`} role="region" aria-label="All students" tabindex="0">
 							<table class="students">
 								<thead><tr>{#each columns as c (c.key)}
 									<th scope="col" class:n={c.num} aria-sort={sort.key === c.key ? (sort.down ? 'descending' : 'ascending') : undefined}>
@@ -239,7 +234,7 @@
 										<tr>
 											<th scope="row"><button type="button" class="link" onclick={() => show(s.id)}>{s.name}</button></th>
 											<td>{groupOf(s)}</td>
-											<td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(clearedCount(s) / topics.length) * 100}%`}></span></span>{clearedCount(s)}</td>
+											<td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(clearedCount(s) / topics.length) * 100}%`}></span></span><span class="num">{clearedCount(s)}</span></td>
 											<td class="n">{s.attempts.length}</td>
 											<td class="n">{pct(averageBest(s))}</td>
 											<td class="n">{earnedCount(s)}</td>
@@ -250,7 +245,7 @@
 							</table>
 						</div>
 						{#if table.length > shown}<button type="button" class="btn" onclick={() => (shown += 50)}>Show more ({table.length - shown} left)</button>{/if}
-					{:else}<p>No student matches. Try another part of the name, show Everyone, or choose All sections.</p>{/if}
+					{:else}<p>No student matches. Try another part of the name, show Everyone, or choose more sections.</p>{/if}
 				</section>
 			{:else if tab === 'quizzes'}
 				<section class="card">
@@ -266,15 +261,16 @@
 					<p class="hint">A topic is listed once 5 students have taken its quiz.</p>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Topic quizzes" tabindex="0"><table>
 						<thead><tr><th scope="col">Topic</th><th scope="col">Unit</th><th scope="col" class="n">Average first score</th><th scope="col" class="n">Students</th><th scope="col" class="n">Attempts</th><th scope="col" class="n">Cleared it</th></tr></thead>
-						<tbody>{#each hardest as q (q.id)}<tr><th scope="row">{q.label}</th><td>{q.unit}</td><td class="n"><span class="meter" aria-hidden="true"><span style:width={pct(q.first)}></span></span>{pct(q.first)}</td><td class="n">{q.took}</td><td class="n">{q.tries}</td><td class="n">{pct(q.cleared / q.took)}</td></tr>{/each}</tbody>
+						<tbody>{#each hardest as q (q.id)}<tr><th scope="row">{q.label}</th><td>{q.unit}</td><td class="n"><span class="meter" aria-hidden="true"><span style:width={pct(q.first)}></span></span><span class="num pct">{pct(q.first)}</span></td><td class="n">{q.took}</td><td class="n">{q.tries}</td><td class="n">{pct(q.cleared / q.took)}</td></tr>{/each}</tbody>
 					</table></div>
 				</section>
 			{:else}
 				<section class="card">
-					<h2>Games, most played first</h2>
+					<h2>Games, most players first</h2>
+					<p class="hint">Each student counts once for a game, however often they play it.</p>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Games" tabindex="0"><table>
-						<thead><tr><th scope="col">Game</th><th scope="col" class="n">Players</th><th scope="col" class="n">Times played</th><th scope="col" class="n">Won the badge</th></tr></thead>
-						<tbody>{#each played as g (g.label)}<tr><th scope="row">{g.label}</th><td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(g.value / Math.max(1, played[0].value)) * 100}%`}></span></span>{g.value}</td><td class="n">{g.plays}</td><td class="n">{g.badges}</td></tr>{/each}</tbody>
+						<thead><tr><th scope="col">Game</th><th scope="col" class="n">Players</th><th scope="col" class="n">Won the badge</th></tr></thead>
+						<tbody>{#each played as g (g.label)}<tr><th scope="row">{g.label}</th><td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(g.value / Math.max(1, played[0].value)) * 100}%`}></span></span><span class="num">{g.value}</span></td><td class="n">{g.badges}</td></tr>{/each}</tbody>
 					</table></div>
 				</section>
 				<section class="card">
@@ -287,9 +283,13 @@
 	</div>
 {/if}
 
+{#snippet picker()}
+	<SectionPicker depts={sectionsOf} {dept} {sections} onchange={(d, s) => { dept = d; sections = s; shown = 25; }} />
+{/snippet}
+
 {#snippet people(title: string, rule: string, who: Student[], which: 'top' | 'struggling')}
-	<section class="card">
-		<h2>{title}</h2>
+	<section class="card bold {which}">
+		<h2>{#if which === 'top'}<Trophy size={24} aria-hidden="true" />{:else}<LifeBuoy size={24} aria-hidden="true" />{/if} {title}</h2>
 		<p class="hint">{rule}</p>
 		{#if who.length}
 			<ul class="people">
@@ -323,9 +323,6 @@
 	.tabs > :global(.marker) { z-index: 1; border-bottom: 3px solid var(--second-ink); pointer-events: none; }
 	.tabs button:focus-visible { outline-offset: -3px; }
 	.filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-4); }
-	/* The toggle is as tall as the boxes beside it, with text of the same size */
-	.filters :global(fieldset) { min-height: 44px; flex-wrap: nowrap; }
-	.filters :global(fieldset label) { min-height: 36px; padding-inline: var(--space-3); font-size: 1rem; }
 	.filters p { margin-left: auto; min-height: 44px; display: grid; align-items: center; color: var(--ink-muted); }
 	.page :global(label:has(> select)) { display: grid; gap: 6px; font-weight: 600; }
 	.page :global(select), input { min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--edge); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; }
@@ -335,8 +332,6 @@
 	.page :global(.two) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 	.hint { color: var(--ink-muted); font-size: 0.9375rem; }
 	.people li > :last-child { text-align: right; }
-	.level { margin-right: auto; }
-	.page :global(label.level) { display: flex; align-items: center; gap: var(--space-2); }
 	h2 { font-size: 1.25rem; }
 	.page :global(.tiles) { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin: 0; }
 	.page :global(.tiles > div) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius); background: var(--surface); }
@@ -357,25 +352,42 @@
 	thead button:hover { color: var(--ink); text-decoration: underline; }
 	.link { min-height: 28px; padding: 0; border: 0; background: none; color: var(--second-ink); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
 	td.quiet { color: var(--incorrect); font-weight: 600; }
+	/* The same width for one and two digits, so that the bars line up */
+	.num { display: inline-block; min-width: 2ch; }
+	.num.pct { min-width: 4ch; }
 	.meter { display: inline-block; width: 72px; height: 8px; margin-right: 10px; border-radius: 4px; background: color-mix(in srgb, var(--series-1) 20%, transparent); overflow: hidden; vertical-align: middle; }
 	.meter span { display: block; height: 100%; border-radius: 4px; background: var(--series-1); }
-	.bar { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; }
-	.find { position: relative; flex: 0 1 340px; }
+	/* The controls stay in view while the list scrolls. The negative margins cover the padding of the card. */
+	.bar { position: sticky; top: var(--topbar-height); z-index: 3; display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0; padding: var(--space-4) var(--space-5) var(--space-3); border-radius: var(--radius); background: var(--surface); }
+	.find { position: relative; flex: 1 1 180px; }
 	.find input { width: 100%; padding-left: 40px; }
 	.find :global(svg) { position: absolute; left: 12px; top: 13px; color: var(--ink-muted); }
+	/* The two strong colours of the theme */
+	.page :global(.bold) { color: var(--on-strong); }
+	.page :global(.bold.top) { background: var(--second-strong); }
+	.page :global(.bold.struggling) { background: var(--first-strong); }
+	.bold h2 { display: flex; align-items: center; gap: var(--space-2); }
+	.bold .hint, .bold .link { color: inherit; }
+	.bold .people li { border-color: color-mix(in srgb, var(--on-strong) 35%, transparent); }
+	.bold :focus-visible { outline-color: var(--on-strong); }
 	.people { display: grid; margin: 0; padding: 0; list-style: none; }
 	.people li { display: grid; grid-template-columns: minmax(0, 1.2fr) 4.5em minmax(0, 1.4fr); gap: var(--space-3); align-items: center; min-height: 40px; border-top: var(--border-small); }
 	.medals { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
 	.medals li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; line-height: 1.3; }
 	.medals small { display: block; color: var(--ink-muted); font-size: 0.8125rem; }
 	.medals b { font-family: var(--font-head); font-size: 1.25rem; }
+	/* Where the whole table fits, its column names stay in view too */
+	@media (min-width: 1240px) {
+		.page .wide { overflow: visible; }
+		.page .wide thead th { position: sticky; top: calc(var(--topbar-height) + var(--under)); z-index: 2; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+	}
 	@media (max-width: 1099px) { .page :global(.two) { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 599px) {
+		/* On a phone the controls would cover half of the list */
+		.bar { position: static; margin: 0; padding: 0; }
+		.find { flex-basis: 100%; }
 		.page :global(section.card) { padding: var(--space-4); }
 		.page :global(.tiles) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		/* The toggle is as tall as the boxes beside it, with text of the same size */
-	.filters :global(fieldset) { min-height: 44px; flex-wrap: nowrap; }
-	.filters :global(fieldset label) { min-height: 36px; padding-inline: var(--space-3); font-size: 1rem; }
 	.filters p { margin: 0; width: 100%; min-height: 0; }
 		.page :global(.scroll th[scope='row']) { position: sticky; left: 0; background: inherit; max-width: 40vw; }
 		.link { white-space: normal; }

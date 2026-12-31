@@ -37,7 +37,7 @@
 		{#if open}
 			<div class="menu" id="account-menu">
 				<p><strong>{user.name}</strong><span>{user.email}</span>
-					<span>{user.teacher ? 'Teacher of CSE A and CSE B' : `${user.dept}, section ${user.section}`}</span></p>
+					<span>{user.teacher ? 'Teacher of CSE A' : `${user.dept}, section ${user.section}`}</span></p>
 				{#if user.teacher}
 					<a href={href('/teacher')} onclick={() => (open = false)}><LayoutDashboard size={18} aria-hidden="true" /> Teacher dashboard</a>
 				{/if}

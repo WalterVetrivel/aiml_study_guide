@@ -14,6 +14,7 @@
 		ChevronUp,
 		ChevronDown,
 		History,
+		LogIn,
 		Trophy,
 		Settings2
 	} from '@lucide/svelte';
@@ -186,6 +187,13 @@
 		<p class="past">
 			<Trophy size={18} aria-hidden="true" />
 			Get {toClear(questions.length)} of {questions.length} answers right to clear this topic.
+		</p>
+	{/if}
+
+	{#if topicId && session.ready && !session.user}
+		<p class="past">
+			<LogIn size={18} aria-hidden="true" />
+			<span><button type="button" class="signin" onclick={() => session.open()}>Sign in</button> to track your progress and keep it on all your devices.</span>
 		</p>
 	{/if}
 
@@ -878,5 +886,6 @@
 		color: var(--incorrect);
 	}
 	.keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--second-tint); }
+	.signin { padding: 0; border: 0; background: none; color: var(--second-ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 	.keep p { flex: 1 1 14em; font-weight: 500; }
 </style>

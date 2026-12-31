@@ -15,12 +15,13 @@ export const now = Date.now();
 export interface Student {
 	id: string; name: string; email: string; dept: string; section: string;
 	attempts: Attempt[]; study: Saved; stars: Partial<Record<GameId, number[]>>;
-	/** Times that each game was opened */
-	plays: Partial<Record<GameId, number>>;
+	/** The games that the student has played. How often is not counted. */
+	plays: Partial<Record<GameId, true>>;
 }
 
 export const strengths: Record<string, number> = { 'CSE A': 62, 'CSE B': 60, 'CSE C': 58, 'IT A': 61, 'IT B': 57, 'CSBS A': 44 };
-export const teacherSections = ['CSE A', 'CSE B'];
+/** The section of the teacher who is signed in */
+export const teacherSection = { dept: 'CSE', section: 'A' };
 
 function random(seed: number) {
 	return () => {
@@ -109,7 +110,7 @@ export function simulate(seed: number, keen: number, able: number, quits = 0): O
 			let x = r() * pull, i = 0;
 			while ((x -= gamePull[i]) > 0) i++;
 			const g = games[i], list = (stars[g.id] ??= g.levels!.map(() => 0));
-			plays[g.id] = (plays[g.id] ?? 0) + 1 + Math.floor(r() * 3);
+			plays[g.id] = true;
 			visited.add('/games'); visited.add(`/games/${g.id}`);
 			for (let l = list.findIndex((s) => !s); l >= 0 && l < list.length && r() < able; l++) list[l] = 1 + Math.floor(r() * 3);
 		}
@@ -154,7 +155,7 @@ export const sampleProgress = (): Progress => {
 export const fromProgress = (u: { name: string; email: string; dept?: string; section?: string }, p: Progress): Student => ({
 	id: u.name, name: u.name, email: u.email, dept: u.dept!, section: u.section!,
 	attempts: p.attempts, study: p.study, stars: p.games.stars,
-	plays: Object.fromEntries(Object.entries(p.games.stars).filter(([, l]) => l!.some(Boolean)).map(([id, l]) => [id, l!.filter(Boolean).length]))
+	plays: Object.fromEntries(Object.entries(p.games.stars).filter(([, l]) => l!.some(Boolean)).map(([id]) => [id, true]))
 });
 
 // ---- What the dashboard works out ----

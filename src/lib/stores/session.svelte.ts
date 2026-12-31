@@ -30,7 +30,7 @@ export interface User {
 export const samples: (User & { about: string })[] = [
 	{ name: 'Anitha R', email: 'anitha.r@kiot.ac.in', about: 'A student signing in for the first time' },
 	{ name: 'Karthik S', email: 'karthik.s@kiot.ac.in', dept: 'CSE', section: 'A', about: 'A student who has signed in before' },
-	{ name: 'Walter Vetrivel S', email: 'teacher@kiot.ac.in', teacher: true, about: 'On the teacher list, for CSE A and CSE B' },
+	{ name: 'Walter Vetrivel S', email: 'teacher@kiot.ac.in', teacher: true, about: 'On the teacher list, for CSE A' },
 	{ name: 'Priya M', email: 'priya.m@gmail.com', about: 'Not a college account' }
 ];
 
