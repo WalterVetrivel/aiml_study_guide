@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SavedNote from '#lib/components/student/SavedNote.svelte';
 	import { ArrowRight, Settings2, Trash2, X } from '@lucide/svelte';
 	import { SITE_NAME, type Unit } from '#lib/data/nav';
 	import { attempts, best } from '#lib/stores/attempts.svelte';
@@ -81,7 +82,7 @@
 		{:else}
 			<p>Your scores will show here when you finish a quiz.</p>
 		{/if}
-		<p class="note">Your scores are saved in this browser only. They are not sent anywhere.</p>
+		<p class="note"><SavedNote /></p>
 	</section>
 </div>
 

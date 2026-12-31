@@ -5,10 +5,9 @@
 	 * glides into the hero, and the home page comes in around it (motion.css).
 	 */
 	import { onMount } from 'svelte';
-	import { ArrowRight, Check, ChevronsDown, Moon, Pencil, Sun } from '@lucide/svelte';
+	import { ArrowRight, Check, ChevronsDown, LogIn, Moon, Sun } from '@lucide/svelte';
 	import { settings, type Palette, type Theme } from '#lib/stores/settings.svelte';
-	import NameForm from '#lib/components/student/NameForm.svelte';
-	import { student } from '#lib/stores/student.svelte';
+	import { session } from '#lib/stores/session.svelte';
 	import { hills } from './hills';
 	import Scenery from './Scenery.svelte';
 
@@ -31,25 +30,18 @@
 	let dialog: HTMLDialogElement;
 	let scenery: { element: () => HTMLElement; hurry: () => void };
 	let leaving = $state(false);
-	/** What is in the name box, saved or not */
-	let typed = $state('');
-	/** The name was given on this visit */
-	let met = $state(false);
-	let renaming = $state(false);
-	let goIn: HTMLButtonElement;
-	const asking = $derived(!student.name || renaming);
-	const hello = $derived(met ? 'Nice to meet you' : 'Welcome back');
+	let goIn: HTMLButtonElement | undefined = $state();
+	const hello = 'Welcome';
+	const first = $derived(session.user?.name.split(' ')[0]);
 	/** The mascot wanders off some time after he has said hello */
 	let bored = $state(false);
 	$effect(() => {
-		if (asking) return void (bored = false);
 		const timer = setTimeout(() => (bored = true), 9000);
 		return () => clearTimeout(timer);
 	});
 	const robSays = $derived.by(() => {
-		if (!student.ready || bored) return undefined;
-		if (asking) return 'Hi, I’m Rob the Robot. What’s your name?';
-		return `${hello}, ${student.name}.`;
+		if (!session.ready || bored) return undefined;
+		return first ? `${hello}, ${first}.` : 'Hi, I’m Rob the Robot. Come on in!';
 	});
 	/** Before this time a scroll is left over from the page before */
 	let ready = 0;
@@ -66,10 +58,11 @@
 		return () => delete root.dataset.splash;
 	});
 
-	async function enter() {
+	/** A guest is told once what signing in is for */
+	const enter = () => (leaving ? undefined : session.asGuest(() => void go()));
+
+	async function go() {
 		if (leaving) return;
-		// A name that was typed counts, also without the button beside it
-		if (asking && typed.trim()) student.rename(typed);
 		const root = document.documentElement;
 		const scene = scenery.element();
 		const hero = document.querySelector('.hero-art');
@@ -192,35 +185,12 @@
 			</div>
 		</div>
 		<div class="choices">
-			<div class="who" class:waiting={!student.ready}>
-				{#if asking}
-					<NameForm
-						label="What is your name?"
-						note="Rob the Robot would like to know. It is saved in this browser only."
-						bind:value={typed}
-						onsave={(name: string) => {
-							student.rename(name);
-							met = true;
-							renaming = false;
-							goIn.focus();
-						}}
-					/>
-				{:else}
-					<p class="hello" role="status">{hello}, {student.name}.</p>
-					<button
-						type="button"
-						class="btn quiet icon-only"
-						aria-label="Change your name"
-						title="Change your name"
-						onclick={() => {
-							typed = student.name;
-							renaming = true;
-						}}
-					>
-						<Pencil size={18} aria-hidden="true" />
-					</button>
-				{/if}
-			</div>
+			{#if session.user}
+				<div class="who">
+					<p class="hello" role="status">{hello}, {first}.</p>
+					<button type="button" class="btn quiet" onclick={() => session.signOut()}>Not you? Sign out</button>
+				</div>
+			{/if}
 			<fieldset>
 				<legend>Choose a theme</legend>
 				<div class="themes">
@@ -287,10 +257,21 @@
 				</label>
 			</div>
 			<div class="go">
-				<button type="button" class="btn primary enter" bind:this={goIn} onclick={enter}>
-					Enter the study guide <ArrowRight size={20} aria-hidden="true" />
-				</button>
-				<p class="later">You can change these later in the top bar and side menu.</p>
+				{#if session.user}
+					<button type="button" class="btn primary enter" bind:this={goIn} onclick={enter}>
+						Enter the study guide <ArrowRight size={20} aria-hidden="true" />
+					</button>
+				{:else}
+					<div class="ways">
+						<button type="button" class="btn primary enter" onclick={() => session.open()}>
+							<LogIn size={20} aria-hidden="true" /> Sign in with your college email
+						</button>
+						<button type="button" class="btn enter plain" onclick={enter}>
+							Continue without signing in
+						</button>
+					</div>
+				{/if}
+				<p class="later">You can change the theme later in the side menu.</p>
 			</div>
 		</div>
 	</div>
@@ -405,12 +386,23 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		min-height: 100px;
+		min-height: 48px;
 	}
 
-	/* Until it is known if there is a saved name */
-	.waiting {
-		visibility: hidden;
+	.ways {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-3);
+	}
+
+	.plain {
+		font-weight: 500;
+	}
+
+	@media (max-width: 860px) {
+		.ways {
+			width: 100%;
+		}
 	}
 
 	.hello {

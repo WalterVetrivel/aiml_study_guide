@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { readSaved, writeSaved } from '#lib/stores/saved';
+	import { session } from '#lib/stores/session.svelte';
 	import { tick, type Snippet } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import {
@@ -60,6 +62,7 @@
 	let index = $state(0);
 	let checked = $state(false);
 	let finished = $state(false);
+	let nudged = $state(readSaved('proto-nudged') === true);
 	let results = $state<boolean[]>([]);
 	let response = $state<Response>(null);
 	let order = $state<number[]>([]);
@@ -239,6 +242,13 @@
 										: 'answers'} would clear this topic.
 								{/if}
 							</p>
+						{/if}
+						{#if !session.user && !nudged}
+							<div class="keep">
+								<p>Sign in to keep this score on all your devices.</p>
+								<button type="button" class="btn" onclick={() => session.open()}>Sign in</button>
+								<button type="button" class="btn quiet" onclick={() => { nudged = true; writeSaved('proto-nudged', true); }}>Don’t ask again</button>
+							</div>
 						{/if}
 						{@render details?.(results)}
 						<ol class="review">
@@ -867,4 +877,6 @@
 	.review .bad :global(svg) {
 		color: var(--incorrect);
 	}
+	.keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius); background: var(--second-tint); }
+	.keep p { flex: 1 1 14em; font-weight: 500; }
 </style>

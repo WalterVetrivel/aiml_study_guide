@@ -5,6 +5,7 @@ import {
 	FlaskConical,
 	Gamepad2,
 	Info,
+	LayoutDashboard,
 	ListChecks,
 	NotebookPen,
 	ScrollText,
@@ -37,5 +38,6 @@ export const unitLinks = (slug: string): ExtraLink[] => [
 
 /** Beside Home in the sidebar, and in the top bar */
 export const progressLink: ExtraLink = { path: '/progress', label: 'Your progress', icon: Trophy };
+export const teacherLink: ExtraLink = { path: '/teacher', label: 'Teacher dashboard', icon: LayoutDashboard };
 export const labsLink: ExtraLink = { path: '/labs', label: 'Lab exercises', icon: FlaskConical };
 export const aboutLink: ExtraLink = { path: '/about', label: 'About this guide', icon: Info };

@@ -9,6 +9,8 @@
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import FloatingControls from '#lib/components/layout/FloatingControls.svelte';
 	import NameDialog from '#lib/components/student/NameDialog.svelte';
+	import SignIn from '#lib/components/student/SignIn.svelte';
+	import { session } from '#lib/stores/session.svelte';
 	import Unlocked from '#lib/components/progress/Unlocked.svelte';
 	import Toaster from '#lib/components/ui/Toaster.svelte';
 	import { glideOnClick } from '#lib/components/layout/glide';
@@ -32,6 +34,7 @@
 		progress.load();
 		study.load();
 		student.load();
+		session.load();
 	};
 	onMount(() => {
 		loadSaved();
@@ -82,6 +85,7 @@
 	<Footer />
 	<FloatingControls />
 	<NameDialog />
+	<SignIn />
 	<Toaster />
 	<Unlocked />
 </div>

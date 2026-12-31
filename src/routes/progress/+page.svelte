@@ -7,6 +7,7 @@
 	import FloorPlan from '#lib/components/progress/FloorPlan.svelte';
 	import ProgressPanel from '#lib/components/progress/ProgressPanel.svelte';
 	import UnitProgress from '#lib/components/progress/UnitProgress.svelte';
+	import SavedNote from '#lib/components/student/SavedNote.svelte';
 	import { SITE_NAME } from '#lib/data/nav';
 	import { sitePages } from '#lib/data/sitePages';
 	import { student } from '#lib/stores/student.svelte';
@@ -65,7 +66,7 @@
 	</section>
 
 	<div class="saved">
-		<p>Your progress is saved in this browser only. It is not sent anywhere.</p>
+		<p><SavedNote /></p>
 		{#if asking}
 			<div class="sure" role="group" aria-label="Delete your progress?">
 				<p>
