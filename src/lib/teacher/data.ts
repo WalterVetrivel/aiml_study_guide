@@ -6,7 +6,7 @@ import { sitePages } from '#lib/data/sitePages';
 import { games, type GameId } from '#lib/games/games';
 import type { Attempt } from '#lib/stores/attempts.svelte';
 import { toStudy, withAttempts, type Saved } from '#lib/stores/study.svelte';
-import type { Year } from '#lib/stores/session.svelte';
+import { COURSE_BATCH, type Batch } from '#lib/stores/session.svelte';
 import { fold, type Progress } from './merge';
 
 export const DAY = 864e5;
@@ -14,7 +14,7 @@ export const WEEKS = 12;
 export const now = Date.now();
 
 export interface Student {
-	id: string; name: string; email: string; dept: string; section: string; year: Year;
+	id: string; name: string; email: string; dept: string; section: string; batch: Batch;
 	attempts: Attempt[]; study: Saved; stars: Partial<Record<GameId, number[]>>;
 	/** The games that the student has played. How often is not counted. */
 	plays: Partial<Record<GameId, true>>;
@@ -66,7 +66,7 @@ function award(study: Saved, stars: Student['stars'], at: number) {
 	}
 }
 
-export function simulate(seed: number, keen: number, able: number, quits = 0): Omit<Student, 'id' | 'name' | 'email' | 'dept' | 'section' | 'year'> {
+export function simulate(seed: number, keen: number, able: number, quits = 0): Omit<Student, 'id' | 'name' | 'email' | 'dept' | 'section' | 'batch'> {
 	const r = random(seed);
 	let study = toStudy(null);
 	const visited = new Set<string>(['/']);
@@ -138,18 +138,18 @@ export function madeUp(): Student[] {
 			const quits = r() < 0.17 ? 15 + Math.floor(r() * 45) : 0;
 			const seed = Math.floor(r() * 1e9);
 			made.push({
-				id: name, name, email: `${name.toLowerCase().replace(' ', '.')}@kiot.ac.in`, dept, section, year: 2,
+				id: name, name, email: `${name.toLowerCase().replace(' ', '.')}@kiot.ac.in`, dept, section, batch: COURSE_BATCH,
 				...simulate(seed, 0.2 + r() * 0.8, 0.66 + r() * 0.32, quits)
 			});
 		}
 	}
 	// A few seniors, who try the site first
-	for (const [year, dept, section, n] of [[3, 'CSE', 'A', 7], [3, 'CSE', 'B', 4], [3, 'IT', 'A', 3], [4, 'CSE', 'A', 5], [4, 'CSBS', 'A', 2]] as const)
+	for (const [batch, dept, section, n] of [[2024, 'CSE', 'A', 7], [2024, 'CSE', 'B', 4], [2024, 'IT', 'A', 3], [2023, 'CSE', 'A', 5], [2023, 'CSBS', 'A', 2]] as const)
 		for (let i = 0; i < n; i++) {
 			let name;
 			do name = `${first[Math.floor(r() * first.length)]} ${last[Math.floor(r() * last.length)]}`; while (names.has(name));
 			names.add(name);
-			made.push({ id: name, name, email: `${name.toLowerCase().replace(' ', '.')}@kiot.ac.in`, dept, section, year, ...simulate(Math.floor(r() * 1e9), 0.3 + r() * 0.6, 0.72 + r() * 0.26) });
+			made.push({ id: name, name, email: `${name.toLowerCase().replace(' ', '.')}@kiot.ac.in`, dept, section, batch, ...simulate(Math.floor(r() * 1e9), 0.3 + r() * 0.6, 0.72 + r() * 0.26) });
 		}
 	return made;
 }
@@ -161,8 +161,8 @@ export const sampleProgress = (): Progress => {
 };
 
 /** A student who signed in in this prototype */
-export const fromProgress = (u: { name: string; email: string; dept?: string; section?: string; year?: Year }, p: Progress): Student => ({
-	id: u.name, name: u.name, email: u.email, dept: u.dept!, section: u.section!, year: u.year ?? 2,
+export const fromProgress = (u: { name: string; email: string; dept?: string; section?: string; batch?: Batch }, p: Progress): Student => ({
+	id: u.name, name: u.name, email: u.email, dept: u.dept!, section: u.section!, batch: u.batch ?? COURSE_BATCH,
 	attempts: p.attempts, study: p.study, stars: p.games.stars,
 	plays: Object.fromEntries(Object.entries(p.games.stars).filter(([, l]) => l!.some(Boolean)).map(([id]) => [id, true]))
 });

@@ -1,14 +1,16 @@
 <script lang="ts">
 	/** Everything about one student */
-	import { ArrowLeft, Mail } from '@lucide/svelte';
+	import { ArrowLeft, Gamepad2, GraduationCap, ListChecks, Mail, Target, TrendingUp, Trophy } from '@lucide/svelte';
 	import AchievementMedal from '#lib/components/progress/AchievementMedal.svelte';
 	import { achievements } from '#lib/data/achievements';
 	import { topics, topicsForUnit, units } from '#lib/data/nav';
 	import { games } from '#lib/games/games';
-	import { sectionsOf, years, type Dept, type Year } from '#lib/stores/session.svelte';
+	import { batches, batchName, sectionsOf, type Batch, type Dept } from '#lib/stores/session.svelte';
 	import { ago, averageBest, clearedCount, earnedCount, ENOUGH_TOPICS, groupOf, isQuiet, lastQuiz, pct, topicStrength, type Student } from './data';
 
-	let { student, onback, onmove }: { student: Student; onback: () => void; onmove: (dept: Dept, section: string, year: Year) => void } = $props();
+	import StatCard from './StatCard.svelte';
+
+	let { student, onback, onmove }: { student: Student; onback: () => void; onmove: (dept: Dept, section: string, batch: Batch) => void } = $props();
 	const strength = $derived(topicStrength(student));
 	const enough = $derived(strength.length >= ENOUGH_TOPICS);
 	const triesOf = (id: string) => student.attempts.filter((a) => a.quiz === id);
@@ -29,13 +31,13 @@
 		<p class:quiet={isQuiet(student)}>{student.attempts.length ? `Last quiz: ${ago(lastQuiz(student)).replace(/^[TY]/, (c) => c.toLowerCase())}` : 'No quiz yet'}</p>
 	</div>
 	<div class="place">
-	<label>Year
-		<select value={String(student.year)} onchange={(e) => onmove(student.dept as Dept, student.section, Number(e.currentTarget.value) as Year)}>
-			{#each Object.entries(years) as [y, label] (y)}<option value={y}>{label}</option>{/each}
+	<label>Batch
+		<select value={String(student.batch)} onchange={(e) => onmove(student.dept as Dept, student.section, Number(e.currentTarget.value))}>
+			{#each batches as b (b)}<option value={String(b)}>{batchName(b)}</option>{/each}
 		</select>
 	</label>
 	<label>Section
-		<select value={groupOf(student)} onchange={(e) => { const [d, s] = e.currentTarget.value.split(' '); onmove(d as Dept, s, student.year); }}>
+		<select value={groupOf(student)} onchange={(e) => { const [d, s] = e.currentTarget.value.split(' '); onmove(d as Dept, s, student.batch); }}>
 			{#each groups as g (g)}<option>{g}</option>{/each}
 		</select>
 	</label>
@@ -43,19 +45,19 @@
 </header>
 
 <dl class="tiles">
-	<div><dt>Topics cleared</dt><dd>{clearedCount(student)} <small>of {topics.length}</small></dd></div>
-	<div><dt>Average best score</dt><dd>{pct(averageBest(student))}</dd></div>
-	<div><dt>Quiz attempts</dt><dd>{student.attempts.length}</dd></div>
-	<div><dt>Achievements</dt><dd>{earnedCount(student)} <small>of {achievements.length}</small></dd></div>
+	<StatCard label="Topics cleared" value={clearedCount(student)} of={topics.length} icon={GraduationCap} />
+	<StatCard label="Average best score" value={pct(averageBest(student))} icon={Target} />
+	<StatCard label="Quiz attempts" value={student.attempts.length} icon={ListChecks} />
+	<StatCard label="Achievements" value={earnedCount(student)} of={achievements.length} icon={Trophy} />
 </dl>
 
-<section class="card">
-		<h3>Strongest and weakest topics</h3>
+<section class="card lively">
+		<h3><TrendingUp size={20} aria-hidden="true" /> Strongest and weakest topics</h3>
 		<p class="hint">The share of right answers in all attempts.</p>
 		{#if enough}
 			<div class="sides">
 				{#each [['Strongest', strength.slice(0, 3)], ['Weakest', strength.slice(-3).reverse()]] as const as [title, list] (title)}
-					<div>
+					<div class:weak={title === 'Weakest'}>
 						<h4>{title}</h4>
 						<ol>
 							{#each list as { topic, share, tries } (topic.id)}
@@ -70,8 +72,8 @@
 		{/if}
 	</section>
 
-<section class="card">
-	<h3>Quizzes by topic</h3>
+<section class="card lively">
+	<h3><ListChecks size={20} aria-hidden="true" /> Quizzes by topic</h3>
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div class="scroll" role="region" aria-label="Quizzes by topic" tabindex="0">
 		<table>
@@ -105,8 +107,8 @@
 </section>
 
 <div class="two">
-	<section class="card">
-		<h3>Achievements earned</h3>
+	<section class="card lively">
+		<h3><Trophy size={20} aria-hidden="true" /> Achievements earned</h3>
 		{#if earned.length}
 			<ul class="medals">
 				{#each earned as a (a.id)}
@@ -115,8 +117,8 @@
 			</ul>
 		{:else}<p>None yet.</p>{/if}
 	</section>
-	<section class="card">
-		<h3>Games</h3>
+	<section class="card lively">
+		<h3><Gamepad2 size={20} aria-hidden="true" /> Games</h3>
 		{#if played.length}
 			<div class="scroll plain"><table>
 				<thead><tr><th scope="col">Game</th><th scope="col" class="n">Levels won</th><th scope="col" class="n">Stars</th><th scope="col">Badge</th></tr></thead>
@@ -141,6 +143,7 @@
 	.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4) var(--space-5); }
 	ol { margin: 0; padding: 0; list-style: none; }
 	ol li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-3); padding: var(--space-2) 0; line-height: 1.35; border-top: var(--border-small); }
+	.weak li span, .weak li strong { color: var(--first-ink); }
 	ol small { color: var(--ink-muted); font-size: 0.8125rem; }
 	.hint { color: var(--ink-muted); font-size: 0.9375rem; }
 	header .quiet { color: var(--incorrect); }

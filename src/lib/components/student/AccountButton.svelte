@@ -3,7 +3,7 @@
 	import { ChevronDown, LayoutDashboard, LogIn, LogOut, Trophy } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { href } from '#lib/paths';
-	import { session, years } from '#lib/stores/session.svelte';
+	import { batchName, session } from '#lib/stores/session.svelte';
 	import { toasts } from '#lib/components/ui/toast.svelte';
 	import { goto } from '$app/navigation';
 
@@ -37,7 +37,7 @@
 		{#if open}
 			<div class="menu" id="account-menu">
 				<p><strong>{user.name}</strong><span>{user.email}</span>
-					<span>{user.teacher ? 'Teacher of CSE A' : `${user.year ? `${years[user.year]} year, ` : ''}${user.dept} ${user.section}`}</span></p>
+					<span>{user.teacher ? 'Teacher of CSE A' : `${user.dept} ${user.section}${user.batch ? `, batch ${batchName(user.batch)}` : ''}`}</span></p>
 				{#if user.teacher}
 					<a href={href('/teacher')} onclick={() => (open = false)}><LayoutDashboard size={18} aria-hidden="true" /> Teacher dashboard</a>
 				{/if}

@@ -1,17 +1,17 @@
 <script lang="ts">
-	/** One year and department, and one or more sections */
+	/** One batch and department, and one or more sections */
 	import { ChevronDown } from '@lucide/svelte';
-	import { years, type Year } from '#lib/stores/session.svelte';
+	import { batches, batchName, type Batch } from '#lib/stores/session.svelte';
 
 	interface Props {
 		depts: Record<string, string[]>;
-		year: Year;
-		onyear: (year: Year) => void;
+		batch: Batch;
+		onbatch: (batch: Batch) => void;
 		dept: string;
 		sections: string[];
 		onchange: (dept: string, sections: string[]) => void;
 	}
-	let { depts, year, onyear, dept, sections, onchange }: Props = $props();
+	let { depts, batch, onbatch, dept, sections, onchange }: Props = $props();
 	const uid = $props.id();
 	const all = $derived(depts[dept]);
 	const every = $derived(sections.length === all.length && all.length > 1);
@@ -29,9 +29,9 @@
 	onkeydown={(e) => { if (open && e.key === 'Escape') { open = false; button?.focus(); } }}
 />
 
-<label>Year
-	<select value={String(year)} onchange={(e) => onyear(Number(e.currentTarget.value) as Year)}>
-		{#each Object.entries(years) as [y, label] (y)}<option value={y}>{label}</option>{/each}
+<label>Batch
+	<select value={String(batch)} onchange={(e) => onbatch(Number(e.currentTarget.value))}>
+		{#each batches as b (b)}<option value={String(b)}>{batchName(b)}</option>{/each}
 	</select>
 </label>
 <label>Department

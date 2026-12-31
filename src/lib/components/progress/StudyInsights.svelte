@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** For the reader: strongest and weakest topics, unit quizzes, and what is still to be studied */
-	import { ArrowRight, ListChecks } from '@lucide/svelte';
+	import { ArrowRight, BookOpen, Compass, ListChecks, RotateCcw, TrendingDown, TrendingUp } from '@lucide/svelte';
 	import Modal from '#lib/components/ui/Modal.svelte';
 	import { toClear } from '#lib/data/achievements';
 	import { topicPath, topics, units, type Topic } from '#lib/data/nav';
@@ -20,15 +20,15 @@
 	const opened = (t: Topic) => study.visited.has(topicPath(t));
 	const lists = $derived([
 		{
-			id: 'retry', title: 'Try the quiz again', none: strength.length ? 'Nothing here. You have cleared every quiz you have taken.' : 'Quizzes you take and do not clear will show here.',
+			id: 'retry', icon: RotateCcw, title: 'Try the quiz again', none: strength.length ? 'Nothing here. You have cleared every quiz you have taken.' : 'Quizzes you take and do not clear will show here.',
 			topics: ready.filter((t) => study.topic(t.id) && !study.cleared.has(t.id)), quiz: true
 		},
 		{
-			id: 'untested', title: 'Opened, but no quiz yet', none: study.cleared.size ? 'Nothing here. You have taken the quiz of every topic you opened.' : 'Topics you open will show here until you take their quiz.',
+			id: 'untested', icon: BookOpen, title: 'Opened, but no quiz yet', none: study.cleared.size ? 'Nothing here. You have taken the quiz of every topic you opened.' : 'Topics you open will show here until you take their quiz.',
 			topics: ready.filter((t) => opened(t) && !study.topic(t.id)), quiz: true
 		},
 		{
-			id: 'new', title: 'Not studied yet', none: 'Nothing here. You have opened every topic.',
+			id: 'new', icon: Compass, title: 'Not studied yet', none: 'Nothing here. You have opened every topic.',
 			topics: ready.filter((t) => !opened(t) && !study.topic(t.id)), quiz: false
 		}
 	]);
@@ -44,9 +44,9 @@
 
 <div class="grid">
 	{#if enough}
-		{#each [['Strongest topics', strongest], ['Weakest topics', weakest]] as const as [title, list] (title)}
-			<div class="card" class:weak={list === weakest}>
-				<h3>{title}</h3>
+		{#each [['Strongest topics', strongest, TrendingUp], ['Weakest topics', weakest, TrendingDown]] as const as [title, list, Icon] (title)}
+			<div class="card lively lift" class:weak={list === weakest}>
+				<h3><Icon size={20} aria-hidden="true" /> {title}</h3>
 				<p class="hint">Your share of right answers in all attempts.</p>
 				{#if list.length}
 					<ul>
@@ -71,8 +71,8 @@
 		</div>
 	{/if}
 
-	<div class="card wide">
-		<h3>Unit quizzes</h3>
+	<div class="card wide lively lift">
+		<h3><ListChecks size={20} aria-hidden="true" /> Unit quizzes</h3>
 		<ul class="units">
 			{#each units as unit (unit.id)}
 				{@const top = best(attempts.of(unit.slug))}
@@ -90,10 +90,10 @@
 
 <div class="grid three">
 	{#each lists as list (list.id)}
-		<div class="card">
-			<h3>{list.title} <span class="tag">{list.topics.length}</span></h3>
+		<div class="card lively">
+			<h3><list.icon size={20} aria-hidden="true" /> {list.title} <span class="tag">{list.topics.length}</span></h3>
 			{#if list.topics.length}
-				<ul>
+				<ul class="rows">
 					{#each list.topics.slice(0, FEW) as topic (topic.id)}{@render todo(topic, list.quiz)}{/each}
 				</ul>
 				{#if list.topics.length > FEW}
@@ -114,7 +114,7 @@
 				{@const some = whole.topics.filter((t) => t.unit === unit.number)}
 				{#if some.length}
 					<h3>Unit {unit.number}: {unit.title}</h3>
-					<ul>{#each some as topic (topic.id)}{@render todo(topic, whole.quiz, true)}{/each}</ul>
+					<ul class="rows">{#each some as topic (topic.id)}{@render todo(topic, whole.quiz, true)}{/each}</ul>
 				{/if}
 			{/each}
 		</div>
@@ -122,10 +122,14 @@
 </Modal>
 
 {#snippet todo(topic: Topic, quiz: boolean, grouped = false)}
-	<li>
-		<a href={`${href(topicPath(topic))}${quiz ? '#quiz' : ''}`} onclick={() => (open = false)}>{topic.title}</a>
-		<ArrowRight size={16} aria-hidden="true" />
-		{#if !grouped || study.topic(topic.id)}<small>{note(topic)}</small>{/if}
+	<li class={units.find((u) => u.number === topic.unit)?.accent}>
+		<a class="row nudge" href={`${href(topicPath(topic))}${quiz ? '#quiz' : ''}`} onclick={() => (open = false)}>
+			<span class="text">
+				<span class="name">{topic.title}</span>
+				{#if !grouped || study.topic(topic.id)}<small>{note(topic)}</small>{/if}
+			</span>
+			<ArrowRight size={18} aria-hidden="true" />
+		</a>
 	</li>
 {/snippet}
 
@@ -139,9 +143,15 @@
 	ul { margin: 0; padding: 0; list-style: none; }
 	li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; margin: 0; padding: var(--space-2) 0; line-height: 1.35; }
 	li + li { border-top: var(--border-small); }
-	li > :global(svg) { color: var(--ink-muted); }
 	li a { font-weight: 500; }
 	.btn { justify-self: start; }
+	/* The rows reach the edges of the card, so that the line on the left comes in at its edge */
+	.card, .whole { --pad: var(--space-5); }
+	.rows { margin-inline: calc(-1 * var(--pad)); }
+	.rows li { display: block; padding: 0; }
+	.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-2) var(--pad); text-decoration: none; }
+	.row:focus-visible { outline-offset: -3px; }
+	.text { display: grid; }
 	.meter { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--series-1) 20%, transparent); overflow: hidden; }
 	.meter span { display: block; height: 100%; border-radius: 4px; background: var(--series-1); }
 	/* One width for the numbers, so that the bars line up */
@@ -149,9 +159,11 @@
 	li:has(.meter) :is(strong, small) { text-align: right; }
 	/* The other colour of the theme */
 	.weak .meter { background: color-mix(in srgb, var(--first-ink) 20%, transparent); }
+	.weak li a { color: var(--first-ink); }
+	.weak li a:hover { color: var(--second-ink); }
 	.weak .meter span { background: var(--first-ink); }
 	/* The heading of the window stays while the list scrolls */
-	.whole { max-height: calc(100dvh - 180px); margin: calc(-1 * var(--space-2)); padding: var(--space-2); overflow-y: auto; }
+	.whole { max-height: calc(100dvh - 180px); --pad: var(--space-4); margin: calc(-1 * var(--space-2)) calc(-1 * var(--pad)); padding: var(--space-2) var(--pad); overflow-y: auto; }
 	.whole ul + h3 { margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border); }
 	.units { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); }
 	.units li, .units li + li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; border: 0; }
@@ -160,7 +172,7 @@
 	@media (max-width: 1099px) { .three { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 699px) {
 		.grid { grid-template-columns: minmax(0, 1fr); }
-		.card { padding: var(--space-4); }
+		.card { --pad: var(--space-4); padding: var(--space-4); }
 		.units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
 </style>

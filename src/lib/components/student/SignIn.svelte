@@ -2,17 +2,17 @@
 	/** The steps of signing in: a stand-in for Google's window, the one-time form, and the note for guests */
 	import { ArrowRight, BarChart3, LogIn, MonitorSmartphone, X } from '@lucide/svelte';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
-	import { DOMAIN, samples, sectionsOf, session, years, type Dept, type Year } from '#lib/stores/session.svelte';
+	import { batches, batchName, DOMAIN, samples, sectionsOf, session, type Batch, type Dept } from '#lib/stores/session.svelte';
 	import { study } from '#lib/stores/study.svelte';
 	import { attempts } from '#lib/stores/attempts.svelte';
 
 	let box: HTMLDialogElement | undefined = $state();
 	let dept = $state<Dept | ''>('');
 	let section = $state('');
-	let year = $state<Year | 0>(0);
+	let batch = $state<Batch>(0);
 	let mine = $state<'yes' | 'no' | ''>('');
 	let tried = $state(false);
-	const first = $derived(!session.pending?.dept || !session.pending.year);
+	const first = $derived(!session.pending?.dept || !session.pending.batch);
 
 	$effect(() => {
 		if (!box) return;
@@ -23,17 +23,17 @@
 		if (session.step !== 'details') return;
 		dept = session.pending?.dept ?? '';
 		section = session.pending?.section ?? '';
-		year = session.pending?.year ?? 0;
+		batch = session.pending?.batch ?? 0;
 		mine = '';
 		tried = false;
 	});
 
-	const missing = $derived(!year || !dept || !section || (session.found && !mine));
+	const missing = $derived(!batch || !dept || !section || (session.found && !mine));
 	function save(e: Event) {
 		e.preventDefault();
 		tried = true;
 		if (missing) return;
-		session.finish(mine !== 'no', dept as Dept, section, year as Year);
+		session.finish(mine !== 'no', dept as Dept, section, batch);
 	}
 </script>
 
@@ -67,15 +67,15 @@
 			</div>
 			{#if first}
 				<p>We ask this only once. It puts you in your teacher’s class list.</p>
-				<div>
-					<p class="label" aria-hidden="true">Year</p>
+				<div class="batch">
+					<p class="label" aria-hidden="true">Batch</p>
 					<OptionGroup
-						legend="Year"
-						options={Object.entries(years).map(([y, label]) => ({ value: Number(y) as Year | 0, label }))}
-						value={year}
-						onchange={(y: Year | 0) => (year = y)}
+						legend="Batch"
+						options={batches.map((b) => ({ value: b, label: batchName(b) }))}
+						value={batch}
+						onchange={(b: Batch) => (batch = b)}
 					/>
-					{#if tried && !year}<p class="error">Choose your year.</p>{/if}
+					{#if tried && !batch}<p class="error">Choose your batch.</p>{/if}
 				</div>
 				<div>
 					<p class="label" aria-hidden="true">Department</p>
@@ -111,7 +111,7 @@
 			{/if}
 			<p class="sees">
 				<BarChart3 size={20} aria-hidden="true" />
-				<span>Your teachers can see your name, year, department, section, quiz scores, achievements and the games you have played. They cannot see which pages you open. None of it counts towards your marks.</span>
+				<span>Your teachers can see your name, batch, department, section, quiz scores, achievements and the games you have played. They cannot see which pages you open. None of it counts towards your marks.</span>
 			</p>
 			<div class="actions">
 				<button type="submit" class="btn primary">Save and continue <ArrowRight size={18} aria-hidden="true" /></button>
@@ -178,5 +178,7 @@
 	.gains strong { display: block; }
 	.small { color: var(--ink-muted); font-size: var(--text-small); }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+	/* Two and two, because four do not fit in one row */
+	@media (max-width: 479px) { .batch > :global(fieldset) { display: grid; grid-template-columns: 1fr 1fr; } }
 	@media (max-width: 479px) { .actions .btn { width: 100%; justify-content: center; } }
 </style>

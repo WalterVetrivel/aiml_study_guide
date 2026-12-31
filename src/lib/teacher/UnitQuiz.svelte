@@ -1,5 +1,6 @@
 <script lang="ts">
 	/** One unit quiz in depth: how the scores spread, which topics are hard, and who has cleared it */
+	import { Microscope } from '@lucide/svelte';
 	import OptionGroup from '#lib/components/ui/OptionGroup.svelte';
 	import { isClear } from '#lib/data/achievements';
 	import { topicsForUnit, topicPath, units } from '#lib/data/nav';
@@ -47,8 +48,8 @@
 	}).sort((a, b) => b.share - a.share));
 </script>
 
-<section class="card">
-	<h2>Unit quiz in depth</h2>
+<section class="card lively">
+	<h2><Microscope size={22} aria-hidden="true" /> Unit quiz in depth</h2>
 	<OptionGroup legend="Unit" options={units.map((u) => ({ value: u.number, label: `Unit ${u.number}` }))} value={number} onchange={(n: number) => { number = n; shown = 10; group = 'cleared'; }} />
 	<h3>Unit {unit.number}: {unit.title}</h3>
 	<dl class="tiles inner">

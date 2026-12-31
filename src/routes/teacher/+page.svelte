@@ -1,16 +1,17 @@
 <script lang="ts">
 	/** PROTOTYPE ONLY, with made-up students. What teachers see. */
-	import { ArrowDown, ArrowUp, Copy, LifeBuoy, LogIn, Search, Trophy, UserRoundX } from '@lucide/svelte';
+	import { ArrowDown, ArrowUp, CalendarX, ChartColumn, Copy, Gamepad2, GraduationCap, LifeBuoy, ListChecks, LogIn, Mountain, Search, Smile, Trophy, UserRoundX, Users } from '@lucide/svelte';
 	import AchievementMedal from '#lib/components/progress/AchievementMedal.svelte';
 	import { marker } from '#lib/components/ui/marker.svelte';
 	import { toasts } from '#lib/components/ui/toast.svelte';
 	import { achievements } from '#lib/data/achievements';
 	import { SITE_NAME, topicPath, topics, units } from '#lib/data/nav';
 	import { gamePath, games } from '#lib/games/games';
-	import { COURSE_YEAR, sectionsOf, session, years, type Dept, type Year } from '#lib/stores/session.svelte';
+	import { batchName, COURSE_BATCH, sectionsOf, session, type Batch, type Dept } from '#lib/stores/session.svelte';
 	import { ago, averageBest, clearedCount, earnedCount, fromProgress, averageAll, groupOf, isClear, isQuiet, isStruggling, isTop, lastQuiz, madeUp, mean, pct, stuckOn, teacherSection, type Student } from '#lib/teacher/data';
 	import Bars from '#lib/teacher/Bars.svelte';
 	import SectionPicker from '#lib/teacher/SectionPicker.svelte';
+	import StatCard from '#lib/teacher/StatCard.svelte';
 	import StudentPage from '#lib/teacher/StudentPage.svelte';
 	import UnitQuiz from '#lib/teacher/UnitQuiz.svelte';
 
@@ -23,7 +24,7 @@
 	];
 	let tab = $state<Tab>('overview');
 	/** The dashboard opens at the section of the teacher. Every tab follows this choice. */
-	let year = $state<Year>(COURSE_YEAR);
+	let batch = $state<Batch>(COURSE_BATCH);
 	let dept = $state(teacherSection.dept);
 	let sections = $state([teacherSection.section]);
 	let find = $state('');
@@ -31,8 +32,8 @@
 	let shown = $state(25);
 	/** The column names stop under the controls */
 	let barHeight = $state(0);
-	/** Students that the teacher moved to another year or section */
-	let moved = $state<Record<string, { dept: string; section: string; year: Year }>>({});
+	/** Students that the teacher moved to another batch or section */
+	let moved = $state<Record<string, { dept: string; section: string; batch: Batch }>>({});
 
 	const everyone = $derived.by((): Student[] => {
 		if (!session.user?.teacher) return [];
@@ -40,7 +41,7 @@
 		return [...live, ...madeUp()].map((s) => ({ ...s, ...moved[s.id] }));
 	});
 	const groups = $derived(sections.map((x) => `${dept} ${x}`));
-	const list = $derived(everyone.filter((s) => s.year === year && groups.includes(groupOf(s))));
+	const list = $derived(everyone.filter((s) => s.batch === batch && groups.includes(groupOf(s))));
 	const active = $derived(list.filter((s) => lastQuiz(s) < 7).length);
 	const quiet = $derived(list.filter(isQuiet).sort((a, b) => lastQuiz(a) - lastQuiz(b)));
 	const top = $derived.by(() => {
@@ -52,7 +53,7 @@
 	const levels = $derived({ '': list, top, struggling, quiet });
 	const student = $derived(everyone.find((s) => s.id === chosen));
 	const where = $derived(groups.length > 1 && groups.length === sectionsOf[dept as Dept].length ? `all ${dept} sections` : groups.join(' and '));
-	const count = $derived(`${list.length} ${years[year].toLowerCase()}-year ${list.length === 1 ? 'student' : 'students'} in ${where}`);
+	const count = $derived(`${list.length} ${list.length === 1 ? 'student' : 'students'} in ${where}, batch ${batchName(batch)}`);
 
 	const quizzes = $derived([
 		...topics.map((t) => ({ id: t.id, label: t.title, path: topicPath(t), unit: t.unit })),
@@ -98,7 +99,7 @@
 	});
 
 	async function copy() {
-		const rows = [['Name', 'Email', 'Year', 'Department', 'Section', 'Topics cleared', 'Quiz attempts', 'Average best score', 'Achievements', 'Days since last quiz'], ...table.map((s) => [s.name, s.email, s.year, s.dept, s.section, clearedCount(s), s.attempts.length, averageBest(s) === undefined ? '' : pct(averageBest(s)), earnedCount(s), s.attempts.length ? lastQuiz(s) : ''])];
+		const rows = [['Name', 'Email', 'Batch', 'Department', 'Section', 'Topics cleared', 'Quiz attempts', 'Average best score', 'Achievements', 'Days since last quiz'], ...table.map((s) => [s.name, s.email, batchName(s.batch), s.dept, s.section, clearedCount(s), s.attempts.length, averageBest(s) === undefined ? '' : pct(averageBest(s)), earnedCount(s), s.attempts.length ? lastQuiz(s) : ''])];
 		try {
 			await navigator.clipboard.writeText(rows.map((r) => r.join('\t')).join('\n'));
 			toasts.show(`${table.length} students copied. Paste them into a spreadsheet.`);
@@ -147,10 +148,10 @@
 		<h1>Teacher dashboard</h1>
 		{#if student}
 			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'}>
-			<StudentPage {student} onback={() => show('')} onmove={(d: Dept, s: string, y: Year) => {
-				if (session.live.some((l) => l.user.name === student.id)) session.move(student.email, d, s, y);
-				else moved = { ...moved, [student.id]: { dept: d, section: s, year: y } };
-				toasts.show(`${student.name} is now in ${d} ${s}, ${years[y].toLowerCase()} year.`);
+			<StudentPage {student} onback={() => show('')} onmove={(d: Dept, s: string, b: Batch) => {
+				if (session.live.some((l) => l.user.name === student.id)) session.move(student.email, d, s, b);
+				else moved = { ...moved, [student.id]: { dept: d, section: s, batch: b } };
+				toasts.show(`${student.name} is now in ${d} ${s}, batch ${batchName(b)}.`);
 			}} />
 			</div>
 		{:else}
@@ -174,27 +175,27 @@
 			<div class="panel" class:skeleton={phase === 'skeleton'} class:enter={phase === 'enter'} aria-busy={phase === 'skeleton'} role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} tabindex="-1">
 			{#if tab === 'overview'}
 				<dl class="tiles">
-					<div><dt>Students signed in</dt><dd>{list.length}</dd></div>
-					<div><dt>Took a quiz in the last 7 days</dt><dd>{active}</dd></div>
-					<div><dt>No quiz for 14 days or more</dt><dd>{quiet.length}</dd></div>
-					<div><dt>Average topics cleared</dt><dd>{mean(list.map(clearedCount)).toFixed(1)} <small>of {topics.length}</small></dd></div>
+					<StatCard label="Students signed in" value={list.length} icon={Users} />
+					<StatCard label="Took a quiz in the last 7 days" value={active} icon={ListChecks} />
+					<StatCard label="No quiz for 14 days or more" value={quiet.length} icon={CalendarX} watch />
+					<StatCard label="Average topics cleared" value={mean(list.map(clearedCount)).toFixed(1)} of={topics.length} icon={GraduationCap} />
 				</dl>
 				<div class="two">
 					{@render people('Top-performing students', 'An average best score of 85% or more, with at least as many topics cleared as the class average.', top, 'top')}
 					{@render people('Struggling students', 'Took 3 or more topic quizzes, and gets under 55% of answers right or is stuck on 3 or more topics after repeated tries.', struggling, 'struggling')}
 				</div>
 				<div class="two">
-					{#each [['Easiest topics', easiest], ['Hardest topics', hardest]] as const as [title, rows] (title)}
-						<section class="card">
-							<h2>{title}</h2>
+					{#each [['Easiest topics', easiest, Smile], ['Hardest topics', hardest, Mountain]] as const as [title, rows, Icon] (title)}
+						<section class="card lively lift" class:weak={rows === hardest}>
+							<h2><Icon size={22} aria-hidden="true" /> {title}</h2>
 							<p class="hint">The average score on a first attempt.</p>
-							{#if rows.length}<Bars max={1} rows={rows.slice(0, 6).map((q) => ({ label: q.label, path: q.path, value: q.first, text: pct(q.first) }))} />
+							{#if rows.length}<Bars max={1} weak={rows === hardest} rows={rows.slice(0, 6).map((q) => ({ label: q.label, path: q.path, value: q.first, text: pct(q.first) }))} />
 							{:else}<p>These show once 5 students have taken the same quiz.</p>{/if}
 						</section>
 					{/each}
 				</div>
-				<section class="card">
-					<h2>Students with no recent quiz</h2>
+				<section class="card lively lift weak">
+					<h2><CalendarX size={22} aria-hidden="true" /> Students with no recent quiz</h2>
 					{#if quiet.length}
 						<p class="hint">No quiz for 14 days or more, most recent first.</p>
 						<ul class="people">
@@ -206,7 +207,7 @@
 					{:else}<p>Nobody. Every student here has taken a quiz in the last 14 days.</p>{/if}
 				</section>
 			{:else if tab === 'students'}
-				<section class="card">
+				<section class="card lively">
 					<div class="bar" bind:clientHeight={barHeight}>
 						<label class="find"><Search size={18} aria-hidden="true" /><input type="search" placeholder="Find a student" aria-label="Find a student" bind:value={find} /></label>
 						{@render picker()}
@@ -247,16 +248,16 @@
 					{:else}<p>No student matches. Try another part of the name, show Everyone, or choose more sections.</p>{/if}
 				</section>
 			{:else if tab === 'quizzes'}
-				<section class="card">
-					<h2>Unit quizzes compared</h2>
+				<section class="card lively">
+					<h2><ChartColumn size={22} aria-hidden="true" /> Unit quizzes compared</h2>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Unit quizzes" tabindex="0"><table>
 						<thead><tr><th scope="col">Quiz</th><th scope="col" class="n">Students</th><th scope="col" class="n">Attempts</th><th scope="col" class="n">Cleared it</th><th scope="col" class="n">Average best score</th></tr></thead>
 						<tbody>{#each unitQuizzes as q (q.label)}<tr><th scope="row">{q.label}</th><td class="n">{q.took}</td><td class="n">{q.tries}</td><td class="n">{q.cleared}</td><td class="n">{q.took ? pct(q.average) : '–'}</td></tr>{/each}</tbody>
 					</table></div>
 				</section>
 				<UnitQuiz {list} onstudent={show} />
-				<section class="card">
-					<h2>Topic quizzes, hardest first</h2>
+				<section class="card lively">
+					<h2><ListChecks size={22} aria-hidden="true" /> Topic quizzes, hardest first</h2>
 					<p class="hint">A topic is listed once 5 students have taken its quiz.</p>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Topic quizzes" tabindex="0"><table>
 						<thead><tr><th scope="col">Topic</th><th scope="col">Unit</th><th scope="col" class="n">Average first score</th><th scope="col" class="n">Students</th><th scope="col" class="n">Attempts</th><th scope="col" class="n">Cleared it</th></tr></thead>
@@ -264,16 +265,16 @@
 					</table></div>
 				</section>
 			{:else}
-				<section class="card">
-					<h2>Games, most players first</h2>
+				<section class="card lively">
+					<h2><Gamepad2 size={22} aria-hidden="true" /> Games, most players first</h2>
 					<p class="hint">Each student counts once for a game, however often they play it.</p>
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex --><div class="scroll" role="region" aria-label="Games" tabindex="0"><table>
 						<thead><tr><th scope="col">Game</th><th scope="col" class="n">Players</th><th scope="col" class="n">Won the badge</th></tr></thead>
 						<tbody>{#each played as g (g.label)}<tr><th scope="row">{g.label}</th><td class="n"><span class="meter" aria-hidden="true"><span style:width={`${(g.value / Math.max(1, played[0].value)) * 100}%`}></span></span><span class="num">{g.value}</span></td><td class="n">{g.badges}</td></tr>{/each}</tbody>
 					</table></div>
 				</section>
-				<section class="card">
-					<h2>Achievements, most earned first</h2>
+				<section class="card lively">
+					<h2><Trophy size={22} aria-hidden="true" /> Achievements, most earned first</h2>
 					<ul class="medals">{#each won as { a, n } (a.id)}<li><AchievementMedal achievement={a} earned={n > 0} /><span><strong>{a.title}</strong><small>{a.how}</small></span><b>{n}</b></li>{/each}</ul>
 				</section>
 			{/if}
@@ -283,11 +284,11 @@
 {/if}
 
 {#snippet picker()}
-	<SectionPicker {year} onyear={(y) => { year = y; shown = 25; }} depts={sectionsOf} {dept} {sections} onchange={(d, s) => { dept = d; sections = s; shown = 25; }} />
+	<SectionPicker {batch} onbatch={(b) => { batch = b; shown = 25; }} depts={sectionsOf} {dept} {sections} onchange={(d, s) => { dept = d; sections = s; shown = 25; }} />
 {/snippet}
 
 {#snippet people(title: string, rule: string, who: Student[], which: 'top' | 'struggling')}
-	<section class="card bold {which}">
+	<section class="card lively lift bold {which}">
 		<h2>{#if which === 'top'}<Trophy size={24} aria-hidden="true" />{:else}<LifeBuoy size={24} aria-hidden="true" />{/if} {title}</h2>
 		<p class="hint">{rule}</p>
 		{#if who.length}
@@ -333,7 +334,7 @@
 	.people li > :last-child { text-align: right; }
 	h2 { font-size: 1.25rem; }
 	.page :global(.tiles) { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); margin: 0; }
-	.page :global(.tiles > div) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius); background: var(--surface); }
+	.page :global(.tiles > div) { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius); background-color: var(--surface); }
 	.page :global(dt) { color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.3; }
 	.page :global(dd) { margin: 0; font-family: var(--font-head); font-size: 2rem; font-weight: 700; line-height: 1.2; }
 	.page :global(dd small) { color: var(--ink-muted); font-size: 1rem; font-weight: 500; }
@@ -350,6 +351,8 @@
 	thead button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 	thead button:hover { color: var(--ink); text-decoration: underline; }
 	.link { min-height: 28px; padding: 0; border: 0; background: none; color: var(--second-ink); font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; }
+	.weak .link { color: var(--first-ink); }
+	.weak .link:hover { color: var(--second-ink); }
 	td.quiet { color: var(--incorrect); font-weight: 600; }
 	/* The same width for one and two digits, so that the bars line up */
 	.num { display: inline-block; min-width: 2ch; }
@@ -365,7 +368,7 @@
 	.page :global(.bold) { color: var(--on-strong); }
 	.page :global(.bold.top) { background: var(--second-strong); }
 	.page :global(.bold.struggling) { background: var(--first-strong); }
-	.bold h2 { display: flex; align-items: center; gap: var(--space-2); }
+	.page :global(.bold) { --hover-line: color-mix(in srgb, var(--on-strong) 65%, transparent); --icon: var(--on-strong); }
 	.bold .hint, .bold .link { color: inherit; }
 	.bold .people li { border-color: color-mix(in srgb, var(--on-strong) 35%, transparent); }
 	.bold :focus-visible { outline-color: var(--on-strong); }
